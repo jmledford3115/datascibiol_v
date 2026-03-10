@@ -1,0 +1,46 @@
+---
+title: "Week 1: Introduction and Setup"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+    toc: true
+    toc_depth: 2
+    df_print: paged
+---
+
+```{r, echo=FALSE, fig.align="center", fig.cap="Illustration used as a visual header for the Week 1 introduction page.", fig.alt="", out.width="50%"}
+knitr::include_graphics("steps.jpg")
+```
+
+## Week 1 Goals  
+During week 1, I will introduce the fundamentals of using R, RStudio, and GitHub. The setup during this week is important, so please make sure that you follow the instructions carefully. When you experience problems, it is important that you ask for help. Each week builds on the previous week, so if you get behind it becomes hard to catch up.
+
+## Due Dates
+All assignments for Week 1 are due by Sunday at 5:00 PM. After this time, the assignment will be closed and there is no credit for late work.  
+
+## Computer Hygiene  
+Keeping your computer happy and healthy takes work. Before we get started, please follow these steps to keep your computer running optimally.  
+
+1. Make sure all of the latest updates are installed for your OS.    
+2. Organize (clean) your desktop. Data scientists are neat and tidy!      
+3. Close all open tabs on your browser.  
+4. Completely shut down and restart your computer.  
+5. Wipe down the keyboard and clean your screen.  
+6. Commit to keeping your computer happy and healthy this quarter.  
+
+## Setup
+Please follow the instructions below carefully. If you have any questions, please ask for help. You will need to have R, RStudio, GitHub Desktop, and a GitHub account to complete the assignments for this course.
+
+### 1. Download the latest version of [R from CRAN](https://ftp.osuosl.org/pub/cran/) and install it.
+R is open source and constantly changing. Make regular version checks part of your routine. R will run on a variety of platforms, but there are slight differences between Mac and PC versions.
+
+### 2. Download the latest version of [RStudio from Posit](https://posit.co/products/open-source/rstudio/) and install it.
+RStudio is an integrated development environment [IDE](https://en.wikipedia.org/wiki/Integrated_development_environment) that allows for more intuitive operation of R and includes numerous additional features. All of our work will be done in RStudio.  
+
+### 3. Download the most recent version of GitHub Desktop and install
+GitHub is the website where we will upload all of our work, including homework and class files. [GitHub Desktop](https://desktop.github.com/) is an interface that allows us to keep track of changes (version control) and upload.
+
+### 4. GitHub Account
+You need to make a personal account on GitHub. Navigate to [GitHub](http://www.github.com) and create a free account.  

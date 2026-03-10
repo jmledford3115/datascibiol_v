@@ -1,0 +1,80 @@
+---
+title: "syllabus"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    theme: spacelab
+---    
+```{r echo=FALSE, fig.align="center", out.width="40%"}
+knitr::include_graphics("learn_to_code.png")
+```
+
+> **Want to Make it as a Biologist? Better Learn to Code**  
+> "In biology, big data is the thing. Every day, biologists go into the lab to coax data out of living matter—more and more data, with the advent of biological tools like Crispr/Cas9..."We cannot manually look through 15,000 data points anymore," Udeshi says. To analyze it all, biologists need to write programs specifically tailored for their experiments."  
+> [Wired Magazine (2017)](https://www.wired.com/2017/03/biologists-teaching-code-survive/)
+
+## Background
+In nearly every field of science, our ability to generate data has exceeded our capacity for analysis. For me, this means that there is the potential for loss to science; many important discoveries may go unnoticed because we are unable to efficiently analyze data. AI is helping a lot with this, but there is still a need for people who can manage, transform, and visualize data. This course is designed to give you the tools you need to do this using the R programming language. The course is designed for people with **no prior programming experience**. There is a substantial learning curve but, working together, we will make learning R easier, interesting, and fun.  
+
+This class is not focused on statistical analysis, interpretation, or modeling. The goal is to provide you with the foundation you need to perform these tasks. 
+
+## Learning Goals  
+*At the end of this course, you will be able to:*  
+1. Setup and maintain an informative and organized repository on GitHub for data science projects.  
+2. Use R and RStudio to perform basic data science tasks including data import, cleaning, transformation, analysis, and visualization.  
+3. Build reproducible data science workflows using R scripts and R Markdown documents.  
+4. Understand and apply ethical practices when using AI tools in data science.  
+5. Communicate results using data visualizations and written summaries.  
+6. Use Shiny to build interactive applications. 
+7. Use command line tools to manage data science projects.
+8. Use NCBI Blast and RStudio to perform sequence analysis.  
+
+## Canvas
+I have setup Canvas to mirror the class webpage on GitHub. Both sites contain the same information except for grades. Most people will be fine using the Canvas site and it is easier to keep track of assignments this way. Please make sure that you pay attention to class announcements- these will all come from Canvas.  
+
+## Equipment  
+In order to complete the assignments, you need to be able to run R and RStudio. Mac and PC computers both work, but *not* Chromebooks or ipads. 
+
+## Course Structure  
+As an online course, BIS 15LV has a structure that is different than most in-person courses. Each Monday by 9:00a a new course module will be released. Each module will contain multiple files that you work through at your own pace. Short videos demonstrating live coding will be associated with each module. 
+
+Each module will also contain a homework assignment that is due by Sunday at 5:00p. There are 10 total homework assignments. Expect homework assignments to be challenging and graded for accuracy. There is no credit for late work.    
+
+There are two midterms, each is worth 50 points. The midterms are in the style of a report that you would write in a professional setting (i.e. if you were hired as a data scientist). You will be given a dataset with an original article and asked to perform an exploratory data analysis and write up your results. The midterms have a strict time window of 24 hours for submission.  
+
+At the end of the course, you will develop an independent data science project. This project should showcase the range of skills you have learned in the course and will be based on authentic data from a peer-reviewed publication.  
+
+## Grading  
+The class is graded out of 300 points on a straight scale. There are no curves applied. Final grades are assigned strictly using standard UCD cutoffs in Canvas. No adjustments (grade bumps) will be applied.  
+
+1. **Weekly homework assignments (100 points)**. There are 10 homework assignments and each assignment is worth 10 points.  
+
+2. **Midterms (100 points)**. Midterms are open note (i.e. you may use the labs and your homework) but no internet searches or AI are allowed. Each midterm is worth 50 points.  
+
+3. **Class project (100 points)**. As part of the class, you will form a group to explore a project in data science. The project may be based on any available data of interest to the group and should highlight skills learned in the labs. The group will present their results during the last lab sessions.  
+
+## Academic Integrity
+If you are found to have used unauthorized resources on homework, including old copies of homework posted on GitHub, then you will be referred to SJA. You will then receive a zero on the homework portion of the course. If you have questions about what is allowed, please ask.  
+
+## AI Use Policy
+We will use AI tools in class and I encourage you to explore them on your own. However, it is critical that you understand that AI tools are not always accurate and should be used with caution. You may use AI tools to help you understand concepts or generate ideas, but you must write your own code and ensure that it works correctly. Copying and pasting code generated by AI tools without understanding it is not allowed and will be considered a violation of academic integrity. If you have any questions about the appropriate use of AI tools, please ask.  
+
+## Suggested Reading  
+[R for Data Science, 2nd edition](https://r4ds.hadley.nz/). This book is available for free online and is an excellent resource for learning R and data science.  
+
+## Office Hours  
+Office hours are scheduled each week and are also available by appointment. If there are problems with the assignments, it is important that we communicate together as a class. Please use the class Canvas site so we all benefit.  
+
+## Student Disability Center
+UC Davis is committed to serving a diverse student body. We encourage all students who are interested in learning more about the Student Disability Center (SDC) to contact them directly at [SDC](https://sdc.ucdavis.edu/) or 530-752-3184. If you are a student who receives academic accommodation(s), please submit your SDC Letter of Accommodation to us as soon as possible, ideally within the first week of this course.  
+
+I make every effort to ensure all content in this course is Accessible and meets WCAG 2.1 guidelines. If you find any content in this course to be inaccessible, please notify me as quickly as possible.  
+
+## Do's and Dont's  
+Learning any programming language is hard; it only gets easier with time and practice. Don't give up!  
+
++ Please *do* ask questions, get help from class partners, and complete assignments on-time.  
++ Please *don't* miss class or get behind on the homework.  
++ Please *don't* become overly reliant on AI; question *all* output from AI sources.
+
+I am very open to suggestions, especially when it comes to relevant and interesting examples. If you find data that are especially interesting to you please let us know and we will do our best to incorporate them into class examples. Most of all, have fun learning R and if you are not then let me know!  
