@@ -27,6 +27,7 @@ Let's quickly review some essential GitHub verbs!
 ```{r, echo=FALSE, fig.align="center", fig.cap="GitHub Desktop Logo.", fig.alt="", out.width="25%"}
 knitr::include_graphics("github_desktop.jpg")
 ```
+
 ## [GitHub Desktop](https://desktop.github.com/)
 Now that we have made our first repository, we need to learn how to manage it using GitHub Desktop. It's important to know that GitHub Desktop is sensitive to paths; i.e. it mirrors a connection to a specific place on your computer. If you move it, then the connection will be broken and there will be errors. To keep things simple, I always `clone` my repository to the desktop of my computer. Once it's there, _I do not move it_.  
 

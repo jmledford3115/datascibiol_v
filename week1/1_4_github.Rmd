@@ -30,7 +30,7 @@ As you work on a project, you will not only save your work but also commit your 
 Git is installed by default on most macOS systems, but it may need to be [installed](https://git-scm.com/) separately on some Windows computers.  
 
 ## GitHub
-[GitHub](github.com) is a website that hosts Git repositories remotely. When you `commit` your code, changes are recorded by Git locally i.e., on your computer. When you `push` your code, those changes are uploaded to a repository on GitHub.
+[GitHub](https://github.com) is a website that hosts Git repositories remotely. When you `commit` your code, changes are recorded by Git locally i.e., on your computer. When you `push` your code, those changes are uploaded to a repository on GitHub.
 
 Because your code is hosted online, you can share your repository with others and collaborate on the same project. If someone makes changes to a shared repository, you can `pull` those changes (download them) to your computer.
 
@@ -47,7 +47,17 @@ A repository (repo) is a remote place where code is hosted on GitHub. It's commo
 1. Make sure you have made a GitHub account as explained in `Setup`.  
 2. Navigate to [GitHub](github.com) and login.  
 3. In the top left corner of the main page, you should see a small green button called `New`.  
+
+```{r, echo=FALSE, fig.align="center", fig.cap="Create a new repository.", fig.alt="", out.width="40%"}
+knitr::include_graphics("new_repo.jpg")
+```
+
 4. Clicking on the `New` button takes you to the page that builds a new repository.  
+
+```{r, echo=FALSE, fig.align="center", fig.cap="Repository options.", fig.alt="", out.width="60%"}
+knitr::include_graphics("repo_options.jpg")
+```
+
 5. For *Repository name* it is important to give a specific name (please do not deviate). Your repository should look like this: `firstinitial_lastname_bis15lv_quarteryear`. Mine would look like this: `jledford_bis15lv_s2027`. Notice there are no spaces, only underscores and everything is lowercase.
 6. Under description, I add a simple statement: "Repository for BIS15LV, Spring 2027."
 7. Change visibility to `Private`.
