@@ -1,0 +1,53 @@
+---
+title: "GitHub Desktop"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+    toc: true
+    toc_depth: 2
+    df_print: paged
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+```
+
+## GitHub Vocabulary
+Let's quickly review some essential GitHub verbs!  
+
+  - Commit: take a local snapshot of your current work.
+  - Push: upload commits to your repository on GitHub.
+  - Pull: download changes from a repository on GitHub.
+  - Clone: make a copy of a repository on GitHub.
+
+Also remember that when I refer to *local*, this means _on your personal computer_. *Remote* means hosted on a website like GitHub.  
+
+## GitHub Desktop
+Now that we have made our first repository, we need to learn how to manage it using GitHub Desktop. It's important to know that GitHub Desktop is sensitive to paths; i.e. it mirrors a connection to a specific place on your computer. If you move it, then the connection will be broken and there will be errors. To keep things simple, I always `clone` my repository to the desktop of my computer. Once it's there, _I do not move it_.  
+
+## Clone Your Repository
+You need to make a clone of your GitHub repository on your desktop. This is where you will do all of your work in BIS 15LV. Remember, once we make a clone we a forming a connection between the folder on your desktop and GitHub. Don't move the repository from your desktop. Follow the instructions below carefully.  
+
+1. Open GitHub Desktop.
+2. Login following the instructions.
+3. Under "Let's Get Started" you should see a submenu which lists "Your Repositories".
+4. Click your repository, then click the clone button at the bottom.
+5. Make sure that the `Local Path` points to your desktop. If it doesn't, then click the "Choose..." button to select your desktop.
+6. When the path is correct, click `Clone`.
+
+## Clone the Class Repository
+It will be useful to have a copy of the class repository cloned to your desktop. This will allow you to copy files from the class repo into your own where you can take notes, practice examples, etc. Keep in mind that I make frequent updates to the class repo throughout the quarter so expect multiple pull requests. Follow the same instructions above, but you need to click "Clone a Repository from the Internet...". The name of the class repository is `datascibiol_v`.  
+
+## Practice
+To get an idea of how you will work with GitHub Desktop, let's practice a `commit` and `push`.
+
+1. In the `datascibiol_v` repo, find the file `1_10_dummy_push.Rmd`.
+2. Copy/paste `1_10_dummy_push.Rmd` into _your_ repository.
+3. Open `1_10_dummy_push.Rmd` in RStudio by double clicking.
+4. At the top of `1_10_dummy_push.Rmd` you will see author: "Your Name".
+5. Replace "Your Name" with your name.
+6. Save the file.
+7. At the top of RStudio, click the `Knit` button. It has a small, blue ball of yarn next to it. This will render the file into .html.
+8. Open GitHub Desktop.

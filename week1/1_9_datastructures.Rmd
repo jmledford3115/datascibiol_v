@@ -1,0 +1,15 @@
+---
+title: "Data Structures"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+    toc: true
+    toc_depth: 2
+    df_print: paged
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+```

@@ -1,0 +1,37 @@
+---
+title: "R Scripts vs. R Markdown"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+    toc: true
+    toc_depth: 2
+    df_print: paged
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+```
+
+## R Script
+The basic type of document that contains R code is called a `script`. A new R script can be created by navigating to File > New File > R Script in RStudio. An R script is a simple way to write and run code without additional formatting or document structure. Many programmers prefer to use scripts because of this simplicity. R Scripts are denoted by `.R`.  
+
+It is possible to add explanatory text to an R script using the `#` symbol. Text following `#` is called a comment, and R ignores these lines when running the code. Comments are commonly used to explain what the code is doing, and you will see many examples of them as we progress through the course.  
+
+R scripts are frequently shared between programmers. But, especially for people with little or no programming knowledge, they can be hard to interpret. In order to add formatting and document structure, we use a different kind of format called [R Markdown](https://rmarkdown.rstudio.com/).  
+R Markdown documents are denoted with `.Rmd`.  
+
+## R Markdown
+R Markdown documents have a different structure and layout when compared to R scripts. Unlike R scripts, they can include formatting (italics, bold, etc.) and structure (headers, footers, etc). Because of the package `knitr`, we can knit an R Markdown document into several file types including html, pdf, and Microsoft Word. Knitting is done by clicking the yarn ball at the top of an R Markdown document. When a document is knitted, all included code chunks are processed. If there is an error or problem with your code, _the document will not knit_. This makes it a great way to check for errors.
+
+## R Markdown Conventions
+R Markdown is a powerful way to produce publication quality reports and documents, but the formatting follows specific conventions. In the references below, I cite two excellent sites that give examples of R Markdown from simple to complex. To get started, you should open the .Rmd file for this lab in R Studio.
+
+
+
+## R Markdown Examples
+
+## References
+- [R Markdown](https://rmarkdown.rstudio.com/)
+- [R Markdown: The Definitive Guide](https://yihui.org/rmarkdown/)

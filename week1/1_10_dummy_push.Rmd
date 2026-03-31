@@ -1,0 +1,28 @@
+---
+title: "Dummy Push"
+author: "Your Name"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Data
+For these examples, we will use the built-in dataset `iris`. This famous (Fisher's or Anderson's) iris data set gives the measurements in centimeters of the variables sepal length and width and petal length and width, respectively, for 50 flowers from each of 3 species of iris. The species are Iris setosa, versicolor, and virginica. The data were collected by Anderson, Edgar (1935). The irises of the Gaspe Peninsula, Bulletin of the American Iris Society, 59, 2–5.
+
+### 1. How many individuals were sampled per species?
+```{r}
+table(iris$Species)
+```
+
+### 2. What is the mean sepal length?
+```{r}
+mean(iris$Sepal.Length)
+```
+
+### 3. What is the distribution of sepal length?
+```{r}
+hist(iris$Sepal.Length)
+```
