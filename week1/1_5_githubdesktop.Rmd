@@ -22,9 +22,12 @@ Let's quickly review some essential GitHub verbs!
   - Pull: download changes from a repository on GitHub.
   - Clone: make a copy of a repository on GitHub.
 
-Also remember that when I refer to *local*, this means _on your personal computer_. *Remote* means hosted on a website like GitHub.  
+💡 Remember that when I refer to *local*, this means _on your personal computer_. *Remote* means hosted on a website like GitHub.  
 
-## GitHub Desktop
+```{r, echo=FALSE, fig.align="center", fig.cap="GitHub Desktop Logo.", fig.alt="", out.width="25%"}
+knitr::include_graphics("github_desktop.jpg")
+```
+## [GitHub Desktop](https://desktop.github.com/)
 Now that we have made our first repository, we need to learn how to manage it using GitHub Desktop. It's important to know that GitHub Desktop is sensitive to paths; i.e. it mirrors a connection to a specific place on your computer. If you move it, then the connection will be broken and there will be errors. To keep things simple, I always `clone` my repository to the desktop of my computer. Once it's there, _I do not move it_.  
 
 ## Clone Your Repository
@@ -38,7 +41,7 @@ You need to make a clone of your GitHub repository on your desktop. This is wher
 6. When the path is correct, click `Clone`.
 
 ## Clone the Class Repository
-It will be useful to have a copy of the class repository cloned to your desktop. This will allow you to copy files from the class repo into your own where you can take notes, practice examples, etc. Keep in mind that I make frequent updates to the class repo throughout the quarter so expect multiple pull requests. Follow the same instructions above, but you need to click "Clone a Repository from the Internet...". The name of the class repository is `datascibiol_v`.  
+It will be useful to have a copy of the class repository cloned to your desktop. This will allow you to copy files from the class repository into your own repository so you can take notes, use practice examples, etc. Keep in mind that I make frequent updates to the class repository throughout the quarter so expect multiple pull requests. Follow the same instructions above, but you need to click "Clone a Repository from the Internet...". The name of the class repository is `datascibiol_v`.  
 
 ## Practice
 To get an idea of how you will work with GitHub Desktop, let's practice a `commit` and `push`.
@@ -51,3 +54,17 @@ To get an idea of how you will work with GitHub Desktop, let's practice a `commi
 6. Save the file.
 7. At the top of RStudio, click the `Knit` button. It has a small, blue ball of yarn next to it. This will render the file into .html.
 8. Open GitHub Desktop.
+
+💡 Notice that because we made changes to the file, GitHub Desktop tracked the changes. We want the changes to be reflected online, so we need to `commit` then `push`.  
+
+```{r, echo=FALSE, fig.align="center", fig.cap="Your first commit.", fig.alt="", out.width="50%"}
+knitr::include_graphics("commit.jpg")
+```
+9. To make a `commit`, I need to add a description in the box that states "Summary (required)". I wrote "dummy push" in mine, so this is what you should do. Once you add the summary, click the `commit` button.  
+
+```{r, echo=FALSE, fig.align="center", fig.cap="Your first push.", fig.alt="", out.width="50%"}
+knitr::include_graphics("push.jpg")
+```
+10. Once you have made your first `commit`, you are ready to `push`. Notice that the "Push origin" button is active- click on this button to upload your changes.
+
+As a last check, you can login to [GitHub](https://github.com) and look at your repository. You should see the changes you made reflected online. We will frequently `commit` and `push` our work this quarter, so its important that these steps are followed carefully and work for you. Please reach out if you experience problems.  
