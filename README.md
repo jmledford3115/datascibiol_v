@@ -14,12 +14,17 @@ Please read the [course syllabus](https://jmledford3115.github.io/datascibiol/lo
 ## Modules  
 
 1. **Week 1**
-   - [Intro](https://jmledford3115.github.io/datascibiol/lab1/lab1_1.html)
-   - [Setup](https://jmledford3115.github.io/datascibiol/lab1/lab1_2.html)
-   - [R & RStudio](https://jmledford3115.github.io/datascibiol/lab1/hw1.html)
-   - [Git & Github](https://jmledford3115.github.io/datascibiol/lab1/hw1.html)
-   - [R Markdown](https://jmledford3115.github.io/datascibiol/lab1/hw1.html)
-
+   - [Intro](https://jmledford3115.github.io/datascibiol/week1/)
+   - [Setup](https://jmledford3115.github.io/datascibiol/week1/)
+   - [R & RStudio](https://jmledford3115.github.io/datascibiol/)
+   - [Git & Github](https://jmledford3115.github.io/datascibiol/)
+   - [Github Desktop](https://jmledford3115.github.io/datascibiol/)
+   - [R Markdown](https://jmledford3115.github.io/datascibiol/)
+   - [R Basics](https://jmledford3115.github.io/datascibiol/)
+   - [Libraries](https://jmledford3115.github.io/datascibiol/)
+   - [Data Structures](https://jmledford3115.github.io/datascibiol/)
+   - [Homework 1](https://jmledford3115.github.io/datascibiol/)
+   
 2. **Week 2**
 
 3. **Week 3**
