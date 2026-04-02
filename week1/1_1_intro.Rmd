@@ -15,7 +15,7 @@ library("tidyverse")
 ```
 
 ```{r, echo=FALSE, fig.align="center", fig.cap="Illustration used as a visual header for the Week 1 introduction page.", fig.alt="", out.width="50%"}
-knitr::include_graphics("steps.jpg")
+knitr::include_graphics("images/steps.jpg")
 ```
 
 ## Week 1 Goals  
@@ -29,10 +29,10 @@ At the end of week 1, you will be able to:
 5. QQQ.  
 
 ## Due Dates
-All assignments for Week 1 are due by Sunday at 5:00 PM. After this time, the assignment will be closed and there is no credit for late work. You won't have access to the assignments until you have completed all sections for the week.  
+All assignments are due by Sunday at 5:00 PM. After this time, the assignment will be closed and there is no credit for late work. You won't have access to the assignments until you have completed all sections for the week.  
 
 ## Mac vs. PC
-R, RStudio, and GitHub Desktop function nearly the same on both platforms. But, there are a few subtle differences. Since I use a Mac, some things we do in class may seem a bit different to PC users but rest assured it all works the same.  
+R, RStudio, and GitHub Desktop function nearly the same on both platforms. But, there are a few subtle differences. Since I use a Mac, some things we do in class may seem foreign to PC users but rest assured it all works the same.  
 
 ## Computer Hygiene  
 Keeping your computer happy and healthy takes work. Before getting started this quarter, please perform the following steps to keep your computer running optimally.   
@@ -44,9 +44,9 @@ Keeping your computer happy and healthy takes work. Before getting started this 
 5. Wipe down the keyboard and clean your screen.  
 
 ## Best Practices
-I work with many folks who, despite being amazing scientists and researchers, have computers which are a disaster! Here is a list of bad habits that I routinely see. If these apply to you, let's try to unlearn them this quarter.  
+I work with many folks who, despite being amazing scientists and researchers, have computers which are a disaster! Here is a list of bad habits that I routinely see. If any of these apply to you, let's try to unlearn them this quarter.  
 
-1. Food, stains, dust, dirt on the keyboard, mousepad and screen. Not only is this gross, it can lead to issues with your computer.
-2. Out of date operating system and programs. This is a safety issue! Routinely update your OS and programs to prevent malicious attacks.  
-3. A desktop with multiple (sometimes dozens or hundreds) of scattered files. Organize these into folders and keep them off your desktop to optimize performance.  
-4. Web browsers with multiple open tabs. This can dramatically impact performance and lead to errors. Tabs are useful, but close your browser regularly to keep it working best.  
+1. Food, stains, dust, and dirt on the keyboard, mousepad and screen. Not only is this gross, it can lead to issues with your computer.
+2. Out of date operating system and programs. This is a serious safety issue. Routinely update your OS and programs to prevent malicious attacks.  
+3. A desktop with multiple (sometimes dozens or even hundreds) of scattered files. Organize these into folders and keep them off your desktop to optimize performance.  
+4. Web browsers with multiple open tabs. This impacts performance and can lead to errors. Tabs are useful, but close your browser regularly to keep it working best.  

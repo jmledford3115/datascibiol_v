@@ -15,28 +15,30 @@ library("tidyverse")
 ```
 
 ```{r, echo=FALSE, fig.align="center", fig.alt="", out.width="75%"}
-knitr::include_graphics("rlogo.jpg")
+knitr::include_graphics("images/rlogo.jpg")
 ```
 
 ## R
-What is [R](https://www.r-project.org/)? R is a software environment and programming language used by data scientists worldwide. It is inspired by another programming language developed in the 1970's called S. R was developed much later in the 1990's at the University of Auckland in New Zealand. Unlike S, R is open-source which means that it is free to use and modify. One if its strengths is that users can develop packages for specific types of data and analyses. These packages greatly expand the capabilities of base R. In biology, it is common for scientists to develop packages that are broadly shared and used by the research community.  
+What is [R](https://www.r-project.org/)? R is a software environment and programming language used by data scientists worldwide. It is inspired by another programming language developed in the 1970's called S. An interesting point of reference is UNIX which was developed at the same time (both at Bell labs). If you use a mac computer, the operating system is based on UNIX.  
 
-In addition to its statistical functions, R is perhaps best known for its ability to produce high-quality, publication ready graphs and charts. Through the `ggplot2` package, the kinds of visualizations and options are virtually endless.  
+R was developed much later in the 1990's at the University of Auckland in New Zealand. Unlike S, R is open-source which means that it is free to use and modify. R is best known for it's statistical functions and the ability to produce high-quality, publication ready graphs and charts.  
+
+One if R's strengths is that users can develop packages for specific types of data and analyses. These packages greatly expand the capabilities of base R. In biology, it is common for scientists to develop packages that are broadly shared and used by the research community.  
 
 ## Open R
 If you open R, you will see a console similar to the one shown below. There are a few functions visible in the console, but most of the work is done by typing commands after the `>` symbol. You can test this out by entering some basic arithmetic. For example, try typing `2 + 2` and then hit enter. You should see the answer `4` appear in the console.  
 
 ```{r, echo=FALSE, fig.align="center", fig.cap="The R Console.", fig.alt="", out.width="50%"}
-knitr::include_graphics("rconsole.jpg")
+knitr::include_graphics("images/rconsole.jpg")
 ```
 
-As you can imagine, this is not a user-friendly way to interact with R- especially for beginning programmers. Most people who work in R use an interface called [RStudio](https://posit.co/products/open-source/rstudio/), which provides a more intuitive way to write and execute R code.  
+As you can imagine, this is not a user-friendly way to interact with R. Most people who work in R use an interface called [RStudio](https://posit.co/products/open-source/rstudio/), which provides a more intuitive way to write and execute R code.  
 
 ## RStudio
 [RStudio](https://posit.co/products/open-source/rstudio/) is an integrated development environment (IDE) that provides a user-friendly interface for writing and executing R code. RStudio includes a console for running R commands, a script editor for writing and saving R code, and a workspace for managing objects and data. It also has features for creating and sharing reports, such as RMarkdown documents. In order to use RStudio, _you must have installed R._
 
 ## RStudio Layout  
-When you open RStudio, you will see that the window is divided into four sections. Each of these sections has a specific function that we will use throughout the course.  
+When you open RStudio, you will see that the window is divided into four sections. Each of these sections has specific functions that we will use throughout the course.  
 
 1. **Source (Top Left)**: This is where you write and edit R scripts and RMarkdown files.  
 2. **Console (Bottom Left)**: This is where R executes your commands. Notice that this panel resembles the R Console. 
@@ -44,7 +46,7 @@ When you open RStudio, you will see that the window is divided into four section
 4. **Files/Plots/Packages/Help/Viewer (Bottom Right)**: This section has multiple tabs. The Files tab allows you to navigate your file system. The Plots tab displays any graphs you create. The Packages tab lets you manage R packages. The Help tab provides access to R documentation, and the Viewer tab is used for viewing local web content.
 
 ```{r, echo=FALSE, fig.align="center", fig.cap="R Studio.", fig.alt="", out.width="80%"}
-knitr::include_graphics("rstudio.jpg")
+knitr::include_graphics("images/rstudio.jpg")
 ```
 
 ## RStudio Options
@@ -54,11 +56,11 @@ There are many possible options in RStudio to customize the experience to your w
 2. Navigate to **Tools>Global Options**. Under **History**, uncheck both options.
 
 ```{r, echo=FALSE, fig.align="center", fig.cap="R Studio.", fig.alt="", out.width="50%"}
-knitr::include_graphics("rstudio_options.jpg")
+knitr::include_graphics("images/rstudio_options.jpg")
 ```
 
 ## RStudio Tools and Help
-The last two important functions of RStudio that we introduce here relate to updates. If you navigate to **Tools>Check for Package Updates** a separate menu will appear that allows you to maintain installed packages. You won't be prompted when a package goes out of date. Instead, functions that you have used in the past may just stop working! It's important to check for package updates regularly.
+The last two important functions of RStudio that we introduce here relate to updates. If you navigate to **Tools>Check for Package Updates** a separate menu will appear that allows you to maintain installed packages. You won't be automatically prompted when a package goes out of date. Instead, functions that you have used in the past may just stop working! It's important to check for package updates regularly.
 
 Both R and RStudio are frequently updated. Usually, when there is a new release of R then RStudio follows. You can check for RStudio updates under **Help>Check for Updates**. When a new release of R/ RStudio happens, it is best to remove old versions for both then install R first followed by RStudio.
 
