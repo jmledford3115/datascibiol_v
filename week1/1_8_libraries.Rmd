@@ -1,5 +1,5 @@
 ---
-title: "Libraries"
+title: "Packages and Libraries"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -13,3 +13,21 @@ output:
 ```{r message=FALSE, warning=FALSE, include=FALSE}
 library("tidyverse")
 ```
+
+## Packages
+As mentioned in the introduction to R and RStudio tutorial, packages are collections of code that extend the base functions of R. In biology, there are many packages that have been built to perform specific tasks and these are widely shared in the research community.  
+
+But, there are also packages that make working in R easier for any discipline. For example, while you can make plots in R without any added packages most people use the package `ggplot2` to greatly extend the functionality of base R.  
+
+To work with packages, we need to install them. And, when we update R/ RStudio any package we use must be re-installed. Below is a list of the packages that we use in BIS 15. I list them in non-executable Markdown, so you will want to copy and paste them into a new code chunk to be installed. You probably won't know what these do just yet, but we will get to them later in the course.
+
+Copy and paste the following code into a new code chunk then execute. Don't knit the document, it will cause problems. You only need to do this one time.  
+```
+install.packages("tidyverse")
+install.packages("janitor")
+install.packages("shiny")
+install.packages("shinydashboard")
+install.packages("jpeg")
+install.packages("RColorBrewer")
+install.packages("palmerpenguins")
+install.packages("naniar")
