@@ -1,0 +1,144 @@
+---
+title: "Data Structures"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the tidyverse
+A _library_ is a collection of functions and datasets that extend the capabilities of R. The tidyverse is a collection of R packages designed for data science, including tools for data manipulation, visualization, and analysis.
+
+In this course, we will use several packages from the tidyverse. You load the tidyverse with the following command:
+```{r}
+library("tidyverse")
+```
+
+💡 When you load the tidyverse, R displays the attached packages and their versions. It also lists any conflicts, which occur when functions in the tidyverse have the same names as functions in other packages. In these cases, the tidyverse version is used by default unless you specify a package explicitly.  
+
+## Data Structures
+In addition to classes of data, R also organizes data in different ways. These are called data structures and include `vectors`, `lists`, `matrices`, `data frames`, and `factors`. Here, we will introduce: 1. Vectors and 2. Data frames.   
+
+## 1. Vectors
+Vectors are a common way of organizing data in R.  We create vectors using the `c` command. The `c` stands for concatenate. We used this briefly in tutorial `1_7_rbasics`.  
+
+A *numeric* vector. This is a collection of numeric values stored in a single object. The commas are important here- they tell R where one element ends and the next begins.
+```{r}
+my_vector <- c(10, 20, 30)
+```
+
+A *character* vector. This is a a collection of text values stored in a single object. In R, character values must be enclosed in quotation marks so that they are interpreted as text rather than variable names.
+```{r}
+days_of_the_week <- c("Monday", "Tuesday", "Wednesday", "Thrusday", "Friday", "Saturday", "Sunday")
+```
+
+A convenient trick for creating a vector to play around with is to generate a sequence of numbers.
+```{r}
+my_vector_sequence <- c(1:100)
+```
+
+When you execute this command notice that it is added to the environment panel along with `my_vector` and `days_of_the_week`. To print the values stored in `my_vector_sequence` to the screen, you do this:
+```{r}
+my_vector_sequence
+```
+
+## Practice
+1. What is the class of `my_vector_sequence`?
+```{r}
+class(my_vector_sequence)
+```
+
+2. Change `my_vector_sequence` to class numeric.
+```{r}
+my_vector_sequence <- as.numeric(my_vector_sequence)
+class(my_vector_sequence)
+```
+
+3. What happens when you try to change `days_of_the_week` to a numeric?
+```{r}
+as.numeric(days_of_the_week)
+```
+
+## Identifying vector elements
+We can use `[]` to pull out elements in a vector. We just need to specify their position in the vector. In `days_of_the_week` the third element is Wednesday.
+```{r}
+days_of_the_week[3]
+```
+
+We can use mathematical operators such as <, >, ==, <==, etc. For example, show all values in `my_vector_sequence` that are less than or equal to 10. 
+```{r}
+my_vector_sequence <= 10
+```
+
+If you use `[]` then you only get the values, not the logical evaluation of the entire vector.
+```{r}
+my_vector_sequence[my_vector_sequence <= 10]
+```
+
+## 2. Data Frames
+The data frame is the most common way to organize data within R; it is essentially a spreadsheet. A data frame can store data of many different classes. We usually don't build data frames in RStudio, but this example will show you how they are structured.  
+
+Let's build separate vectors that include length (in), weight (oz), and sex of three [ruby-throated hummingbirds](https://www.audubon.org/field-guide/bird/ruby-throated-hummingbird). Notice that the vector names (variables) contain the observations.
+```{r}
+Sex <- c("male", "female", "male")
+Length <- c(3.2, 3.7, 3.4)
+Weight <- c(2.9, 4.0, 3.1)
+```
+
+Since we work in the tidyverse, we use the `tibble()` function to create a data frame. This function is assembling the three vectors Sex, Length, and Weight into a data frame.
+```{r}
+hbirds <- tibble(Sex, Length, Weight)
+```
+
+Notice that not only are the data neat and clean looking, there is also information provided about the class of data. `dbl` means that the value is a type of numeric [double precision floating point](http://uc-r.github.io/integer_double/). 
+```{r}
+hbirds
+```
+
+What are the column names of our data frame? Notice that R defaulted to using the names of our vectors, but we could name them something else when creating the data frame, or rename them later.
+```{r}
+names(hbirds)
+```
+
+What are the dimensions of the `hbirds` data frame? The `dim()` and `str()` commands provide this information.   
+```{r}
+dim(hbirds)
+```
+
+```{r}
+str(hbirds)
+```
+
+Let's use lowercase names when we create the data frame. We just changed to lowercase here, but we could use any names we wish. Notice that the syntax is `new_name`=`old_name`.
+```{r}
+hbirds <- tibble(sex=Sex, length=Length, weight_g=Weight)
+hbirds
+```
+
+## Accessing Data Frame Columns and Rows 
+The same methods of selecting elements in vectors and data matrices apply to data frames. We use `[]`. We have two positions where the first applies to the rows, and the second to the columns.  
+
+The first row.  
+```{r}
+hbirds[1,]
+```
+
+The third column.  
+```{r}
+hbirds[ ,3]
+```
+
+## Calculations
+We can use the `$` to access a column (variable) in a data frame. Here we calculate the mean length of the hummingbirds.  
+```{r}
+mean(hbirds$length)
+```
+
+## Writing Data to File
+We should save our hbirds data frame so we can use it again later! Here we write our data frame to a .csv file. We use `row.names = FALSE` to avoid row numbers from printing out. 
+```{r}
+write.csv(hbirds, "hbirds_data.csv", row.names = FALSE)
+```
+
+💡 What is a .csv and why do we use them? A comma separated values (.csv) file is one in which the obervations are separated by commas. We use a .csv file because it is non-proprietary. This means that unlike a format such a Word doc (.docx), anyone can open the data. This accessibility promotes transparency and reproducibility, which are important principles in data science.  

@@ -5,9 +5,6 @@ lang: en
 output:
   html_document:
     theme: spacelab
-    toc: true
-    toc_depth: 2
-    df_print: paged
 ---
 
 ```{r message=FALSE, warning=FALSE, include=FALSE}
@@ -15,7 +12,7 @@ library("tidyverse")
 ```
 
 ## Setup Your Computer
-Please follow the setup instructions carefully. If you have any questions, please ask for help. You need to have R, RStudio, and GitHub Desktop installed on your computer. You also need to have a GitHub account to complete the assignments in this course. All of these are available for free online.    
+Please follow the setup instructions carefully. If you have any questions, please ask for help. You need to have R, RStudio, and GitHub Desktop installed on your computer. You also need to have a GitHub account to complete the assignments in this course. All of these are available for free online. If you are a PC user, please follow the special instructions at the bottom of the page to have access to git and bash.  
 
 ### 1. Download the latest version of [R from CRAN](https://ftp.osuosl.org/pub/cran/) and install it.
 R is open source and constantly changing. Make regular version checks part of your routine. R will run on a variety of platforms, but there are slight differences between Mac and PC versions.  
@@ -27,4 +24,9 @@ RStudio is an integrated development environment [IDE](https://en.wikipedia.org/
 GitHub is the website where we will upload all of our work, including homework and class files. GitHub Desktop is an interface that allows us to keep track of changes (Git version control) and upload files to the internet.  
 
 ### 4. Create a free [GitHub Account](https://www.github.com)
-You need to make a personal account on GitHub. Navigate to GitHub and create a free account. 
+You need to make a personal account on GitHub. Navigate to GitHub and create a free account.  
+
+## PC Users- Git Bash (via Git for Windows)
+1. Download [Git for Windows](https://git-scm.com/install/windows).  
+2. Run the installer (default options are fine).  
+3. Open “Git Bash” from the Start menu to launch the shell.  

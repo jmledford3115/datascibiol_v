@@ -5,9 +5,6 @@ lang: en
 output:
   html_document:
     theme: spacelab
-    toc: false
-    toc_depth: 2
-    df_print: paged
 ---
 
 ## R Script
@@ -75,13 +72,32 @@ Numbered lists render without issues in RMarkdown, but you can also add sub bull
     - BIS 15 coding
 
 ### Breaks
-Sometimes, R Markdown does not recognize the end of a line, which can lead to formatting issues when the document is knitted. To force a line break, press the spacebar twice at the end of a line and then press Enter. This creates a line break in the output. You can also add html breaks to force the end of a line. <br>
+Sometimes, R Markdown does not recognize the end of a line, which can lead to formatting issues when the document is knitted. To force a line break, press the spacebar twice at the end of a line and then press Enter. This creates a line break in the output. You can also add html breaks to force the end of a line. <br> 
+
+### Tables
+You can make custom tables in R Markdown using the following formatting as an example.
+```
+| Organism |  Genome Size | Number of Chromosomes|
+|:---------|:----------:|:-------:|
+| _Arabidopsis_ | 135 million bp | 5      |
+|  _Homo sapiens_ | 3.2 billion bp  |  23  |
+```
+<br>
+The code above produces:  
+
+| Organism |  Genome Size | Number of Chromosomes|
+|:---------|:----------:|:-------:|
+| _Arabidopsis_ | 135 million bp | 5      |
+|  _Homo sapiens_ | 3.2 billion bp  |  23  |
+
+💡 [Tables Generator](https://www.tablesgenerator.com/markdown_tables) is an easy way to produce clean tables, all you need to do is adjust the formatting to suit your needs.  
 
 ## Why is formatting important?
-When you leave BIS 15, I expect that you will be able to produce clear, reproduceable RMarkdown documents that can be knitted and shared. The documents should be professional-level quality so the formatting matters. If your assignments have formatting issues, expect a deduction in your grade.  
+When you leave BIS 15, I expect that you will be able to produce clear, reproducible RMarkdown documents that can be knitted and shared. The documents should be professional-level quality so the formatting matters. If your assignments have formatting issues, expect a deduction in your grade.  
 
 If you want to adjust the formatting of your RMarkdown file beyond the simple examples here, have a look at [R Markdown: The Definitive Guide](https://yihui.org/rmarkdown/), sections 2.5 and 2.6 are especially helpful.    
 
 ## References
 - [R Markdown](https://rmarkdown.rstudio.com/)
 - [R Markdown: The Definitive Guide](https://yihui.org/rmarkdown/)
+- [Tables Generator](https://www.tablesgenerator.com/markdown_tables)

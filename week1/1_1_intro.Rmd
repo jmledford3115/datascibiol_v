@@ -5,9 +5,6 @@ lang: en
 output:
   html_document:
     theme: spacelab
-    toc: true
-    toc_depth: 2
-    df_print: paged
 ---
 
 ```{r message=FALSE, warning=FALSE, include=FALSE}
@@ -21,7 +18,7 @@ knitr::include_graphics("images/steps.jpg")
 ## Week 1 Goals  
 During week 1, I will introduce the fundamentals of using R, RStudio, and GitHub. The setup during this week is important and a bit tricky, so please make sure that you _follow the instructions carefully_. When you experience problems, it is important that you ask for help. Each week builds on the previous week, so if you get behind it becomes hard to catch up.  
 
-At the end of week 1, you will be able to:
+At the end of week 1, you will be able to:  
 1. QQQ.  
 2. QQQ.  
 3. QQQ.  
@@ -29,7 +26,7 @@ At the end of week 1, you will be able to:
 5. QQQ.  
 
 ## Due Dates
-All assignments are due by Sunday at 5:00 PM. After this time, the assignment will be closed and there is no credit for late work. You won't have access to the assignments until you have completed all sections for the week.  
+Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
 
 ## Mac vs. PC
 R, RStudio, and GitHub Desktop function nearly the same on both platforms. But, there are a few subtle differences. Since I use a Mac, some things we do in class may seem foreign to PC users but rest assured it all works the same.  
@@ -49,4 +46,4 @@ I work with many folks who, despite being amazing scientists and researchers, ha
 1. Food, stains, dust, and dirt on the keyboard, mousepad and screen. Not only is this gross, it can lead to issues with your computer.
 2. Out of date operating system and programs. This is a serious safety issue. Routinely update your OS and programs to prevent malicious attacks.  
 3. A desktop with multiple (sometimes dozens or even hundreds) of scattered files. Organize these into folders and keep them off your desktop to optimize performance.  
-4. Web browsers with multiple open tabs. This impacts performance and can lead to errors. Tabs are useful, but close your browser regularly to keep it working best.  
+4. Web browsers with multiple open tabs. This impacts performance and can lead to errors. Tabs are useful, but close your browser and all open tabs regularly to keep it working best.  
