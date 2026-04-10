@@ -23,6 +23,7 @@ Please read the [course syllabus](https://jmledford3115.github.io/datascibiol/lo
    - [R Basics](https://jmledford3115.github.io/datascibiol/)
    - [Libraries](https://jmledford3115.github.io/datascibiol/)
    - [Data Structures](https://jmledford3115.github.io/datascibiol/)
+   - [Importing Data](https://jmledford3115.github.io/datascibiol/)
    - [Homework 1](https://jmledford3115.github.io/datascibiol/)
    
 2. **Week 2**
