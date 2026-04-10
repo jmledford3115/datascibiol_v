@@ -19,11 +19,12 @@ knitr::include_graphics("images/steps.jpg")
 During week 1, I will introduce the fundamentals of using R, RStudio, and GitHub. The setup during this week is important and a bit tricky, so please make sure that you _follow the instructions carefully_. When you experience problems, it is important that you ask for help. Each week builds on the previous week, so if you get behind it becomes hard to catch up.  
 
 At the end of week 1, you will be able to:  
-1. QQQ.  
-2. QQQ.  
-3. QQQ.  
-4. QQQ.  
-5. QQQ.  
+1. Download and install R, R Studio, and GitHub Desktop.      
+2. Setup a new Git repository to manage workflows.    
+3. Write and knit documents in Markdown and R Markdown.  
+4. Perform basic math in R Studio.  
+5. Explain the difference between objects, vectors, and data frames.  
+6. Import .csv files as data frames in R Studio.  
 
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
