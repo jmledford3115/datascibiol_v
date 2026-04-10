@@ -8,7 +8,7 @@ output:
 ---
 
 ```{r, echo=FALSE, fig.align="center", out.width="30%"}
-knitr::include_graphics("learn_to_code.png")
+knitr::include_graphics("lego.jpg")
 ```
 
 ## Modules
