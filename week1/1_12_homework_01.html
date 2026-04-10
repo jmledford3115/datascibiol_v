@@ -390,7 +390,8 @@ errors.</p>
 <p>Make sure to save, commit, and push often. Your repository will be
 checked as part of this assignment- it should be organized and complete
 by 5:00p on Sunday.</p>
-<p>Late work is not accepted, please budget your time accordingly.</p>
+<p><em>Late work is not accepted, please budget your time
+accordingly.</em></p>
 </div>
 <div id="examples" class="section level2">
 <h2>Examples</h2>
@@ -406,9 +407,9 @@ markdown.</strong></p>
 <p>For most assignments, you will need to load the tidyverse. Additional
 libraries will be required later in the course.</p>
 <pre class="r"><code>library(&quot;tidyverse&quot;)</code></pre>
-<p><strong>1. Please define the following: R, RStudio, Markdown, R
-Markdown, IDE, Git, GitHub, Commit, Push, Pull, Clone,
-Knit.</strong></p>
+<p><strong>1. (2 points) Please provide short definitions for the
+following: R, RStudio, Markdown, R Markdown, IDE, Git, GitHub, Commit,
+Push, Pull, Clone, Knit.</strong></p>
 <pre><code>Clone:
 Commit:
 Git:
@@ -421,23 +422,23 @@ Push:
 R:
 R Markdown:
 R Studio:</code></pre>
-<p><strong>2. Provide a link to your BIS 15 GitHub repository. Double
-check your knitted .html document to make sure the link works. No credit
-for broken links!</strong></p>
+<p><strong>2. (1 point) Provide a link to your BIS 15 GitHub repository.
+Double check your knitted .html document to make sure the link works. No
+credit for broken links!</strong></p>
 <pre><code></code></pre>
-<p><strong>3. Provide a link to the knitted
+<p><strong>3. (1 point) Provide a link to the knitted
 <code>1_10_dummy_push.Rmd</code> file in your repository. No credit for
 broken links!</strong></p>
 <p>💡 In order to answer questions 4-14, you will need to do a little
 online research.</p>
-<p><strong>4. Make three new vectors that show the names, height in
-feet, and height in meters of the five tallest mountains in the
-world.</strong></p>
+<p><strong>4. (2 points) Make three new vectors that show the names,
+height in feet, and height in meters of the five tallest mountains in
+the world.</strong></p>
 <pre class="r"><code>mountain_name &lt;- c(&quot;Mount Everest&quot;, &quot;K2&quot;, &quot;Kangchenjunga&quot;, &quot;Lhotse&quot;, &quot;Makalu&quot;)
 height_feet &lt;- c(29029, 28251, 28169, 27940, 27838)
 height_meters &lt;- c(8848, 8611, 8586, 8516, 8485)</code></pre>
-<p><strong>5. Make a markdown table that summarizes the information in
-question 4.</strong></p>
+<p><strong>5. (2 points) Make a markdown table that summarizes the
+information in question 4.</strong></p>
 <table>
 <thead>
 <tr class="header">
@@ -474,7 +475,7 @@ question 4.</strong></p>
 </tr>
 </tbody>
 </table>
-<p><strong>6. Combine these vectors into a data frame called
+<p><strong>6. (2 points) Combine these vectors into a data frame called
 <code>mountains</code>.</strong></p>
 <pre class="r"><code>mountains &lt;- tibble(mountain_name, height_feet, height_meters)
 mountains</code></pre>
@@ -486,13 +487,13 @@ mountains</code></pre>
 ## 3 Kangchenjunga       28169          8586
 ## 4 Lhotse              27940          8516
 ## 5 Makalu              27838          8485</code></pre>
-<p><strong>7. What is the mean height of the mountains in
+<p><strong>7. (1 point) What is the mean height of the mountains in
 feet?</strong></p>
 <pre class="r"><code>mean(mountains$height_feet)</code></pre>
 <pre><code>## [1] 28245.4</code></pre>
-<p><strong>8. When were each of these mountains first climbed (i.e. in
-what year)? Make a new vector <code>first_climbed</code> and add it to
-the <code>mountains</code> data frame.</strong></p>
+<p><strong>8. (2 points) When were each of these mountains first climbed
+(i.e. in what year)? Make a new vector <code>first_climbed</code> and
+add it to the <code>mountains</code> data frame.</strong></p>
 <pre class="r"><code>first_climbed &lt;- c(1953, 1954, 1955, 1956, 1955)</code></pre>
 <pre class="r"><code>mountains$first_climbed &lt;- first_climbed
 mountains</code></pre>
@@ -504,8 +505,8 @@ mountains</code></pre>
 ## 3 Kangchenjunga       28169          8586          1955
 ## 4 Lhotse              27940          8516          1956
 ## 5 Makalu              27838          8485          1955</code></pre>
-<p><strong>9. How many times have each of these mountains been climbed?
-Make a new vector <code>summits</code> and add it to the
+<p><strong>9. (2 points) How many times have each of these mountains
+been climbed? Make a new vector <code>summits</code> and add it to the
 <code>mountains</code> data frame.</strong></p>
 <pre class="r"><code>summits &lt;- c(12884, 800, 532, 933, 499)
 mountains$summits &lt;- summits
@@ -518,8 +519,8 @@ mountains</code></pre>
 ## 3 Kangchenjunga       28169          8586          1955     532
 ## 4 Lhotse              27940          8516          1956     933
 ## 5 Makalu              27838          8485          1955     499</code></pre>
-<p><strong>10. Which mountain has the highest number of fatalities? Make
-a new vector <code>fatalities</code> and add it to the
+<p><strong>10. (2 points) Which mountain has the highest number of
+fatalities? Make a new vector <code>fatalities</code> and add it to the
 <code>mountains</code> data frame.</strong></p>
 <pre class="r"><code>fatalities &lt;- c(340, 96, 52, 20, 72)
 mountains$fatalities &lt;- fatalities
@@ -532,8 +533,8 @@ mountains</code></pre>
 ## 3 Kangchenjunga       28169          8586          1955     532         52
 ## 4 Lhotse              27940          8516          1956     933         20
 ## 5 Makalu              27838          8485          1955     499         72</code></pre>
-<p><strong>11. What is the fatality rate (i.e., fatalities divided by
-summits) for each mountain? Create a new vector
+<p><strong>11. (2 points) What is the fatality rate (i.e., fatalities
+divided by summits) for each mountain? Create a new vector
 <code>fatality_rate</code> and add it to the <code>mountains</code> data
 frame.</strong></p>
 <pre class="r"><code>fatality_rate &lt;- mountains$fatalities / mountains$summits
@@ -548,12 +549,12 @@ mountains</code></pre>
 ## 4 Lhotse              27940          8516          1956     933         20
 ## 5 Makalu              27838          8485          1955     499         72
 ## # ℹ 1 more variable: fatality_rate &lt;dbl&gt;</code></pre>
-<p><strong>12. Write your data frame to a .csv file called
+<p><strong>12. (1 point) Write your data frame to a .csv file called
 <code>mountains_data</code>.</strong></p>
 <pre class="r"><code>write.csv(mountains, &quot;mountains_data.csv&quot;, row.names = FALSE)</code></pre>
-<p><strong>13. Clear your environment panel by cliking on the broom
-icon. Then read in your <code>mountains_data.csv</code> file to a new
-object called <code>mountains</code>.</strong></p>
+<p><strong>13. (1 point) Clear your environment panel by clicking on the
+broom icon. Then read in your <code>mountains_data.csv</code> file to a
+new object called <code>mountains</code>.</strong></p>
 <pre class="r"><code>rm(list = ls())</code></pre>
 <pre class="r"><code>mountains &lt;- read_csv(&quot;mountains_data.csv&quot;)</code></pre>
 <pre><code>## Rows: 5 Columns: 7
@@ -564,8 +565,8 @@ object called <code>mountains</code>.</strong></p>
 ## 
 ## ℹ Use `spec()` to retrieve the full column specification for this data.
 ## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-<p><strong>14. Use a summary function of your choice to show the
-structure of your <code>mountains</code> data frame.</strong></p>
+<p><strong>14. (1 point) Use a summary function of your choice to show
+the structure of your <code>mountains</code> data frame.</strong></p>
 <pre class="r"><code>summary(mountains)</code></pre>
 <pre><code>##  mountain_name       height_feet    height_meters  first_climbed 
 ##  Length:5           Min.   :27838   Min.   :8485   Min.   :1953  
