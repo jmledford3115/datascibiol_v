@@ -26,8 +26,9 @@ GitHub is the website where we will upload all of our work, including homework a
 ### 4. Create a free [GitHub Account](https://www.github.com)
 You need to make a personal account on GitHub. Navigate to GitHub and create a free account.  
 
-## PC Users- Git Bash (via Git for Windows)
-We won't use bash just yet, but it is a good idea to install it now.
+### 5. Windows (PC) users only.
+We will use `bash` later in the quarter, but please install it now.
+
 1. Download [Git for Windows](https://git-scm.com/install/windows).  
 2. Run the installer (default options are fine).  
 3. Open “Git Bash” from the Start menu to launch the shell.  
