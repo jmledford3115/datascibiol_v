@@ -17,4 +17,4 @@ Each module corresponds to one week during the quarter. New modules will be post
 Access the modules on Canvas or [here](logistics/modules.html). 
 
 ## About the Class  
-This class has been developed with the generous help of Bryshal Moore, Hannah Houts, Katherine Ransom, Rebecca Godwin, Min-Yao Jhu, Julin Maloof, and the students of BIS 15L.  
+This class has been developed with the generous help of Bryshal Moore, Hannah Houts, Katherine Ransom, Rebecca Godwin, Min-Yao Jhu, Julin Maloof, and the students of BIS 15.  
