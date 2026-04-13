@@ -31,7 +31,7 @@ For most assignments, you will need to load the tidyverse. Additional libraries 
 library("tidyverse")
 ```
 
-**1. (2 points) Please provide short definitions for the following: R, RStudio, Markdown, R Markdown, IDE, Git, GitHub, Commit, Push, Pull, Clone, Knit.**
+**1. (1 point) Please provide short definitions for the following: R, RStudio, Markdown, R Markdown, IDE, Git, GitHub, Commit, Push, Pull, Clone, Knit.**
 ```
 Clone:
 Commit:
@@ -63,7 +63,7 @@ height_feet <- c(29029, 28251, 28169, 27940, 27838)
 height_meters <- c(8848, 8611, 8586, 8516, 8485)
 ```
 
-**5. (2 points) Make a markdown table that summarizes the information in question 4.**
+**5. (2 points) Make a markdown table that summarizes the information in question 4. In order for this to knit, do not include it as a code chunk.**
 
 | Mountain      | Elevation (m) | Elevation (ft) |
 |:-------------:|:-------------:|:--------------:|
@@ -74,7 +74,7 @@ height_meters <- c(8848, 8611, 8586, 8516, 8485)
 | Makalu        | 27838         | 8485           |
 
 
-**6. (2 points) Combine these vectors into a data frame called `mountains`.**
+**6. (1 point) Combine these vectors into a data frame called `mountains`.**
 ```{r}
 mountains <- tibble(mountain_name, height_feet, height_meters)
 mountains
