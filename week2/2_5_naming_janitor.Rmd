@@ -1,0 +1,131 @@
+---
+title: "Naming Conventions and Janitor"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the tidyverse and janitor
+In this lab we will use the tidyverse again but also introduce the package `janitor` which will help with data cleaning.
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+```
+
+## Load the data
+Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.csv`.  
+
+The [data](http://esapubs.org/archive/ecol/E084/093/) are from:  
+**S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**
+
+## Practice
+1. Import the data and store them as a new object called `mammals`.
+```{r}
+mammals <- read_csv("data/mammal_lifehistories_v2.csv")
+```
+
+2. List the names of the variables in the mammals data.
+```{r}
+names(mammals)
+```
+
+3. Look closely. Can you see any issues that might lead to problems during analysis? List the issues below.
+```
+Variables are inconsistently named; some are lowercase, upper case, or all caps. There is a space in max life and litters per year has a / which R may interpret as an operation.
+
+```
+
+4. Use `summary` to get a rough statistical analysis of the variables. Think like a biologist, not a programmer, does this math make sense? Why not? Show your code and written response below.
+```{r}
+summary(mammals)
+```
+
+```
+No, several of the variables have values that don't make sense. There seem to be several values of -999.
+```
+
+## Naming conventions
+The mammals data above are a good example of published data that are "wild" in that they aren't in the best shape for analysis. The first issue that you should notice is that the variable names are inconsistent. For example, most variable are all lowercase but "Genus" is not. There are also errant spaces and a "/" as part of one name.  
+
+When R imports data, it makes a guess as to what class of data each variable belongs. If there are naming issues, then it may get things wrong. Also, inconsistent naming can lead to frustrating syntax errors in your code because "genus" and "Genus" are not the same variable according to R!  
+
+So, what are the rules? These are _opinionated_ rules, but they are followed by most programmers.  
+
+1. Variable names must be all lowercase.  
+2. No spaces in variable names; all spaces are represented by "_".  
+3. No other symbols are allowed in variable names; "/", "*", ">", ".".  
+4. Variable names are descriptive and not functions. Don't use "v1", "v2", "v3"... or "mean".  
+
+## Fixing variable names
+After you import data for the first time, it is important to get an idea of the variable names so you can fix them. There are functions for this in `dplyr`; you have already seen how you can rename within `select`.  
+
+The function `rename` is designed to rename variables.
+```{r}
+mammals %>% 
+  rename(litters_year=`litters/year`) %>% 
+  names()
+```
+
+💡 Notice that I had to wrap `litters/year` in tick marks. This is because R interprets "/" as an operation.
+
+## Practice
+1. Use `rename` to fix the variable names in the mammals data. Replace the existing mammals data with a new dataframe `mammals_rename`.
+```{r}
+mammals_rename <- mammals %>% 
+  rename(genus=Genus,
+         wean_mass=`wean mass`,
+         afr=`AFR`,
+         max_life=`max. life`,
+         litter_size=`litter size`,
+         litters_year=`litters/year`)
+```
+
+```{r}
+names(mammals_rename)
+```
+
+## `janitor`
+If you were annoyed by typing all of that out, you aren't alone! Fortunately, the [janitor](https://sfirke.github.io/janitor/reference/index.html) package was written to help solve this issue.  
+
+The command clean_names will clean the variable names for any data frame, following appropriate conventions, as described above.
+```{r}
+mammals %>% 
+  clean_names() %>% 
+  names()
+```
+
+💡 It could be that there are situations where you want to give variable names an entirely new, custom name. This is a good use case for `rename` as opposed to `janitor.`
+
+## `janitor` tricks
+There are lots of other things that `janitor` can do, but a frequently used function is called `tabyl`. There is a similar function in base R called `table`. Let's compare.  
+
+One way frequency table.
+```{r}
+table(mammals$order)
+```
+
+One way frequency tabyl.
+```{r}
+mammals %>% 
+  tabyl(order)
+```
+
+## What about the `-999` values?
+Look back at your summary of the `mammals` data. You should have noticed that some of these values don't make biological sense. For example, how could the minimum life span of a mammal be -999?  
+
+This is another example of a naming convention that can cause problems. In some areas of biology, NA values are represented as `-999`. This is fairly common practice, for example, in ecology. You can imagine the problem- R interprets this as a value, not an NA. So, we need to tell R how NA's are represented in the data. This isn't always clear! For now, however, it's OK to tell R how to interpret the -999's so we don't have a problem.  
+
+Notice that I am attaching `clean_names` here as well.
+```{r}
+mammals <- read_csv("data/mammal_lifehistories_v2.csv", na="-999") %>% 
+  clean_names()
+```
+
+Re-run `summary` to check your work.
+```{r}
+summary(mammals)
+```
+
+💡 It's important to realize that we are replacing -999 with NA _in this case_. You wouldn't want to always do this as the -999 values could be real. This is something you learn by reading the methods in the published article or supplementary data.

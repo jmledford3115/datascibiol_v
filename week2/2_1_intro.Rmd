@@ -11,19 +11,22 @@ output:
 library("tidyverse")
 ```
 
-```{r, echo=FALSE, fig.align="center", fig.cap="Illustration used as a visual header for the Week 2 introduction page.", fig.alt="", out.width="50%"}
-knitr::include_graphics("images/steps.jpg")
+```{r, echo=FALSE, fig.align="center", fig.cap="Three components of data transformation. From: https://www.6sigma.us/", fig.alt="", out.width="50%"}
+knitr::include_graphics("images/transform.jpg")
 ```
 
 ## Week 2 Goals  
-During week 2, 
+During week 2, you will learn the fundamentals of data transformation. This includes several functions in the `dplyr` package that is part of tidyverse. You will also get experience using a new library designed for data cleaning called `janitor`.  
 
-At the end of week 2, you will be able to:  
-1. QQQ.  
-2. QQQ.  
-3. QQQ.  
-4. QQQ.  
-5. QQQ.  
+The steps in data transformation may seem tedious, but they are the first steps towards building an understanding of the data and developing an analysis.  
+
+**At the end of week 2, you will be able to:**    
+1. Use `select` to extract variables from a data frame.  
+2. Use `filter` to extract observations from a data frame.  
+3. Use pipes to connect functions in dplyr.  
+4. Use `arrange` to order dplyr outputs.  
+5. Use `rename` function to provide new, consistent names to variables in data frames.  
+6. Use `janitor` to clean names.  
 
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    

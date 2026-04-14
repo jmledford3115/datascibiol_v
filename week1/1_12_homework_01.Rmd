@@ -15,12 +15,12 @@ Make sure to save, commit, and push often. Your repository will be checked as pa
 _Late work is not accepted, please budget your time accordingly._   
 
 ## Examples
-**All executable code should be placed in R code chunks.**
+**All executable code must be placed in R code chunks.**
 ```{r}
 # Your code here.
 ```
 
-**All other answers should be enclosed in markdown.**
+**All other answers must be enclosed in markdown.**
 ```
 Your answer here.
 ```
