@@ -1,5 +1,5 @@
 ---
-title: "Modules"
+title: "Labs and Homework"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -7,12 +7,8 @@ output:
     theme: spacelab
 ---
 
-```{r, echo=FALSE, fig.align="center", out.width="30%"}
-knitr::include_graphics("lego.jpg")
-```
-
-## Modules
-Each module corresponds to one week during the quarter. New modules will be posted on Mondays by 9:00a. You will need to work through each section within the module to complete the homework. Links will be updated as we progress through the quarter.  
+## Labs
+Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00a. You need to work through each tutorial within a lab to complete the homework. Links will be updated as we progress through the quarter.  
 
 1. **Week 1**
    - [Intro](../week1/1_1_intro.html)
@@ -28,7 +24,14 @@ Each module corresponds to one week during the quarter. New modules will be post
    - [Homework 1](../week1/1_12_homework_01.html)
 
 2. **Week 2**
-
+   - [Intro](../week2/2_1_intro.html)
+   - [Select](../week2/2_2_select.html)
+   - [Filter](../week2/2_3_filter.html)
+   - [Pipes and Arrange](../week2/2_4_pipes_arrange.html)
+   - [Naming and Janitor](../week2/2_5_naming_janitor.html)
+   - [Mutate](../week2/2_6_mutate.html)
+   - [Homework 2](../week2/2_7_homework_02.html)
+   
 3. **Week 3**
 
 4. **Week 4**
