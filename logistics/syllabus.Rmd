@@ -43,22 +43,23 @@ Canvas mirrors the course website and should be considered the primary source fo
 To complete the assignments, you must be able to run R and RStudio on your computer. Mac and PC computers will work, but Chromebooks, tablets, and smartphones can't run the programs we use in class.  
 
 ## Course Structure
-As an online course, BIS 15LV has a structure that differs from most in-person courses. Each Monday by 9:00 AM, a new module will be released. Each module corresponds to one week and will contain multiple files that you work through at your own pace. Short videos demonstrating live coding will accompany some modules.  
+As an online course, BIS 15LV has a structure that differs from most in-person courses. Each Monday by 9:00 AM, a new lab will be released. Each lab corresponds to one week and will contain multiple tutorials that you work through at your own pace. Short videos demonstrating live coding will accompany some labs. Tutorials have short practice sections that must be completed and uploaded to recieve credit.      
 
-Each module includes a homework assignment due by Sunday at 5:00 PM. Expect these assignments to be challenging and graded for accuracy. Due to the pace of the course, late submissions are  not accepted. If special circumstances arise, please contact me as soon as possible.
+Each lab includes a homework assignment due by Sunday at 5:00 PM. Expect these assignments to be challenging and graded for accuracy. Due to the pace of the course, late submissions are  not accepted. If special circumstances arise, please contact me as soon as possible.
 
-There are two midterms, each worth 50 points. The midterms are designed in the style of a professional report. You will be given a dataset from a peer-reviewed publication and asked to perform an exploratory data analysis and write up your results. Midterms are individual and open-resource but must completed within a 24-hour submission window. You may use course materials, but collaboration is not permitted.  
+There are two midterms, each worth 50 points. The midterms are designed in the style of a professional report. You will be given a data set from a peer-reviewed publication and asked to perform an exploratory data analysis and write up your results. Midterms are individual and open-resource but must completed within a 24-hour submission window. You may use course materials, but collaboration is not permitted.  
 
 At the end of the course, you will develop an independent data science project. This project should showcase the range of skills you have learned and will be based on authentic data from a peer-reviewed publication of your choice.
 
 ## Grading
-The class is graded out of 400 points on a straight scale. There are no curves applied. Final grades are assigned using standard UC Davis cutoffs in Canvas.  
+The class is graded out of 500 points on a straight scale. There are no curves applied. Final grades are assigned using standard UC Davis cutoffs in Canvas.  
 
 | Assignment | Points | Percentage |
 |:----------:|:------:|:----------:|
-| Homework   | 200    | 50%        |
-| Midterms   | 100    | 25%        |
-| Project    | 100    | 25%        |
+| Practice   | 50     | 10%        |
+| Homework   | 250    | 50%        |
+| Midterms   | 100    | 20%        |
+| Project    | 100    | 20%        |
 
 ## Communication
 Course communication will occur primarily through Canvas. Please post course-related questions to the class Canvas site whenever possible so that all students can benefit from the discussion.  

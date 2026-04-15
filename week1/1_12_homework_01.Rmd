@@ -8,7 +8,7 @@ output:
 ---
 
 ## Instructions
-Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework clearly annotated and run free from errors.  
+Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.  
 
 Make sure to save, commit, and push often. Your repository will be checked as part of this assignment- it should be organized and complete by 5:00p on Sunday.  
 
@@ -20,7 +20,7 @@ _Late work is not accepted, please budget your time accordingly._
 # Your code here.
 ```
 
-**All other answers must be enclosed in markdown.**
+**All other answers (including written responses) must be enclosed in markdown.**
 ```
 Your answer here.
 ```
