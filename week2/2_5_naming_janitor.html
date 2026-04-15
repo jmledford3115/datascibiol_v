@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-04-13" />
+<meta name="date" content="2026-04-15" />
 
 <title>Naming Conventions and Janitor</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Naming Conventions and Janitor</h1>
-<h4 class="date">2026-04-13</h4>
+<h4 class="date">2026-04-15</h4>
 
 </div>
 
@@ -390,7 +390,7 @@ library(&quot;janitor&quot;)</code></pre>
 <h2>Load the data</h2>
 <p>Inside the <code>data</code> folder there is a <code>.csv</code> file
 titled <code>mammal_lifehistories_v2.csv</code>.</p>
-<p>The <a href="http://esapubs.org/archive/ecol/E084/093/">data</a> are
+<p>The <a href="https://esapubs.org/archive/ecol/E084/093/">data</a> are
 from:<br />
 <strong>S. K. Morgan Ernest. 2003. Life history characteristics of
 placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
@@ -458,8 +458,6 @@ sense? Why not? Show your code and written response below.</li>
 ##  3rd Qu.:   1.155  
 ##  Max.   :   7.500</code></pre>
 <pre><code>No, several of the variables have values that don&#39;t make sense. There seem to be several values of -999.</code></pre>
-<p>💡 We won’t talk about the -999’s just yet, but it is really
-important that you notice this as an issue!</p>
 </div>
 <div id="naming-conventions" class="section level2">
 <h2>Naming conventions</h2>
@@ -469,10 +467,10 @@ issue that you should notice is that the variable names are
 inconsistent. For example, most variable are all lowercase but “Genus”
 is not. There are also errant spaces and a “/” as part of one name.</p>
 <p>When R imports data, it makes a guess as to what class of data each
-variable belongs. If there are naming issues, then it may get things
-wrong. Also, inconsistent naming can lead to frustrating syntax errors
-in your code because “genus” and “Genus” are not the same variable
-according to R!</p>
+variable belongs based on the values in each column. Naming issues do
+not usually affect class assignment, but inconsistent names can lead to
+frustrating syntax errors in your code because “genus” and “Genus” are
+not the same variable according to R.</p>
 <p>So, what are the rules? These are <em>opinionated</em> rules, but
 they are followed by most programmers.</p>
 <ol style="list-style-type: decimal">
@@ -481,8 +479,9 @@ they are followed by most programmers.</p>
 <li>No spaces in variable names; all spaces are represented by
 “_“.<br />
 </li>
-<li>No other symbols are allowed in variable names; “/”,
-“*“,”&gt;“,”.”.<br />
+<li>Avoid spaces and special symbols in variable names; for example,
+“/”, “*“, and”&gt;“. Although some symbols such as”.” are allowed in R,
+they often make naming less consistent.<br />
 </li>
 <li>Variable names are descriptive and not functions. Don’t use “v1”,
 “v2”, “v3”… or “mean”.</li>
@@ -508,7 +507,7 @@ This is because R interprets “/” as an operation.</p>
 <h2>Practice</h2>
 <ol style="list-style-type: decimal">
 <li>Use <code>rename</code> to fix the variable names in the mammals
-data. Replace the existing mammals data with a new dataframe
+data. Replace the existing mammals data with a new data frame
 <code>mammals_rename</code>.</li>
 </ol>
 <pre class="r"><code>mammals_rename &lt;- mammals %&gt;% 
@@ -528,8 +527,9 @@ data. Replace the existing mammals data with a new dataframe
 <p>If you were annoyed by typing all of that out, you aren’t alone!
 Fortunately, the <a href="https://sfirke.github.io/janitor/reference/index.html">janitor</a>
 package was written to help solve this issue.</p>
-<p>The command clean_names will clean the variable names for any data
-frame, following appropriate conventions, as described above.</p>
+<p>The command <code>clean_names()</code> will clean the variable names
+for any data frame, following appropriate conventions, as described
+above.</p>
 <pre class="r"><code>mammals %&gt;% 
   clean_names() %&gt;% 
   names()</code></pre>
@@ -538,7 +538,7 @@ frame, following appropriate conventions, as described above.</p>
 ## [11] &quot;max_life&quot;     &quot;litter_size&quot;  &quot;litters_year&quot;</code></pre>
 <p>💡 It could be that there are situations where you want to give
 variable names an entirely new, custom name. This is a good use case for
-<code>rename</code> as opposed to <code>janitor.</code></p>
+<code>rename()</code> as opposed to <code>janitor</code>.</p>
 </div>
 <div id="janitor-tricks" class="section level2">
 <h2><code>janitor</code> tricks</h2>
@@ -577,6 +577,69 @@ similar function in base R called <code>table</code>. Let’s compare.</p>
 ##         Sirenia   5 0.0034722222
 ##   Tubulidentata   1 0.0006944444
 ##       Xenarthra  20 0.0138888889</code></pre>
+</div>
+<div id="what-about-the--999-values" class="section level2">
+<h2>What about the <code>-999</code> values?</h2>
+<p>Look back at your summary of the <code>mammals</code> data. You
+should have noticed that some of these values don’t make biological
+sense. For example, how could the minimum life span of a mammal be
+-999?</p>
+<p>This is another example of a naming convention that can cause
+problems. In some areas of biology, NA values are represented as
+<code>-999</code>. This is fairly common practice, for example, in
+ecology. You can imagine the problem- R interprets this as a value, not
+an NA. So, we need to tell R how NA’s are represented in the data. This
+isn’t always clear! For now, however, it’s OK to tell R how to interpret
+the -999’s so we don’t have a problem.</p>
+<p>Notice that I am attaching <code>clean_names</code> here as well.</p>
+<pre class="r"><code>mammals &lt;- read_csv(&quot;data/mammal_lifehistories_v2.csv&quot;, na=&quot;-999&quot;) %&gt;% 
+  clean_names()</code></pre>
+<pre><code>## Rows: 1440 Columns: 13
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: &quot;,&quot;
+## chr (4): order, family, Genus, species
+## dbl (9): mass, gestation, newborn, weaning, wean mass, AFR, max. life, litte...
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+<p>Re-run <code>summary</code> to check your work.</p>
+<pre class="r"><code>summary(mammals)</code></pre>
+<pre><code>##     order              family             genus             species         
+##  Length:1440        Length:1440        Length:1440        Length:1440       
+##  Class :character   Class :character   Class :character   Class :character  
+##  Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+##                                                                             
+##                                                                             
+##                                                                             
+##                                                                             
+##       mass             gestation          newborn             weaning      
+##  Min.   :        2   Min.   : 0.4900   Min.   :2.100e-01   Min.   : 0.300  
+##  1st Qu.:       61   1st Qu.: 0.9925   1st Qu.:4.400e+00   1st Qu.: 0.920  
+##  Median :      606   Median : 2.1100   Median :4.370e+01   Median : 1.690  
+##  Mean   :   407701   Mean   : 3.8630   Mean   :1.213e+04   Mean   : 3.967  
+##  3rd Qu.:     8554   3rd Qu.: 6.0000   3rd Qu.:5.425e+02   3rd Qu.: 4.840  
+##  Max.   :149000000   Max.   :21.4600   Max.   :2.250e+06   Max.   :48.000  
+##  NA&#39;s   :85          NA&#39;s   :418       NA&#39;s   :595         NA&#39;s   :619     
+##    wean_mass              afr            max_life     litter_size    
+##  Min.   :2.100e+00   Min.   :  0.70   Min.   :  12   Min.   : 1.000  
+##  1st Qu.:2.010e+01   1st Qu.:  4.50   1st Qu.:  84   1st Qu.: 1.018  
+##  Median :1.026e+02   Median : 12.00   Median : 192   Median : 2.500  
+##  Mean   :6.022e+04   Mean   : 22.44   Mean   : 224   Mean   : 2.805  
+##  3rd Qu.:2.000e+03   3rd Qu.: 28.24   3rd Qu.: 288   3rd Qu.: 4.000  
+##  Max.   :1.908e+07   Max.   :210.00   Max.   :1368   Max.   :14.180  
+##  NA&#39;s   :1039        NA&#39;s   :607      NA&#39;s   :841    NA&#39;s   :84      
+##   litters_year  
+##  Min.   :0.140  
+##  1st Qu.:1.000  
+##  Median :1.000  
+##  Mean   :1.636  
+##  3rd Qu.:2.000  
+##  Max.   :7.500  
+##  NA&#39;s   :689</code></pre>
+<p>💡 It’s important to realize that we are replacing -999 with NA
+<em>in this case</em>. You wouldn’t want to always do this as the -999
+values could be real. This is something you learn by reading the methods
+in the published article or supplementary data.</p>
 </div>
 
 

@@ -154,7 +154,7 @@ table(fish$lakeid) # counts of observations within a variable
 ## Practice
 1. Import the data `mammal_lifehistories_v2.csv` and store it as `mammals`.  
 Data source: S. K. Morgan Ernest. 2003. *Life history characteristics of placental non-volant mammals*. Ecology 84:3402.  
-[link](http://esapubs.org/archive/ecol/E084/093/)
+[link](https://esapubs.org/archive/ecol/E084/093/)
 
 ```{r}
 mammals <- read_csv("data/mammal_lifehistories_v2.csv")

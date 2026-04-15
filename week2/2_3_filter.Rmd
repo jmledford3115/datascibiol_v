@@ -86,7 +86,7 @@ Rules:
 ## Load the data
 Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.csv`. 
 
-The [data](http://esapubs.org/archive/ecol/E084/093/) are from:  
+The [data](https://esapubs.org/archive/ecol/E084/093/) are from:  
 **S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**
 
 ## Practice
@@ -97,18 +97,19 @@ mammals <- read_csv("data/mammal_lifehistories_v2.csv")
 
 2.  From the `mammals` data, filter all members of the family Bovidae with a mass greater than 450000.
 ```{r}
-bovidae <- filter(mammals, mass>450000 )
+bovidae <- filter(mammals, family == "Bovidae", mass > 450000)
 bovidae
 ```
 
 3. From the `mammals` data, build a data frame that compares `mass`, `gestation`, and `newborn` among the primate genera `Lophocebus`, `Erythrocebus`, and `Macaca`. Among these genera, which species has the smallest `newborn` mass?
 ```{r}
-mammals2 <- select(mammals, order, genus=Genus, mass, gestation, newborn)
-mammals3 <- filter(mammals2, order=="Primates")
+mammals4 <- mammals %>%
+  select(order, genus = Genus, species, mass, gestation, newborn) %>%
+  filter(order == "Primates", genus %in% c("Lophocebus", "Erythrocebus", "Macaca")) %>%
+  arrange(newborn)
+mammals4
 ```
 
-```{r}
-mammals4 <- filter(mammals3, genus %in% c("Lophocebus", "Erythrocebus", "Macaca"))
-```
+`Macaca maura` has the smallest `newborn` mass among these genera.
 
 💡 By now you should realize that we need an efficient way to link commands together! This is where the pipe `%>%` comes in!

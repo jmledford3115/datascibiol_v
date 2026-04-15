@@ -34,7 +34,7 @@ summary(fish)
 ```
 
 ## `select`
-Select allows you to extract columns of interest from a dataframe. To do this, just add the names of the columns to the `select` command. The order in which you add them, will determine the order in which they appear in the output.  
+Select allows you to extract columns of interest from a data frame. To do this, just add the names of the columns to the `select` command. The order in which you add them will determine the order in which they appear in the output.  
 
 Let's start by listing the names of the columns.
 ```{r}
@@ -123,7 +123,7 @@ select(fish, Length=length, ID=fish_id)
 ## Practice  
 For this exercise we will use life history data `mammal_lifehistories_v2.csv` for mammals.  
 
-The [data](http://esapubs.org/archive/ecol/E084/093/) are from:  
+The [data](https://esapubs.org/archive/ecol/E084/093/) are from:  
 **S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**  
 
 1. Import the data and store them as a new data frame called `mammals`.  

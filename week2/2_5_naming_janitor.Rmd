@@ -17,7 +17,7 @@ library("janitor")
 ## Load the data
 Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.csv`.  
 
-The [data](http://esapubs.org/archive/ecol/E084/093/) are from:  
+The [data](https://esapubs.org/archive/ecol/E084/093/) are from:  
 **S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**
 
 ## Practice
@@ -49,13 +49,13 @@ No, several of the variables have values that don't make sense. There seem to be
 ## Naming conventions
 The mammals data above are a good example of published data that are "wild" in that they aren't in the best shape for analysis. The first issue that you should notice is that the variable names are inconsistent. For example, most variable are all lowercase but "Genus" is not. There are also errant spaces and a "/" as part of one name.  
 
-When R imports data, it makes a guess as to what class of data each variable belongs. If there are naming issues, then it may get things wrong. Also, inconsistent naming can lead to frustrating syntax errors in your code because "genus" and "Genus" are not the same variable according to R!  
+When R imports data, it makes a guess as to what class of data each variable belongs based on the values in each column. Naming issues do not usually affect class assignment, but inconsistent names can lead to frustrating syntax errors in your code because "genus" and "Genus" are not the same variable according to R.  
 
 So, what are the rules? These are _opinionated_ rules, but they are followed by most programmers.  
 
 1. Variable names must be all lowercase.  
 2. No spaces in variable names; all spaces are represented by "_".  
-3. No other symbols are allowed in variable names; "/", "*", ">", ".".  
+3. Avoid spaces and special symbols in variable names; for example, "/", "*", and ">". Although some symbols such as "." are allowed in R, they often make naming less consistent.  
 4. Variable names are descriptive and not functions. Don't use "v1", "v2", "v3"... or "mean".  
 
 ## Fixing variable names
@@ -71,7 +71,7 @@ mammals %>%
 💡 Notice that I had to wrap `litters/year` in tick marks. This is because R interprets "/" as an operation.
 
 ## Practice
-1. Use `rename` to fix the variable names in the mammals data. Replace the existing mammals data with a new dataframe `mammals_rename`.
+1. Use `rename` to fix the variable names in the mammals data. Replace the existing mammals data with a new data frame `mammals_rename`.
 ```{r}
 mammals_rename <- mammals %>% 
   rename(genus=Genus,
@@ -89,14 +89,14 @@ names(mammals_rename)
 ## `janitor`
 If you were annoyed by typing all of that out, you aren't alone! Fortunately, the [janitor](https://sfirke.github.io/janitor/reference/index.html) package was written to help solve this issue.  
 
-The command clean_names will clean the variable names for any data frame, following appropriate conventions, as described above.
+The command `clean_names()` will clean the variable names for any data frame, following appropriate conventions, as described above.
 ```{r}
 mammals %>% 
   clean_names() %>% 
   names()
 ```
 
-💡 It could be that there are situations where you want to give variable names an entirely new, custom name. This is a good use case for `rename` as opposed to `janitor.`
+💡 It could be that there are situations where you want to give variable names an entirely new, custom name. This is a good use case for `rename()` as opposed to `janitor`.
 
 ## `janitor` tricks
 There are lots of other things that `janitor` can do, but a frequently used function is called `tabyl`. There is a similar function in base R called `table`. Let's compare.  

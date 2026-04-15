@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-04-14" />
+<meta name="date" content="2026-04-15" />
 
 <title>Mutate</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Mutate</h1>
-<h4 class="date">2026-04-14</h4>
+<h4 class="date">2026-04-15</h4>
 
 </div>
 
@@ -392,7 +392,7 @@ way we can use pipes is to attach the <code>clean_names()</code>
 function from janitor to the <code>read_csv()</code> output. We also
 need to tell R how to interpret the <code>-999</code> values in the
 data.</p>
-<p>The <a href="http://esapubs.org/archive/ecol/E084/093/">data</a> are
+<p>The <a href="https://esapubs.org/archive/ecol/E084/093/">data</a> are
 from:<br />
 <strong>S. K. Morgan Ernest. 2003. Life history characteristics of
 placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
@@ -497,25 +497,25 @@ output in descending order.</li>
 <p><code>mutate</code> can be helpful when cleaning data. With “wild”
 data, there are often mixed entries (upper and lowercase), blank spaces,
 odd characters, etc. These need to be dealt with before analysis.</p>
-<p>Here is an example using <code>across</code> that changes all entries
-to lowercase (if present).</p>
+<p>Here is an example using <code>across()</code> that changes all
+character entries to lowercase.</p>
 <pre class="r"><code>mammals %&gt;% 
-  mutate(across(everything(), tolower))</code></pre>
+  mutate(across(where(is.character), tolower))</code></pre>
 <pre><code>## # A tibble: 1,440 × 13
-##    order    family genus species mass  gestation newborn weaning wean_mass afr  
-##    &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt;     &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;     &lt;chr&gt;
-##  1 artioda… antil… anti… americ… 45375 8.13      3246.36 3       8900      13.53
-##  2 artioda… bovid… addax nasoma… 1823… 9.39      5480    6.5     &lt;NA&gt;      27.27
-##  3 artioda… bovid… aepy… melamp… 41480 6.35      5093    5.63    15900     16.66
-##  4 artioda… bovid… alce… busela… 1500… 7.9       10166.… 6.5     &lt;NA&gt;      23.02
-##  5 artioda… bovid… ammo… clarkei 28500 6.8       &lt;NA&gt;    &lt;NA&gt;    &lt;NA&gt;      &lt;NA&gt; 
-##  6 artioda… bovid… ammo… lervia  55500 5.08      3810    4       &lt;NA&gt;      14.89
-##  7 artioda… bovid… anti… marsup… 30000 5.72      3910    4.04    &lt;NA&gt;      10.23
-##  8 artioda… bovid… anti… cervic… 37500 5.5       3846    2.13    &lt;NA&gt;      20.13
-##  9 artioda… bovid… bison bison   4976… 8.93      20000   10.71   157500    29.45
-## 10 artioda… bovid… bison bonasus 5e+05 9.14      23000.… 6.6     &lt;NA&gt;      29.99
+##    order   family genus species   mass gestation newborn weaning wean_mass   afr
+##    &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;
+##  1 artiod… antil… anti… americ… 4.54e4      8.13   3246.    3         8900  13.5
+##  2 artiod… bovid… addax nasoma… 1.82e5      9.39   5480     6.5         NA  27.3
+##  3 artiod… bovid… aepy… melamp… 4.15e4      6.35   5093     5.63     15900  16.7
+##  4 artiod… bovid… alce… busela… 1.5 e5      7.9   10167.    6.5         NA  23.0
+##  5 artiod… bovid… ammo… clarkei 2.85e4      6.8      NA    NA           NA  NA  
+##  6 artiod… bovid… ammo… lervia  5.55e4      5.08   3810     4           NA  14.9
+##  7 artiod… bovid… anti… marsup… 3   e4      5.72   3910     4.04        NA  10.2
+##  8 artiod… bovid… anti… cervic… 3.75e4      5.5    3846     2.13        NA  20.1
+##  9 artiod… bovid… bison bison   4.98e5      8.93  20000    10.7     157500  29.4
+## 10 artiod… bovid… bison bonasus 5   e5      9.14  23000.    6.6         NA  30.0
 ## # ℹ 1,430 more rows
-## # ℹ 3 more variables: max_life &lt;chr&gt;, litter_size &lt;chr&gt;, litters_year &lt;chr&gt;</code></pre>
+## # ℹ 3 more variables: max_life &lt;dbl&gt;, litter_size &lt;dbl&gt;, litters_year &lt;dbl&gt;</code></pre>
 <p>We can also specify individual columns.</p>
 <pre class="r"><code>mammals %&gt;% 
   mutate(across(c(&quot;order&quot;, &quot;family&quot;), tolower))</code></pre>
@@ -538,10 +538,10 @@ to lowercase (if present).</p>
 <div id="if_else" class="section level2">
 <h2><code>if_else()</code></h2>
 <p>We introduce <code>if_else()</code> here because it allows us to use
-<code>mutate()</code> but not have the entire column affected in the
-same way. With <code>ifelse()</code>, you first specify a logical
-statement, afterwards what needs to happen if the statement returns
-<code>TRUE</code>, and lastly what needs to happen if it’s
+<code>mutate()</code> to create a new categorical variable based on a
+condition. With <code>if_else()</code>, you first specify a logical
+statement, then what should happen if the statement returns
+<code>TRUE</code>, and lastly what should happen if it returns
 <code>FALSE</code>.</p>
 <p>Let’s start by making a brief statistical summary of the variable
 <code>max_life</code>. This is the maximum recorded life span for the

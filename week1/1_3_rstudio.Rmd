@@ -1,5 +1,5 @@
 ---
-title: "R vs. R Studio"
+title: "R vs. RStudio"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -18,9 +18,9 @@ knitr::include_graphics("images/rlogo.jpg")
 ## R
 What is [R](https://www.r-project.org/)? R is a software environment and programming language used by data scientists worldwide. It is inspired by another programming language developed in the 1970's called S. An interesting point of reference is UNIX which was developed at the same time (both at Bell labs). If you use a mac computer, the operating system is based on UNIX.  
 
-R was developed much later in the 1990's at the University of Auckland in New Zealand. Unlike S, R is open-source which means that it is free to use and modify. R is best known for it's statistical functions and the ability to produce high-quality, publication ready graphs and charts.  
+R was developed much later in the 1990's at the University of Auckland in New Zealand. Unlike S, R is open-source which means that it is free to use and modify. R is best known for its statistical functions and the ability to produce high-quality, publication-ready graphs and charts.  
 
-One if R's strengths is that users can develop packages for specific types of data and analyses. These packages greatly expand the capabilities of base R. In biology, it is common for scientists to develop packages that are broadly shared and used by the research community.  
+One of R's strengths is that users can develop packages for specific types of data and analyses. These packages greatly expand the capabilities of base R. In biology, it is common for scientists to develop packages that are broadly shared and used by the research community.  
 
 ## Open R
 If you open R, you will see a console similar to the one shown below. There are a few functions visible in the console, but most of the work is done by typing commands after the `>` symbol. You can test this out by entering some basic arithmetic. For example, try typing `2 + 2` and then hit enter. You should see the answer `4` appear in the console.  
@@ -42,7 +42,7 @@ When you open RStudio, you will see that the window is divided into four section
 3. **Environment (Top Right)**: The Environment tab shows all the objects (like data frames, vectors, etc.) that you have created during your R session.  
 4. **Files/Plots/Packages/Help/Viewer (Bottom Right)**: This section has multiple tabs. The Files tab allows you to navigate your file system. The Plots tab displays any graphs you create. The Packages tab lets you manage R packages. The Help tab provides access to R documentation, and the Viewer tab is used for viewing local web content.
 
-```{r, echo=FALSE, fig.align="center", fig.cap="R Studio.", fig.alt="", out.width="80%"}
+```{r, echo=FALSE, fig.align="center", fig.cap="RStudio.", fig.alt="", out.width="80%"}
 knitr::include_graphics("images/rstudio.jpg")
 ```
 
@@ -52,7 +52,7 @@ There are many possible options in RStudio to customize the experience to your w
 1. Navigate to **Tools>Global Options**. Under **Workspace**, uncheck `Restore .RData into workspace at startup:`
 2. Navigate to **Tools>Global Options**. Under **History**, uncheck both options.
 
-```{r, echo=FALSE, fig.align="center", fig.cap="R Studio.", fig.alt="", out.width="50%"}
+```{r, echo=FALSE, fig.align="center", fig.cap="RStudio.", fig.alt="", out.width="50%"}
 knitr::include_graphics("images/rstudio_options.jpg")
 ```
 

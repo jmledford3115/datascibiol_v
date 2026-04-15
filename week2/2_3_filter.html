@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-04-13" />
+<meta name="date" content="2026-04-15" />
 
 <title>Filter</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Filter</h1>
-<h4 class="date">2026-04-13</h4>
+<h4 class="date">2026-04-15</h4>
 
 </div>
 
@@ -595,14 +595,17 @@ condition 1 or condition 2 is met.<br />
 rows where only one of the conditions is met, and not when both
 conditions are met.</p>
 </div>
-<div id="practice-1" class="section level2">
-<h2>Practice</h2>
-<p>For this exercise we will use life history data
-<code>mammal_lifehistories_v2.csv</code> for mammals.</p>
-<p>The <a href="http://esapubs.org/archive/ecol/E084/093/">data</a> are
+<div id="load-the-data" class="section level2">
+<h2>Load the data</h2>
+<p>Inside the <code>data</code> folder there is a <code>.csv</code> file
+titled <code>mammal_lifehistories_v2.csv</code>.</p>
+<p>The <a href="https://esapubs.org/archive/ecol/E084/093/">data</a> are
 from:<br />
 <strong>S. K. Morgan Ernest. 2003. Life history characteristics of
 placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
+</div>
+<div id="practice-1" class="section level2">
+<h2>Practice</h2>
 <ol style="list-style-type: decimal">
 <li>Import the data and store them as a new data frame called
 <code>mammals</code>.</li>
@@ -620,22 +623,18 @@ placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
 <li>From the <code>mammals</code> data, filter all members of the family
 Bovidae with a mass greater than 450000.</li>
 </ol>
-<pre class="r"><code>bovidae &lt;- filter(mammals, mass&gt;450000 )
+<pre class="r"><code>bovidae &lt;- filter(mammals, family == &quot;Bovidae&quot;, mass &gt; 450000)
 bovidae</code></pre>
-<pre><code>## # A tibble: 47 × 13
-##    order family Genus species   mass gestation newborn weaning `wean mass`   AFR
-##    &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;
-##  1 Arti… Bovid… Bison bison   4.98e5      8.93  20000    10.7       157500  29.4
-##  2 Arti… Bovid… Bison bonasus 5   e5      9.14  23000.    6.6         -999  30.0
-##  3 Arti… Bovid… Bos   fronta… 8   e5      9.02  23033.    4.5         -999  24.2
-##  4 Arti… Bovid… Bos   javani… 6.67e5      9.83   -999     9.5         -999  25.5
-##  5 Arti… Bovid… Buba… bubalis 9.5 e5     10.5   37500     7.5         -999  19.9
-##  6 Arti… Bovid… Sync… caffer  5.05e5     11.0   42862.    9.18      166000  47.9
-##  7 Arti… Bovid… Taur… derbia… 6.80e5      8.67   -999  -999           -999  36.4
-##  8 Arti… Giraf… Gira… camelo… 8   e5     14.9   59771.    8.25        -999  48.7
-##  9 Arti… Hippo… Hipp… amphib… 1.26e6      7.75  39747.   10.1       237500  89.9
-## 10 Carn… Odobe… Odob… rosmar… 6.5 e5     11.5   51883.   20.4       200000  52.1
-## # ℹ 37 more rows
+<pre><code>## # A tibble: 7 × 13
+##   order  family Genus species   mass gestation newborn weaning `wean mass`   AFR
+##   &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;
+## 1 Artio… Bovid… Bison bison   4.98e5      8.93  20000    10.7       157500  29.4
+## 2 Artio… Bovid… Bison bonasus 5   e5      9.14  23000.    6.6         -999  30.0
+## 3 Artio… Bovid… Bos   fronta… 8   e5      9.02  23033.    4.5         -999  24.2
+## 4 Artio… Bovid… Bos   javani… 6.67e5      9.83   -999     9.5         -999  25.5
+## 5 Artio… Bovid… Buba… bubalis 9.5 e5     10.5   37500     7.5         -999  19.9
+## 6 Artio… Bovid… Sync… caffer  5.05e5     11.0   42862.    9.18      166000  47.9
+## 7 Artio… Bovid… Taur… derbia… 6.80e5      8.67   -999  -999           -999  36.4
 ## # ℹ 3 more variables: `max. life` &lt;dbl&gt;, `litter size` &lt;dbl&gt;,
 ## #   `litters/year` &lt;dbl&gt;</code></pre>
 <ol start="3" style="list-style-type: decimal">
@@ -645,9 +644,31 @@ among the primate genera <code>Lophocebus</code>,
 <code>Erythrocebus</code>, and <code>Macaca</code>. Among these genera,
 which species has the smallest <code>newborn</code> mass?</li>
 </ol>
-<pre class="r"><code>mammals2 &lt;- select(mammals, order, genus=Genus, mass, gestation, newborn)
-mammals3 &lt;- filter(mammals2, order==&quot;Primates&quot;)</code></pre>
-<pre class="r"><code>mammals4 &lt;- filter(mammals3, genus %in% c(&quot;Lophocebus&quot;, &quot;Erythrocebus&quot;, &quot;Macaca&quot;))</code></pre>
+<pre class="r"><code>mammals4 &lt;- mammals %&gt;%
+  select(order, genus = Genus, species, mass, gestation, newborn) %&gt;%
+  filter(order == &quot;Primates&quot;, genus %in% c(&quot;Lophocebus&quot;, &quot;Erythrocebus&quot;, &quot;Macaca&quot;)) %&gt;%
+  arrange(newborn)
+mammals4</code></pre>
+<pre><code>## # A tibble: 15 × 6
+##    order    genus        species        mass gestation newborn
+##    &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;         &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+##  1 Primates Macaca       maura         5575       5.43    390.
+##  2 Primates Macaca       radiata       3735       5.43    391.
+##  3 Primates Macaca       cyclopis      6317.      5.4     401 
+##  4 Primates Macaca       fascicularis  3456.      5.49    408.
+##  5 Primates Macaca       silenus       4875       5.94    418 
+##  6 Primates Macaca       sinica        3495    -999       446 
+##  7 Primates Macaca       sylvanus      9753.      5.49    450 
+##  8 Primates Macaca       nigra         6212.      5.78    458.
+##  9 Primates Lophocebus   albigena      6726.      5.97    462.
+## 10 Primates Macaca       mulatta       5413.      5.47    476.
+## 11 Primates Macaca       nemestrina    6133.      5.71    476.
+## 12 Primates Macaca       arctoides     7308.      6       486.
+## 13 Primates Macaca       fuscata       8858.      5.72    505.
+## 14 Primates Macaca       thibetana    10037.      5.67    533.
+## 15 Primates Erythrocebus patas         5883.      5.56    546.</code></pre>
+<p><code>Macaca maura</code> has the smallest <code>newborn</code> mass
+among these genera.</p>
 <p>💡 By now you should realize that we need an efficient way to link
 commands together! This is where the pipe <code>%&gt;%</code> comes
 in!</p>

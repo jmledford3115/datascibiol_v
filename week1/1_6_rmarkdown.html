@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-04-10" />
+<meta name="date" content="2026-04-15" />
 
 <title>R Scripts vs. R Markdown</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">R Scripts vs. R Markdown</h1>
-<h4 class="date">2026-04-10</h4>
+<h4 class="date">2026-04-15</h4>
 
 </div>
 
@@ -420,12 +420,13 @@ determine whether or not our code has errors.</p>
 </div>
 <div id="r-markdown-basics" class="section level2">
 <h2>R Markdown Basics</h2>
-<p>R Markdown is a powerful way to produce publication quality reports
+<p>R Markdown is a powerful way to produce publication-quality reports
 and documents, but the formatting follows specific conventions. In the
 references below, I cite two excellent sites that give examples of R
 Markdown from simple to complex. To get started, you should open the
-.Rmd file for this lab in R Studio. You can find it in the week 1 folder
-of the class repository. Copy/paste the file into your repository.</p>
+<code>.Rmd</code> file for this lab in RStudio. You can find it in the
+Week 1 folder of the class repository. Copy/paste the file into your
+repository.</p>
 <p>Notice that the file starts with a header. The header is indicated by
 opening/closing “—”. Between the dashes, there are instructions used by
 RStudio when the document is knitted. In our case, there is a title,
@@ -433,13 +434,13 @@ date, and some formatting so the document looks nice online. The header
 is written in a language called <a href="https://en.wikipedia.org/wiki/YAML">YAML</a> which is intended to
 be an easy to read markup language for document formatting. There are
 lots of possible options to make the document fancy, but I keep things
-simple. I do always include the line <code>date: &quot;2026-04-10&quot;</code> so
+simple. I do always include the line <code>date: &quot;2026-04-15&quot;</code> so
 the date is embedded in the document each time I knit.</p>
 <div id="section-headers" class="section level3">
 <h3>Section Headers</h3>
-<p>Each paragraph starts with it’s own header. These are denoted by
-“##”. The number of #’s determines the size of the header when knitted.
-For example:</p>
+<p>Each paragraph starts with its own header. These are denoted by “##”.
+The number of #’s determines the size of the header when knitted. For
+example:</p>
 <pre><code># Biggest
 ## Big
 ### Medium

@@ -27,7 +27,7 @@ As you saw at the end of lab `2_3_filter.Rmd`, we need a way to connect commands
 
 The way we do this is called a pipe and it is denoted by `%>%`. On a Mac computer, the shortcut for a pipe is shift + command + m. On a PC, it is ctl + shift + m. You will want to memorize the appropriate shortcut because we use pipes frequently.  
 
-💡 You may also see a different style of pipe (R native pipe) that looks like `|>`. It does exactly the same thing.
+💡 You may also see a different style of pipe (the base R pipe) that looks like `|>`. For examples like these, it serves the same purpose.
 
 Let's say that we want to select the variables `lakeid` and `scalelength`, but only want the fish from lakeid "AL". That is two separate commands, so we need a way to link them together.  
 

@@ -30,7 +30,7 @@ my_vector <- c(10, 20, 30)
 
 A *character* vector. This is a a collection of text values stored in a single object. In R, character values must be enclosed in quotation marks so that they are interpreted as text rather than variable names.
 ```{r}
-days_of_the_week <- c("Monday", "Tuesday", "Wednesday", "Thrusday", "Friday", "Saturday", "Sunday")
+days_of_the_week <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 ```
 
 A convenient trick for creating a vector to play around with is to generate a sequence of numbers.
@@ -141,4 +141,4 @@ We should save our hbirds data frame so we can use it again later! Here we write
 write.csv(hbirds, "hbirds_data.csv", row.names = FALSE)
 ```
 
-💡 What is a .csv and why do we use them? A comma separated values (.csv) file is one in which the obervations are separated by commas. We use a .csv file because it is non-proprietary. This means that unlike a format such a Word doc (.docx), anyone can open the data. This accessibility promotes transparency and reproducibility, which are important principles in data science.  
+💡 What is a .csv and why do we use them? A comma-separated values (.csv) file is one in which the observations are separated by commas. We use a .csv file because it is non-proprietary. This means that unlike a format such as a Word doc (.docx), anyone can open the data. This accessibility promotes transparency and reproducibility, which are important principles in data science.  

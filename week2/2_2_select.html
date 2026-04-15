@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-04-13" />
+<meta name="date" content="2026-04-15" />
 
 <title>Select</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Select</h1>
-<h4 class="date">2026-04-13</h4>
+<h4 class="date">2026-04-15</h4>
 
 </div>
 
@@ -382,12 +382,11 @@ display: none;
 <div id="load-the-tidyverse" class="section level2">
 <h2>Load the tidyverse</h2>
 <p>You will use the <a href="https://dplyr.tidyverse.org/">dplyr</a>
-extensively this week. This is the package that is part of the tidyverse
-written to help with data transformation. <code>dplyr</code> is used to
-transform data frames by extracting, rearranging, and summarizing data
-such that they are focused on a question of interest. This is very
-helpful, especially when wrangling large data, and makes dplyr one of
-most frequently used packages in the tidyverse.</p>
+package extensively this week. <code>dplyr</code> is part of the
+tidyverse and is designed for data manipulation. It provides tools to
+filter, select, arrange, and summarize data frames. This is especially
+helpful when working with large datasets and makes <code>dplyr</code>
+one of the most frequently used packages in the tidyverse.</p>
 <pre class="r"><code>library(&quot;tidyverse&quot;)</code></pre>
 </div>
 <div id="import-the-data" class="section level2">
@@ -441,9 +440,9 @@ contents, and dimensions.</p>
 </div>
 <div id="select" class="section level2">
 <h2><code>select</code></h2>
-<p>Select allows you to pull out columns of interest from a dataframe.
+<p>Select allows you to extract columns of interest from a data frame.
 To do this, just add the names of the columns to the <code>select</code>
-command. The order in which you add them, will determine the order in
+command. The order in which you add them will determine the order in
 which they appear in the output.</p>
 <p>Let’s start by listing the names of the columns.</p>
 <pre class="r"><code>names(fish)</code></pre>
@@ -685,7 +684,7 @@ again, the order in the output is determined by the input.</p>
 <h2>Practice</h2>
 <p>For this exercise we will use life history data
 <code>mammal_lifehistories_v2.csv</code> for mammals.</p>
-<p>The <a href="http://esapubs.org/archive/ecol/E084/093/">data</a> are
+<p>The <a href="https://esapubs.org/archive/ecol/E084/093/">data</a> are
 from:<br />
 <strong>S. K. Morgan Ernest. 2003. Life history characteristics of
 placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
