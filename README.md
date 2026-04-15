@@ -14,7 +14,7 @@ Please read the [course syllabus](logistics/syllabus.html) for information about
 ## Labs  
 Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00a. You will need to work through each section within a lab to complete the homework. Links will be updated as we progress through the quarter.  
 
-Access the labs on Canvas or [here](logistics/modules.html). 
+Access the labs on Canvas or [here](logistics/labs.html). 
 
 ## About the Class  
 This class has been developed with the generous help of Bryshal Moore, Hannah Houts, Katherine Ransom, Rebecca Godwin, Min-Yao Jhu, Julin Maloof, and the students of BIS 15.  
