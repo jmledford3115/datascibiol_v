@@ -25,10 +25,10 @@ _Late work is not accepted, please budget your time accordingly._
 Your answer here.
 ```
 
-## Load the tidyverse
-For most assignments, you will need to load the tidyverse. Additional libraries will be required later in the course.
+## Load the libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
+library("janitor")
 ```
 
 **1. (1 point) Please provide short definitions for the following: R, RStudio, Markdown, R Markdown, IDE, Git, GitHub, Commit, Push, Pull, Clone, Knit.**
