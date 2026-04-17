@@ -1,0 +1,33 @@
+---
+title: "group_by"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+```
+
+## Load the data
+For this lab, we will continue to use the built-in data on mammal sleep patterns. Since the data are part of R, they do not need to be imported using `read_csv`. They can be called by typing `msleep`.  
+
+The data are from: _V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007_.  
+
+```{r}
+names(msleep)
+```
+
+
+
+```{r}
+msleep %>% 
+  group_by(order) %>% 
+  summarize(mean_bodywt=mean(bodywt, na.rm=T)) %>% 
+  arrange(-mean_bodywt)
+```
+

@@ -1,0 +1,377 @@
+---
+title: "Exploratory Data Analysis: NPS Wolf Mortality Data"
+author: "Codex"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 9,
+  fig.height = 5,
+  fig.align = "center"
+)
+
+library(tidyverse)
+
+theme_set(
+  theme_minimal(base_size = 12) +
+    theme(
+      plot.title = element_text(face = "bold", color = "#1B2A41"),
+      axis.title = element_text(face = "bold"),
+      panel.grid.minor = element_blank(),
+      strip.text = element_text(face = "bold"),
+      legend.position = "bottom"
+    )
+)
+
+wolf_palette <- c(
+  "blue" = "#3A506B",
+  "green" = "#5B8E7D",
+  "gold" = "#D9A441",
+  "red" = "#B23A48"
+)
+```
+
+# 1. Load Data
+
+```{r load-data}
+wolf_raw <- read_csv(
+  "NPS_wolfmortalitydata.csv",
+  na = c("", "NA", "NULL")
+)
+
+glimpse(wolf_raw)
+```
+
+```{r clean-data}
+wolf <- wolf_raw %>%
+  mutate(
+    park = as.factor(park),
+    pack = as.factor(pack),
+    mortYN = as.factor(mortYN),
+    reprody1 = as.factor(reprody1),
+    persisty1 = as.factor(persisty1)
+  )
+
+wolf
+```
+
+# 2. Basic Structure and Missingness
+
+This section checks overall data coverage and missingness. The goal is to identify constraints before interpreting biological patterns.
+
+```{r dimensions}
+cat("Rows:", nrow(wolf), "\n")
+cat("Columns:", ncol(wolf), "\n")
+
+wolf %>%
+  summarise(
+    years_min = min(biolyr, na.rm = TRUE),
+    years_max = max(biolyr, na.rm = TRUE),
+    n_parks = n_distinct(park),
+    n_packs = n_distinct(pack)
+  )
+```
+
+```{r missingness-summary}
+missing_tbl <- wolf %>%
+  summarise(across(everything(), ~sum(is.na(.)))) %>%
+  pivot_longer(everything(), names_to = "variable", values_to = "n_missing") %>%
+  mutate(pct_missing = 100 * n_missing / nrow(wolf)) %>%
+  arrange(desc(pct_missing))
+
+missing_tbl
+```
+
+```{r missingness-plot}
+missing_tbl %>%
+  ggplot(aes(x = reorder(variable, pct_missing), y = pct_missing)) +
+  geom_col(fill = wolf_palette["blue"]) +
+  coord_flip() +
+  labs(
+    title = "Missingness by Variable",
+    x = NULL,
+    y = "Percent Missing"
+  )
+```
+
+# 3. Univariate Exploration
+
+Univariate plots describe the baseline range of pack size and mortality values. This helps distinguish common conditions from rare extremes.
+
+```{r numeric-summary}
+wolf %>%
+  summarise(
+    across(
+      c(biolyr, packsizeAug, mortALL, mortLEAD, mortNONLEAD),
+      list(
+        mean = ~mean(., na.rm = TRUE),
+        median = ~median(., na.rm = TRUE),
+        sd = ~sd(., na.rm = TRUE),
+        min = ~min(., na.rm = TRUE),
+        max = ~max(., na.rm = TRUE)
+      )
+    )
+  )
+```
+
+```{r pack-size-dist}
+wolf %>%
+  ggplot(aes(x = packsizeAug)) +
+  geom_histogram(bins = 25, fill = wolf_palette["green"], color = "white") +
+  labs(
+    title = "Distribution of August Pack Size",
+    x = "Pack Size in August",
+    y = "Count"
+  )
+```
+
+```{r mortality-dist}
+wolf %>%
+  pivot_longer(
+    cols = c(mortALL, mortLEAD, mortNONLEAD),
+    names_to = "mortality_type",
+    values_to = "deaths"
+  ) %>%
+  ggplot(aes(x = deaths, fill = mortality_type)) +
+  geom_histogram(bins = 20, alpha = 0.7, position = "identity") +
+  facet_wrap(~mortality_type, scales = "free_y") +
+  scale_fill_manual(values = c(wolf_palette["gold"], wolf_palette["red"], wolf_palette["blue"])) +
+  labs(
+    title = "Mortality Count Distributions",
+    x = "Deaths",
+    y = "Count"
+  ) +
+  theme(legend.position = "none")
+```
+
+# 4. Categorical Exploration
+
+Categorical summaries show balance across parks and binary outcomes (`mortYN`, `reprody1`, `persisty1`). Uneven groups are important for downstream modeling choices.
+
+```{r park-counts}
+wolf %>%
+  count(park, sort = TRUE)
+```
+
+```{r mortality-flag}
+wolf %>%
+  count(mortYN) %>%
+  mutate(pct = 100 * n / sum(n))
+```
+
+```{r repro-persist}
+wolf %>%
+  count(reprody1, persisty1)
+```
+
+# 5. Bivariate Relationships
+
+This section explores whether mortality is associated with pack size and next-year reproduction at a descriptive level.
+
+```{r packsize-by-mortality-flag}
+wolf %>%
+  ggplot(aes(x = mortYN, y = packsizeAug, fill = mortYN)) +
+  geom_boxplot(alpha = 0.8, outlier.alpha = 0.5) +
+  scale_fill_manual(values = c(wolf_palette["blue"], wolf_palette["gold"])) +
+  labs(
+    title = "Pack Size by Mortality Flag",
+    x = "Any Mortality (mortYN)",
+    y = "Pack Size in August"
+  ) +
+  theme(legend.position = "none")
+```
+
+```{r all-mort-vs-packsize}
+wolf %>%
+  ggplot(aes(x = packsizeAug, y = mortALL)) +
+  geom_point(alpha = 0.5, color = wolf_palette["red"]) +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  labs(
+    title = "Total Mortality vs. Pack Size",
+    x = "Pack Size in August",
+    y = "Total Mortality (mortALL)"
+  )
+```
+
+```{r mortality-by-reproduction}
+wolf %>%
+  ggplot(aes(x = reprody1, y = mortALL, fill = reprody1)) +
+  geom_boxplot(alpha = 0.8, outlier.alpha = 0.5) +
+  scale_fill_manual(values = c(wolf_palette["green"], wolf_palette["red"])) +
+  labs(
+    title = "Total Mortality by Reproduction Next Year",
+    x = "Reproduced in Following Year (reprody1)",
+    y = "Total Mortality (mortALL)"
+  ) +
+  theme(legend.position = "none")
+```
+
+# 6. Temporal and Park Patterns
+
+Temporal plots check whether average mortality changed across years and whether patterns differ among parks.
+
+```{r mortality-over-time}
+wolf %>%
+  group_by(biolyr) %>%
+  summarise(
+    mean_mortality = mean(mortALL, na.rm = TRUE),
+    n = n(),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(x = biolyr, y = mean_mortality)) +
+  geom_line(color = wolf_palette["blue"], linewidth = 1) +
+  geom_point(color = wolf_palette["blue"], size = 1.6) +
+  labs(
+    title = "Mean Total Mortality by Biological Year",
+    x = "Biological Year",
+    y = "Mean mortALL"
+  )
+```
+
+```{r park-time-heatmap}
+wolf %>%
+  group_by(park, biolyr) %>%
+  summarise(mean_mortality = mean(mortALL, na.rm = TRUE), .groups = "drop") %>%
+  ggplot(aes(x = biolyr, y = park, fill = mean_mortality)) +
+  geom_tile() +
+  scale_fill_viridis_c(option = "C", na.value = "grey90") +
+  labs(
+    title = "Mean Total Mortality by Park and Year",
+    x = "Biological Year",
+    y = "Park",
+    fill = "Mean mortALL"
+  )
+```
+
+# 7. Correlation Snapshot
+
+Correlations provide a compact view of linear association among core numeric variables.
+
+```{r correlation}
+num_df <- wolf %>%
+  select(biolyr, packsizeAug, mortALL, mortLEAD, mortNONLEAD) %>%
+  drop_na()
+
+cor_mat <- cor(num_df)
+cor_mat
+```
+
+```{r correlation-plot}
+cor_long <- as_tibble(cor_mat, rownames = "var1") %>%
+  pivot_longer(-var1, names_to = "var2", values_to = "corr")
+
+cor_long %>%
+  ggplot(aes(x = var1, y = var2, fill = corr)) +
+  geom_tile() +
+  geom_text(aes(label = sprintf("%.2f", corr)), size = 3) +
+  scale_fill_gradient2(
+    low = "#2166AC",
+    mid = "white",
+    high = "#B2182B",
+    midpoint = 0,
+    limits = c(-1, 1)
+  ) +
+  labs(
+    title = "Correlation Matrix (Numeric Variables)",
+    x = NULL,
+    y = NULL,
+    fill = "r"
+  )
+```
+
+# 8. Hypothesis-Focused Checks
+
+The analyses below are lightweight inferential checks to complement the descriptive EDA.
+
+## H1: Larger packs experience higher total mortality
+
+```{r h1-correlation}
+h1_data <- wolf %>% select(packsizeAug, mortALL) %>% drop_na()
+h1_cor <- cor.test(h1_data$packsizeAug, h1_data$mortALL, method = "spearman")
+h1_cor
+```
+
+Interpretation: Spearman correlation tests for a monotonic relationship without assuming normality.
+
+## H2: Packs with any mortality differ in size from packs with no mortality
+
+```{r h2-wilcox}
+h2_data <- wolf %>% select(packsizeAug, mortYN) %>% drop_na()
+h2_test <- wilcox.test(packsizeAug ~ mortYN, data = h2_data)
+h2_test
+```
+
+Interpretation: Wilcoxon rank-sum compares pack-size distributions across `mortYN` groups.
+
+## H3: Mortality is associated with lower odds of next-year reproduction
+
+```{r h3-logistic}
+h3_data <- wolf %>%
+  mutate(
+    repro_num = as.integer(as.character(reprody1)),
+    mort_num = as.integer(as.character(mortYN))
+  ) %>%
+  select(repro_num, mort_num, packsizeAug, park, biolyr) %>%
+  drop_na()
+
+h3_fit <- glm(
+  repro_num ~ mort_num + packsizeAug + park + biolyr,
+  data = h3_data,
+  family = binomial()
+)
+
+summary(h3_fit)
+exp(coef(h3_fit))
+```
+
+Interpretation: Exponentiated coefficients are odds ratios; values below 1 imply lower odds of reproduction.
+
+## Results in Plain Language
+
+```{r plain-language-results, results='asis'}
+h1_p <- signif(h1_cor$p.value, 3)
+h1_rho <- signif(unname(h1_cor$estimate), 3)
+
+h2_p <- signif(h2_test$p.value, 3)
+h2_w <- signif(unname(h2_test$statistic), 4)
+
+h3_coef <- coef(summary(h3_fit))
+h3_mort_beta <- h3_coef["mort_num", "Estimate"]
+h3_mort_p <- signif(h3_coef["mort_num", "Pr(>|z|)"], 3)
+h3_mort_or <- signif(exp(h3_mort_beta), 3)
+h3_dir <- ifelse(h3_mort_beta < 0, "lower", "higher")
+
+cat("1. **H1 (pack size and mortality):** Spearman rho = ", h1_rho,
+    " (p = ", h1_p, "). This suggests a ",
+    ifelse(h1_rho >= 0, "positive", "negative"),
+    " association between pack size and total mortality.\\n", sep = "")
+
+cat("2. **H2 (pack size by mortality flag):** Wilcoxon W = ", h2_w,
+    " (p = ", h2_p, "). This indicates pack-size distributions are ",
+    ifelse(h2_p < 0.05, "different", "not clearly different"),
+    " between packs with and without recorded mortality.\\n", sep = "")
+
+cat("3. **H3 (next-year reproduction model):** The mortality odds ratio is ",
+    h3_mort_or, " (p = ", h3_mort_p, "). Holding other model terms constant, mortality is associated with ",
+    h3_dir, " odds of next-year reproduction.\\n", sep = "")
+
+cat("\\n**Note:** These are exploratory statistical checks and not final causal estimates.")
+```
+
+# 9. Key Takeaways
+
+```{r takeaways, results='asis'}
+cat("- Data quality review highlights where missingness may constrain some analyses.\n")
+cat("- Descriptive plots summarize how mortality varies by pack size, year, and park.\n")
+cat("- Hypothesis-focused checks provide an initial inferential layer for core ecological questions.\n")
+cat("- For publication-grade inference, extend this work with diagnostics and model sensitivity checks.\n")
+```

@@ -33,6 +33,8 @@ glimpse(fish)
 summary(fish)
 ```
 
+💡 When looking at data that are new to you, it's important to ask some fundamental questions. What are the names of the variables, which are categorical/continuous, how are NA's represented, etc. Jumping straight to analyses before these key steps can lead to problems.  
+
 ## `select`
 Select allows you to extract columns of interest from a data frame. To do this, just add the names of the columns to the `select` command. The order in which you add them will determine the order in which they appear in the output.  
 

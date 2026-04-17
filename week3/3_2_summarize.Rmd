@@ -1,0 +1,140 @@
+---
+title: "Summarize"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+```
+
+## Load the data
+For this lab, we will use the built-in data on mammal sleep patterns. Since the data are part of R, they do not need to be imported using `read_csv`. They can be called by typing `msleep`.  
+
+The data are from: _V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007_.  
+
+If you want to have a look at the data in a spreadsheet format, use `View()`.
+```{r eval=FALSE}
+View(msleep)
+```
+
+If you want to know more about the data, use the help function.
+```{r eval=FALSE}
+?msleep
+```
+
+## Data Structure
+Let's get an idea of its structure, contents, and dimensions.  
+```{r}
+glimpse(msleep)
+```
+
+```{r}
+summary(msleep)
+```
+
+💡 Notice that the `msleep` data have a mix of _categorical_ variables (name, genus, vore, order, conservation) and _continuous_ variables (sleep_total, sleep_rem, sleep_cycle, awake, brainwt, bodywt). 
+
+## Practice
+1. What are the units for each of the continuous variables?
+```
+sleep_total=hours
+sleep_rem=hours
+sleep_cycle=hours
+awake=hours
+brainwt=kg
+bodywt=kg
+```
+
+2. Which variable has the highest number of NA's?
+```
+sleep_cycle = 51 NA's
+```
+
+## `summarize`
+`summarize` will produce summary statistics for a given continuous variable in a data frame. For example, if you are asked to calculate the mean of `sleep_total` for large and small mammals you could do this using a combination of commands, but it isn't very efficient or clean. We can do better!  
+
+For example, if we define "large" as having a `bodywt` greater than 200 and small as having a bodywt less than 10 then we get the following:
+```{r}
+large <- msleep %>% 
+  filter(bodywt > 200)
+
+mean(large$sleep_total)
+```
+
+```{r}
+small <- msleep %>% 
+  filter(bodywt < 10)
+
+mean(small$sleep_total)
+```
+
+We can accomplish the same task more efficiently using the `summarize()` function.  
+
+Large mammals
+```{r}
+msleep %>% 
+  filter(bodywt>200) %>% 
+  summarize(mean_sleep_lg=mean(sleep_total))
+```
+
+Small mammals
+```{r}
+msleep %>% 
+  filter(bodywt<10)%>% 
+  summarize(mean_sleep_sm=mean(sleep_total))
+```
+
+💡 Notice that when using `summarize()`, you must specify the name of the new variable. The output is always a tibble.  
+
+You can also combine functions to make summaries for multiple variables.
+```{r}
+msleep %>% 
+  filter(bodywt>200) %>% 
+  summarize(mean_sleep_lg=mean(sleep_total), # mean
+            min_sleep_lg=min(sleep_total), # lowest value
+            max_sleep_lg=max(sleep_total), # max value
+            sd_sleep_lg=sd(sleep_total), # standard deviation
+            total=n()) # total number
+```
+
+💡 When producing summaries like this, it is important to pay attention the `,` and parentheses. Most of the errors I see result from these two issues.
+
+## Practice
+1. Adjust the code above to provide the same summary for the variable `sleep_cycle`.
+```{r}
+msleep %>% 
+  filter(bodywt>200) %>% 
+  summarize(mean_sleep_cycle_lg=mean(sleep_cycle, na.rm=TRUE),
+            min_sleep_cycle_lg=min(sleep_cycle, na.rm=TRUE),
+            max_sleep_cycle_lg=max(sleep_cycle, na.rm=TRUE),
+            sd_sleep_cycle_lg=sd(sleep_cycle, na.rm=TRUE),
+            total=n())
+```
+
+Unless you dealt with the NA's as part of your code chunk, you should notice that the output shows the values for the new variables as NA. Even if one NA is present, you must tell R to remove the NA values from the calculation.
+
+Here is an example.
+```{r}
+msleep %>% 
+  filter(bodywt>200) %>% 
+  summarize(mean_sleep_rem_lg=mean(sleep_rem, na.rm=TRUE),
+            total=n())
+```
+
+Now, use the example to correct your practice above (if you haven't already done so).
+
+Maybe you want to summarize all of the numeric variables in the data frame? This is a good use case for `across()` inside `summarize()`.
+```{r}
+msleep %>% 
+  summarize(across(where(is.numeric), ~mean(.x, na.rm = TRUE)))
+```
+
+💡 The above code chunk needs some description. The `across` function tells R to apply the same operation to multiple selected columns. Here, `where(is.numeric)` selects all numeric variables. The `~` is shorthand for an anonymous function, and `.x` refers to the current column being processed. In this example, R calculates the mean of each numeric column after removing `NA` values.  
+
+There are many other useful summary statistics, depending on your needs: `sd()`, `min()`, `max()`, `median()`, `sum()`, `n()` (returns the number of rows in the current data frame or group), `first()` (returns the first value in a column), and `last()` (returns the last value in a column). 

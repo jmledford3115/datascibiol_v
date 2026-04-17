@@ -1,0 +1,26 @@
+---
+title: "Week 3 Introduction"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+```
+
+## Week 3 Goals  
+During week 3, you will learn to efficiently summarize data, make counts, and manage NA's. Although these tasks might seem mundane, producing basic statistical summaries and counts can lead to a lot of meaningful insights into data. Managing NA's is also a very important part of data cleaning.  
+
+**At the end of week 3, you will be able to:**    
+1. QQQ.
+2. QQQ. 
+3. QQQ.  
+4. QQQ.  
+5. QQQ.  
+6. QQQ.  
+
+## Due Dates
+Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
