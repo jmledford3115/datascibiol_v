@@ -1,5 +1,5 @@
 ---
-title: "Select"
+title: "Counts"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -7,151 +7,113 @@ output:
     theme: spacelab
 ---
 
-## Load the tidyverse
-You will use the [dplyr](https://dplyr.tidyverse.org/) package extensively this week. `dplyr` is part of the tidyverse and is designed for data manipulation. It provides tools to filter, select, arrange, and summarize data frames. This is especially helpful when working with large datasets and makes `dplyr` one of the most frequently used packages in the tidyverse.
+## Load the libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
+library("janitor")
 ```
 
-## Import the data
-Inside the `data` folder there is a `.csv` file titled `Gaeta_etal_CLC_data.csv`. Import the data and store them as a new object called `fish`.
+## Load the data
+For this lab, we will continue to use the built-in data on mammal sleep patterns. Since the data are part of the tidyverse, they do not need to be imported using `read_csv`. They can be called by typing `msleep`.  
 
-The data are from:  
-Gaeta J., G. Sass, S. Carpenter. 2012. *Biocomplexity at North Temperate Lakes LTER: Coordinated Field Studies: Large Mouth Bass Growth 2006*. Environmental Data Initiative.  
-[link](https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-ntl&identifier=267)
-```{r}
-fish <- read_csv("data/Gaeta_etal_CLC_data.csv")
+The data are from: _V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007_.  
+
+## Counts
+There are several ways to do counts in R. We have seen a few examples already, including `table` and `tabyl`. Remember that counts apply to categorical data- we are counting the number of observations in a given variable. For example, have a quick look at the `vore` variable in `msleep`.  
+```{r, eval=FALSE}
+View(msleep)
 ```
 
-## Data Structure
-Once data have been uploaded, let's get an idea of its structure, contents, and dimensions.  
+You should notice that there are four kinds of `vore` listed (`carni`, `herbi`, `insecti`, `omni`) but also `NA`. What we want to know is how many mammals belong to each vore type. Let's look at several ways of doing this calculation.  
+
+`table` Notice that this doesn't show NA's.
 ```{r}
-glimpse(fish)
+table(msleep$vore)
 ```
 
+If you want `table()` to include missing values, use `useNA = "ifany"`.
 ```{r}
-summary(fish)
+table(msleep$vore, useNA = "ifany")
 ```
 
-## `select`
-Select allows you to extract columns of interest from a data frame. To do this, just add the names of the columns to the `select` command. The order in which you add them will determine the order in which they appear in the output.  
-
-Let's start by listing the names of the columns.
+`tabyl` This is part of the `janitor` package, not `tidyverse`. It includes percentages.
 ```{r}
-names(fish)
+tabyl(msleep$vore)
 ```
 
-We are only interested in the columns lakeid and scalelength. The `select` function requires the data frame (fish) as its first argument so that R knows which dataset to operate on.
-
-In dplyr, column names are typically written without quotes (as bare names). While using quotes (e.g., "lakeid") can work, the standard and recommended approach is to leave them unquoted for clarity and consistency.  
-
-No quotes- preferred.
+Same thing here, I just used pipes. Notice the use of `adorn_*`.
 ```{r}
-select(fish, lakeid, scalelength)
+msleep %>% 
+  tabyl(vore)%>%
+  adorn_pct_formatting(digits = 2) %>% 
+  adorn_totals("row")
 ```
 
-Quotes- can help distinguish the data from the variables.
+The tidyverse also has a `count()` function. I like the aesthetics of the tibble output. This can be especially helpful when making plots. Adding `sort = TRUE` shows the largest groups at the top.
 ```{r}
-select(fish, "lakeid", "scalelength")
+msleep %>% 
+  count(vore, sort = TRUE)
 ```
 
-Remember that you can save the output to a new data frame.
+You can add percentages too, just like in `tabyl`.
 ```{r}
-fish_subset <- select(fish, lakeid, scalelength)
-```
-
-To add a range of columns use `start_col:end_col`.
-```{r}
-select(fish, fish_id:length)
-```
-
-The `-` operator is useful in select. It allows us to select everything except the specified variables.
-```{r}
-select(fish, -fish_id, -annnumber, -length, -radii_length_mm)
+msleep %>% 
+  count(vore, sort = TRUE) %>% 
+  mutate(percent = n / sum(n)*100)
 ```
 
 ## Practice
-1. Write the code that performs the same operation as above, but use the `c` command so that the `-` doesn't need to be written next to each variable.
-```{r}
-select(fish, -c(fish_id, annnumber, length, radii_length_mm))
+1. Which taxonomic `order` is most represented in the data?
+```
+Rodentia
 ```
 
-For data frames with lots of variables, `select` utilizes different operators to make things easier. Let's say we are only interested in the variables that deal with length.
 ```{r}
-select(fish, contains("length"))
+msleep %>% 
+  count(order, sort = TRUE)
 ```
 
-When columns are sequentially named, `starts_with()` makes selecting columns easier.
+2. Consider the following code chunk. In your own words, explain why it doesn't produce results similar to those above? What is missing?
 ```{r}
-select(fish, starts_with("radii"))
+msleep %>% 
+  summarize(n_vore=n())
 ```
 
-**Options to select columns based on a specific criteria include:**      
-1. ends_with() = Select columns that end with a character string.    
-2. contains() = Select columns that contain a character string.   
-3. matches() = Select columns that match a regular expression.   
-4. all_of() = Select columns using a character vector of names.   
-5. any_of() = Select columns using a character vector of names and ignore names that are not present.   
-
-We can use these functions to select columns that end with "id".
-```{r}
-select(fish, ends_with("id"))
+```
+R doesn't know which variable to act on so it is only giving a count of the number of rows. It also needs a way to group the vore types together so they can be counted.
 ```
 
-Or, we can select columns that contain "fish".
+## Two-way tables
+Counts can also work on multiple variables at the same time. For example, what if we wanted to know how `vore` types are distributed by taxonomic `order`?
 ```{r}
-select(fish, contains("fish"))
+msleep %>% 
+  tabyl(order, vore) %>% 
+  adorn_totals("row")
 ```
 
-You can also select columns based on the class of data.  
+This also works with `count`. But, notice the difference in output! The table is much longer, this is called "long format" and we will come back to it. The output from `tabyl` above is "wide format".
 ```{r}
-select(fish, where(is.numeric))
+msleep %>% 
+  count(order, vore)
 ```
 
 ## Practice
-1. How would you modify the code above to select the columns that are not of class numeric?
+1. How many mammals are in each `conservation` status by taxonomic `order`?
 ```{r}
-select(fish, -where(is.numeric))
+msleep %>% 
+  tabyl(order, conservation) %>% 
+  adorn_totals("row")
 ```
 
-## Using `select` to rename variables
-When using `select`, you can also change the names of the selected variables. The format is `new_name=old_name`. Once again, the order in the output is determined by the input.
+## `distinct` and `n_distinct`
+While these two commands are not strict counts, they are useful in a similar context. If you look at the variable genus, you might notice that some genera are represented by multiple species. A reasonable question might be, what are the genera represented in the data? Notice that the output is a list of the distinct genera; i.e. no repeats.
 ```{r}
-select(fish, Length=length, ID=fish_id)
+msleep %>% 
+  distinct(genus)
 ```
 
-## Practice  
-For this exercise we will use life history data `mammal_lifehistories_v2.csv` for mammals.  
-
-The [data](https://esapubs.org/archive/ecol/E084/093/) are from:  
-**S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**  
-
-1. Import the data and store them as a new data frame called `mammals`.  
+We might also ask how many genera are represented in the data? Because this is like a count, it must be wrapped in `summarize`.
 ```{r}
-mammals <- read_csv("data/mammal_lifehistories_v2.csv")
-```
-
-2. What are the names of the columns in the `mammals` data?
-```{r}
-names(mammals)
-```
-
-3. We are only interested in the variables `Genus`, `species`, and `mass`. Use `select()` to focus only on these variables. As part of this, rename `Genus` to `genus`.
-```{r}
-select(mammals, genus=Genus, species, mass)
-```
-
-4. What if we wanted all of the variables in the `mammals` data, except `order` and `family`?
-```{r}
-select(mammals, -c(order, family))
-```
-
-5. Select the columns that include "mass" as part of the name.  
-```{r}
-select(mammals, contains("mass"))
-```
-
-6. Select all of the columns that are of class `character`.  
-```{r}
-select(mammals, where(is.character))
+msleep %>% 
+  summarize(n_genera=n_distinct(genus))
 ```

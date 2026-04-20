@@ -14,7 +14,7 @@ library("janitor")
 ```
 
 ## Load the data
-For this lab, we will use the built-in data on mammal sleep patterns. Since the data are part of R, they do not need to be imported using `read_csv`. They can be called by typing `msleep`.  
+For this lab, we will use the built-in data on mammal sleep patterns. Since the data are part of the tidyverse, they do not need to be imported using `read_csv`. They can be called by typing `msleep`.  
 
 The data are from: _V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007_.  
 
@@ -135,6 +135,6 @@ msleep %>%
   summarize(across(where(is.numeric), ~mean(.x, na.rm = TRUE)))
 ```
 
-💡 The above code chunk needs some description. The `across` function tells R to apply the same operation to multiple selected columns. Here, `where(is.numeric)` selects all numeric variables. The `~` is shorthand for an anonymous function, and `.x` refers to the current column being processed. In this example, R calculates the mean of each numeric column after removing `NA` values.  
+💡 The above code chunk needs some description. The `across()` function tells R to apply the same operation to multiple selected columns. Here, `where(is.numeric)` selects all numeric variables. The `~` is shorthand for an anonymous function, and `.x` refers to the current column being processed. In this example, R calculates the mean of each numeric column after removing `NA` values.  
 
 There are many other useful summary statistics, depending on your needs: `sd()`, `min()`, `max()`, `median()`, `sum()`, `n()` (returns the number of rows in the current data frame or group), `first()` (returns the first value in a column), and `last()` (returns the last value in a column). 
