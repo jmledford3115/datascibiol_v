@@ -62,6 +62,32 @@ msleep %>%
   mutate(percent = n / sum(n)*100)
 ```
 
+## `slice`
+Sometimes, after counting or arranging results, you only want to keep a few rows. The `slice()` family of functions is useful for this. These functions work on row positions, so they are especially helpful after you have sorted the output.
+
+Here, we count taxonomic `order` and keep only the five most represented groups.
+```{r}
+msleep %>% 
+  count(order, sort = TRUE) %>% 
+  slice_head(n = 5)
+```
+
+You can also keep the last rows in the table.
+```{r}
+msleep %>% 
+  count(order, sort = TRUE) %>% 
+  slice_tail(n = 5)
+```
+
+If you want the rows with the highest values in a variable, `slice_max()` is convenient.
+```{r}
+msleep %>% 
+  count(order) %>% 
+  slice_max(n, n = 5)
+```
+
+💡 `slice_head()` and `slice_tail()` depend on the current row order. `slice_max()` and `slice_min()` are often safer when you want the largest or smallest values in a specific column.
+
 ## Practice
 1. Which taxonomic `order` is most represented in the data?
 ```
@@ -73,7 +99,14 @@ msleep %>%
   count(order, sort = TRUE)
 ```
 
-2. Consider the following code chunk. In your own words, explain why it doesn't produce results similar to those above? What is missing?
+2. Modify the code above so that it returns only the top three most represented orders.
+```{r}
+msleep %>% 
+  count(order, sort = TRUE) %>% 
+  slice_head(n = 3)
+```
+
+3. Consider the following code chunk. In your own words, explain why it doesn't produce results similar to those above? What is missing?
 ```{r}
 msleep %>% 
   summarize(n_vore=n())

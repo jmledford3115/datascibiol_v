@@ -17,7 +17,7 @@ During week 3, you will learn to efficiently summarize data, make counts, and ma
 **At the end of week 3, you will be able to:**    
 1. Use `summarize()` to calculate basic summary statistics for continuous variables.  
 2. Use `across()` inside `summarize()` to apply the same summary function to multiple variables.  
-3. Use `table()`, `tabyl()`, and `count()` to summarize categorical data.   
+3. Use `table()`, `tabyl()`, `count()`, and `slice()` to summarize and subset categorical data.   
 4. Use `group_by()` with `summarize()` to calculate grouped summary statistics.  
 5. Identify missing data and evaluate how NA's are distributed across variables.  
 6. Use `read_csv()` and `naniar` tools to detect and manage missing values in real data sets.   

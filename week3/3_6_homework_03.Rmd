@@ -30,67 +30,116 @@ Your answer here.
 library("tidyverse")
 library("janitor")
 library("naniar")
-options(scipen = 999)
 ```
 
 ## About the Data
-For this assignment we are going to work with a data set from the [United Nations Food and Agriculture Organization](https://www.fao.org/fishery/en/collection/capture) on world fisheries. These data were downloaded and cleaned using the `fisheries_clean.Rmd` script.  
+For this assignment we are going to work with a data set from the [United Nations Food and Agriculture Organization](https://www.fao.org/fishery/en/collection/capture) on world fisheries. These data were downloaded and cleaned using the `fisheries_clean.Rmd` script. Raw data are in the folder titled `Capture_2025.1.0`.    
 
-Load the data `fisheries_clean.csv` as a new object titled `fisheries_clean`.
+Note that the data span a range of years from 1950-2023. Before starting, you should have a quick look at the data using `view`. It is important to notice that because the data report countries and catches over many years, there is a lot of repetition. `distinct` and `n_distinct` will be important!    
+
+Run the code below to load the data `fisheries_clean.csv`. In this code, I am extracting the data collected between 1998-2023 to make analysis more contemporary.
 ```{r message=FALSE, warning=FALSE}
-fisheries_clean <- read_csv("data/fisheries_clean.csv")
+fisheries_clean <- read_csv("data/fisheries_clean.csv") %>% 
+  filter(between(period, 1998, 2023))
 ```
 
-**1. (QQQ points) Explore the data. What are the names of the variables, what are the dimensions, are there any NA's, what are the classes of the variables, etc.? You may use the functions that you prefer.**
+**1. (1 point) Explore the data. Provide the dimensions, names of the variables, and a brief summary.**
 ```{r}
-glimpse(fisheries_clean)
+dim(fisheries_clean)
 ```
 
-**2. (QQQ points) Are there any missing values in the data? If so, which variables contain missing values and how many are missing for each variable?**
+```{r}
+names(fisheries_clean)
+```
+
+```{r}
+summary(fisheries_clean)
+```
+
+**2. (1 point) Are there any missing values in the data? If so, which variables contain missing values and how many are missing for each variable?**
 ```{r}
 fisheries_clean %>%
   miss_var_summary()
 ```
 
-**3. (QQQ points) How many countries are represented in the data?**
+**3. (1 point) How many countries are represented in the data?**
 ```{r}
 fisheries_clean %>% 
   summarize(n_countries = n_distinct(country))
 ```
 
-**4. (QQQ points) The variables `common_name` and `taxonomic_code` both refer to species. How many unique species are represented in the data based on each of these variables? Are the numbers the same or different?**  
+**4. (2 points) The variable `taxonomic_code` is a unique code assigned to a species. How many species are represented in the data?**  
+```
+3717
+```
 ```{r}
 fisheries_clean%>% 
-  summarize(common_name = n_distinct(common_name),
-            taxonomic_codes = n_distinct(taxonomic_code))
+  summarize(taxonomic_codes = n_distinct(taxonomic_code))
 ```
 
-**5. (QQQ points) In 2023, what were the top five countries that had the highest overall catch?**
+**5. (3 points) What were the top five countries that had the highest overall catch?**
 ```{r}
 fisheries_clean%>% 
-  filter(period=="2023") %>%
   group_by(country) %>% 
-  summarize(catch_total=sum(catch, na.rm=T)) %>% 
+  summarize(catch_total=sum(catch, na.rm=TRUE)) %>% 
   arrange(desc(catch_total)) %>% 
-  slice_head(n=5)
+  slice_head(n = 5)
 ```
 
-**6. (QQQ points) In 2023, what were the top 10 most caught species? To keep things simple, assume `common_name` is sufficient to identify species. What does `NEI` stand for in some of the common names? How might this be concerning from a fisheries management perspective?**
+**6. (3 points) In 2023, what were the top 10 most caught species? To keep things simple, assume `common_name` is sufficient to identify species. What does `NEI` stand for in some of the common names (use an online search)? How might this be concerning from a fisheries management perspective?**
 ```{r}
 fisheries_clean %>% 
-  filter(period=="2023") %>%
+  filter(period == 2023) %>%
   group_by(common_name) %>% 
-  summarize(catch_total=sum(catch, na.rm=T)) %>% 
+  summarize(catch_total=sum(catch, na.rm=TRUE)) %>% 
   arrange(desc(catch_total)) %>% 
-  slice_head(n=10)
+  slice_head(n = 10)
 ```
 
-**7. (QQQ points) For the species that was caught the most above (not NEI), which country had the highest catch in 2023?**
+```
+NEI stands for "not elsewhere included". This happens when multiple species are caught at the same time and are not identified. This is a problem for fisheries management because it is impossible to know what species were caught.
+```
+
+**7. (2 points) For the species that was caught the most above (not NEI), which country had the highest catch in 2023?**
 ```{r}
 fisheries_clean %>% 
-  filter(common_name == "Alaska pollock(=Walleye poll.)" & period=="2023") %>%
+  filter(common_name == "Alaska pollock(=Walleye poll.)" & period == 2023) %>%
   group_by(country) %>% 
-  summarize(catch_total=sum(catch, na.rm=T)) %>% 
+  summarize(catch_total=sum(catch, na.rm=TRUE)) %>% 
   arrange(desc(catch_total))
 ```
 
+**8. (3 points) How has the catch of Alaska pollock changed over time? Provide a total catch amount by year, from 1998-2023.**
+```{r}
+fisheries_clean %>%
+  filter(common_name=="Alaska pollock(=Walleye poll.)") %>% 
+  group_by(period) %>% 
+  summarize(total_catch=sum(catch))
+```
+
+**9. (2 points) Use `count()` to determine which `status` category is most common in the fisheries data. Compare this to the meaning of the `status` codes below. What do you think this means for interpreting the data?** 
+
+A — Official data: Data reported directly by national authorities (generally considered the most authoritative).
+I — Imputed data: Values estimated by FAO based on available information when official data are missing or incomplete.
+N — Not available: No data available for that country/species/year.
+E — Estimated data: Approximate values provided (often by countries or FAO) when exact measurements are not available.
+Q — FAO estimate (questionable/adjusted): Values adjusted or derived by FAO that may involve additional assumptions or corrections beyond simple estimation.
+```{r}
+fisheries_clean %>% 
+  count(status, sort = TRUE)
+```
+
+```
+Most values are official, but the second highest category is only an estimate. In terms of accuracy, it would be best to limit the data to official values.
+
+```
+
+**10. (2 points) Use `table` or `tabyl` to make a two-way table comparing `continent` and `status`. Between 2000-2023, which continent has the highest number of `Q` status catches?**
+```
+Americas
+```
+
+```{r}
+fisheries_clean %>% 
+  tabyl(continent, status)
+```
