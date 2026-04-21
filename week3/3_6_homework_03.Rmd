@@ -1,0 +1,96 @@
+---
+title: "Homework 3"
+author: "Your Name Here"
+date: "`r Sys.Date()`"
+output:
+  html_document: 
+    theme: spacelab
+---
+
+## Instructions
+Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.  
+
+Make sure to save, commit, and push often. Your repository will be checked as part of this assignment- it should be organized and complete by 5:00p on Sunday.  
+
+_Late work is not accepted, please budget your time accordingly._   
+
+## Examples
+**All executable code must be placed in R code chunks.**
+```{r}
+# Your code here.
+```
+
+**All other answers (including written responses) must be enclosed in markdown.**
+```
+Your answer here.
+```
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+options(scipen = 999)
+```
+
+## About the Data
+For this assignment we are going to work with a data set from the [United Nations Food and Agriculture Organization](https://www.fao.org/fishery/en/collection/capture) on world fisheries. These data were downloaded and cleaned using the `fisheries_clean.Rmd` script.  
+
+Load the data `fisheries_clean.csv` as a new object titled `fisheries_clean`.
+```{r message=FALSE, warning=FALSE}
+fisheries_clean <- read_csv("data/fisheries_clean.csv")
+```
+
+**1. (QQQ points) Explore the data. What are the names of the variables, what are the dimensions, are there any NA's, what are the classes of the variables, etc.? You may use the functions that you prefer.**
+```{r}
+glimpse(fisheries_clean)
+```
+
+**2. (QQQ points) Are there any missing values in the data? If so, which variables contain missing values and how many are missing for each variable?**
+```{r}
+fisheries_clean %>%
+  miss_var_summary()
+```
+
+**3. (QQQ points) How many countries are represented in the data?**
+```{r}
+fisheries_clean %>% 
+  summarize(n_countries = n_distinct(country))
+```
+
+**4. (QQQ points) The variables `common_name` and `taxonomic_code` both refer to species. How many unique species are represented in the data based on each of these variables? Are the numbers the same or different?**  
+```{r}
+fisheries_clean%>% 
+  summarize(common_name = n_distinct(common_name),
+            taxonomic_codes = n_distinct(taxonomic_code))
+```
+
+**5. (QQQ points) In 2023, what were the top five countries that had the highest overall catch?**
+```{r}
+fisheries_clean%>% 
+  filter(period=="2023") %>%
+  group_by(country) %>% 
+  summarize(catch_total=sum(catch, na.rm=T)) %>% 
+  arrange(desc(catch_total)) %>% 
+  slice_head(n=5)
+```
+
+**6. (QQQ points) In 2023, what were the top 10 most caught species? To keep things simple, assume `common_name` is sufficient to identify species. What does `NEI` stand for in some of the common names? How might this be concerning from a fisheries management perspective?**
+```{r}
+fisheries_clean %>% 
+  filter(period=="2023") %>%
+  group_by(common_name) %>% 
+  summarize(catch_total=sum(catch, na.rm=T)) %>% 
+  arrange(desc(catch_total)) %>% 
+  slice_head(n=10)
+```
+
+**7. (QQQ points) For the species that was caught the most above (not NEI), which country had the highest catch in 2023?**
+```{r}
+fisheries_clean %>% 
+  filter(common_name == "Alaska pollock(=Walleye poll.)" & period=="2023") %>%
+  group_by(country) %>% 
+  summarize(catch_total=sum(catch, na.rm=T)) %>% 
+  arrange(desc(catch_total))
+```
+
