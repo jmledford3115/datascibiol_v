@@ -33,6 +33,12 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Homework 2](../week2/2_7_homework_02.html)
    
 3. **Week 3**
+   - [Intro](../week3/3_1_intro.html)
+   - [Summarize](../week3/3_2_summarize.html)
+   - [Counts](../week3/3_3_counts.html)
+   - [group_by](../week3/3_4_group_by.html)
+   - [NA's](../week3/3_5_NAs.html)
+   - [Homework 3](../week3/3_6_homework_03.html)
 
 4. **Week 4**
 
