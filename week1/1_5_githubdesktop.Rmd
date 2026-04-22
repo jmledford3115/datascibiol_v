@@ -73,6 +73,6 @@ knitr::include_graphics("images/push.jpg")
 ```
 10. Once you have made your first `commit`, you are ready to `push`. Notice that the "Push origin" button is active- click on this button to upload your changes.
 
-As a last check, you can login to [GitHub](https://github.com) and look at your repository. You should see the changes you made reflected online. We will frequently `commit` and `push` our work this quarter, so its important that these steps are followed carefully and work for you. Please reach out if you experience problems.  
+As a last check, you can log in to [GitHub](https://github.com) and look at your repository. You should see the changes you made reflected online. We will frequently `commit` and `push` our work this quarter, so it's important that these steps are followed carefully and work for you. Please reach out if you experience problems.
 
-💡 It's important to remember that `commit` and `push` are not `save`. Make sure to always save your work in RStudio just like you would in any other program.  
+💡 It's important to remember that `commit` and `push` are not the same as `save`. Make sure to always save your work in RStudio just like you would in any other program.
