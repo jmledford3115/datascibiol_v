@@ -1,0 +1,36 @@
+---
+title: "Homework 4"
+author: "Your Name Here"
+date: "`r Sys.Date()`"
+output:
+  html_document: 
+    theme: spacelab
+---
+
+## Instructions
+Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.  
+
+Make sure to save, commit, and push often. Your repository will be checked as part of this assignment- it should be organized and complete by 5:00p on Sunday.  
+
+_Late work is not accepted, please budget your time accordingly._   
+
+## Examples
+**All executable code must be placed in R code chunks.**
+```{r}
+# Your code here.
+```
+
+**All other answers (including written responses) must be enclosed in markdown.**
+```
+Your answer here.
+```
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+```
+
+## About the Data
+

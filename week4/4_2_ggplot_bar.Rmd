@@ -1,0 +1,163 @@
+---
+title: "Barplots"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+library("palmerpenguins")
+```
+
+## Data
+For this tutorial, we will use the `penguins` data from the package `palmerpenguins`. The data include size measurements, clutch observations, and blood isotope ratios for adult foraging Adélie, Chinstrap, and Gentoo penguins observed on islands in the Palmer Archipelago near Palmer Station, Antarctica. You can learn more about the data [here](https://allisonhorst.github.io/palmerpenguins/).  
+
+Since the data are part of the loaded library, they do not need to be imported.  
+
+Start by having a quick look at the data. We will explore the data more fully later in the tutorial.
+```{r, eval=FALSE}
+View(penguins)
+```
+
+You can also use the help function to get more information.
+```{r, eval=FALSE}
+?palmerpenguins
+```
+
+## Grammar of Graphics
+The ability to produce and customize graphs is a strength of R. Data visualizations are produced by the package `ggplot2` and it is a core part of the `tidyverse`. The syntax for using ggplot is specific and common to all types of plots. This is what Hadley Wickham calls a [Grammar of Graphics](http://vita.had.co.nz/papers/layered-grammar.pdf). The "gg" in `ggplot` stands for grammar of graphics.
+
+## Philosophy
+What makes a good chart? In my opinion a good chart is elegant in its simplicity. It provides a clean, clear visual of the data without being overwhelming to the reader. This can be hard to do and takes some careful thinking. Always keep in mind that the reader will almost never know the data as well as you do so you need to be mindful about how you present the facts.  
+
+## Data Types
+Let's first review some of the data types we use to build plots.  
+
++ `discrete` quantitative data that only contains integers
++ `continuous` quantitative data that can take any numerical value
++ `categorical` qualitative data that can take on a limited number of values
+
+## `penguins`
+Since we will use the `penguins` data, let's get a better idea of the dimensions, structure, and variables. I always include a quick look at NA's to evaluate missingness.  
+
+Dimensions
+```{r}
+dim(penguins)
+```
+
+Variable names look good.
+```{r}
+names(penguins)
+```
+
+Summary
+```{r}
+summary(penguins)
+```
+
+NA's
+```{r}
+penguins %>% 
+  miss_var_summary()
+```
+
+💡 The data are very clean with a low level of missing data. No issues based on preliminary analysis.  
+
+## Practice
+1. In the `penguins` data, which variable(s) is/are categorical?
+```
+species, island, sex
+
+```
+
+2. In the `penguins` data, which variable(s) is/are continuous?
+```
+bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g
+```
+
+3. In the `penguins` data, which variable(s) is/are discrete?
+```
+year
+```
+
+## Basics
+The syntax used by ggplot takes some practice to get used to, especially for customizing plots, but the basic elements are the same. It is helpful to think of plots as being built up in layers.  
+
+In short, **plot= data + geom_ + aesthetics**.  
+
+We start by calling the ggplot function, identifying the data, and specifying the axes. We then add the `geom` type to describe how we want our data represented. Each `geom_` works with specific types of data and R is capable of building plots of single variables, multiple variables, and even maps. Lastly, we add aesthetics.
+
+## Bar Plots: `geom_bar()`
+The simplest type of bar plot counts the number of observations in a categorical variable. In this case, we want to know how many individuals were sampled for each `species`. Before we get to the plot, let's make count first.
+```{r}
+penguins %>% 
+  count(species)
+```
+
+💡 When making bar plots, I nearly always also provide a `count` as a complement to the graph.  
+
+By using count, we have produced a `tibble` with two variables- `species` and `n`. This is convenient because those are the x and y axes on a bar plot.  
+
+### Make the plot (data + aesthetics + geom_)
+```{r}
+ggplot(data=penguins, # specify the data
+       mapping=aes(x=species))+ # map the aesthetics
+       geom_bar()
+```
+
+💡 Notice that we only have to give `ggplot` the x axis. This is because the `geom` type we use is for counts, so it already knows that the y axis will be `n`.  
+
+### Add color
+There will be a tutorial on `ggplot` aesthetics later in the course, but for now let's explore a few options. First, we can use `fill` to color the bars by `species`.
+```{r}
+ggplot(data=penguins,
+       mapping=aes(x=species))+
+  geom_bar(mapping=aes(fill=species)) # fill adds color by a categorical variable
+```
+We can use `color` to add a black outline around the bars and `alpha` adjusts transparency.
+```{r}
+ggplot(data=penguins,
+       mapping=aes(x=species))+
+  geom_bar(mapping=aes(fill=species), color="black", alpha=0.8)
+```
+
+### Add a title
+Each plot you produce should have a clear title.
+```{r}
+ggplot(data=penguins,
+       mapping=aes(x=species))+
+  geom_bar(mapping=aes(fill=species), color="black", alpha=0.8)+
+  labs(title="Number of Penguins by Species")
+```
+
+## Practice
+1. Make a bar plot showing the number of penguins on each island.
+```{r}
+ggplot(data=penguins, 
+       mapping=aes(x=island))+
+  geom_bar(mapping=aes(fill=island), color="black", alpha=0.8)+
+  labs(title="# Penguins by Island")
+```
+
+2. Make a bar plot showing the number of penguins for each species on each island. (Hint: use `fill` by `species`). Which island only has Adelie penguins?
+```
+Torgeson
+```
+
+```{r}
+ggplot(data=penguins,
+       mapping=aes(x=island))+
+  geom_bar(mapping=aes(fill=species), position="dodge", color="black", alpha=0.8)+
+  labs(title="# Penguins for each Species by Island")
+```
+
+## References and resources
+- [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
+- [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
+- [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/index.html)
