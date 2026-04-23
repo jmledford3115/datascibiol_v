@@ -41,6 +41,12 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Homework 3](../week3/3_6_homework_03.html)
 
 4. **Week 4**
+   - [Intro](../week4/4_1_intro.html)
+   - [Barplots](../week4/4_2_ggplot_bar.html)
+   - [Scatterplots](../week4/4_3_ggplot_scatter.html)
+   - [Box Plots](../week4/4_4_ggplot_box.html)
+   - [Histograms and Density Plots](../week4/4_5_ggplot_histograms.html)
+   - [Homework 4](../week4/4_6_homework_04.html)
 
 5. **Week 5**
 

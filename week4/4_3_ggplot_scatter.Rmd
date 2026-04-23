@@ -84,7 +84,7 @@ The plot above looks good, but I think it's a bit messy having the regression li
 ```{r}
 ggplot(data=penguins,
        mapping=aes(x=body_mass_g, y=flipper_length_mm))+
-  geom_point(mapping = aes(color = species))+
+  geom_point(aes(color = species))+
   geom_smooth(method = "lm", se = TRUE)
 ```
 

@@ -113,26 +113,52 @@ ggplot(data=penguins, # specify the data
 
 💡 Notice that we only have to give `ggplot` the x axis. This is because the `geom` type we use is for counts, so it already knows that the y axis will be `n`.  
 
+### Use pipes `%>%`
+It's OK to use pipes and not call the data within `ggplot`.
+```{r}
+penguins %>% 
+  ggplot(mapping=aes(x=species))+
+  geom_bar()
+```
+
 ### Add color
 There will be a tutorial on `ggplot` aesthetics later in the course, but for now let's explore a few options. First, we can use `fill` to color the bars by `species`.
 ```{r}
-ggplot(data=penguins,
-       mapping=aes(x=species))+
+penguins %>% 
+ggplot(mapping=aes(x=species))+
   geom_bar(mapping=aes(fill=species)) # fill adds color by a categorical variable
 ```
 We can use `color` to add a black outline around the bars and `alpha` adjusts transparency.
 ```{r}
-ggplot(data=penguins,
-       mapping=aes(x=species))+
+penguins %>% 
+ggplot(mapping=aes(x=species))+
   geom_bar(mapping=aes(fill=species), color="black", alpha=0.8)
 ```
 
 ### Add a title
 Each plot you produce should have a clear title.
 ```{r}
-ggplot(data=penguins,
-       mapping=aes(x=species))+
+penguins %>% 
+ggplot(mapping=aes(x=species))+
   geom_bar(mapping=aes(fill=species), color="black", alpha=0.8)+
+  labs(title="Number of Penguins by Species")
+```
+
+## Filling by another categorical variable
+Although we used `fill=species` in the plot above to add color, we can also fill by a different categorical variable. Let's try this with `sex`.
+```{r}
+penguins %>% 
+ggplot(mapping=aes(x=species))+
+  geom_bar(mapping=aes(fill=sex), color="black", alpha=0.8)+
+  labs(title="Number of Penguins by Species")
+```
+
+💡 Notice that this produces a stacked barplot. If you prefer side-by-side, you need to use `position="dodge"`.
+
+```{r}
+penguins %>% 
+ggplot(mapping=aes(x=species))+
+  geom_bar(mapping=aes(fill=sex), color="black", alpha=0.8, position="dodge")+
   labs(title="Number of Penguins by Species")
 ```
 
