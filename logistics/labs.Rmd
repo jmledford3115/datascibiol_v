@@ -8,7 +8,7 @@ output:
 ---
 
 ## Labs
-Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00a. You need to work through each tutorial within a lab to complete the homework. Links will be updated as we progress through the quarter.  
+Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00a. You should work through each tutorial within a lab to complete the homework. Links will be updated as we progress through the quarter.  
 
 1. **Week 1**
    - [Intro](../week1/1_1_intro.html)
