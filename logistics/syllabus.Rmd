@@ -10,12 +10,9 @@ output:
     df_print: paged
 ---
 
-```{r, echo=FALSE, fig.align="center", fig.cap="Want to Make it as a Biologist? Better Learn to Code.", fig.alt="Illustration emphasizing the importance of coding skills in modern biology", out.width="50%"}
+```{r, echo=FALSE, fig.align="center", fig.cap="https://www.wired.com/2017/03/biologists-teaching-code-survive/", out.width="60%"}
 knitr::include_graphics("learn_to_code.png")
 ```
-
-> "In biology, big data is the thing. Every day, biologists go into the lab to coax data out of living matter—more and more data, with the advent of biological tools like Crispr/Cas9..."We cannot manually look through 15,000 data points anymore," Udeshi says. To analyze it all, biologists need to write programs specifically tailored for their experiments."  
-> [Wired Magazine (2017)](https://www.wired.com/2017/03/biologists-teaching-code-survive/)
 
 ## Background
 In many areas of science, the capacity to generate data now exceeds our ability to analyze it. As a result, valuable insights may remain undiscovered due to limitations in data processing and interpretation. While advances in AI are helping to address this gap, effective use of these tools still requires a foundational understanding of programming and data science.  
@@ -36,40 +33,40 @@ _At the end of this course, you will be able to:_
 7. Use the UNIX shell to organize and manage data science projects.  
 8. Use NCBI BLAST and RStudio to perform basic sequence analysis.  
 
-## Canvas
-Canvas mirrors the course website and should be considered the primary source for announcements, assignments, and grades. Please pay close attention to Canvas announcements throughout the quarter.
+## Canvas and communication
+Canvas mirrors the course website but is the primary source for assignments and grades. Class announcements will be posted on the BIS 15 Slack Channel. Please be sure to follow setup instructions for [Slack.](../week1/1_2_setup.html)  
 
 ## Equipment
-To complete the assignments, you must be able to run R and RStudio on your computer. Mac and PC computers will work, but Chromebooks, tablets, and smartphones can't run the programs we use in class.  
+To complete the assignments, you must be able to run R and RStudio on your computer. Mac and PC computers are supported for this course, but Chromebooks, tablets, and smartphones are not.  
 
 ## Course Structure
-As an online course, BIS 15LV has a structure that differs from most in-person courses. Each Monday by 9:00 AM, a new lab will be released. Each lab corresponds to one week and will contain multiple tutorials that you work through at your own pace. Tutorials have practice sections that must be completed and uploaded to receive credit.  
+As an online course, BIS 15LV has a structure that differs from most in-person courses. Each Monday by 9:00 AM, a new lab will be released. Each lab corresponds to one week and will contain multiple tutorials that you work through at your own pace. Tutorials have practice sections that must be completed and uploaded to your repository.    
 
-Each lab includes a homework assignment due by Sunday at 5:00 PM. Expect these assignments to be challenging and graded for accuracy. Because your coding skills will grow as you progress, expect homework assignments to build in difficulty. Due to the pace of the course, late submissions are not accepted. If special circumstances arise, please contact me as soon as possible.
+Each lab includes a homework assignment due by Sunday at 5:00 PM. Homework assignments are challenging and graded for accuracy. Because your coding skills will grow as you progress, expect homework assignments to build in difficulty. Late submissions are not accepted.  
 
-There are two exams, each worth 50 points. Exams are given on Mondays in week 5 and week 10. They are released at 9:00a and are due no later than 9:00p (12 our window). The exams are written in the style of a report. You will be given a data set from a peer-reviewed publication and asked to perform an exploratory data analysis and write up your results. Exams are individual and open-resource but must be completed within a 12-hour submission window. You may use course materials, but collaboration is not permitted.  
+There are two exams, each worth 85 points. Exams are given on Mondays in week 5 and week 10. They are released at 9:00 AM and are due no later than 9:00 PM, giving you a 12-hour submission window. The exams are written in the style of a report. You will be given a data set from a peer-reviewed publication and asked to perform an exploratory data analysis and write up your results. Exams are individual and open-resource but must be completed within a 12-hour submission window. You may use course materials, but collaboration is not permitted.  
 
-_Can I use AI on my exams?_ There is no way for me to control whether or not you choose to use AI tools on exams. I expect that you will use AI ethically. Many exam questions will have a written component that will not be easily answered using AI tools.  
+_Can I use AI on my exams?_ Yes, AI use is permitted on exams, but you must use it ethically and attribute any AI assistance that contributes to your submitted work. Many exam questions have a written component that will not be easily answered using AI tools.  
 
-💡 Most students who take BIS 15 are beginner level programmers. It will be _very_ obvious to me (and embarrassing to you) when AI tools are being abused. Over-reliance and/or abuse of AI tools is counterproductive and a violation of the student code of conduct.  
+💡 Most students who take BIS 15 are beginner level programmers. It will be _very_ obvious when AI tools are being abused. Over-reliance and/or abuse of AI tools is counterproductive and a violation of the student code of conduct.  
 
 ## Grading
-The class is graded out of 500 points on a straight scale. There are no curves applied. Final grades are assigned using standard UC Davis cutoffs in Canvas.  
+The class is graded out of 495 points on a straight scale. There are no curves applied. Final grades are assigned using standard UC Davis cutoffs in Canvas.  
 
-| Assignment | Points | Percentage |
-|:----------:|:------:|:----------:|
-| Practice   | 100    | 20%        |
-| Homework   | 250    | 50%        |
-| Exams      | 150    | 30%        |
+| Assignment Category | # Assigned | # Counted | Points Each | Counted Points | Percentage |
+| :-----------------: | :--------: | :-------: | :---------: | :------------: | :--------: |
+|       Practice      |      8     |     8     |      10     |       80       |    16.2%   |
+|       Homework      |      8     |     7     |      35     |       245      |    49.5%   |
+|        Exams        |      2     |     2     |      85     |       170      |    34.3%   |
+|      **Total**      |      —     |     —     |      —      |     **495**    |  **100%**  |
 
-## Communication
-Course communication will occur primarily through Canvas. Please post course-related questions to the class Canvas site whenever possible so that all students can benefit from the discussion.  
+💡 Your lowest homework grade will be dropped.  
 
 ## Academic Integrity
-You may discuss concepts and general approaches with classmates, but all submitted work must be your own. Copying code, sharing solutions, or using unauthorized materials is not permitted. If you are found to have used unauthorized resources on homework, including old copies of homework, you will be referred to SJA. If you have questions about what is allowed, please ask before submitting your work.  
+You may discuss concepts and general approaches with classmates, but all submitted work must be your own. Copying code, sharing exact solutions on Slack, or using unauthorized materials is not permitted. If you are found to have used unauthorized resources on homework, including old copies of homework, you will be referred to SJA. If you have questions about what is allowed, please ask before submitting your work.  
 
 ## AI Use Policy
-BIS 15LV follows the [UC Davis guidelines](https://iet.ucdavis.edu/aggie-ai/student-guide-gen-ai) for the use of AI. As part of the class, I will introduce you to a variety of AI tools and discuss their ethical use. You are encouraged to use AI tools to support your learning, including clarifying concepts, debugging code, and exploring ideas. However, you must always critically evaluate the output, verify results independently, and cite AI assistance when it contributes to your submitted work. Submitting AI-generated work without understanding or attribution constitutes academic misconduct.  
+BIS 15 follows the [UC Davis guidelines](https://iet.ucdavis.edu/aggie-ai/student-guide-gen-ai) for the use of AI. As part of the class, I will introduce you to a variety of AI tools and discuss their ethical use. You are encouraged to use AI tools to support your learning, including clarifying concepts, debugging code, and exploring ideas. Submitting AI-generated work without understanding or attribution constitutes academic misconduct.  
 
 💡 Practice problems and some homework will be graded with AI assistance. Exams will be graded solely by the instructor.  
 
@@ -77,7 +74,7 @@ BIS 15LV follows the [UC Davis guidelines](https://iet.ucdavis.edu/aggie-ai/stud
 [R for Data Science, 2nd edition](https://r4ds.hadley.nz/). This book is available for free online and is an excellent resource for learning R and data science.
 
 ## Office Hours
-Office hours are scheduled each week and are also available by appointment. If there are problems with the assignments, it is important that we communicate together as a class. Please use the class Canvas site so that everyone can benefit from questions and answers.
+Office hours are scheduled each week and are also available by appointment. If there are problems with the assignments, it is important that we communicate together as a class. Please use the class Slack channel so that everyone can benefit from questions and answers.
 
 ## Student Disability Center
 UC Davis is committed to serving a diverse student body. We encourage all students who are interested in learning more about the Student Disability Center (SDC) to contact them directly at [SDC](https://sdc.ucdavis.edu/) or 530-752-3184. If you are a student who receives academic accommodation(s), please submit your SDC Letter of Accommodation as soon as possible, ideally within the first week of this course.

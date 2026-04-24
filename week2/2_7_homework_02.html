@@ -11,7 +11,7 @@
 
 <meta name="author" content="Your Student ID Here" />
 
-<meta name="date" content="2026-04-23" />
+<meta name="date" content="2026-04-24" />
 
 <title>Homework 2</title>
 
@@ -376,7 +376,7 @@ display: none;
 
 <h1 class="title toc-ignore">Homework 2</h1>
 <h4 class="author">Your Student ID Here</h4>
-<h4 class="date">2026-04-23</h4>
+<h4 class="date">2026-04-24</h4>
 
 </div>
 
@@ -388,7 +388,7 @@ RMarkdown. Knit the document to <code>.html</code> and upload to Canvas
 by 5:00p on Sunday. Your homework must be clearly annotated and run free
 from errors.</p>
 <p>Make sure to save, commit, and push often. Your repository will be
-checked as part of this assignment- it should be organized and complete
+checked as part of this assignment and should be organized and complete
 by 5:00p on Sunday.</p>
 <p><em>Late work is not accepted, please budget your time
 accordingly.</em></p>
@@ -398,6 +398,8 @@ accordingly.</em></p>
 <p><strong>All executable code must be placed in R code
 chunks.</strong></p>
 <pre class="r"><code># Your code here.</code></pre>
+<p>💡 If you get stuck, comment out your code using <code>#</code> so
+your file will knit.</p>
 <p><strong>All other answers (including written responses) must be
 enclosed in markdown.</strong></p>
 <pre><code>Your answer here.</code></pre>
@@ -406,20 +408,19 @@ enclosed in markdown.</strong></p>
 <h2>Load the libraries</h2>
 <pre class="r"><code>library(&quot;tidyverse&quot;)
 library(&quot;janitor&quot;)</code></pre>
-<p><strong>1. (2 points) In your own words, what is the difference
+<p><strong>1. (3 points) In your own words, what is the difference
 between <code>select</code>, <code>filter</code>, and
 <code>mutate</code>?</strong></p>
-<pre><code>`select` extracts columns, `filter` extracts observations, and `mutate` produces new columns from existing ones.
-</code></pre>
-<p><strong>2. (2 points) Change the hypothetical variable names below so
+<pre><code>`select` extracts columns, `filter` extracts observations, and `mutate` produces new columns from existing ones.</code></pre>
+<p><strong>2. (3 points) Change the hypothetical variable names below so
 they follow best practices in R programming.</strong></p>
 <pre><code>Sample 1-2=sample_1_2
 # species=n_species
 Length (mm)=length_mm
 velocity_m/s=velocity_ms</code></pre>
 </div>
-<div id="data" class="section level2">
-<h2>Data</h2>
+<div id="about-the-data" class="section level2">
+<h2>About the Data</h2>
 <p>For the remaining questions, we will use data from a study on
 vertebrate community composition and impacts from defaunation in <a href="https://en.wikipedia.org/wiki/Gabon">Gabon, Africa</a>. The paper,
 along with a description of the variables, is included inside the data
@@ -433,7 +434,7 @@ of Applied Ecology</em>. 2016.</p>
 <p>In this assignment, you will test whether patterns in the data
 support the authors’ main conclusion that hunting pressure (measured by
 distance from village) reduces vertebrate diversity.</p>
-<p><strong>3. (2 points) Import the data and store them as a new object
+<p><strong>3. (4 points) Import the data and store them as a new object
 called <code>gabon</code>. As part of the import, use
 <code>janitor</code> to clean the variable names.</strong></p>
 <pre class="r"><code>gabon &lt;- read_csv(&quot;data/IvindoData_DryadVersion.csv&quot;) %&gt;% clean_names()</code></pre>
@@ -445,7 +446,7 @@ called <code>gabon</code>. As part of the import, use
 ## 
 ## ℹ Use `spec()` to retrieve the full column specification for this data.
 ## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-<p><strong>4. (2 points) Use <code>glimpse</code> and
+<p><strong>4. (4 points) Use <code>glimpse</code> and
 <code>summary</code> to get an idea of the structure and distribution of
 variables in the data.</strong></p>
 <pre class="r"><code>glimpse(gabon)</code></pre>
@@ -527,7 +528,7 @@ variables in the data.</strong></p>
 ##  Mean   : 9.875      Mean   :0.7477          Mean   :1.698           
 ##  3rd Qu.:11.000      3rd Qu.:0.7847          3rd Qu.:1.815           
 ##  Max.   :12.000      Max.   :0.8610          Max.   :2.065</code></pre>
-<p><strong>5. (3 points) An important part of any analysis is to do some
+<p><strong>5. (5 points) An important part of any analysis is to do some
 checks on the evenness of sampling across variables. Since the study is
 done by transect, we would like to know whether or not the number of
 transects is similar within key variables. Is the number of transects
@@ -543,10 +544,10 @@ Provide your interpretation as well as the code. (hint: use
 ## Logging Neither    Park 
 ##      13       4       7</code></pre>
 <pre><code>The number of transects is similar by hunting category, but not by land use type.</code></pre>
-<p><strong>6. (2 points) The authors state that as distance from a
+<p><strong>6. (4 points) The authors state that as distance from a
 village increases, species diversity increases. Why?</strong></p>
 <pre><code>As distance from a village increases, hunting pressure decreases. The paper treats distance from village as a proxy for hunting pressure because hunting activity is concentrated near villages. Large mammals are especially sensitive to hunting, so vertebrate diversity tends to be higher farther from villages.</code></pre>
-<p><strong>7. (3 points) What is the minimum and maximum distance from a
+<p><strong>7. (5 points) What is the minimum and maximum distance from a
 village in this dataset? How does this compare to the range described in
 the paper (2–30 km)? Show your code and provide a written
 response.</strong></p>
@@ -555,7 +556,7 @@ response.</strong></p>
 <pre><code>## [1] 2.7</code></pre>
 <pre class="r"><code>max(gabon$distance, na.rm=T)</code></pre>
 <pre><code>## [1] 26.76</code></pre>
-<p><strong>8. (4 points) The authors describe a “hunting halo” around
+<p><strong>8. (7 points) The authors describe a “hunting halo” around
 villages (~10 km). Use <code>mutate</code> to create a new variable
 called hunting_zone where:</strong></p>
 <ul>

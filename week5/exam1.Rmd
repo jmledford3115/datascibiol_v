@@ -1,5 +1,5 @@
 ---
-title: "Homework 4"
+title: "Exam 1"
 author: "Your Student ID Here"
 date: "`r Sys.Date()`"
 output:
@@ -8,11 +8,9 @@ output:
 ---
 
 ## Instructions
-Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.
+**This exam is due by 9:00p.** Late exams will _not_ be accepted. Please review the exam instructions so you know how to correctly submit the exam for grading. Failure to follow these instructions will result in a 20% deduction. Please ask questions if you need help- I will monitor Slack throughout the day.  
 
-Make sure to save, commit, and push often. Your repository will be checked as part of this assignment and should be organized and complete by 5:00p on Sunday.
-
-_Late work is not accepted, please budget your time accordingly._
+This exam is worth 85 points towards your final grade.  
 
 ## Examples
 **All executable code must be placed in R code chunks.**
@@ -20,12 +18,14 @@ _Late work is not accepted, please budget your time accordingly._
 # Your code here.
 ```
 
+💡 If you get stuck, comment out your code using `#` so your file will knit.  
+
 **All other answers (including written responses) must be enclosed in markdown.**
 ```
 Your answer here.
 ```
 
-**All included plots must have a title and clearly labeled axes to earn credit.**
+**All plots must have a title and clearly labeled axes to earn credit.**
 
 ## Load the libraries
 ```{r message=FALSE, warning=FALSE}
@@ -34,55 +34,32 @@ library("janitor")
 library("naniar")
 ```
 
-## Plot Choice Review
-**1. (2 points) For the following hypothetical scenarios, identify the type of plot(s) _best_ suited as visuals.**
-
-a. You have measurements of body mass (in grams) for a sample of individuals, along with their sex (male or female). You want to compare how the distribution of body mass differs between males and females.
-```
-Side-by-side boxplots or violin plots would work well because they compare the distribution of body mass between two categories.
-```
-
-b. You have paired measurements of height (cm) and body mass (g) for each individual in your dataset. You want to examine whether there is a relationship between height and body mass.
-```
-A scatterplot is the best choice because it shows the relationship between two continuous variables.
-```
-
-c. You have recorded the species identity for each individual sampled in a study. You want to visualize how many individuals were sampled for each species.
-```
-A bar plot is best because it shows the number of observations in each category.
-```
-
-d. You have measurements of neck length (cm) for individuals from several different populations. You want to compare the spread and overall distribution of neck length across these populations.
-```
-A boxplot is best because it compares the spread, median, and overall distribution across several groups.
-```
-
 ## About the Data
-For this assignment, we will use data from a study on elephants and the effects of poaching on tusk size.
+For this exam, we will use data from a study on elephants and the effects of poaching on tusk size.  
 
-Reference: [Chiyo, Patrick I., Vincent Obanda, and David K. Korir. “Illegal tusk harvest and the decline of tusk size in the African elephant.” Ecology and Evolution 5, 22: 5216-5229 (2015)](https://doi.org/10.1002/ece3.1769). Data deposited at [Dryad Digital Repository](https://doi.org/10.5061/dryad.h6t7j).
+Reference: [Chiyo, Patrick I., Vincent Obanda, and David K. Korir. “Illegal tusk harvest and the decline of tusk size in the African elephant.” Ecology and Evolution 5, 22: 5216-5229 (2015)](https://doi.org/10.1002/ece3.1769). Data deposited at [Dryad Digital Repository](https://doi.org/10.5061/dryad.h6t7j).  
 
-The paper compares elephants sampled before intense poaching with elephants measured later, after the population decline. A challenge in this dataset is that we do **not** have a variable that directly labels the exact "survivor" group used in the paper. For this homework, you will create a **proxy** based on age:
+The paper compares elephants sampled before intense poaching with elephants measured later, after the population decline. A challenge in this dataset is that we do **not** have a variable that directly labels the exact "survivor" group used in the paper. For this exam, you will create a **proxy** (an approximate substitute) based on age:
 
 - `historical`: elephants sampled in `1966-68`
 - `older_2005`: elephants sampled in `2005-13` with `estimated_age_years >= 35`
 - `younger_2005`: elephants sampled in `2005-13` with `estimated_age_years < 20`
 
-This proxy is imperfect, but it lets us investigate the paper's main ideas while also thinking critically about study design and data limitations.
+This proxy is imperfect, but it lets us investigate the paper's main ideas.  
 
-**2. (1 point) Before starting the analysis, read the abstract of the paper. In 2-3 sentences, describe the main biological question and identify the key response variables being measured.**
+**1. (4 points) Before starting the analysis, read the abstract of the paper. In 2-3 sentences, describe the main biological question and identify the key response variables being measured.**
 ```
 The study tests whether illegal ivory harvesting has reduced tusk size in African elephants by selectively removing individuals with large tusks. The authors compare tusk size relative to body size across historical populations (pre-poaching), surviving individuals, and elephants born after population recovery. Key variables include tusk length and circumference, along with proxies for age or body size such as shoulder height.
 ```
 
 ## Import and inspect the data
-**3. (1 point) Load `elephants.csv` as an object called `elephants`. Clean the variable names so they are lowercase with no spaces or special characters.**
+**2. (4 points) Load `elephants.csv` as an object called `elephants`. Clean the variable names so they are lowercase with no spaces or special characters.**
 ```{r}
 elephants <- read_csv("data/elephants.csv") %>%
   clean_names()
 ```
 
-**4. (1 point) Use at least two functions from recent tutorials to inspect the structure of the data. Include one function that shows variable names or structure, and one function that summarizes the dataset.**
+**3. (5 points) Use at least two functions from recent tutorials to inspect the structure of the data. Include one function that shows variable names or structure, and one function that summarizes the dataset.**
 ```{r}
 dim(elephants)
 ```
@@ -99,7 +76,7 @@ glimpse(elephants)
 summary(elephants)
 ```
 
-**5. (1 point) How are missing values represented in this dataset? Produce a numerical summary of missingness and then write 1-2 sentences describing which variables have the most missing data.**
+**4. (6 points) How are missing values represented? Produce a numerical summary of missingness and then write 1-2 sentences describing which variables have the most missing data.**
 ```{r}
 miss_var_summary(elephants)
 ```
@@ -115,7 +92,7 @@ The variables with the most missing data are `tusk_length_in_cm` and `tusk_circu
 ```
 
 ## Sampling and comparability
-**6. (2 points) The study compares elephants measured in two sampling periods: `1966-68` and `2005-13`. Are the numbers of males and females similar between these two periods?**
+**5. (8 points) The study compares elephants measured in two sampling periods: `1966-68` and `2005-13`. Are the numbers of males and females similar between these two periods?**
 
 Include:
 - one numerical summary table
@@ -141,9 +118,7 @@ Sampling between these time periods is not even. There are many more elephants s
 ```
 
 ## Build a proxy grouping variable
-**7. (2 points) Create a new variable called `cohort_proxy` using the definitions above (`historical`, `older_2005`, `younger_2005`). Use `mutate()` and `case_when()`. Keep all other elephants as `NA`. Then show how many elephants fall into each proxy group by sex.**
-
-Why are we calling this a proxy rather than a true survivor classification? Answer in 1-2 sentences.
+Below is the code you need to create a new variable called `cohort_proxy` using the definitions above (`historical`, `older_2005`, `younger_2005`). I use `mutate()` and `case_when()`. I also label elephants that do not fall into these groups as `NA`. Run the code chunk below before proceeding. 
 
 ```{r}
 elephants <- elephants %>%
@@ -157,13 +132,10 @@ elephants <- elephants %>%
   )
 ```
 
+**6. (6 points) Show counts of how many elephants fall into each proxy group by sex.**
 ```{r}
 elephants %>% 
   tabyl(cohort_proxy, sex)
-```
-
-```
-We call this a proxy because the dataset does not contain a variable that directly identifies the exact survivor group used in the paper. Instead, we are approximating that group using age and sampling period.
 ```
 
 ## Tusk size and body size
@@ -174,7 +146,7 @@ One of the main ideas in the paper is that poaching may reduce tusk size. In thi
 
 But larger elephants should also tend to have larger tusks, so it is useful to consider body size as well.
 
-**8. (2 points) Create one new variable that standardizes tusk length by body size. Use shoulder height as a proxy for body size. Name the new variable `tusk_length_height_ratio`. Then provide a grouped summary of the mean ratio by `sex` and `cohort_proxy`.**
+**7. (9 points) Create one new variable that standardizes tusk length by body size. Use shoulder height as a proxy for body size. Name the new variable `tusk_length_height_ratio`. Then provide a grouped summary of the mean ratio by `sex` and `cohort_proxy`.**
 
 Why might this ratio be more informative than tusk length alone? Answer in 1-2 sentences.
 
@@ -195,12 +167,10 @@ The ratio is more informative than tusk length alone because it accounts for dif
 ```
 
 ## Visualizing the main pattern
-**9. (2 points) Focus on females only. Make a boxplot with jittered points showing `tusk_length_height_ratio` across the three `cohort_proxy` groups.**
+**8. (10 points) Focus on females only. Make a boxplot with jittered points showing `tusk_length_height_ratio` across the three `cohort_proxy` groups.**
 
 Your graph must:
 - remove missing values appropriately
-- have a title
-- have clearly labeled axes
 - use color or fill meaningfully
 
 Then write 2-3 sentences describing the pattern you see. Does the plot support the paper's main idea?
@@ -220,7 +190,7 @@ elephants %>%
 The `younger_2005` females tend to have lower values of `tusk_length_height_ratio` than the historical group. This pattern is consistent with the paper's main idea that tusk size declined, although the overlap among groups means the evidence is suggestive rather than perfect.
 ```
 
-**10. (2 points) Repeat the previous question for males. Briefly compare the male and female patterns.**
+**9. (10 points) Repeat the previous question for males. Briefly compare the male and female patterns.**
 ```{r}
 elephants %>% 
   filter(sex=="m", !is.na(cohort_proxy)) %>% 
@@ -237,7 +207,7 @@ The `younger_2005` males also tend to have lower values than the historical grou
 ```
 
 ## Distribution shapes
-**11. (2 points) Make a histogram or density plot that shows the distribution of `tusk_circumference_in_cm` for the three `cohort_proxy` groups. Make one plot for each sex. In 2-3 sentences, describe the shape(s) of the distribution and whether the groups appear to overlap strongly or weakly.**
+**10. (11 points) Make a histogram or density plot that shows the distribution of `tusk_circumference_in_cm` for the three `cohort_proxy` groups. Make one plot for each sex. In 2-3 sentences, describe the shape(s) of the distribution and whether the groups appear to overlap strongly or weakly.**
 
 Males
 ```{r}
@@ -266,7 +236,7 @@ In both sexes, the `younger_2005` group is shifted toward smaller tusk circumfer
 ```
 
 ## Relationship between body size and tusk size
-**12. (2 points) Make a scatterplot showing the relationship between `shoulder_height_in_cm` and `tusk_length_in_cm` for male elephants.**
+**11. (12 points) Make a scatterplot showing the relationship between `shoulder_height_in_cm` and `tusk_length_in_cm` for male elephants.**
 
 Requirements:
 - color and shape points by `cohort_proxy`

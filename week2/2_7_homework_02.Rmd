@@ -3,22 +3,24 @@ title: "Homework 2"
 author: "Your Student ID Here"
 date: "`r Sys.Date()`"
 output:
-  html_document: 
+  html_document:
     theme: spacelab
 ---
 
 ## Instructions
-Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.  
+Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.
 
-Make sure to save, commit, and push often. Your repository will be checked as part of this assignment- it should be organized and complete by 5:00p on Sunday.  
+Make sure to save, commit, and push often. Your repository will be checked as part of this assignment and should be organized and complete by 5:00p on Sunday.
 
-_Late work is not accepted, please budget your time accordingly._   
+_Late work is not accepted, please budget your time accordingly._
 
 ## Examples
 **All executable code must be placed in R code chunks.**
 ```{r}
 # Your code here.
 ```
+
+💡 If you get stuck, comment out your code using `#` so your file will knit.  
 
 **All other answers (including written responses) must be enclosed in markdown.**
 ```
@@ -31,13 +33,12 @@ library("tidyverse")
 library("janitor")
 ```
 
-**1. (2 points) In your own words, what is the difference between `select`, `filter`, and `mutate`?**
+**1. (3 points) In your own words, what is the difference between `select`, `filter`, and `mutate`?**
 ```
 `select` extracts columns, `filter` extracts observations, and `mutate` produces new columns from existing ones.
-
 ```
 
-**2. (2 points) Change the hypothetical variable names below so they follow best practices in R programming.**
+**2. (3 points) Change the hypothetical variable names below so they follow best practices in R programming.**
 ```
 Sample 1-2=sample_1_2
 # species=n_species
@@ -45,19 +46,19 @@ Length (mm)=length_mm
 velocity_m/s=velocity_ms
 ```
 
-## Data 
+## About the Data
 For the remaining questions, we will use data from a study on vertebrate community composition and impacts from defaunation in [Gabon, Africa](https://en.wikipedia.org/wiki/Gabon). The paper, along with a description of the variables, is included inside the data folder. Reading the abstract will likely help you answer the questions. One thing to notice is that the data include 24 transects. Each transect represents sampling across different forest management areas.  
 
 Reference: Koerner SE, Poulsen JR, Blanchard EJ, Okouyi J, Clark CJ. Vertebrate community composition and diversity declines along a defaunation gradient radiating from rural villages in Gabon. _Journal of Applied Ecology_. 2016.   
 
 In this assignment, you will test whether patterns in the data support the authors’ main conclusion that hunting pressure (measured by distance from village) reduces vertebrate diversity.
 
-**3. (2 points) Import the data and store them as a new object called `gabon`. As part of the import, use `janitor` to clean the variable names.**
+**3. (4 points) Import the data and store them as a new object called `gabon`. As part of the import, use `janitor` to clean the variable names.**
 ```{r}
 gabon <- read_csv("data/IvindoData_DryadVersion.csv") %>% clean_names()
 ```
 
-**4. (2 points) Use `glimpse` and `summary` to get an idea of the structure and distribution of variables in the data.**  
+**4. (4 points) Use `glimpse` and `summary` to get an idea of the structure and distribution of variables in the data.**  
 ```{r}
 glimpse(gabon)
 ```
@@ -66,7 +67,7 @@ glimpse(gabon)
 summary(gabon)
 ```
 
-**5. (3 points) An important part of any analysis is to do some checks on the evenness of sampling across variables. Since the study is done by transect, we would like to know whether or not the number of transects is similar within key variables. Is the number of transects similar for each `hunt_cat` and `land_use` type? Provide your interpretation as well as the code. (hint: use `table` or `tabyl`).**
+**5. (5 points) An important part of any analysis is to do some checks on the evenness of sampling across variables. Since the study is done by transect, we would like to know whether or not the number of transects is similar within key variables. Is the number of transects similar for each `hunt_cat` and `land_use` type? Provide your interpretation as well as the code. (hint: use `table` or `tabyl`).**
 ```{r}
 table(gabon$hunt_cat)
 ```
@@ -79,12 +80,12 @@ table(gabon$land_use)
 The number of transects is similar by hunting category, but not by land use type.
 ```
 
-**6. (2 points) The authors state that as distance from a village increases, species diversity increases. Why?**
+**6. (4 points) The authors state that as distance from a village increases, species diversity increases. Why?**
 ```
 As distance from a village increases, hunting pressure decreases. The paper treats distance from village as a proxy for hunting pressure because hunting activity is concentrated near villages. Large mammals are especially sensitive to hunting, so vertebrate diversity tends to be higher farther from villages.
 ```
 
-**7. (3 points) What is the minimum and maximum distance from a village in this dataset? How does this compare to the range described in the paper (2–30 km)? Show your code and provide a written response.**
+**7. (5 points) What is the minimum and maximum distance from a village in this dataset? How does this compare to the range described in the paper (2–30 km)? Show your code and provide a written response.**
 ```
 The distances are close to those reported in the paper.
 ```
@@ -96,7 +97,7 @@ min(gabon$distance, na.rm=T)
 max(gabon$distance, na.rm=T)
 ```
 
-**8. (4 points) The authors describe a “hunting halo” around villages (~10 km). Use `mutate` to create a new variable called hunting_zone where:**
+**8. (7 points) The authors describe a “hunting halo” around villages (~10 km). Use `mutate` to create a new variable called hunting_zone where:**
 
 - `"Near"` = less than 10 km
 - `"Far"` = 10 km or more

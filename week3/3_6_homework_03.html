@@ -11,7 +11,7 @@
 
 <meta name="author" content="Your Student ID Here" />
 
-<meta name="date" content="2026-04-23" />
+<meta name="date" content="2026-04-24" />
 
 <title>Homework 3</title>
 
@@ -376,7 +376,7 @@ display: none;
 
 <h1 class="title toc-ignore">Homework 3</h1>
 <h4 class="author">Your Student ID Here</h4>
-<h4 class="date">2026-04-23</h4>
+<h4 class="date">2026-04-24</h4>
 
 </div>
 
@@ -388,7 +388,7 @@ RMarkdown. Knit the document to <code>.html</code> and upload to Canvas
 by 5:00p on Sunday. Your homework must be clearly annotated and run free
 from errors.</p>
 <p>Make sure to save, commit, and push often. Your repository will be
-checked as part of this assignment- it should be organized and complete
+checked as part of this assignment and should be organized and complete
 by 5:00p on Sunday.</p>
 <p><em>Late work is not accepted, please budget your time
 accordingly.</em></p>
@@ -398,6 +398,8 @@ accordingly.</em></p>
 <p><strong>All executable code must be placed in R code
 chunks.</strong></p>
 <pre class="r"><code># Your code here.</code></pre>
+<p>💡 If you get stuck, comment out your code using <code>#</code> so
+your file will knit.</p>
 <p><strong>All other answers (including written responses) must be
 enclosed in markdown.</strong></p>
 <pre><code>Your answer here.</code></pre>
@@ -410,7 +412,7 @@ library(&quot;naniar&quot;)</code></pre>
 </div>
 <div id="about-the-data" class="section level2">
 <h2>About the Data</h2>
-<p>For this assignment we are going to work with a data set from the <a href="https://www.fao.org/fishery/en/collection/capture">United Nations
+<p>For this assignment, we are going to work with a data set from the <a href="https://www.fao.org/fishery/en/collection/capture">United Nations
 Food and Agriculture Organization</a> on world fisheries. These data
 were downloaded and cleaned using the <code>fisheries_clean.Rmd</code>
 script. Raw data are in the folder titled
@@ -426,7 +428,7 @@ In this code, I am extracting the data collected between 1998-2023 to
 make analysis more contemporary.</p>
 <pre class="r"><code>fisheries_clean &lt;- read_csv(&quot;data/fisheries_clean.csv&quot;) %&gt;% 
   filter(between(period, 1998, 2023))</code></pre>
-<p><strong>1. (1 point) Explore the data. Provide the dimensions, names
+<p><strong>1. (2 points) Explore the data. Provide the dimensions, names
 of the variables, and a brief summary.</strong></p>
 <pre class="r"><code>dim(fisheries_clean)</code></pre>
 <pre><code>## [1] 504615      9</code></pre>
@@ -456,9 +458,9 @@ of the variables, and a brief summary.</strong></p>
 ##                    
 ##                    
 ## </code></pre>
-<p><strong>2. (1 point) Are there any missing values in the data? If so,
-which variables contain missing values and how many are missing for each
-variable?</strong></p>
+<p><strong>2. (2 points) Are there any missing values in the data? If
+so, which variables contain missing values and how many are missing for
+each variable?</strong></p>
 <pre class="r"><code>fisheries_clean %&gt;%
   miss_var_summary()</code></pre>
 <pre><code>## # A tibble: 9 × 3
@@ -473,7 +475,7 @@ variable?</strong></p>
 ## 7 taxonomic_code       0    0    
 ## 8 catch                0    0    
 ## 9 status               0    0</code></pre>
-<p><strong>3. (1 point) How many countries are represented in the
+<p><strong>3. (2 points) How many countries are represented in the
 data?</strong></p>
 <pre class="r"><code>fisheries_clean %&gt;% 
   summarize(n_countries = n_distinct(country))</code></pre>
@@ -481,7 +483,7 @@ data?</strong></p>
 ##   n_countries
 ##         &lt;int&gt;
 ## 1         244</code></pre>
-<p><strong>4. (2 points) The variable <code>taxonomic_code</code> is a
+<p><strong>4. (4 points) The variable <code>taxonomic_code</code> is a
 unique code assigned to a species. How many species are represented in
 the data?</strong></p>
 <pre><code>3717</code></pre>
@@ -491,7 +493,7 @@ the data?</strong></p>
 ##   taxonomic_codes
 ##             &lt;int&gt;
 ## 1            3717</code></pre>
-<p><strong>5. (3 points) What were the top five countries that had the
+<p><strong>5. (5 points) What were the top five countries that had the
 highest overall catch?</strong></p>
 <pre class="r"><code>fisheries_clean%&gt;% 
   group_by(country) %&gt;% 
@@ -506,7 +508,7 @@ highest overall catch?</strong></p>
 ## 3 Indonesia                 149061184.
 ## 4 United States of America  133911278.
 ## 5 India                     116689251.</code></pre>
-<p><strong>6. (3 points) In 2023, what were the top 10 most caught
+<p><strong>6. (5 points) In 2023, what were the top 10 most caught
 species? To keep things simple, assume <code>common_name</code> is
 sufficient to identify species. What does <code>NEI</code> stand for in
 some of the common names (use an online search)? How might this be
@@ -531,7 +533,7 @@ concerning from a fisheries management perspective?</strong></p>
 ##  9 Atlantic herring                  1432807.
 ## 10 Scads NEI                         1344190.</code></pre>
 <pre><code>NEI stands for &quot;not elsewhere included&quot;. This happens when multiple species are caught at the same time and are not identified. This is a problem for fisheries management because it is impossible to know what species were caught.</code></pre>
-<p><strong>7. (2 points) For the species that was caught the most above
+<p><strong>7. (3 points) For the species that was caught the most above
 (not NEI), which country had the highest catch in 2023?</strong></p>
 <pre class="r"><code>fisheries_clean %&gt;% 
   filter(common_name == &quot;Alaska pollock(=Walleye poll.)&quot; &amp; period == 2023) %&gt;%
@@ -547,7 +549,7 @@ concerning from a fisheries management perspective?</strong></p>
 ## 4 Democratic People&#39;s Republic of Korea      58730 
 ## 5 Republic of Korea                          28432.
 ## 6 Canada                                      5887.</code></pre>
-<p><strong>8. (3 points) How has the catch of Alaska pollock changed
+<p><strong>8. (5 points) How has the catch of Alaska pollock changed
 over time? Provide a total catch amount by year, from
 1998-2023.</strong></p>
 <pre class="r"><code>fisheries_clean %&gt;%
@@ -568,7 +570,7 @@ over time? Provide a total catch amount by year, from
 ##  9   2006     2860487
 ## 10   2007     2909418
 ## # ℹ 16 more rows</code></pre>
-<p><strong>9. (2 points) Use <code>count()</code> to determine which
+<p><strong>9. (3 points) Use <code>count()</code> to determine which
 <code>status</code> category is most common in the fisheries data.
 Compare this to the meaning of the <code>status</code> codes below. What
 do you think this means for interpreting the data?</strong></p>
@@ -591,9 +593,8 @@ estimation.</p>
 ## 3 N       13594
 ## 4 E         586
 ## 5 Q         276</code></pre>
-<pre><code>Most values are official, but the second highest category is only an estimate. In terms of accuracy, it would be best to limit the data to official values.
-</code></pre>
-<p><strong>10. (2 points) Use <code>table</code> or <code>tabyl</code>
+<pre><code>Most values are official, but the second highest category is only an estimate. In terms of accuracy, it would be best to limit the data to official values.</code></pre>
+<p><strong>10. (4 points) Use <code>table</code> or <code>tabyl</code>
 to make a two-way table comparing <code>continent</code> and
 <code>status</code>. Between 2000-2023, which continent has the highest
 number of <code>Q</code> status catches?</strong></p>
