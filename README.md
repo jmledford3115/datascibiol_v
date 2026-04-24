@@ -9,7 +9,7 @@ This is the course page for BIS 015LV, **Data Science for Biologists** at UC Dav
 In BIS 015LV, you will be introduced to the fundamentals of data science with emphasis on data frequently used by biologists. We will use the R software environment to develop skills including data management, transformation, analysis, and visualization. This is a virtual class designed for students with *no background in computer programming, R, or statistics*. My assumption is that you know how to turn a computer on and use a mouse- that's it!  
 
 ## Syllabus
-Please read the [course syllabus](logistics/syllabus.html) for information about class policies and grading. The class is divided into 10 modules that correspond to the 10 weeks of the quarter. Each week has a series of short, self-directed tutorials that will introduce you to the skills of data science.
+Please read the [course syllabus](logistics/syllabus.html) for information about class policies and grading. The class is divided into 10 modules that correspond to the 10 weeks of the quarter. Each week has a series of short, self-directed tutorials that introduce the skills of data science.
 
 ## [Labs](logistics/labs.html)
 Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00a. You will need to work through each tutorial within a lab to complete the homework. Links will be updated as we progress through the quarter.  
