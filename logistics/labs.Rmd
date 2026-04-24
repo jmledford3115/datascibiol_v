@@ -49,7 +49,9 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Homework 4](../week4/4_6_homework_04.html)
 
 5. **Week 5**
-
+   - [Exam Instructions](../week5/5_1_exam_instructions.html)
+   - [Exam 1](../week5/5_2_exam1.html)
+   
 6. **Week 6**
 
 7. **Week 7**
