@@ -1,0 +1,26 @@
+---
+title: "Week 6 Introduction"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+```
+
+## Week 6 Goals  
+During week 6, we will finish learning data visualization using the `ggplot2` package. As part of this, you will learn how to improve the aesthetics of your plots using several packages and themes. We will also explore the concept of tidy data and learn how to manage dates.  
+
+**At the end of week 6, you will be able to:**    
+1. QQQ.  
+2. QQQ.  
+3. QQQ.  
+4. QQQ.  
+5. QQQ.  
+6. QQQ.  
+
+## Due Dates
+Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    

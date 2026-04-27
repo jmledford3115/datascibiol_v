@@ -10,7 +10,7 @@ output:
 ## Labs
 Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00a. You should work through each tutorial within a lab to complete the homework. Links will be updated as we progress through the quarter.  
 
-1. **Week 1**
+1. **Lab 1**
    - [Intro](../week1/1_1_intro.html)
    - [Setup](../week1/1_2_setup.html)
    - [R & RStudio](../week1/1_3_rstudio.html)
@@ -23,7 +23,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Importing Data](../week1/1_11_importing_data.html)
    - [Homework 1](../week1/1_12_homework_01.html)
 
-2. **Week 2**
+2. **Lab 2**
    - [Intro](../week2/2_1_intro.html)
    - [Select](../week2/2_2_select.html)
    - [Filter](../week2/2_3_filter.html)
@@ -32,7 +32,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Mutate](../week2/2_6_mutate.html)
    - [Homework 2](../week2/2_7_homework_02.html)
    
-3. **Week 3**
+3. **Lab 3**
    - [Intro](../week3/3_1_intro.html)
    - [Summarize](../week3/3_2_summarize.html)
    - [Counts](../week3/3_3_counts.html)
@@ -40,7 +40,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [NA's](../week3/3_5_NAs.html)
    - [Homework 3](../week3/3_6_homework_03.html)
 
-4. **Week 4**
+4. **Lab 4**
    - [Intro](../week4/4_1_intro.html)
    - [Barplots](../week4/4_2_ggplot_bar.html)
    - [Scatterplots](../week4/4_3_ggplot_scatter.html)
@@ -48,16 +48,16 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Histograms and Density Plots](../week4/4_5_ggplot_histograms.html)
    - [Homework 4](../week4/4_6_homework_04.html)
 
-5. **Week 5**
+5. **Lab 5**
    - [Exam Instructions](../week5/5_1_exam_instructions.html)
    - [Exam 1](../week5/5_2_exam1.html)
    
-6. **Week 6**
+6. **Lab 6**
 
-7. **Week 7**
+7. **Lab 7**
 
-8. **Week 8**
+8. **Lab 8**
 
-9. **Week 9**
+9. **Lab 9**
 
-10. **Week 10**
+10. **Lab 10**
