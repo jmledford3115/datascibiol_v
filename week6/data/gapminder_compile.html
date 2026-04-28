@@ -1522,8 +1522,9 @@ library(countrycode)</code></pre>
 <h2>Data</h2>
 <p>This script was used to compile the most recent data available from
 <a href="https://www.gapminder.org/data/">Gapminder</a>. It includes
-data on population (pop), GDP per capita (gdp), and life expectancy
-(lex).</p>
+data on population (<code>pop</code>), GDP per capita
+(<code>gdp</code>), life expectancy (<code>lex</code>), and
+consumption-based CO2 emissions per capita (<code>co2</code>).</p>
 <p>Load the individual datasets, clean them, and pivot to long
 format.</p>
 <pre class="r"><code>read_gapminder_measure &lt;- function(path, value_name) {
@@ -1539,11 +1540,13 @@ format.</p>
 
 pop &lt;- read_gapminder_measure(&quot;pop.csv&quot;, &quot;pop&quot;)
 gdp &lt;- read_gapminder_measure(&quot;gdp_pcap.csv&quot;, &quot;gdp&quot;)
-lex &lt;- read_gapminder_measure(&quot;lex.csv&quot;, &quot;lex&quot;)</code></pre>
-<p>Join the three datasets.</p>
+lex &lt;- read_gapminder_measure(&quot;lex.csv&quot;, &quot;lex&quot;)
+co2 &lt;- read_gapminder_measure(&quot;co2_pcap_cons.csv&quot;, &quot;co2&quot;)</code></pre>
+<p>Join the four datasets.</p>
 <pre class="r"><code>gap &lt;- pop %&gt;% 
   left_join(gdp, by = c(&quot;geo&quot;, &quot;name&quot;, &quot;year&quot;)) %&gt;% 
   left_join(lex, by = c(&quot;geo&quot;, &quot;name&quot;, &quot;year&quot;)) %&gt;% 
+  left_join(co2, by = c(&quot;geo&quot;, &quot;name&quot;, &quot;year&quot;)) %&gt;% 
   rename(country = name)</code></pre>
 <p>Adding continents.</p>
 <pre class="r"><code>gap &lt;- gap %&gt;%
