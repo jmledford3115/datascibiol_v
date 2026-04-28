@@ -35,4 +35,5 @@ install.packages("RColorBrewer")
 install.packages("palmerpenguins")
 install.packages("naniar")
 install.packages("seqinr")
+install.packages("ggthemes")
 ```

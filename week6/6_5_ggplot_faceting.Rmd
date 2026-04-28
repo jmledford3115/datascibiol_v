@@ -1,0 +1,134 @@
+---
+title: "Line Plots"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+```
+
+## Data
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
+
+I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
+```{r message=FALSE, warning=FALSE}
+gap <- read_csv("data/gapminder.csv") %>% clean_names()
+```
+
+Before we start, let's get an idea of the data dimensions, variable names, structure, and how NA's are represented.
+```{r}
+dim(gap)
+```
+
+```{r}
+names(gap)
+```
+
+```{r}
+summary(gap)
+```
+
+```{r}
+miss_var_summary(gap)
+```
+
+```{r}
+gg_miss_var(gap)
+```
+
+## Line plots
+Line plots are great when you need to show change over time. Let's see if we can find downturns in the US economy between 2000-2025.  
+
+We need to first use filter to extract data for USA between 2000-2025. The x-axis is `year` and the y-axis is `gdp`.
+```{r}
+gap %>% 
+  filter((year>=2000 & year<=2025) & country=="USA") %>% 
+  ggplot(aes(x=year, y=gdp))+
+  geom_line()
+```
+
+We can already see two distinct downturns. Notice that year is divided into 5 year chunks. What class of data is year?
+```{r}
+glimpse(gap)
+```
+
+Notice that right now it is classified as a numeric (dbl). This isn't ideal, but we can work with it for now. We can control where the x-axis breaks are using `scale_x_continuous`.
+```{r}
+gap %>% 
+  filter((year>=2000 & year<=2025) & country=="USA") %>% 
+  ggplot(aes(x=year, y=gdp))+
+  geom_line()+
+  scale_x_continuous(breaks = seq(2000, 2025, by = 10), minor_breaks = NULL)
+```
+
+Because ggplot works in layers, we can add points and control the shape.
+```{r}
+gap %>% 
+  filter((year>=2000 & year<=2025) & country=="USA") %>% 
+  ggplot(aes(x=year, y=gdp))+
+  geom_line()+
+  geom_point(shape=5)+ # you can experiment with shapes
+  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)
+```
+
+The 1 year increments create an obvious problem, so we rotate them to 60 degrees and adjust them horizontally.
+```{r}
+gap %>% 
+  filter((year>=2000 & year<=2025) & country=="USA") %>% 
+  ggplot(aes(x=year, y=gdp))+
+  geom_line(color="red")+
+  geom_point(shape=5)+ # you can experiment with shapes
+  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)+
+  theme(axis.text.x = element_text(angle = 60, hjust = 1))+
+  labs(title = "GDP per capita in the USA, 2000-2025",
+       x = "Year",
+       y = "GDP")
+```
+
+The last touches would be to scale the y-axis so it shows dollars and add `theme_minimal`. If you already completed the bubble plot tutorial, this will match those plots.
+```{r}
+gap %>% 
+  filter((year>=2000 & year<=2025) & country=="USA") %>% 
+  ggplot(aes(x=year, y=gdp))+
+  geom_line(color="red")+
+  geom_point(shape=5)+ # you can experiment with shapes
+  scale_y_continuous(labels = scales::label_dollar())+
+  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)+
+  labs(title = "GDP per capita in the USA, 2000-2025",
+       x = "Year",
+       y = "GDP")+
+  theme_minimal()+
+  theme(axis.text.x = element_text(angle = 60, hjust = 1))
+```
+
+## Practice
+1. How has life expectancy changed in the USA between 1910-2000? You should find a sharp decline in the early 1900's. What was the historical event that produced this change?
+
+```
+Influenza pandemic
+```
+
+```{r}
+gap %>% 
+  filter((year>=1910 & year<=2000) & country=="USA") %>% 
+  ggplot(aes(x=year, y=lex))+
+  geom_line(color="red")+
+  scale_x_continuous(breaks = seq(1910, 2000, by = 5), minor_breaks = NULL)+
+  labs(title = "Life Expectancy in the USA, 1910-2000",
+       x = "Year",
+       y = "Life Expectancy")+
+  theme_minimal()+
+  theme(axis.text.x = element_text(angle = 60, hjust = 1))
+```
+
+## References and resources
+- [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
+- [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
+- [Gapminder](https://www.gapminder.org/data/)  
