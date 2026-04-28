@@ -17,7 +17,7 @@ library("naniar")
 ## Data
 For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
 
-I selected three variables: 1) population (pop), 2) GDP per capita (gdp), and 3) life expectancy (lex). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
+I selected three variables: 1) population (pop), 2) GDP per capita (gdp), and 3) life expectancy (lex).
 ```{r message=FALSE, warning=FALSE}
 gap <- read_csv("data/gapminder.csv") %>% clean_names()
 ```

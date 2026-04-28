@@ -16,6 +16,7 @@ output:
 ```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(janitor)
+library(countrycode)
 ```
 
 ## Data
@@ -23,43 +24,50 @@ This script was used to compile the most recent data available from  [Gapminder]
 
 Load the individual datasets, clean them, and pivot to long format.
 ```{r}
-pop <- read_csv("data/pop.csv") %>% 
-  clean_names() %>%
-  pivot_longer(
-    cols = starts_with("x"),
-    names_to = "year",
-    values_to = "pop") %>%
-  mutate(year = as.integer(str_remove(year, "^x"))) %>% 
-  select(!geo)
+read_gapminder_measure <- function(path, value_name) {
+  read_csv(path, show_col_types = FALSE) %>% 
+    clean_names() %>%
+    pivot_longer(
+      cols = matches("^x?\\d{4}$"),
+      names_to = "year",
+      values_to = value_name
+    ) %>%
+    mutate(year = as.integer(str_remove(year, "^x")))
+}
 
-gdp <- read_csv("data/gdp_pcap.csv") %>% 
-  clean_names() %>%
-  pivot_longer(
-    cols = starts_with("x"),
-    names_to = "year",
-    values_to = "gdp") %>%
-  mutate(year = as.integer(str_remove(year, "^x"))) %>% 
-  select(!geo)
-
-lex <- read_csv("data/lex.csv") %>% 
-  clean_names() %>%
-  pivot_longer(
-    cols = starts_with("x"),
-    names_to = "year",
-    values_to = "lex") %>%
-  mutate(year = as.integer(str_remove(year, "^x"))) %>% 
-  select(!geo)
+pop <- read_gapminder_measure("pop.csv", "pop")
+gdp <- read_gapminder_measure("gdp_pcap.csv", "gdp")
+lex <- read_gapminder_measure("lex.csv", "lex")
 ```
 
 Join the three datasets.
 ```{r}
-gapminder <- pop %>% 
-  left_join(gdp, by = c("name", "year")) %>% 
-  left_join(lex, by = c("name", "year")) %>% 
+gap <- pop %>% 
+  left_join(gdp, by = c("geo", "name", "year")) %>% 
+  left_join(lex, by = c("geo", "name", "year")) %>% 
   rename(country = name)
+```
+
+Adding continents.
+```{r}
+gap <- gap %>%
+  mutate(
+    continent = countrycode(
+      country,
+      origin = "country.name",
+      destination = "continent"
+    )
+  ) %>%
+  relocate(continent, .after = country)
+```
+
+Validate the compiled data before exporting.
+```{r}
+stopifnot(!any(is.na(gap$continent)))
+stopifnot(!anyDuplicated(gap[c("geo", "country", "year")]))
 ```
 
 Export as a .csv file.
 ```{r}
-write_csv(gapminder, "data/gapminder.csv")
+write_csv(gap, "gapminder.csv")
 ```
