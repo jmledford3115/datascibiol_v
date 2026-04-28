@@ -1,5 +1,5 @@
 ---
-title: "Barplots"
+title: "Line Plots"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -12,178 +12,105 @@ output:
 library("tidyverse")
 library("janitor")
 library("naniar")
-library("palmerpenguins")
 ```
 
 ## Data
-For this tutorial, we will use the `penguins` data from the package `palmerpenguins`. The data include size measurements, clutch observations, and blood isotope ratios for adult foraging Adélie, Chinstrap, and Gentoo penguins observed on islands in the Palmer Archipelago near Palmer Station, Antarctica. You can learn more about the data [here](https://allisonhorst.github.io/palmerpenguins/).  
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
 
-Since the data are part of the loaded library, they do not need to be imported.  
-
-Start by having a quick look at the data. We will explore the data more fully later in the tutorial.
-```{r, eval=FALSE}
-View(penguins)
+I selected three variables: 1) population (pop), 2) GDP per capita (gdp), and 3) life expectancy (lex). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
+```{r message=FALSE, warning=FALSE}
+gap <- read_csv("data/gapminder.csv") %>% clean_names()
 ```
 
-You can also use the help function to get more information.
-```{r, eval=FALSE}
-?palmerpenguins
-```
-
-## Grammar of Graphics
-The ability to produce and customize graphs is a strength of R. Data visualizations are produced by the package `ggplot2` and it is a core part of the `tidyverse`. The syntax for using ggplot is specific and common to all types of plots. This is what Hadley Wickham calls a [Grammar of Graphics](https://vita.had.co.nz/papers/layered-grammar.pdf). The "gg" in `ggplot` stands for grammar of graphics.
-
-## Philosophy
-What makes a good chart? In my opinion a good chart is elegant in its simplicity. It provides a clean, clear visual of the data without being overwhelming to the reader. This can be hard to do and takes some careful thinking. Always keep in mind that the reader will almost never know the data as well as you do so you need to be mindful about how you present the facts.  
-
-## Data Types
-Let's first review some of the data types we use to build plots.  
-
-+ `discrete` quantitative data that only contains integers
-+ `continuous` quantitative data that can take any numerical value
-+ `categorical` qualitative data that can take on a limited number of values
-
-## `penguins`
-Since we will use the `penguins` data, let's get a better idea of the dimensions, structure, and variables. I always include a quick look at NA's to evaluate missingness.  
-
-Dimensions
+Before we start, let's get an idea of the data dimensions, variable names, structure, and how NA's are represented.
 ```{r}
-dim(penguins)
-```
-
-Variable names look good.
-```{r}
-names(penguins)
-```
-
-Summary
-```{r}
-summary(penguins)
-```
-
-NA's
-```{r}
-penguins %>% 
-  miss_var_summary()
-```
-
-💡 The data are very clean with a low level of missing data. No issues based on preliminary analysis.  
-
-## Practice
-1. In the `penguins` data, which variable(s) is/are categorical?
-```
-species, island, sex
-
-```
-
-2. In the `penguins` data, which variable(s) is/are continuous?
-```
-bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g
-```
-
-3. In the `penguins` data, which variable(s) is/are discrete?
-```
-year
-```
-
-## Basics
-The syntax used by ggplot takes some practice to get used to, especially for customizing plots, but the basic elements are the same. It is helpful to think of plots as being built up in layers.  
-
-In short, **plot= data + geom_ + aesthetics**.  
-
-We start by calling the ggplot function, identifying the data, and specifying the axes. We then add the `geom` type to describe how we want our data represented. Each `geom_` works with specific types of data and R is capable of building plots of single variables, multiple variables, and even maps. Lastly, we add aesthetics.
-
-## Bar Plots: `geom_bar()`
-The simplest type of bar plot counts the number of observations in a categorical variable. In this case, we want to know how many individuals were sampled for each `species`. Before we get to the plot, let's make count first.
-```{r}
-penguins %>% 
-  count(species)
-```
-
-💡 When making bar plots, I nearly always also provide a `count` as a complement to the graph.  
-
-By using count, we have produced a `tibble` with two variables- `species` and `n`. This is convenient because those are the x and y axes on a bar plot.  
-
-### Make the plot (data + aesthetics + geom_)
-```{r}
-ggplot(data=penguins, # specify the data
-       mapping=aes(x=species))+ # map the aesthetics
-       geom_bar()
-```
-
-💡 Notice that we only have to give `ggplot` the x axis. This is because the `geom` type we use is for counts, so it already knows that the y axis will be `n`.  
-
-### Use pipes `%>%`
-It's OK to use pipes and not call the data within `ggplot`.
-```{r}
-penguins %>% 
-  ggplot(mapping=aes(x=species))+
-  geom_bar()
-```
-
-### Add color
-There will be a tutorial on `ggplot` aesthetics later in the course, but for now let's explore a few options. First, we can use `fill` to color the bars by `species`.
-```{r}
-penguins %>% 
-ggplot(mapping=aes(x=species))+
-  geom_bar(mapping=aes(fill=species)) # fill adds color by a categorical variable
-```
-We can use `color` to add a black outline around the bars and `alpha` adjusts transparency.
-```{r}
-penguins %>% 
-ggplot(mapping=aes(x=species))+
-  geom_bar(mapping=aes(fill=species), color="black", alpha=0.8)
-```
-
-### Add a title
-Each plot you produce should have a clear title.
-```{r}
-penguins %>% 
-ggplot(mapping=aes(x=species))+
-  geom_bar(mapping=aes(fill=species), color="black", alpha=0.8)+
-  labs(title="Number of Penguins by Species")
-```
-
-## Filling by another categorical variable
-Although we used `fill=species` in the plot above to add color, we can also fill by a different categorical variable. Let's try this with `sex`.
-```{r}
-penguins %>% 
-ggplot(mapping=aes(x=species))+
-  geom_bar(mapping=aes(fill=sex), color="black", alpha=0.8)+
-  labs(title="Number of Penguins by Species")
-```
-
-💡 Notice that this produces a stacked barplot. If you prefer side-by-side, you need to use `position="dodge"`.
-
-```{r}
-penguins %>% 
-ggplot(mapping=aes(x=species))+
-  geom_bar(mapping=aes(fill=sex), color="black", alpha=0.8, position="dodge")+
-  labs(title="Number of Penguins by Species")
-```
-
-## Practice
-1. Make a bar plot showing the number of penguins on each island.
-```{r}
-ggplot(data=penguins, 
-       mapping=aes(x=island))+
-  geom_bar(mapping=aes(fill=island), color="black", alpha=0.8)+
-  labs(title="# Penguins by Island")
-```
-
-2. Make a bar plot showing the number of penguins for each species on each island. (Hint: use `fill` by `species`). Which island only has Adelie penguins?
-```
-Torgeson
+dim(gap)
 ```
 
 ```{r}
-ggplot(data=penguins,
-       mapping=aes(x=island))+
-  geom_bar(mapping=aes(fill=species), position="dodge", color="black", alpha=0.8)+
-  labs(title="# Penguins for each Species by Island")
+names(gap)
+```
+
+```{r}
+summary(gap)
+```
+
+```{r}
+miss_var_summary(gap)
+```
+
+```{r}
+gg_miss_var(gap)
+```
+
+## Bubble plot
+Gapminder's most famous visualization is a "bubble" aka. scatter plot that compares gdp and life expectancy for a certain year or range of years. One thing to notice is that the gapminder data extends far back time! Let's focus on the year 2000 to keep things simple.  
+
+What is the relationship between `gdp` and `lex`?
+```{r}
+gap %>% 
+  filter(year==2000) %>% 
+  ggplot(aes(x=gdp, y=lex))+
+  geom_point()
+```
+
+Notice that `gdp` has a large variance. We need to scale this in order to see the relationship. This is done using `scale_x_log10`.
+```{r}
+gap %>% 
+  filter(year==2000) %>% 
+  ggplot(aes(x=gdp, y=lex))+
+  geom_point()+
+  scale_x_log10()
+```
+
+```{r}
+gap %>% 
+  filter(year == 2000) %>% 
+  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10(labels = scales::label_dollar()) +
+  scale_size(range = c(2, 12), guide = "none") +
+  labs(
+    title = "GDP vs Life Expectancy (Year 2000)",
+    x = "GDP per capita (log scale)",
+    y = "Life Expectancy",
+    color = "Continent"
+  ) +
+  theme_minimal()
+```
+
+
+## Line plots
+Line plots are great when you need to show changes over time. Let's see if we can find downturns in the US economy between 2000-2025.  
+
+Let's start by making a clear x and y so we know what we are going to plot.
+```{r}
+gap %>% 
+  filter((year>=2000 & year<=2025) & country=="USA") %>% 
+  ggplot(aes(x=year, y=gdp))+
+  geom_line()+
+  geom_point(shape=5)+ # you can experiment with shapes
+  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)+
+  theme(axis.text.x = element_text(angle = 60, hjust = 1))+
+  labs(title = "GDP per capita in the USA, 2000-2025",
+       x = "Year",
+       y = "GDP")
+```
+
+```{r}
+gap %>% 
+  filter((year>=2000 & year<=2025) & country=="USA") %>% 
+  ggplot(aes(x=year, y=gdp))+
+  geom_line(color="red")+
+  geom_point(shape=5)+ # you can experiment with shapes
+  scale_x_continuous(breaks = seq(2000, 2025, by = 5), minor_breaks = NULL)+
+  theme(axis.text.x = element_text(angle = 60, hjust = 1))+
+  labs(title = "GDP per capita in the USA, 2000-2025",
+       x = "Year",
+       y = "GDP")
 ```
 
 ## References and resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
-- [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/index.html)
+- [Gapminder](https://www.gapminder.org/data/)  
