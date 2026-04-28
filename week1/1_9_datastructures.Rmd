@@ -91,7 +91,7 @@ Since we work in the tidyverse, we use the `tibble()` function to create a data 
 hbirds <- tibble(Sex, Length, Weight)
 ```
 
-Notice that not only are the data neat and clean looking, there is also information provided about the class of data. `dbl` means that the value is a type of numeric [double precision floating point](http://uc-r.github.io/integer_double/). 
+Notice that not only are the data neat and clean looking, there is also information provided about the class of data. `dbl` means that the value is a type of numeric [double precision floating point](https://uc-r.github.io/integer_double/). 
 ```{r}
 hbirds
 ```

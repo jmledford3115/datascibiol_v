@@ -31,7 +31,7 @@ You can also use the help function to get more information.
 ```
 
 ## Grammar of Graphics
-The ability to produce and customize graphs is a strength of R. Data visualizations are produced by the package `ggplot2` and it is a core part of the `tidyverse`. The syntax for using ggplot is specific and common to all types of plots. This is what Hadley Wickham calls a [Grammar of Graphics](http://vita.had.co.nz/papers/layered-grammar.pdf). The "gg" in `ggplot` stands for grammar of graphics.
+The ability to produce and customize graphs is a strength of R. Data visualizations are produced by the package `ggplot2` and it is a core part of the `tidyverse`. The syntax for using ggplot is specific and common to all types of plots. This is what Hadley Wickham calls a [Grammar of Graphics](https://vita.had.co.nz/papers/layered-grammar.pdf). The "gg" in `ggplot` stands for grammar of graphics.
 
 ## Philosophy
 What makes a good chart? In my opinion a good chart is elegant in its simplicity. It provides a clean, clear visual of the data without being overwhelming to the reader. This can be hard to do and takes some careful thinking. Always keep in mind that the reader will almost never know the data as well as you do so you need to be mindful about how you present the facts.  
