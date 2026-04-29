@@ -46,7 +46,7 @@ gg_miss_var(gap)
 ## Faceting
 [Faceting](https://ggplot2-book.org/facet.html) is one of the amazing features of ggplot. It allows us to make multi-panel plots for easy comparison.  
 
-Let's say we are interested in making a line plot that shows gdp growth between 1960-2010. We will just focus on USA, China, India, Japan, and Norway.
+Let's say we are interested in making a line plot that shows gdp growth between 1920-2010. We will just focus on USA, China, India, Japan, and Norway.
 ```{r}
 gdp <- gap %>% 
   filter(year > 1920, year < 2010) %>% 

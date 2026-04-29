@@ -15,12 +15,12 @@ library("tidyverse")
 During week 6, we will finish learning data visualization using the `ggplot2` package. As part of this, you will learn how to improve the aesthetics of your plots using several packages and themes. We will also explore the concept of tidy data and learn how to manage dates.  
 
 **At the end of week 6, you will be able to:**    
-1. QQQ.  
-2. QQQ.  
-3. QQQ.  
-4. QQQ.  
-5. QQQ.  
-6. QQQ.  
+1. Build bubble plots in `ggplot2` to visualize relationships among multiple variables.  
+2. Use line plots to show change over time and customize axes for time series data.  
+3. Improve the appearance of plots by adjusting themes, legends, and labels.  
+4. Apply color palettes from `RColorBrewer`, `paletteer`, and `ggsci` to make plots more effective.  
+5. Use faceting to split one plot into multiple panels for easier comparison across groups.  
+6. Create new categorical variables with `mutate()` and `case_when()` to summarize and visualize data.  
 
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
