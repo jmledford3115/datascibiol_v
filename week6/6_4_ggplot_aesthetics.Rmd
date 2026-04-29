@@ -135,6 +135,11 @@ q+theme_stata()+
 ## RColorBrewer
 The default colors used by ggplot are uninspiring. They don't make plots pop out in presentations or publications, and you may want to use a customized palette to make things visually consistent.  
 
+Load the `RColorBrewer` library.
+```{r}
+library(RColorBrewer)
+```
+
 Access the help for `RColorBrewer`.
 ```{r}
 ?RColorBrewer
@@ -145,71 +150,115 @@ The thing to notice is that there are three different color palettes: 1) sequent
 display.brewer.pal(9,"Set1") #qualitative palette
 ```
 
+💡 The number of colors depends on the data. For example, if you had a categorical variable that was being plotted and it had 9 categories then the above code would work. But! Not all palettes have 9 colors so you may be limited in your choices.  
+
 The [R Color Brewer](http://colorbrewer2.org/#type=sequential&scheme=BuGn&n=3) website is very helpful for getting an idea of the color palettes. To make things easy, use these two guidelines:
 
 +`scale_colour_brewer()` is for points  
 +`scale_fill_brewer()` is for fills  
 
-Here I chose the `Set2` palette. Take a moment and experiment with other options.
+Look at plot `p` again. Because there are 5 continents we need a palette with 5 colors. This is a scatterplot, so the best choice is `scale_colour_brewer()`.  
+
+Let's look at the palette first.
 ```{r}
-p+scale_fill_brewer(palette = "Set1")+
-  theme(legend.position = "bottom",
-        axis.text.x = element_text(angle = 60, hjust=1))+
-  labs(title = "Observations by Taxon in Homerange Data",
-       x = NULL,
-       y= "n",
-       fill= "Trophic Guild")
+display.brewer.pal(5,"Dark2") #qualitative palette
+```
+
+```{r}
+p+
+  scale_colour_brewer(palette = "Dark2")+
+  theme_clean()
 ```
 
 ## Practice
-1. Keep using the `same `q` plot, but test out one of R Color Brewer palettes.
+1. Keep using the same `p` plot, but test out one of the other R Color Brewer palettes.
 ```{r}
-q+theme_classic()+
-  scale_colour_brewer(palette = "Set1")
+p+
+  scale_colour_brewer(palette = "Set1")+
+  theme_clean()
 ```
 
 ## Paleteer
-You can also use `paleteer` to build a custom palette. To access the `paleteer` collection, I add it to a new object.
+`paleteer` has a dizzying array of options to suit everyone!
+
+First, load the `paletteer` library.
+```{r}
+library("paletteer")
+```
+
 ```{r}
 colors <- paletteer::palettes_d_names
 ```
 
-Now we can display the palettes. Assign the palette to `my_palette` and then build this base R bar plot. There are a lot of options; `paleteer` is a collection of popular palettes. I really like the [`ggsci` package] (https://cran.r-project.org/web/packages/ggsci/vignettes/ggsci.html)
+Now we can display the palette names using `View`. There are 2,545 different palettes!
+```{r, eval=FALSE}
+View(colors)
+```
+
+Assign the palette you like to `my_palette`. I like the [`ggsci` package] (https://cran.r-project.org/web/packages/ggsci/vignettes/ggsci.html) because it has palettes that match many popular scientific journals.
 ```{r}
 my_palette <- paletteer_d("ggsci::uniform_startrek")
+```
+
+If you call `my_palette` then you can see the colors and `hex` codes.
+```{r}
 my_palette
 ```
 
+Or, you can make this base R plot to show larger examples of the colors.
 ```{r}
 barplot(rep(1,7), axes=FALSE, col=my_palette)
 ```
 
-Now we just identify `my_palette` as part of `scale_fill_manual()`
+To use the palette, we use `my_palette` as part of `scale_color_manual()`. Remember, `scale_color_manual()` is for scatterplots and `scale_fill_manual()` would be for boxplots, barplots, etc.
 ```{r}
-p+scale_fill_manual(values=my_palette)+
-  theme(legend.position = "bottom",
-        axis.text.x = element_text(angle = 60, hjust=1))+
-  labs(title = "Observations by Taxon in Homerange Data",
-       x = NULL,
-       y= "n",
-       fill= "Trophic Guild")
+p+scale_color_manual(values=my_palette)
 ```
 
+Once you find a collection that you like, you can install it to make things easier. We already installed the `ggsci` package in lab 1, so we just need to load the library.  
+
+Load `ggsci`.
+```{r}
+library("ggsci")
+```
+
+Now, we can use:  
+- `scale_color_startrek()` for fills.
+- `scale_fill_startrek()` for points.
+
+```{r}
+p+scale_color_startrek()
+```
+
+## Custom colors
 You can use custom colors by specifying the hex code. You can find hex codes for colors using [this website](https://r-charts.com/colors/).
 ```{r}
 library(scales)
 
-my_cols <- c("#66CDAA",
-             "#FFCD00FF")
+my_cols <- c("#B22222",
+             "#FF1493",
+             "#B452CD",
+             "#FFCD00FF",
+             "#EEC900")
 
 show_col(my_cols)
 ```
 
-## Practice
-1. Keep using the `same `q` plot, but test out one of `paleteer` themes.
+Then use `scale_color_manual` as before.
 ```{r}
-q+theme_classic()+
-  scale_colour_manual(values=my_palette)
+p+scale_color_manual(values=my_cols)
+```
+
+💡 It's important to consider accessibility when picking a color scheme. While some of the novelty palettes may be fun, they may not be visible to people with colorblindness.  
+
+## Practice
+1. Keep using the same `p` plot, but test out one of other `paleteer` themes.
+```{r}
+my_palette2 <- paletteer_d("ggsci::dark_uchicago")
+```
+
+```{r}
+p+scale_colour_manual(values=my_palette2)
 ```
 
 ## References and resources

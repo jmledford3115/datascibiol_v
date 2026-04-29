@@ -36,4 +36,6 @@ install.packages("palmerpenguins")
 install.packages("naniar")
 install.packages("seqinr")
 install.packages("ggthemes")
+install.packages("paletteer")
+install.packages("ggsci")
 ```

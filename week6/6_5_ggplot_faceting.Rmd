@@ -1,5 +1,5 @@
 ---
-title: "Line Plots"
+title: "facet_wrap"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -43,89 +43,61 @@ miss_var_summary(gap)
 gg_miss_var(gap)
 ```
 
-## Line plots
-Line plots are great when you need to show change over time. Let's see if we can find downturns in the US economy between 2000-2025.  
+## Faceting
+[Faceting](https://ggplot2-book.org/facet.html) is one of the amazing features of ggplot. It allows us to make multi-panel plots for easy comparison.  
 
-We need to first use filter to extract data for USA between 2000-2025. The x-axis is `year` and the y-axis is `gdp`.
+Let's say we are interested in making a line plot that shows gdp growth between 1960-2010. We will just focus on USA, China, India, Japan, and Norway.
 ```{r}
-gap %>% 
-  filter((year>=2000 & year<=2025) & country=="USA") %>% 
-  ggplot(aes(x=year, y=gdp))+
-  geom_line()
+gdp <- gap %>% 
+  filter(year > 1920, year < 2010) %>% 
+  filter(country %in% c("USA", "South Korea", "Saudi Arabia", "Japan", "India", "Germany")) %>% 
+  ggplot(aes(x = year, y = gdp, color = country)) +
+  geom_line() +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  scale_x_continuous(breaks = seq(1920, 2010, by = 10), minor_breaks = NULL) +
+  labs(title = "GDP Growth 1920–2010",
+       x = NULL,
+       y = "GDP") +
+  theme_bw()+
+  theme(axis.text.x = element_text(angle = 60, hjust=1))
+gdp
 ```
 
-We can already see two distinct downturns. Notice that year is divided into 5 year chunks. What class of data is year?
+## facet_wrap
+This is a nice plot that shows changes related to some important historical events. What if we wanted this same plot, but separated for each country. We could make 6 separate plots, but faceting makes this easy. The `~` tells R which variable to wrap by.
 ```{r}
-glimpse(gap)
+gdp +
+  facet_wrap(~country)
 ```
 
-Notice that right now it is classified as a numeric (dbl). This isn't ideal, but we can work with it for now. We can control where the x-axis breaks are using `scale_x_continuous`.
+You can control the number of columns or rows. Below I change the plot to be contained within 2 columns using `ncol`.
 ```{r}
-gap %>% 
-  filter((year>=2000 & year<=2025) & country=="USA") %>% 
-  ggplot(aes(x=year, y=gdp))+
-  geom_line()+
-  scale_x_continuous(breaks = seq(2000, 2025, by = 10), minor_breaks = NULL)
+gdp +
+  facet_wrap(~country, ncol=2)
 ```
 
-Because ggplot works in layers, we can add points and control the shape.
+Lastly, it is possible to facet by two categorical variables.
 ```{r}
-gap %>% 
-  filter((year>=2000 & year<=2025) & country=="USA") %>% 
-  ggplot(aes(x=year, y=gdp))+
-  geom_line()+
-  geom_point(shape=5)+ # you can experiment with shapes
-  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)
-```
-
-The 1 year increments create an obvious problem, so we rotate them to 60 degrees and adjust them horizontally.
-```{r}
-gap %>% 
-  filter((year>=2000 & year<=2025) & country=="USA") %>% 
-  ggplot(aes(x=year, y=gdp))+
-  geom_line(color="red")+
-  geom_point(shape=5)+ # you can experiment with shapes
-  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)+
-  theme(axis.text.x = element_text(angle = 60, hjust = 1))+
-  labs(title = "GDP per capita in the USA, 2000-2025",
-       x = "Year",
-       y = "GDP")
-```
-
-The last touches would be to scale the y-axis so it shows dollars and add `theme_minimal`. If you already completed the bubble plot tutorial, this will match those plots.
-```{r}
-gap %>% 
-  filter((year>=2000 & year<=2025) & country=="USA") %>% 
-  ggplot(aes(x=year, y=gdp))+
-  geom_line(color="red")+
-  geom_point(shape=5)+ # you can experiment with shapes
-  scale_y_continuous(labels = scales::label_dollar())+
-  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)+
-  labs(title = "GDP per capita in the USA, 2000-2025",
-       x = "Year",
-       y = "GDP")+
-  theme_minimal()+
-  theme(axis.text.x = element_text(angle = 60, hjust = 1))
+gdp +
+  facet_wrap(continent~country, ncol=2)
 ```
 
 ## Practice
-1. How has life expectancy changed in the USA between 1910-2000? You should find a sharp decline in the early 1900's. What was the historical event that produced this change?
-
-```
-Influenza pandemic
-```
-
+1. Use `facet_wrap` on the plot from tutorial `6_2_ggplot_bubble.Rmd`. Wrap by continent.
 ```{r}
 gap %>% 
-  filter((year>=1910 & year<=2000) & country=="USA") %>% 
-  ggplot(aes(x=year, y=lex))+
-  geom_line(color="red")+
-  scale_x_continuous(breaks = seq(1910, 2000, by = 5), minor_breaks = NULL)+
-  labs(title = "Life Expectancy in the USA, 1910-2000",
-       x = "Year",
-       y = "Life Expectancy")+
-  theme_minimal()+
-  theme(axis.text.x = element_text(angle = 60, hjust = 1))
+  filter(year == 2000) %>% 
+  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
+  geom_point(alpha = 0.6) +
+  scale_x_log10(labels = scales::label_dollar()) +
+  scale_size(range = c(2, 10), guide = "none") +
+  labs(
+    title = "GDP vs Life Expectancy (Year 2000)",
+    x = "GDP per capita (log scale)",
+    y = "Life Expectancy",
+    color = "Continent")+
+  theme_bw()+
+  facet_wrap(~continent)
 ```
 
 ## References and resources
