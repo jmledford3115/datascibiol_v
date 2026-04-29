@@ -150,7 +150,7 @@ life_history %>%
 💡 Why would anyone represent missing data as a number like `-999`? It is mostly historical and is related to how older software interpreted missing data. In some systems, blanks were not allowed, so sentinel values such as `-999` were used instead. Other reasons include compatibility with older data sets. Either way, the practice is strongly discouraged now. By default, R interprets blank entries as `NA`.  
 
 ## Practice
-Let's practice evaluating NA's in a large data set. The data are compiled from [CITES](https://cites.org/eng). This is the international organization that tracks trade in endangered wildlife. You can find information about the data [here](https://www.kaggle.com/cites/cites-wildlife-trade-database).  
+Let's practice evaluating NA's in a large data set. The data are compiled from [CITES](https://cites.org/eng). This is the international organization that tracks trade in endangered wildlife. You can find information about the data [here](https://www.kaggle.com/datasets/cites/cites-wildlife-trade-database).  
 
 For the questions below, keep in mind that these are the data collected by CITES to track trade in endangered species. It is important for management of endangered wildlife.
 
