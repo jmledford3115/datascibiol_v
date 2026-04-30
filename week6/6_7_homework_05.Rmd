@@ -36,29 +36,6 @@ library("janitor")
 library("naniar")
 ```
 
-## Plot Choice Review
-**1. (3 points) For the following hypothetical scenarios, identify the type of plot(s) _best_ suited as visuals.**
-
-a. You have measurements of body mass (in grams) for a sample of individuals, along with their sex (male or female). You want to compare how the distribution of body mass differs between males and females.
-```
-Side-by-side boxplots or violin plots would work well because they compare the distribution of body mass between two categories.
-```
-
-b. You have paired measurements of height (cm) and body mass (g) for each individual in your dataset. You want to examine whether there is a relationship between height and body mass.
-```
-A scatterplot is the best choice because it shows the relationship between two continuous variables.
-```
-
-c. You have recorded the species identity for each individual sampled in a study. You want to visualize how many individuals were sampled for each species.
-```
-A bar plot is best because it shows the number of observations in each category.
-```
-
-d. You have measurements of neck length (cm) for individuals from several different populations. You want to compare the spread and overall distribution of neck length across these populations.
-```
-A boxplot is best because it compares the spread, median, and overall distribution across several groups.
-```
-
 ## About the Data
 In the week 4 folder there is a second folder called `data`. Inside the `data` folder, there is a .csv file called `anolis_dat.csv`. These data came from [D. Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos, ECOLOGICAL OPPORTUNITY AND THE RATE OF MORPHOLOGICAL EVOLUTION IN THE DIVERSIFICATION OF GREATER ANTILLEAN ANOLES, Evolution, Volume 64, Issue 9, 1 September 2010, Pages 2731–2745](https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true). The original research article is included in the data folder.  
 

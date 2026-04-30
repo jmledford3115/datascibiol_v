@@ -15,7 +15,7 @@ library("naniar")
 ```
 
 ## Data
-For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
 
 I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
 ```{r message=FALSE, warning=FALSE}
@@ -43,10 +43,12 @@ miss_var_summary(gap)
 gg_miss_var(gap)
 ```
 
+💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
+
 ## Line plots
 Line plots are great when you need to show change over time. Let's see if we can find downturns in the US economy between 2000-2025.  
 
-We need to first use filter to extract data for USA between 2000-2025. The x-axis is `year` and the y-axis is `gdp`.
+We need to first use filter to extract data for USA between 2000-2025. The x-axis is `year` and the y-axis is `gdp`. `geom_line` specifies a line plot.
 ```{r}
 gap %>% 
   filter((year>=2000 & year<=2025) & country=="USA") %>% 
@@ -54,7 +56,7 @@ gap %>%
   geom_line()
 ```
 
-We can already see two distinct downturns. Notice that year is divided into 5 year chunks. What class of data is year?
+We can already see two distinct downturns. Notice that `year` is divided into 5 year chunks. What class of data is `year`?
 ```{r}
 glimpse(gap)
 ```
@@ -68,22 +70,22 @@ gap %>%
   scale_x_continuous(breaks = seq(2000, 2025, by = 10), minor_breaks = NULL)
 ```
 
-Because ggplot works in layers, we can add points and control the shape.
+Because `ggplot` works in layers, we can add points and control the shape.
 ```{r}
 gap %>% 
   filter((year>=2000 & year<=2025) & country=="USA") %>% 
   ggplot(aes(x=year, y=gdp))+
   geom_line()+
   geom_point(shape=5)+ # you can experiment with shapes
-  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)
+  scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL) # another way to control x-axis breaks
 ```
 
-The 1 year increments create an obvious problem, so we rotate them to 60 degrees and adjust them horizontally.
+The 1 year increments create an obvious problem, so we rotate to 60 degrees and adjust them horizontally.
 ```{r}
 gap %>% 
   filter((year>=2000 & year<=2025) & country=="USA") %>% 
   ggplot(aes(x=year, y=gdp))+
-  geom_line(color="red")+
+  geom_line(color="red")+ # make the line color red
   geom_point(shape=5)+ # you can experiment with shapes
   scale_x_continuous(breaks = 2000:2025, minor_breaks = NULL)+
   theme(axis.text.x = element_text(angle = 60, hjust = 1))+
@@ -92,7 +94,7 @@ gap %>%
        y = "GDP")
 ```
 
-The last touches would be to scale the y-axis so it shows dollars and add `theme_minimal`. If you already completed the bubble plot tutorial, this will match those plots.
+The last touches would be to scale the y-axis so it shows dollars and add `theme_minimal`. If you already completed the bubble plot tutorial, this theme will match those plots.
 ```{r}
 gap %>% 
   filter((year>=2000 & year<=2025) & country=="USA") %>% 
@@ -107,6 +109,8 @@ gap %>%
   theme_minimal()+
   theme(axis.text.x = element_text(angle = 60, hjust = 1))
 ```
+
+💡 The downturn in 2009 reflects the collapse of the US housing market (Great Recession). The downturn in 2020 was caused by the COVID-19 pandemic.  
 
 ## Practice
 1. How has life expectancy changed in the USA between 1910-2000? You should find a sharp decline in the early 1900's. What was the historical event that produced this change?

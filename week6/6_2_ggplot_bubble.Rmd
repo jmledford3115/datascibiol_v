@@ -15,7 +15,7 @@ library("naniar")
 ```
 
 ## Data
-For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
 
 I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
 ```{r message=FALSE, warning=FALSE}
@@ -43,8 +43,10 @@ miss_var_summary(gap)
 gg_miss_var(gap)
 ```
 
+💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
+
 ## Bubble plot
-Gapminder's most famous visualization is a "bubble" aka. scatter plot that compares per capita gdp and life expectancy for a certain year or range of years. Let's re-create this plot as a way of understanding the data and exploring some new aesthetics. One thing to notice is that the gapminder data extends far back time! Let's focus on the year 2000 to keep things simple.  
+Gapminder's most famous visualization is a "bubble" (aka. scatter) plot that compares per capita gdp and life expectancy. Let's re-create this plot as a way of understanding the data and exploring some new aesthetics. One thing to notice is that the gapminder data extends far back time! Let's focus on the year `2000` to keep things simple.  
 
 What is the relationship between `gdp` and `lex`?
 ```{r}
@@ -54,16 +56,17 @@ gap %>%
   geom_point()
 ```
 
-Notice that `gdp` has a large variance. We need to scale this in order to see the relationship. This is done using `scale_x_log10`.
+Notice that `gdp` has a large variance. We need to scale this in order to see the relationship. This is done using `scale_x_log10`. Notice that the relationship is positive.
 ```{r}
 gap %>% 
   filter(year==2000) %>% 
   ggplot(aes(x=gdp, y=lex))+
   geom_point()+
+  geom_smooth(method = "lm")+
   scale_x_log10()
 ```
 
-We can make the plot richer by scaling the size of the points to `population` and coloring by `continent`. I will also adjust the transparency of the points using `alpha`.
+We can make the plot richer by scaling the size of the points to `population` and coloring by `continent`. I also adjust the transparency of the points using `alpha`.
 ```{r}
 gap %>% 
   filter(year == 2000) %>% 
@@ -77,7 +80,7 @@ gap %>%
     color = "Continent") 
 ```
 
-This looks better, but there are a few more refinements we can add. Inside `scale_x_log10` we can adjust the labels to be dollars. `scale_size` allows us to be specific about the point size and since the legend isn't very helpful it can be removed. ggplot also has some built-in themes and I chose `theme_minimal`.
+This looks better, but there are a few more refinements we can add. Inside `scale_x_log10` we can adjust the labels to be dollars. `scale_size` allows us to be specific about the point size and since the legend isn't very helpful it can be removed. `ggplot` also has some built-in themes and I chose `theme_minimal`.
 ```{r}
 gap %>% 
   filter(year == 2000) %>% 

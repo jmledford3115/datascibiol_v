@@ -15,7 +15,7 @@ library("naniar")
 ```
 
 ## Data
-For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
 
 I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
 ```{r message=FALSE, warning=FALSE}
@@ -42,6 +42,8 @@ miss_var_summary(gap)
 ```{r}
 gg_miss_var(gap)
 ```
+
+💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
 
 ## Faceting
 [Faceting](https://ggplot2-book.org/facet.html) is one of the amazing features of ggplot. It allows us to make multi-panel plots for easy comparison.  
@@ -94,7 +96,9 @@ lex_plot
 
 2. Use facet_wrap to facet `lex_plot` by continent.
 ```{r}
-lex_plot+facet_wrap(~continent)
+lex_plot+
+  geom_smooth(method="lm", se=FALSE)+
+  facet_wrap(~continent)
 ```
 
 ## References and resources

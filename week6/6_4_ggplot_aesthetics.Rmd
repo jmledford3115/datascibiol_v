@@ -15,7 +15,7 @@ library("naniar")
 ```
 
 ## Data
-For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
 
 I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
 ```{r message=FALSE, warning=FALSE}
@@ -43,17 +43,17 @@ miss_var_summary(gap)
 gg_miss_var(gap)
 ```
 
-## Aesthetics
-There are innumerable ways to adjust the aesthetics of your plots using ggplot. It would be impossible to showcase every option, but there are a few things that I want to show so you can make plots that stand out to viewers.  
+💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
 
-💡 I like to keep things simple, so I tend to not use a lot of external packages. But, there are many packages to make fancy plots. The [r-graph-gallery](https://r-graph-gallery.com/) has many examples with reproducible code.  
+## Aesthetics
+There are innumerable ways to adjust the aesthetics of your plots using `ggplot`. It would be impossible to showcase every option, but there are a few examples that will help you make plots that stand out to viewers.  
+
+💡 I prefer to keep things simple, so I tend to not use a lot of external packages. But, there are many packages to make fancy plots. The [r-graph-gallery](https://r-graph-gallery.com/) has examples with reproducible code.  
 
 ### ggplot themes
-There are many options to change the theme of your plots within ggplot. Have a look [here]https://ggplot2.tidyverse.org/reference/ggtheme.html) for a list of the themes.  
+`ggplot` has several themes that make your plots look nice and consistent. Have a look [here]https://ggplot2.tidyverse.org/reference/ggtheme.html) for a list of themes.  
 
-We have already experimented with themes some, but let's try a few more.
-
-Here is the plot from tutorial `6_2_ggplot_bubble.Rmd`.
+Here is a plot from tutorial `6_2_ggplot_bubble.Rmd`. I am storing it as a new object `p`.
 ```{r}
 p <- gap %>% 
   filter(year == 2000) %>% 
@@ -66,17 +66,24 @@ p <- gap %>%
     x = "GDP per capita (log scale)",
     y = "Life Expectancy",
     color = "Continent")
+p
 ```
 
-An easy way to explore themes is to store this plot as an object, then add the theme.
+Because we stored the plot as an object, it makes it easy to experiment with different themes.  
+
+`theme_classic`
 ```{r}
 p+theme_classic()
 ```
+`theme_bw`
+```{r}
+p+theme_bw()
+```
 
-💡 An advantage of using themes is that all of your plots can be consistent. This gives your knitted file a professional look.  
+💡 An advantage of using themes is that your plots can be visually consistent. This gives your knitted file a professional look.  
 
 ### Practice
-1. Experiment with themes by building any plot of your choice and adding a new theme from the [choices.]https://ggplot2.tidyverse.org/reference/ggtheme.html) Start by storing the plot as a new object `q` and then add the theme as a new layer.
+1. Experiment with themes by building any plot of your choice and adding a new theme from the [choices.]https://ggplot2.tidyverse.org/reference/ggtheme.html) Start by storing the plot as an object `q` and then add the theme as a new layer.
 ```{r}
 q <- gap %>% 
   filter((year>=1910 & year<=2000) & country=="USA") %>% 
@@ -86,6 +93,7 @@ q <- gap %>%
   labs(title = "Life Expectancy in the USA, 1910-2000",
        x = "Year",
        y = "Life Expectancy")
+q
 ```
 
 ```{r}
@@ -96,20 +104,20 @@ q+theme_bw()+
 ## Legends
 There are lots of options to manipulate legends. Have a look [here](http://www.sthda.com/english/wiki/ggplot2-legend-easy-steps-to-change-the-position-and-the-appearance-of-a-graph-legend-in-r-software).  
 
-Here is the legend on the bottom.
+Here is a plot with the legend on the bottom.
 ```{r}
 p+theme_linedraw()+
   theme(legend.position = "bottom")
 ```
 
-Here is the legend on the top.
+Here is a plot with the legend on the top.
 ```{r}
 p+theme_linedraw()+
   theme(legend.position = "top")
 ```
 
 ## Not enough? Try using `ggthemes`
-There are many packages that include additional themes, one of which is [ggthemes](https://yutannihilation.github.io/allYourFigureAreBelongToUs/ggthemes/). Some of these are nice because they are designed to mimic the look of popular publications.
+There are also packages that include additional themes, one of which is [ggthemes](https://yutannihilation.github.io/allYourFigureAreBelongToUs/ggthemes/). These are nice because some are designed to mimic the look of popular publications.
 ```{r}
 #install.packages("ggthemes")
 library(ggthemes)
@@ -126,14 +134,14 @@ p + theme_clean()
 ```
 
 ## Practice
-1. Use plot `q` and try a theme of your choice.
+1. Use plot `q` and try a `ggthemes` example of your choice.
 ```{r}
 q+theme_stata()+
   theme(axis.text.x = element_text(angle = 60, hjust = 1))
 ```
 
 ## RColorBrewer
-The default colors used by ggplot are uninspiring. They don't make plots pop out in presentations or publications, and you may want to use a customized palette to make things visually consistent.  
+The default colors used by `ggplot` are uninspiring. They don't make plots pop out in presentations or publications, and you may want to use a customized palette to make things visually consistent.  
 
 Load the `RColorBrewer` library.
 ```{r}
@@ -141,29 +149,30 @@ library(RColorBrewer)
 ```
 
 Access the help for `RColorBrewer`.
-```{r}
+```{r, eval=FALSE}
 ?RColorBrewer
 ```
 
-The thing to notice is that there are three different color palettes: 1) sequential, 2) diverging, and 3) qualitative. Within each of these there are several selections. You can bring up the colors by using `display.brewer.pal()`. Specify the number of colors that you want and the palette name.
+The thing to notice is that there are three types of color palettes: 1) sequential, 2) diverging, and 3) qualitative. Within each of these types there are several selections. You can bring up the colors by using `display.brewer.pal()`. Specify the number of colors that you want and the palette name.
 ```{r}
 display.brewer.pal(9,"Set1") #qualitative palette
 ```
 
-💡 The number of colors depends on the data. For example, if you had a categorical variable that was being plotted and it had 9 categories then the above code would work. But! Not all palettes have 9 colors so you may be limited in your choices.  
+💡 The number of colors depends on the data. For example, if you had a categorical variable that had 9 categories then the above code would work. But! Not all palettes have 9 colors so you may be limited in your choices.  
 
 The [R Color Brewer](http://colorbrewer2.org/#type=sequential&scheme=BuGn&n=3) website is very helpful for getting an idea of the color palettes. To make things easy, use these two guidelines:
 
 +`scale_colour_brewer()` is for points  
 +`scale_fill_brewer()` is for fills  
 
-Look at plot `p` again. Because there are 5 continents we need a palette with 5 colors. This is a scatterplot, so the best choice is `scale_colour_brewer()`.  
+Look at plot `p` again. Because there are 5 continents we need a palette with 5 colors. This is a scatterplot, so we use `scale_colour_brewer()`.  
 
 Let's look at the palette first.
 ```{r}
 display.brewer.pal(5,"Dark2") #qualitative palette
 ```
 
+Add the palette name within `scale_colour_brewer`.
 ```{r}
 p+
   scale_colour_brewer(palette = "Dark2")+
@@ -179,7 +188,7 @@ p+
 ```
 
 ## Paleteer
-`paleteer` has a dizzying array of options to suit everyone!
+`paleteer` has a dizzying array of options to suit everyone- even Beyonce!
 
 First, load the `paletteer` library.
 ```{r}
@@ -232,9 +241,12 @@ p+scale_color_startrek()
 
 ## Custom colors
 You can use custom colors by specifying the hex code. You can find hex codes for colors using [this website](https://r-charts.com/colors/).
-```{r}
+```{r message=FALSE, warning=FALSE}
 library(scales)
+```
 
+I never said I was great at picking color schemes!
+```{r}
 my_cols <- c("#B22222",
              "#FF1493",
              "#B452CD",
@@ -249,7 +261,7 @@ Then use `scale_color_manual` as before.
 p+scale_color_manual(values=my_cols)
 ```
 
-💡 It's important to consider accessibility when picking a color scheme. While some of the novelty palettes may be fun, they may not be visible to people with colorblindness.  
+💡 It's important to consider accessibility when picking a color scheme. While some of the novelty palettes may be fun, they may not be visible to people with colorblindness or other visual impairments.    
 
 ## Practice
 1. Keep using the same `p` plot, but test out one of other `paleteer` themes.

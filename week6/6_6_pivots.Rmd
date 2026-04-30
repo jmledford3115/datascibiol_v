@@ -14,8 +14,153 @@ library("janitor")
 library("naniar")
 ```
 
+> **For Big-Data Scientists, "Janitor Work" Is Key Hurdle to Insights.**  
+> "Data scientists, according to interviews and expert estimates, spend from 50 percent to 80 percent of their time mired in the mundane labor of collecting and preparing data, before it can be explored for useful information."  
+> [New York Times, 2014](http://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html)
+
+## About the Data
+Because the concept of pivots can be a little tricky, I am using _simulated_ data for the examples.  
+
+## Data Collection vs. Analysis
+So far, the data that we have worked with have been clean; i.e., except for some NA issues there haven't been many problems. But this is not normal. Oftentimes, even published data has a number of issues that impede analysis in R. So, data scientists often need to spend time cleaning data prior to analysis.  
+
+Why? Messy data is often the result of a workflow that optimizes data collection rather than analysis. For example, let's say that you were measuring the response of four drugs on the heart rate of five patients. Think! How would you set-up the spreadsheet?
+
+```{r message=FALSE, warning=FALSE}
+heartrate <- read_csv("data/heartrate.csv")
+heartrate
+```
+
+This makes good intuitive sense; each patient has a row and the drugs are columns. But, what if I asked you to build a boxplot that shows the range of heart rate for each drug? Hopefully you see that the x-axis is the column names. So, the names of the columns are actually data. This is a common problem that we need to learn to deal with.
+
+## Tidy data
+Oftentimes, data are organized incorrectly for work in R and, as you might expect, the tools used to transform data are a core part of the tidyverse. I will attempt to summarize the most important points below, but you should read [chapter 5 of the data science text](https://r4ds.hadley.nz/data-tidy.html) for a more thorough explanation.  
+
+`Tidy` data follows three conventions:   
+(1) each variable has its own column  
+(2) each observation has its own row  
+(3) each value has its own cell  
+
+This is summarized in the image below. The package used to tidy data is called **tidyr** and is a core part of the tidyverse.  
+![*Tidy Data.*](images/tidy-1.png)
+
+## `pivot_longer()`  
+Scientists use spreadsheets that are organized to make data entry efficient. This is often referred to as **wide format**. Unfortunately, the wide format creates a problem because column names may actually represent values of a variable. The command `pivot_longer()` shifts data from wide to long format.   
+
+Rules:  
++ `pivot_longer`(cols, names_to, values_to)
++ `cols` - Columns to pivot to longer format
++ `names_to` - Name of the new column; it will contain the column names of gathered columns as values
++ `values_to` - Name of the new column; it will contain the data stored in the values of gathered columns
+
+## Example 1: column names are data
+Let's go back to the `heartrate` data. Remember, this shows results from a drug trial with four drug treatments on six patients. The values represent resting heart rate.
+```{r}
+heartrate
+```
+
+### Are the data tidy?  
+(1) each variable has its own column?  _No_
+ 
+(2) each observation has its own row?  _Yes_
+
+(3) each value has its own cell?  _Yes_
+
+This is the most common type of untidy data. To fix the problem, we need to reshape the table to **long format**. We do this using `pivot_longer()`. I am storing the output as a new dataframe called `heartrate_long`.
+```{r}
+heartrate_long <- heartrate %>% 
+  pivot_longer(-patient, # patient will not move
+               names_to = "drug", # make a new column called "drug"
+               values_to="heartrate" # values moved to a new column called "heartrate"
+               )
+heartrate_long
+```
+
+Notice that the dimensions of the data frame changed. The number of rows went from 6 to 24 and there are 3 columns. Now, can we make a boxplot that shows the range of heart rate by drug? No problem!
+```{r}
+heartrate_long %>% 
+  ggplot(aes(x=drug, y=heartrate, fill=drug))+
+  geom_boxplot(alpha=0.8)+
+  labs(title="Drug Effects on Heartrate",
+       x="Drug",
+       y="Resting Heartrate")
+```
+
+## Example 2: some column names are data
+Some (but not all) of the column names are data. This is simulated data on plant growth.
+```{r message=FALSE, warning=FALSE}
+plants <- read_csv("data/plant_growth.csv")
+plants
+```
+
+We still need to use `pivot_longer` because `day` is actually data, but we don't want to move all of the variables. `plant_id`, `genotype`, `genotype_description`, `fertilizer`, `greenhouse`, and `replicate` need to stay put. Fortunately, day is numbered sequentially 1-30.
+```{r}
+plants %>% 
+  pivot_longer(day_1:day_30,
+               names_to = "day",
+               values_to = "height")
+```
+
+We could also list the columns that we don't want to pivot as before.
+```{r}
+plants %>% 
+  pivot_longer(-c(plant_id, genotype, genotype_description, fertilizer, greenhouse, replicate),
+               names_to = "day",
+               values_to = "height")
+```
+
+💡 You might feel concerned by the increase in number of rows when pivoting to long format, but this increase is normal.  
+
+### `separate()`
+We still have a problem after pivoting the plants `data` because our new `day` column has sequential entries with the word "day". We want to remove this, so it is just the number.
+```{r}
+plants %>% 
+  pivot_longer(day_1:day_30,
+               names_to = "day",
+               values_to = "height") %>% 
+  separate(day, # we are splitting the values in the column day
+           into = c("day", "day_number"), # one new column will be called day, the other day_number
+           sep="_") %>% # split at the underscore
+  select(!day) # remove the now defunct day column
+```
+
+We can also `separate()` by position instead of a character.
+```{r}
+plants %>% 
+  pivot_longer(day_1:day_30,
+               names_to = "day",
+               values_to = "height") %>% 
+  separate(day, # we are splitting the values in the column day
+           into = c("day", "day_number"), # one new column will be called day, the other day_number
+           sep=4) %>% # split at the fourth character
+  select(!day) # remove the now defunct day column
+```
+
+## `pivot_wider()`
+The opposite of `pivot_longer()`. You use `pivot_wider()` when you have an observation scattered across multiple rows. In the example below, `cases` and `population` represent variable names not observations.   
+
+Rules:  
++ `pivot_wider`(names_from, values_from)  
++ `names_from` - Values in the `names_from` column will become new column names  
++ `values_from` - Cell values will be taken from the `values_from` column  
+
+```{r message=FALSE, warning=FALSE}
+tb_data <- read_csv("data/tb_data.csv")
+tb_data
+```
+
+When using `pivot_wider()` we use `names_from` to identify the variables (new column names) and `values_from` to identify the values associated with the new columns.
+```{r}
+tb_data %>% 
+  pivot_wider(names_from = "key", #the observations under key will become new columns
+              values_from = "value") #the values under value will be moved to the new columns
+```
+
+
+
+
 ## Data
-For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the data folder.  
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
 
 I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
 ```{r message=FALSE, warning=FALSE}
@@ -42,6 +187,8 @@ miss_var_summary(gap)
 ```{r}
 gg_miss_var(gap)
 ```
+
+💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
 
 ## Tidy data and pivots
 When data are tidy, each variable has its own column and each observation has its own row. This structure makes it much easier to summarize data and build plots in `ggplot2`.  
@@ -142,6 +289,5 @@ gap_long2 %>%
 
 ## References and resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
-- [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
-- [tidyr pivot vignette](https://tidyr.tidyverse.org/articles/pivot.html)  
+- [pivoting](https://cran.r-project.org/web/packages/tidyr/vignettes/pivot.html)  
 - [Gapminder](https://www.gapminder.org/data/)  
