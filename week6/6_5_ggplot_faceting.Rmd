@@ -48,7 +48,7 @@ gg_miss_var(gap)
 
 Let's say we are interested in making a line plot that shows gdp growth between 1920-2010. We will just focus on `USA`, `South Korea`, `Saudi Arabia`, `Japan`, `India`, and `Germany`.
 ```{r}
-gdp1 <- gap %>% 
+gdp_plot <- gap %>% 
   filter(year > 1920, year < 2010) %>% 
   filter(country %in% c("USA", "South Korea", "Saudi Arabia", "Japan", "India", "Germany")) %>% 
   ggplot(aes(x = year, y = gdp, color = country)) +
@@ -60,52 +60,45 @@ gdp1 <- gap %>%
        y = "GDP") +
   theme_bw()+
   theme(axis.text.x = element_text(angle = 60, hjust=1))
-gdp1
+gdp_plot
 ```
 
-### facet_wrap
+### `facet_wrap`
 This is a nice plot that shows changes related to some important historical events. What if we wanted this same plot, but separated for each country. We could make 6 separate plots, but faceting makes this easy. The `~` tells R which variable to wrap by.
 ```{r}
-gdp1 +
+gdp_plot +
   facet_wrap(~country)
 ```
 
 You can control the number of columns or rows. Below I change the plot to be contained within 2 columns using `ncol`.
 ```{r}
-gdp1 +
+gdp_plot +
   facet_wrap(~country, ncol=2)
 ```
 
 ### Practice
-1. 
-
-
-
-
-
-
-
-
-
-Use `facet_wrap` on the plot from tutorial `6_2_ggplot_bubble.Rmd`. Wrap by continent.
+1. Make a scatterplot that compares `gdp` to `lex` in the year 2000. Don't forget to use `scale_x_log10(labels = scales::label_dollar())` so that `gdp` is appropriately scaled. Store this plot as a new object `lex_plot`.
 ```{r}
-gap %>% 
+lex_plot <- gap %>% 
   filter(year == 2000) %>% 
-  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
+  ggplot(aes(x = gdp, y = lex, color=continent)) +
   geom_point(alpha = 0.6) +
-  scale_x_log10(labels = scales::label_dollar()) +
-  scale_size(range = c(2, 10), guide = "none") +
+  scale_x_log10(labels = scales::label_dollar())+
   labs(
-    title = "GDP vs Life Expectancy (Year 2000)",
+    title = "Life Expectancy vs GDP per Capita (2000)",
     x = "GDP per capita (log scale)",
-    y = "Life Expectancy",
-    color = "Continent")+
-  theme_bw()+
-  facet_wrap(~continent)
+    y = "Life Expectancy")+
+  theme_bw()
+lex_plot
 ```
 
-### case_when
-Before starting the next section on `facet_grid()`, we need to create categorical variables that we can use for paneling.   
+2. Use facet_wrap to facet `lex_plot` by continent.
+```{r}
+lex_plot+facet_wrap(~continent)
+```
+
+### Review: `case_when`
+Before starting the next section on `facet_grid()`, we need to create categorical variables that can be used for paneling.   
 
 First, I use `filter` to extract data only for the year 2000. Then I use `mutate()` and `case_when()` to create a new column `income_category` that categorizes countries into the income categories below (low, low_middle, upper_middle, high) based on their `gdp`. This is all saved as a new object `income_cat2000`.  
 
@@ -125,7 +118,7 @@ income_cat2000 <- gap %>%
 ```
 
 ### Practice
-1. How many countries are in each of the World Bank Income Categories that we created by `continent`?
+1. How many countries are in each `income_category` that we created by `continent`? Use `tabyl`.
 ```{r}
 income_cat2000 %>%
   tabyl(continent, income_category, sort=T)
@@ -153,7 +146,7 @@ income_cat2000 <- income_cat2000 %>%
 ### facet_grid
 `facet_grid` allows for more control over the faceted variables. Just remember that the faceting is always `rows~columns`.  A good use case for `facet_grid()` is when you want to compare the same relationship across two categorical variables at once.    
 
-Let's go back to a simplified version of the scatterplot from `6_2_ggplot_bubble.Rmd`.
+
 ```{r}
 gdp2 <- gap %>% 
   filter(year == 2000) %>% 
