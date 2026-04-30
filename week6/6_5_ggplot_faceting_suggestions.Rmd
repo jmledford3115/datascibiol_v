@@ -1,0 +1,146 @@
+---
+title: "Suggestions for 6_5_ggplot_faceting"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Purpose
+This file reviews `6_5_ggplot_faceting.Rmd` without changing the original lesson. It checks the code, confirms the section descriptions, and suggests a stronger use case for `facet_grid()`.
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+```
+
+## Read the data
+```{r}
+gap <- read_csv("data/gapminder.csv") %>% clean_names()
+```
+
+## 1. Code check
+
+### Confirmed issue
+The `co2_cat` chunk uses `r[2]`, `r[3]`, and `r[4]`, but the quartiles were saved as `q`. As written, that chunk will fail with `object 'r' not found`.
+
+```{r}
+income_cat2000 <- gap %>% 
+  filter(year == 2000) %>%
+  mutate(
+    income_category = case_when(
+      gdp <= 1100 ~ "low",
+      gdp > 1100 & gdp <= 4500 ~ "low_middle",
+      gdp > 4500 & gdp <= 13900 ~ "upper_middle",
+      gdp > 13900 ~ "high"
+    )
+  )
+
+q <- quantile(income_cat2000$co2, na.rm = TRUE)
+q
+```
+
+Here is the corrected version:
+
+```{r}
+income_cat2000 <- income_cat2000 %>%
+  mutate(
+    co2_cat = case_when(
+      co2 <= q[2] ~ "low",
+      co2 <= q[3] ~ "medium",
+      co2 <= q[4] ~ "high",
+      co2 >  q[4] ~ "very_high"
+    )
+  )
+```
+
+### Other code notes
+1. The country description says the example focuses on "USA, China, India, Japan, and Norway", but the code actually uses `USA`, `South Korea`, `Saudi Arabia`, `Japan`, `India`, and `Germany`.
+2. `facet_wrap(continent ~ country)` is valid, but it is not the clearest way to introduce two-variable faceting. It creates panels from combinations of the two variables rather than emphasizing the row-by-column structure that `facet_grid()` is designed to teach.
+
+## 2. Section description check
+
+### Faceting
+This section is accurate. The line-plot setup is a good lead-in to why faceting is useful.
+
+Suggested wording change:
+"Let's say we are interested in making a line plot that shows GDP growth between 1920 and 2010. We will focus on USA, South Korea, Saudi Arabia, Japan, India, and Germany."
+
+### facet_wrap
+Most of this section is correct. `facet_wrap()` is ideal when you want to split by one grouping variable and let ggplot arrange the panels automatically.
+
+Suggested wording change:
+"The `~` indicates the variable used to create the panels."
+
+The last sentence in this section could be sharper. Instead of saying "Lastly, it is possible to facet by two categorical variables," I would note that this is possible, but it is usually better taught with `facet_grid()` because `facet_grid()` makes rows and columns explicit.
+
+### case_when
+The overall setup is good, but the opening sentence is slightly ahead of the code. At that point in the lesson, you create one new categorical variable first (`income_category`) and then a second one later (`co2_cat`).
+
+Suggested wording change:
+"Before starting the next section on `facet_grid()`, we need to create categorical variables that we can use for paneling."
+
+### facet_grid
+The description "`facet_grid` always uses `rows ~ columns`" is correct and important.
+
+The current bar-plot example works, but it is a little redundant because:
+1. `income_category` is already on the x-axis.
+2. `continent` is already encoded by fill color.
+3. Faceting by both of those same variables produces many small panels with repeated information.
+
+## 3. Suggested use for `facet_grid()`
+
+A stronger use case for `facet_grid()` is when you want to compare the same relationship across two categorical variables at once.
+
+  For this dataset, a clearer example is:
+  - Rows: `continent`
+  - Columns: `income_category`
+  - Plot: `gdp` versus `lex`
+
+Why this works:
+1. Each panel shows the same relationship.
+2. The row and column structure is immediately meaningful.
+3. Students can compare whether the GDP-life expectancy pattern looks different across continents and income groups.
+
+## 4. Suggested `facet_grid()` example
+
+```{r}
+income_cat2000 %>%
+  drop_na(continent, income_category, gdp, lex) %>%
+  ggplot(aes(x = gdp, y = lex)) +
+  geom_point(alpha = 0.6, color = "#2C7FB8") +
+  scale_x_log10(labels = scales::label_dollar()) +
+  facet_grid(continent ~ income_category) +
+  labs(
+    title = "Life Expectancy vs GDP per Capita (2000)",
+    subtitle = "Rows show continents; columns show income categories",
+    x = "GDP per capita (log scale)",
+    y = "Life Expectancy"
+  ) +
+  theme_bw()
+```
+
+## Optional teaching note
+If you want a simpler bridge from `facet_wrap()` to `facet_grid()`, you could first show:
+
+```{r}
+income_cat2000 %>%
+  drop_na(continent, income_category) %>%
+  ggplot(aes(x = continent, fill = income_category)) +
+  geom_bar() +
+  facet_grid(. ~ income_category) +
+  theme_bw()
+```
+
+That makes it easy to explain that:
+- `. ~ income_category` means "no row grouping, columns only"
+- `continent ~ .` means "rows only"
+- `continent ~ income_category` means "both rows and columns"
+
+## Summary
+1. The main code error is the use of `r` instead of `q` in the `co2_cat` chunk.
+2. The section descriptions are mostly solid, but the country list and the two-variable `facet_wrap()` explanation should be tightened.
+3. A better `facet_grid()` example is a scatterplot of `gdp` vs `lex` using `continent ~ income_category`.

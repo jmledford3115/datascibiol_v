@@ -38,4 +38,5 @@ install.packages("seqinr")
 install.packages("ggthemes")
 install.packages("paletteer")
 install.packages("ggsci")
+install.packages("gtools")
 ```
