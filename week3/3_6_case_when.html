@@ -540,11 +540,11 @@ variable <code>gestation_cat</code> with the categories “very_long”,
 “long”, “medium”, “short”.</li>
 </ol>
 <pre class="r"><code>life_history &lt;- life_history %&gt;%
-  mutate(mass_cat = case_when(
-    mass &lt;= r[2] ~ &quot;short&quot;,
-    mass &lt;= r[3] ~ &quot;medium&quot;,
-    mass &lt;= r[4] ~ &quot;long&quot;,
-    mass &gt;  r[4] ~ &quot;very_long&quot;
+  mutate(gestation_cat = case_when(
+    gestation &lt;= r[2] ~ &quot;short&quot;,
+    gestation &lt;= r[3] ~ &quot;medium&quot;,
+    gestation &lt;= r[4] ~ &quot;long&quot;,
+    gestation &gt;  r[4] ~ &quot;very_long&quot;
   ))</code></pre>
 <ol start="3" style="list-style-type: decimal">
 <li>Which <code>order</code> has the highest number of mammals in the
@@ -553,24 +553,24 @@ variable <code>gestation_cat</code> with the categories “very_long”,
 <pre><code>Artiodactyla</code></pre>
 <pre class="r"><code>life_history %&gt;% 
   tabyl(order, mass_cat)</code></pre>
-<pre><code>##           order long medium very_long NA_
-##    Artiodactyla    0      0       157   4
-##       Carnivora    0      0       194   3
-##         Cetacea    0      0        51   4
-##      Dermoptera    0      0         1   1
-##      Hyracoidea    0      0         4   0
-##     Insectivora   14      1        70   6
-##      Lagomorpha    0      0        36   6
-##   Macroscelidea    0      0         9   1
-##  Perissodactyla    0      0        15   0
-##       Pholidota    0      0         7   0
-##        Primates    0      0       154   2
-##     Proboscidea    0      0         2   0
-##        Rodentia    2      0       606  57
-##      Scandentia    0      0         6   1
-##         Sirenia    0      0         5   0
-##   Tubulidentata    0      0         1   0
-##       Xenarthra    0      0        20   0</code></pre>
+<pre><code>##           order large medium small very_large NA_
+##    Artiodactyla    12      0     0        145   4
+##       Carnivora    94     14     1         85   3
+##         Cetacea     0      0     0         51   4
+##      Dermoptera     1      0     0          0   1
+##      Hyracoidea     4      0     0          0   0
+##     Insectivora     8     21    56          0   6
+##      Lagomorpha    28      8     0          0   6
+##   Macroscelidea     0      2     7          0   1
+##  Perissodactyla     0      0     0         15   0
+##       Pholidota     6      0     0          1   0
+##        Primates    95     38     0         21   2
+##     Proboscidea     0      0     0          2   0
+##        Rodentia    71    253   274         10  57
+##      Scandentia     2      3     1          0   1
+##         Sirenia     0      0     0          5   0
+##   Tubulidentata     0      0     0          1   0
+##       Xenarthra    17      0     0          3   0</code></pre>
 </div>
 <div id="references-and-resources" class="section level2">
 <h2>References and resources</h2>

@@ -1,5 +1,5 @@
 ---
-title: "facet_wrap"
+title: "Pivots"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -43,64 +43,105 @@ miss_var_summary(gap)
 gg_miss_var(gap)
 ```
 
-## Faceting
-[Faceting](https://ggplot2-book.org/facet.html) is one of the amazing features of ggplot. It allows us to make multi-panel plots for easy comparison.  
+## Tidy data and pivots
+When data are tidy, each variable has its own column and each observation has its own row. This structure makes it much easier to summarize data and build plots in `ggplot2`.  
 
-Let's say we are interested in making a line plot that shows gdp growth between 1920-2010. We will just focus on USA, China, India, Japan, and Norway.
+Two of the most useful tools for reshaping data are:
+
+- `pivot_longer()`, which turns several columns into two columns
+- `pivot_wider()`, which spreads key-value pairs back into multiple columns
+
+We will demonstrate this using the four measurement variables in the Gapminder data: `pop`, `gdp`, `lex`, and `co2`.
+
+## Start with a smaller dataset
+To keep the output manageable, let's focus on the year 2000 for six countries.
 ```{r}
-gdp <- gap %>% 
-  filter(year > 1920, year < 2010) %>% 
-  filter(country %in% c("USA", "South Korea", "Saudi Arabia", "Japan", "India", "Germany")) %>% 
-  ggplot(aes(x = year, y = gdp, color = country)) +
-  geom_line() +
-  scale_y_continuous(labels = scales::label_dollar()) +
-  scale_x_continuous(breaks = seq(1920, 2010, by = 10), minor_breaks = NULL) +
-  labs(title = "GDP Growth 1920–2010",
-       x = NULL,
-       y = "GDP") +
-  theme_bw()+
-  theme(axis.text.x = element_text(angle = 60, hjust=1))
-gdp
+gap_2000 <- gap %>% 
+  filter(year == 2000) %>% 
+  filter(country %in% c("USA", "Japan", "India", "Germany", "Brazil", "South Africa")) %>% 
+  select(country, continent, year, pop, gdp, lex, co2)
+
+gap_2000
 ```
 
-## facet_wrap
-This is a nice plot that shows changes related to some important historical events. What if we wanted this same plot, but separated for each country. We could make 6 separate plots, but faceting makes this easy. The `~` tells R which variable to wrap by.
+## `pivot_longer()`
+Right now, the four measurements are stored in separate columns. Sometimes it is more useful to gather those columns into a pair of columns: one containing the variable name and one containing the value.
 ```{r}
-gdp +
-  facet_wrap(~country)
+gap_long <- gap_2000 %>% 
+  pivot_longer(
+    cols = c(pop, gdp, lex, co2),
+    names_to = "metric",
+    values_to = "value"
+  )
+
+gap_long
 ```
 
-You can control the number of columns or rows. Below I change the plot to be contained within 2 columns using `ncol`.
+Notice that:
+
+- `metric` stores the original column names
+- `value` stores the data values
+- each country now appears in multiple rows, one for each metric
+
+This format is especially useful for faceting and grouped plotting.
+
+## Plot the long data
+Now that the data are in long format, we can make one plot template and facet by `metric`.
 ```{r}
-gdp +
-  facet_wrap(~country, ncol=2)
+gap_long %>% 
+  ggplot(aes(x = continent, y = value, fill = continent)) +
+  geom_boxplot(alpha = 0.8, show.legend = FALSE) +
+  facet_wrap(~metric, scales = "free_y") +
+  labs(
+    title = "Gapminder Metrics by Continent in 2000",
+    x = NULL,
+    y = "Value"
+  ) +
+  theme_bw()
 ```
 
-Lastly, it is possible to facet by two categorical variables.
+## `pivot_wider()`
+If we ever need to spread those rows back out into separate columns, we can use `pivot_wider()`.
 ```{r}
-gdp +
-  facet_wrap(continent~country, ncol=2)
+gap_wide_again <- gap_long %>% 
+  pivot_wider(
+    names_from = metric,
+    values_from = value
+  )
+
+gap_wide_again
 ```
+
+After pivoting wider, the data are back to one row per country with one column per measurement.
 
 ## Practice
-1. Use `facet_wrap` on the plot from tutorial `6_2_ggplot_bubble.Rmd`. Wrap by continent.
+1. Use `pivot_longer()` on `gap_2000` so that only `gdp` and `lex` are pivoted into long format. Store the result as `gap_long2`.
 ```{r}
-gap %>% 
-  filter(year == 2000) %>% 
-  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
-  geom_point(alpha = 0.6) +
-  scale_x_log10(labels = scales::label_dollar()) +
-  scale_size(range = c(2, 10), guide = "none") +
+gap_long2 <- gap_2000 %>% 
+  pivot_longer(
+    cols = c(gdp, lex),
+    names_to = "metric",
+    values_to = "value"
+  )
+gap_long2
+```
+
+2. Make a faceted plot of `gap_long2` with `continent` on the x-axis, `value` on the y-axis, and one panel for each metric.
+```{r}
+gap_long2 %>% 
+  ggplot(aes(x = continent, y = value, fill = continent)) +
+  geom_boxplot(alpha = 0.8, show.legend = FALSE) +
+  facet_wrap(~metric, scales = "free_y") +
   labs(
-    title = "GDP vs Life Expectancy (Year 2000)",
-    x = "GDP per capita (log scale)",
-    y = "Life Expectancy",
-    color = "Continent")+
-  theme_bw()+
-  facet_wrap(~continent)
+    title = "GDP and Life Expectancy by Continent in 2000",
+    x = NULL,
+    y = "Value"
+  ) +
+  theme_bw()
 ```
 
 ## References and resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
+- [tidyr pivot vignette](https://tidyr.tidyverse.org/articles/pivot.html)  
 - [Gapminder](https://www.gapminder.org/data/)  

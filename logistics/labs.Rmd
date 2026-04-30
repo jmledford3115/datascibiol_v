@@ -38,7 +38,8 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Counts](../week3/3_3_counts.html)
    - [group_by](../week3/3_4_group_by.html)
    - [NA's](../week3/3_5_NAs.html)
-   - [Homework 3](../week3/3_6_homework_03.html)
+   - [case_when](../week3/3_6_case_when.html)
+   - [Homework 3](../week3/3_7_homework_03.html)
 
 4. **Lab 4**
    - [Intro](../week4/4_1_intro.html)
@@ -57,8 +58,9 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Bubble Plots](../week6/6_2_ggplot_bubble.html)
    - [Line Plots](../week6/6_3_ggplot_line.html)
    - [Aesthetics](../week6/6_4_ggplot_aesthetics.html)
-   - [facet_wrap](../week6/6_5_ggplot_faceting.html)
-   - [case_when](../week6/6_6_case_when.html)
+    - [facet_wrap](../week6/6_5_ggplot_faceting.html)
+   - [Pivots](../week6/6_6_pivots.html)
+   - [Homework 5](../week6/6_7_homework_05.html)
 
 7. **Lab 7**
 

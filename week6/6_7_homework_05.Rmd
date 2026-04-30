@@ -1,5 +1,5 @@
 ---
-title: "Homework 4"
+title: "Homework 5"
 author: "Your Student ID Here"
 date: "`r Sys.Date()`"
 output:
@@ -75,7 +75,7 @@ The variables include:
 
 **2. (2 points) Load the data and store it as an object called `anolis`. Clean the variable names so they are all lowercase and without special characters or spaces.**
 ```{r}
-anolis <- read_csv("data/anolis_dat.csv") %>% 
+anolis <- read_csv("../week4/data/anolis_dat.csv") %>% 
   clean_names()
 ```
 
