@@ -21,7 +21,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Libraries](../week1/1_8_libraries.html)
    - [Data Structures](../week1/1_9_datastructures.html)
    - [Importing Data](../week1/1_11_importing_data.html)
-   - [Homework 1](../week1/1_12_homework_01.html)
+   - [Homework](../week1/1_12_homework_01.html)
 
 2. **Lab 2**
    - [Intro](../week2/2_1_intro.html)
@@ -30,7 +30,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Pipes and Arrange](../week2/2_4_pipes_arrange.html)
    - [Naming and Janitor](../week2/2_5_naming_janitor.html)
    - [Mutate](../week2/2_6_mutate.html)
-   - [Homework 2](../week2/2_7_homework_02.html)
+   - [Homework](../week2/2_7_homework_02.html)
    
 3. **Lab 3**
    - [Intro](../week3/3_1_intro.html)
@@ -39,7 +39,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [group_by](../week3/3_4_group_by.html)
    - [NA's](../week3/3_5_NAs.html)
    - [case_when](../week3/3_6_case_when.html)
-   - [Homework 3](../week3/3_7_homework_03.html)
+   - [Homework](../week3/3_7_homework_03.html)
 
 4. **Lab 4**
    - [Intro](../week4/4_1_intro.html)
@@ -47,7 +47,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Scatterplots](../week4/4_3_ggplot_scatter.html)
    - [Box Plots and Violin Plots](../week4/4_4_ggplot_box.html)
    - [Histograms and Density Plots](../week4/4_5_ggplot_histograms.html)
-   - [Homework 4](../week4/4_6_homework_04.html)
+   - [Homework](../week4/4_6_homework_04.html)
 
 5. **Lab 5**
    - [Exam Instructions](../week5/5_1_exam_instructions.html)
@@ -58,9 +58,9 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Bubble Plots](../week6/6_2_ggplot_bubble.html)
    - [Line Plots](../week6/6_3_ggplot_line.html)
    - [Aesthetics](../week6/6_4_ggplot_aesthetics.html)
-    - [facet_wrap](../week6/6_5_ggplot_faceting.html)
+   - [facet_wrap](../week6/6_5_ggplot_faceting.html)
    - [Pivots](../week6/6_6_pivots.html)
-   - [Homework 5](../week6/6_7_homework_05.html)
+   - [Homework](../week6/6_7_homework_05.html)
 
 7. **Lab 7**
 
