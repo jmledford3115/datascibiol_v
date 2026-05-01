@@ -19,12 +19,12 @@ library("naniar")
 > [New York Times, 2014](http://www.nytimes.com/2014/08/18/technology/for-big-data-scientists-hurdle-to-insights-is-janitor-work.html)
 
 ## About the Data
-Because the concept of pivots can be a little tricky, I am using _simulated_ data for the examples.  
+Because the concept of pivots can be somewhat tricky, I will use _simulated_ data for the examples.  
 
 ## Data Collection vs. Analysis
-So far, the data that we have worked with have been clean; i.e., except for some `NA` issues there haven't been many problems. But this is not normal. Oftentimes, even published data has a number of issues that can impede analysis. So, data scientists usually spend time cleaning data prior to analysis.  
+So far, the data we have worked with have been relatively clean; aside from some `NA` values, there have not been many issues. But this is not normal. Often, even published data have issues that can impede analysis. Data scientists usually need to spend time cleaning data before it can be analyzed.  
 
-Why does this happen? In my experience, messy data is often the result of a workflow that optimizes data collection rather than analysis. For example, let's say that you were measuring the response of four drugs on the heart rate of five patients. Think! How would you set-up the spreadsheet for collection?
+Why does this happen? In my experience, messy data are often the result of a workflow that prioritizes data collection over analysis. For example, let's say that you were measuring the response of four drugs on the heart rate of six patients. How would you set up the spreadsheet for data entry?
 
 `heartrate` example.
 ```{r message=FALSE, warning=FALSE}
@@ -32,10 +32,10 @@ heartrate <- read_csv("data/heartrate.csv")
 heartrate
 ```
 
-This makes good practical sense; each patient has a row and the drugs are columns. But, what if I asked you to build a boxplot that shows the range of heart rate for each drug? Hopefully you see that the x-axis is the column names. So, the names of the columns are actually data (drug a, b, c ,d). This is a common problem that we need to learn to deal with.
+This makes good practical sense; each patient has a row and the drugs are columns. But what if I asked you to build a boxplot that shows the range of heart rate for each drug? Notice that the x-axis is determined by the column names. In this case, the column names (`a`, `b`, `c`, and `d`) represent data values rather than variable names. This is a common problem that we need to learn to deal with.
 
 ## Tidy data
-Because data are often organized incorrectly for work in R, the tidyverse has a suite of tools used to reshape data for analysis. I will show some common examples below, but you should read [chapter 5 of the data science text](https://r4ds.hadley.nz/data-tidy.html) for a more thorough explanation.  
+Because data are often not organized in a way that is suitable for analysis in R, the tidyverse has a suite of tools used to reshape data for analysis. **Most tidyverse functions assume data are in tidy format, where each variable is a column, each observation is a row, and each value is stored in a single cell.** I will show some common examples below, but you should read [chapter 5 of the data science text](https://r4ds.hadley.nz/data-tidy.html) for a more thorough explanation.  
 
 `Tidy` data follows three conventions:   
 (1) each variable has its own column  
@@ -46,13 +46,17 @@ This is summarized in the image below. The package used to tidy data is called *
 ![*Tidy Data.*](images/tidy-1.png)
 
 ## `pivot_longer()`  
-Scientists use spreadsheets to record observations and they are organized to make data entry efficient. This is referred to as **wide format**. Unfortunately, the wide format creates a problem because column names may actually represent values of a variable. The command `pivot_longer()` shifts data from wide to long format.   
+Scientists often record observations in spreadsheets using a wide format, where each variable is spread across multiple columns (e.g., repeated measurements over time). This structure is convenient for data entry and human readability.
+
+However, many tools in R—particularly within the tidyverse—work best with long, tidy format, where each variable is a column and each observation is a row.
+
+The function `pivot_longer()` is used to reshape data from wide format to long format by gathering multiple columns into key-value pairs. 
 
 Rules:  
-+ `pivot_longer`(cols, names_to, values_to)
-+ `cols` - Columns to pivot to longer format
-+ `names_to` - Name of the new column; it will contain the column names of gathered columns as values
-+ `values_to` - Name of the new column; it will contain the data stored in the values of gathered columns
++ `pivot_longer()` arguments:
+  + `cols`: columns to pivot into long format
+  + `names_to`: name of the new column that will store the former column names
+  + `values_to`: name of the new column that will store the values from the pivoted columns
 
 ## Example 1: column names are data
 Let's go back to the `heartrate` data. Remember, this shows results from a drug trial with four drug treatments on six patients. The values represent resting heart rate.
@@ -67,34 +71,34 @@ heartrate
 
 (3) each value has its own cell?  _Yes_
 
-This is the most common type of untidy data. To fix the problem, we need to reshape the table to **long format**. We do this using `pivot_longer()`. I am storing the output as a new dataframe called `heartrate_long`.
+This is the most common type of untidy data. To fix the problem, we need to reshape the table to **long format**. We do this using `pivot_longer()`. I am storing the output as a new data frame called `heartrate_long`.
 ```{r}
 heartrate_long <- heartrate %>% 
   pivot_longer(-patient, # patient will not move
                names_to = "drug", # make a new column called "drug"
-               values_to="heartrate" # values moved to a new column called "heartrate"
+               values_to = "heartrate" # values moved to a new column called "heartrate"
                )
 heartrate_long
 ```
 
-Notice that the dimensions of the data frame changed. The number of rows went from 6 to 24 and there are only 3 columns. The new format meets the definition of tidy data and we can now make a boxplot that shows the range of heart rate by drug.
+Notice that the dimensions of the data frame have changed. The number of rows went from 6 to 24, and there are only 3 columns. The new format meets the definition of tidy data, and we can now make a boxplot that shows the range of heart rate by drug.
 ```{r}
 heartrate_long %>% 
-  ggplot(aes(x=drug, y=heartrate, fill=drug))+
-  geom_boxplot(alpha=0.8)+
-  labs(title="Drug Effects on Heartrate",
-       x="Drug",
-       y="Resting Heartrate")
+  ggplot(aes(x = drug, y = heartrate, fill = drug)) +
+  geom_boxplot(alpha = 0.8) +
+  labs(title = "Drug Effects on Heart Rate",
+       x = "Drug",
+       y = "Resting Heart Rate")
 ```
 
 ## Example 2: some column names are data
-Some (but not all) of the column names are data. This is simulated data on plant growth.
+Some, but not all, column names represent data values. This is simulated data on plant growth.
 ```{r message=FALSE, warning=FALSE}
 plants <- read_csv("data/plant_growth.csv")
 plants
 ```
 
-We still need to use `pivot_longer` because `day_#` is actually data, but we don't want to move all of the variables. `plant_id`, `genotype`, `genotype_description`, `fertilizer`, `greenhouse`, and `replicate` need to stay put. Fortunately, `day` is numbered sequentially 1-30.
+We still need to use `pivot_longer()` because `day_#` represents data values, but we do not want to move all of the variables. `plant_id`, `genotype`, `genotype_description`, `fertilizer`, `greenhouse`, and `replicate` need to stay put. Fortunately, `day` is numbered sequentially from 1 to 30.
 ```{r}
 plants %>% 
   pivot_longer(day_1:day_30,
@@ -102,7 +106,7 @@ plants %>%
                values_to = "height")
 ```
 
-We could also list the columns that we don't want to pivot.
+Alternatively, we can list the columns that should not be pivoted.
 ```{r}
 plants %>% 
   pivot_longer(-c(plant_id, genotype, genotype_description, fertilizer, greenhouse, replicate),
@@ -110,10 +114,10 @@ plants %>%
                values_to = "height")
 ```
 
-💡 You might be concerned by the increase in number of rows when pivoting to long format, but this increase is normal.   
+💡 You might be concerned by the increase in the number of rows when pivoting to long format, but this increase is normal.   
 
 ### `separate()`
-We still have a problem after pivoting the `plants` data because our new `day` column includes the word "day". We want to remove this, so it is just the number.
+After pivoting, the `day` column still contains the text `day_#`, which we need to clean. We want to remove the word `day` so that only the number remains.
 ```{r}
 plants %>% 
   pivot_longer(day_1:day_30,
@@ -121,11 +125,11 @@ plants %>%
                values_to = "height") %>% 
   separate(day, # we are splitting the values in the column day
            into = c("day", "day_number"), # one new column will be called day, the other day_number
-           sep="_") %>% # split at the underscore
-  select(!day) # remove the now defunct day column
+           sep = "_") %>% # split at the underscore
+  select(-day) # remove the now-defunct day column
 ```
 
-We can also `separate()` by position instead of a character.
+We can also use `separate()` by position instead of by character.
 ```{r}
 plants %>% 
   pivot_longer(day_1:day_30,
@@ -133,36 +137,36 @@ plants %>%
                values_to = "height") %>% 
   separate(day, # we are splitting the values in the column day
            into = c("day", "day_number"), # one new column will be called day, the other day_number
-           sep=4) %>% # split at the fourth character
-  select(!day) # remove the now defunct day column
+           sep = 4) %>% # split at the fourth character
+  select(-day) # remove the now-defunct day column
 ```
 
 ## `pivot_wider()`
-The opposite of `pivot_longer()`. You use `pivot_wider()` when you have an observation scattered across multiple rows. In the example below, `cases` and `population` represent variable names not observations.   
+`pivot_wider()` is the opposite of `pivot_longer()`. You use `pivot_wider()` when you have an observation scattered across multiple rows. In the example below, `cases` and `population` represent variable names, not observations.   
 
 Rules:  
-+ `pivot_wider`(names_from, values_from)  
-+ `names_from` - Values in the `names_from` column will become new column names  
-+ `values_from` - Cell values will be taken from the `values_from` column  
++ `pivot_wider()` arguments:
+  + `names_from`: values in the `names_from` column will become new column names
+  + `values_from`: cell values will be taken from the `values_from` column
 
 ```{r message=FALSE, warning=FALSE}
 tb_data <- read_csv("data/tb_data.csv")
 tb_data
 ```
 
-When using `pivot_wider()` we use `names_from` to identify the variables (new column names) and `values_from` to identify the values associated with the new columns.
+When using `pivot_wider()`, we use `names_from` to identify the variables that will become new column names and `values_from` to identify the values associated with those new columns.
 ```{r}
 tb_data %>% 
-  pivot_wider(names_from = "key", #the observations under key will become new columns
-              values_from = "value") #the values under value will be moved to the new columns
+  pivot_wider(names_from = "key", # the observations under key will become new columns
+              values_from = "value") # the values under value will be moved to the new columns
 ```
 
 ## Practice
-For this practice, we will use a data set compiled by the Office of Environment and Heritage in New South Whales, Australia. It contains the enterococci counts in water samples obtained from Sydney beaches as part of the Beachwatch Water Quality Program. _Enterococci_ are bacteria common in the intestines of mammals; they are rarely present in clean water. So, _Enterococci_ values are a measurement of pollution. `cfu` stands for colony forming units and measures the number of viable bacteria in a sample [cfu](https://en.wikipedia.org/wiki/Colony-forming_unit).   
+For this practice, we will use a data set compiled by the Office of Environment and Heritage in New South Wales, Australia. It contains enterococci counts in water samples obtained from Sydney beaches as part of the Beachwatch Water Quality Program. _Enterococci_ are bacteria common in the intestines of mammals; they are rarely present in clean water. Therefore, _Enterococci_ values are a measurement of pollution. `cfu` stands for colony-forming units and measures the number of viable bacteria in a sample [cfu](https://en.wikipedia.org/wiki/Colony-forming_unit).   
 
-This homework loosely follows the tutorial of [R Ladies Sydney](https://rladiessydney.org/). If you get stuck, check it out!  
+This practice exercise loosely follows a tutorial from [R-Ladies Sydney](https://rladiessydney.org/). If you get stuck, check it out!  
 
-1. Start by loading `sydneybeaches.csv`. Are these data "tidy" per the definitions of the tidyverse? How do you know? Are they in wide or long format?
+1. Start by loading `sydneybeaches.csv`. Are these data "tidy" according to tidyverse definitions? How do you know? Are they in wide or long format?
 ```{r message=FALSE, warning=FALSE}
 sydneybeaches <- read_csv("data/sydneybeaches.csv") %>% 
   clean_names()
@@ -173,10 +177,10 @@ head(sydneybeaches)
 ```
 
 ```
-The data appear to be tidy. Each variable has its own column, each observation has its own row, and each cell has its own value. Because the sites are repeated based on their observation date, the data are in long format.
+The data appear to be tidy. Each variable has its own column, each observation has its own row, and each cell has its own value. Because sites are repeated across observation dates, the data are in long format.
 ```
 
-2. We are only interested in the variables `site`, `date`, and `enterococci_cfu_100ml`. Make a new object focused on these variables only. Name the object `sydneybeaches_long`
+2. We are only interested in the variables `site`, `date`, and `enterococci_cfu_100ml`. Make a new object focused on these variables only. Name the object `sydneybeaches_long`.
 ```{r}
 sydneybeaches_long <- sydneybeaches %>% 
   select(site, date, enterococci_cfu_100ml)
@@ -186,38 +190,39 @@ sydneybeaches_long <- sydneybeaches %>%
 head(sydneybeaches_long)
 ```
 
-3. Pivot the data such that the dates are column names and each beach only appears once (wide format). Name the object `sydneybeaches_wide`
+3. Pivot the data such that the dates are column names and each beach only appears once, creating a wide-format data frame. Name the object `sydneybeaches_wide`.
 ```{r}
 sydneybeaches_wide <- sydneybeaches_long %>% 
-  pivot_wider(names_from=date,
-              values_from=enterococci_cfu_100ml)
+  pivot_wider(names_from = date,
+              values_from = enterococci_cfu_100ml)
 ```
 
 ```{r}
 head(sydneybeaches_wide)
 ```
 
-4. `separate()` the date into columns day, month, and year. Do this on the `sydneybeaches_long` data.
+4. Use `separate()` to split the date into columns for day, month, and year. Do this on the `sydneybeaches_long` data.
 ```{r}
 sydneybeaches_long %>% 
-  separate(date, into=c("day", "month", "year"), sep="/")
+  separate(date, into = c("day", "month", "year"), sep = "/")
 ```
 
-5. What is the average `enterococci_cfu_100ml` by year for each beach. Think about which data you will use- long or wide.
+5. What is the average `enterococci_cfu_100ml` by year for each beach? Think about which data you will use: long or wide.
 ```{r}
 mean_entero <- 
   sydneybeaches_long %>% 
-  separate(date, into=c("day", "month", "year"), sep="/") %>% 
+  separate(date, into = c("day", "month", "year"), sep = "/") %>% 
   group_by(site, year) %>% 
-  summarize(mean_enterococci_cfu_100ml=mean(enterococci_cfu_100ml, na.rm=T), .groups="keep")
+  summarize(mean_enterococci_cfu_100ml = mean(enterococci_cfu_100ml, na.rm = TRUE), .groups = "drop")
 mean_entero
 ```
 
 6. Make the output from question 5 easier to read by pivoting it to wide format.
 ```{r}
-mean_entero %>% 
-  pivot_wider(names_from=site,
-              values_from=mean_enterococci_cfu_100ml)
+mean_entero_wide <- mean_entero %>% 
+  pivot_wider(names_from = year,
+              values_from = mean_enterococci_cfu_100ml)
+mean_entero_wide
 ```
 
 7. What was the most polluted beach in 2013?
@@ -228,27 +233,17 @@ Little Bay Beach
 
 ```{r}
 mean_entero %>% 
-  pivot_wider(names_from=site,
-              values_from=mean_enterococci_cfu_100ml) %>% 
-  filter(year==2013) %>% 
-  pivot_longer(-year,
-               names_to = "site",
-               values_to = "mean_enterococci_cfu_100ml") %>% 
+  filter(year == "2013") %>% 
   arrange(desc(mean_enterococci_cfu_100ml))
 ```
 
 ```{r}
 mean_entero %>% 
-  pivot_wider(names_from=site,
-              values_from=mean_enterococci_cfu_100ml) %>% 
-  filter(year==2013) %>% 
-  pivot_longer(-year,
-               names_to = "site",
-               values_to = "mean_enterococci_cfu_100ml") %>% 
-  slice_max(mean_enterococci_cfu_100ml, n=3)
+  filter(year == "2013") %>% 
+  slice_max(mean_enterococci_cfu_100ml, n = 3)
 ```
 
 ## References and resources
-- [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
-- [pivoting](https://cran.r-project.org/web/packages/tidyr/vignettes/pivot.html)  
-- [R Ladies Sydney](https://rladiessydney.org/)  
+- [R for Data Science 2e](https://r4ds.hadley.nz/data-tidy.html) 
+- [Pivoting](https://cran.r-project.org/web/packages/tidyr/vignettes/pivot.html)  
+- [R-Ladies Sydney](https://rladiessydney.org/)  
