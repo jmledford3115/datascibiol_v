@@ -19,7 +19,7 @@ For this tutorial, we are going to use data from [Gapminder](https://www.gapmind
 
 I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
 ```{r message=FALSE, warning=FALSE}
-gap <- read_csv("data/gapminder.csv") %>% clean_names()
+gap <- read_csv("data/gapminder/gapminder.csv") %>% clean_names()
 ```
 
 Before we start, let's get an idea of the data dimensions, variable names, structure, and how NA's are represented.

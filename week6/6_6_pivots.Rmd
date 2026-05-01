@@ -22,19 +22,20 @@ library("naniar")
 Because the concept of pivots can be a little tricky, I am using _simulated_ data for the examples.  
 
 ## Data Collection vs. Analysis
-So far, the data that we have worked with have been clean; i.e., except for some NA issues there haven't been many problems. But this is not normal. Oftentimes, even published data has a number of issues that impede analysis in R. So, data scientists often need to spend time cleaning data prior to analysis.  
+So far, the data that we have worked with have been clean; i.e., except for some `NA` issues there haven't been many problems. But this is not normal. Oftentimes, even published data has a number of issues that can impede analysis. So, data scientists usually spend time cleaning data prior to analysis.  
 
-Why? Messy data is often the result of a workflow that optimizes data collection rather than analysis. For example, let's say that you were measuring the response of four drugs on the heart rate of five patients. Think! How would you set-up the spreadsheet?
+Why does this happen? In my experience, messy data is often the result of a workflow that optimizes data collection rather than analysis. For example, let's say that you were measuring the response of four drugs on the heart rate of five patients. Think! How would you set-up the spreadsheet for collection?
 
+`heartrate` example.
 ```{r message=FALSE, warning=FALSE}
 heartrate <- read_csv("data/heartrate.csv")
 heartrate
 ```
 
-This makes good intuitive sense; each patient has a row and the drugs are columns. But, what if I asked you to build a boxplot that shows the range of heart rate for each drug? Hopefully you see that the x-axis is the column names. So, the names of the columns are actually data. This is a common problem that we need to learn to deal with.
+This makes good practical sense; each patient has a row and the drugs are columns. But, what if I asked you to build a boxplot that shows the range of heart rate for each drug? Hopefully you see that the x-axis is the column names. So, the names of the columns are actually data (drug a, b, c ,d). This is a common problem that we need to learn to deal with.
 
 ## Tidy data
-Oftentimes, data are organized incorrectly for work in R and, as you might expect, the tools used to transform data are a core part of the tidyverse. I will attempt to summarize the most important points below, but you should read [chapter 5 of the data science text](https://r4ds.hadley.nz/data-tidy.html) for a more thorough explanation.  
+Because data are often organized incorrectly for work in R, the tidyverse has a suite of tools used to reshape data for analysis. I will show some common examples below, but you should read [chapter 5 of the data science text](https://r4ds.hadley.nz/data-tidy.html) for a more thorough explanation.  
 
 `Tidy` data follows three conventions:   
 (1) each variable has its own column  
@@ -45,7 +46,7 @@ This is summarized in the image below. The package used to tidy data is called *
 ![*Tidy Data.*](images/tidy-1.png)
 
 ## `pivot_longer()`  
-Scientists use spreadsheets that are organized to make data entry efficient. This is often referred to as **wide format**. Unfortunately, the wide format creates a problem because column names may actually represent values of a variable. The command `pivot_longer()` shifts data from wide to long format.   
+Scientists use spreadsheets to record observations and they are organized to make data entry efficient. This is referred to as **wide format**. Unfortunately, the wide format creates a problem because column names may actually represent values of a variable. The command `pivot_longer()` shifts data from wide to long format.   
 
 Rules:  
 + `pivot_longer`(cols, names_to, values_to)
@@ -76,7 +77,7 @@ heartrate_long <- heartrate %>%
 heartrate_long
 ```
 
-Notice that the dimensions of the data frame changed. The number of rows went from 6 to 24 and there are 3 columns. Now, can we make a boxplot that shows the range of heart rate by drug? No problem!
+Notice that the dimensions of the data frame changed. The number of rows went from 6 to 24 and there are only 3 columns. The new format meets the definition of tidy data and we can now make a boxplot that shows the range of heart rate by drug.
 ```{r}
 heartrate_long %>% 
   ggplot(aes(x=drug, y=heartrate, fill=drug))+
@@ -93,7 +94,7 @@ plants <- read_csv("data/plant_growth.csv")
 plants
 ```
 
-We still need to use `pivot_longer` because `day` is actually data, but we don't want to move all of the variables. `plant_id`, `genotype`, `genotype_description`, `fertilizer`, `greenhouse`, and `replicate` need to stay put. Fortunately, day is numbered sequentially 1-30.
+We still need to use `pivot_longer` because `day_#` is actually data, but we don't want to move all of the variables. `plant_id`, `genotype`, `genotype_description`, `fertilizer`, `greenhouse`, and `replicate` need to stay put. Fortunately, `day` is numbered sequentially 1-30.
 ```{r}
 plants %>% 
   pivot_longer(day_1:day_30,
@@ -101,7 +102,7 @@ plants %>%
                values_to = "height")
 ```
 
-We could also list the columns that we don't want to pivot as before.
+We could also list the columns that we don't want to pivot.
 ```{r}
 plants %>% 
   pivot_longer(-c(plant_id, genotype, genotype_description, fertilizer, greenhouse, replicate),
@@ -109,10 +110,10 @@ plants %>%
                values_to = "height")
 ```
 
-💡 You might feel concerned by the increase in number of rows when pivoting to long format, but this increase is normal.  
+💡 You might be concerned by the increase in number of rows when pivoting to long format, but this increase is normal.   
 
 ### `separate()`
-We still have a problem after pivoting the plants `data` because our new `day` column has sequential entries with the word "day". We want to remove this, so it is just the number.
+We still have a problem after pivoting the `plants` data because our new `day` column includes the word "day". We want to remove this, so it is just the number.
 ```{r}
 plants %>% 
   pivot_longer(day_1:day_30,
@@ -156,138 +157,98 @@ tb_data %>%
               values_from = "value") #the values under value will be moved to the new columns
 ```
 
-
-
-
-## Data
-For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
-
-I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
-```{r message=FALSE, warning=FALSE}
-gap <- read_csv("data/gapminder.csv") %>% clean_names()
-```
-
-Before we start, let's get an idea of the data dimensions, variable names, structure, and how NA's are represented.
-```{r}
-dim(gap)
-```
-
-```{r}
-names(gap)
-```
-
-```{r}
-summary(gap)
-```
-
-```{r}
-miss_var_summary(gap)
-```
-
-```{r}
-gg_miss_var(gap)
-```
-
-💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
-
-## Tidy data and pivots
-When data are tidy, each variable has its own column and each observation has its own row. This structure makes it much easier to summarize data and build plots in `ggplot2`.  
-
-Two of the most useful tools for reshaping data are:
-
-- `pivot_longer()`, which turns several columns into two columns
-- `pivot_wider()`, which spreads key-value pairs back into multiple columns
-
-We will demonstrate this using the four measurement variables in the Gapminder data: `pop`, `gdp`, `lex`, and `co2`.
-
-## Start with a smaller dataset
-To keep the output manageable, let's focus on the year 2000 for six countries.
-```{r}
-gap_2000 <- gap %>% 
-  filter(year == 2000) %>% 
-  filter(country %in% c("USA", "Japan", "India", "Germany", "Brazil", "South Africa")) %>% 
-  select(country, continent, year, pop, gdp, lex, co2)
-
-gap_2000
-```
-
-## `pivot_longer()`
-Right now, the four measurements are stored in separate columns. Sometimes it is more useful to gather those columns into a pair of columns: one containing the variable name and one containing the value.
-```{r}
-gap_long <- gap_2000 %>% 
-  pivot_longer(
-    cols = c(pop, gdp, lex, co2),
-    names_to = "metric",
-    values_to = "value"
-  )
-
-gap_long
-```
-
-Notice that:
-
-- `metric` stores the original column names
-- `value` stores the data values
-- each country now appears in multiple rows, one for each metric
-
-This format is especially useful for faceting and grouped plotting.
-
-## Plot the long data
-Now that the data are in long format, we can make one plot template and facet by `metric`.
-```{r}
-gap_long %>% 
-  ggplot(aes(x = continent, y = value, fill = continent)) +
-  geom_boxplot(alpha = 0.8, show.legend = FALSE) +
-  facet_wrap(~metric, scales = "free_y") +
-  labs(
-    title = "Gapminder Metrics by Continent in 2000",
-    x = NULL,
-    y = "Value"
-  ) +
-  theme_bw()
-```
-
-## `pivot_wider()`
-If we ever need to spread those rows back out into separate columns, we can use `pivot_wider()`.
-```{r}
-gap_wide_again <- gap_long %>% 
-  pivot_wider(
-    names_from = metric,
-    values_from = value
-  )
-
-gap_wide_again
-```
-
-After pivoting wider, the data are back to one row per country with one column per measurement.
-
 ## Practice
-1. Use `pivot_longer()` on `gap_2000` so that only `gdp` and `lex` are pivoted into long format. Store the result as `gap_long2`.
-```{r}
-gap_long2 <- gap_2000 %>% 
-  pivot_longer(
-    cols = c(gdp, lex),
-    names_to = "metric",
-    values_to = "value"
-  )
-gap_long2
+For this practice, we will use a data set compiled by the Office of Environment and Heritage in New South Whales, Australia. It contains the enterococci counts in water samples obtained from Sydney beaches as part of the Beachwatch Water Quality Program. _Enterococci_ are bacteria common in the intestines of mammals; they are rarely present in clean water. So, _Enterococci_ values are a measurement of pollution. `cfu` stands for colony forming units and measures the number of viable bacteria in a sample [cfu](https://en.wikipedia.org/wiki/Colony-forming_unit).   
+
+This homework loosely follows the tutorial of [R Ladies Sydney](https://rladiessydney.org/). If you get stuck, check it out!  
+
+1. Start by loading `sydneybeaches.csv`. Are these data "tidy" per the definitions of the tidyverse? How do you know? Are they in wide or long format?
+```{r message=FALSE, warning=FALSE}
+sydneybeaches <- read_csv("data/sydneybeaches.csv") %>% 
+  clean_names()
 ```
 
-2. Make a faceted plot of `gap_long2` with `continent` on the x-axis, `value` on the y-axis, and one panel for each metric.
 ```{r}
-gap_long2 %>% 
-  ggplot(aes(x = continent, y = value, fill = continent)) +
-  geom_boxplot(alpha = 0.8, show.legend = FALSE) +
-  facet_wrap(~metric, scales = "free_y") +
-  labs(
-    title = "GDP and Life Expectancy by Continent in 2000",
-    x = NULL,
-    y = "Value"
-  ) +
-  theme_bw()
+head(sydneybeaches)
+```
+
+```
+The data appear to be tidy. Each variable has its own column, each observation has its own row, and each cell has its own value. Because the sites are repeated based on their observation date, the data are in long format.
+```
+
+2. We are only interested in the variables `site`, `date`, and `enterococci_cfu_100ml`. Make a new object focused on these variables only. Name the object `sydneybeaches_long`
+```{r}
+sydneybeaches_long <- sydneybeaches %>% 
+  select(site, date, enterococci_cfu_100ml)
+```
+
+```{r}
+head(sydneybeaches_long)
+```
+
+3. Pivot the data such that the dates are column names and each beach only appears once (wide format). Name the object `sydneybeaches_wide`
+```{r}
+sydneybeaches_wide <- sydneybeaches_long %>% 
+  pivot_wider(names_from=date,
+              values_from=enterococci_cfu_100ml)
+```
+
+```{r}
+head(sydneybeaches_wide)
+```
+
+4. `separate()` the date into columns day, month, and year. Do this on the `sydneybeaches_long` data.
+```{r}
+sydneybeaches_long %>% 
+  separate(date, into=c("day", "month", "year"), sep="/")
+```
+
+5. What is the average `enterococci_cfu_100ml` by year for each beach. Think about which data you will use- long or wide.
+```{r}
+mean_entero <- 
+  sydneybeaches_long %>% 
+  separate(date, into=c("day", "month", "year"), sep="/") %>% 
+  group_by(site, year) %>% 
+  summarize(mean_enterococci_cfu_100ml=mean(enterococci_cfu_100ml, na.rm=T), .groups="keep")
+mean_entero
+```
+
+6. Make the output from question 5 easier to read by pivoting it to wide format.
+```{r}
+mean_entero %>% 
+  pivot_wider(names_from=site,
+              values_from=mean_enterococci_cfu_100ml)
+```
+
+7. What was the most polluted beach in 2013?
+
+```
+Little Bay Beach
+```
+
+```{r}
+mean_entero %>% 
+  pivot_wider(names_from=site,
+              values_from=mean_enterococci_cfu_100ml) %>% 
+  filter(year==2013) %>% 
+  pivot_longer(-year,
+               names_to = "site",
+               values_to = "mean_enterococci_cfu_100ml") %>% 
+  arrange(desc(mean_enterococci_cfu_100ml))
+```
+
+```{r}
+mean_entero %>% 
+  pivot_wider(names_from=site,
+              values_from=mean_enterococci_cfu_100ml) %>% 
+  filter(year==2013) %>% 
+  pivot_longer(-year,
+               names_to = "site",
+               values_to = "mean_enterococci_cfu_100ml") %>% 
+  slice_max(mean_enterococci_cfu_100ml, n=3)
 ```
 
 ## References and resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [pivoting](https://cran.r-project.org/web/packages/tidyr/vignettes/pivot.html)  
-- [Gapminder](https://www.gapminder.org/data/)  
+- [R Ladies Sydney](https://rladiessydney.org/)  
