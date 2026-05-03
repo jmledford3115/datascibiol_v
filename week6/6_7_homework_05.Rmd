@@ -27,7 +27,7 @@ _Late work is not accepted, please budget your time accordingly._
 Your answer here.
 ```
 
-**All plots must have a title and clearly labeled axes to earn credit.**
+**All plots must have a title and clearly labeled axes to earn credit. For the plots in this homework, the expectation is that the aesthetics will be consistent, clear, and engaging!**
 
 ## Load the libraries
 ```{r message=FALSE, warning=FALSE}
@@ -36,149 +36,57 @@ library("janitor")
 library("naniar")
 ```
 
-## About the Data
-In the week 4 folder there is a second folder called `data`. Inside the `data` folder, there is a .csv file called `anolis_dat.csv`. These data came from [D. Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos, ECOLOGICAL OPPORTUNITY AND THE RATE OF MORPHOLOGICAL EVOLUTION IN THE DIVERSIFICATION OF GREATER ANTILLEAN ANOLES, Evolution, Volume 64, Issue 9, 1 September 2010, Pages 2731–2745](https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true). The original research article is included in the data folder.  
+💡 Depending on how you plan to use aesthetics in plots, you may need to load additional libraries.  
 
-_Anolis_ is a genus of lizards commonly known as anoles. Anoles are found throughout the Americas, but are especially diverse in the Caribbean. The data include morphological measurements for _Anolis_ lizards from the islands of the Greater Antilles. These data can be used to study patterns of morphological evolution and adaptation in _Anolis_ lizards.  
+## About the data
+In the `data` folder, you will find data about shark incidents in California between 1950-2022. The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database.  
 
 The variables include:  
-- `species`: Species name of the anole lizard.    
-- `habitat`: Habitat type where the lizard was found.  
-- `hindlimb_length_mm`: Length of the lizard's hindlimbs (in millimeters).  
-- `tail_length_mm `: Length of the lizard's tail (in millimeters).    
-- `body_length_mm`: Length of the lizard's body (in millimeters).   
-- `toepad_lamellae_count`: Count of lamellae on the lizard's toepads.  
-- `island`: Island where the lizard was found.  
+- `incident_num`: A unique number assigned to the encounter.    
+- `month`: Month of the encounter.  
+- `day`: Day of the encounter.  
+- `year `: Year of the encounter.    
+- `time`: Time of the encounter.   
+- `county`: California county where the encounter occured.  
+- `location`: Location of the encounter. 
+- `mode`: Activity of the person who had the encounter.    
+- `injury`: Type of injury.  
+- `depth`: Depth where the injury occurred.  
+- `species`: Animal that caused the injury.    
+- `comment`: Details of the encounter.   
+- `longitude`: Longitude of the encounter.  
+- `latitude`: Latitude of the encounter.
+- `confirmed_source`: Source of the reported injury.  
+- `wfl_case_number`: Wildlife forensic lab case number.
 
-**2. (2 points) Load the data and store it as an object called `anolis`. Clean the variable names so they are all lowercase and without special characters or spaces.**
-```{r}
-anolis <- read_csv("../week4/data/anolis_dat.csv") %>% 
+## Import the data
+Run the following code chunk to import the data. NA's in the data are inconsistently named, so I am managing this for you.
+```{r message=FALSE, warning=FALSE}
+sharks <- 
+  read_csv("data/SharkIncidents_1950_2022_220302.csv", 
+           na=c("NA", "N/A", "Unknown", "NOT COUNTED", "", " ")) %>% 
   clean_names()
 ```
 
-**3. (2 points) Use at least two summary functions of your choice to get an idea of the structure of the data.**
+**1. (QQQ points) Use at least two summary functions of your choice to get an idea of the structure of the data.**
 ```{r}
-names(anolis)
-```
-
-```{r}
-glimpse(anolis)
-```
-
-**4. (2 points) Are there NA's in the data and, if so, how are they represented?**
-```
-There are no NA's in the data.
+dim(sharks)
 ```
 
 ```{r}
-miss_var_summary(anolis)
-```
-
-**5. (2 points) Anole species were sampled from multiple islands and habitats in the Greater Antilles. Make a table that shows counts of habitats by island.**
-```{r}
-anolis %>% 
-  tabyl(habitat, island) %>%
-  adorn_totals()
-```
-
-**6. (4 points) Each island has a different number of anole species. On which island are Anoles the most diverse (i.e., which island has the largest number of species)?**
-
-Include:
-- one numerical summary table
-- one plot
-- the name of the island with the most species
-
-```{r}
-anolis %>% 
-  group_by(island) %>% 
-  summarize(n_species=n_distinct(species), .groups="drop")
+names(sharks)
 ```
 
 ```{r}
-anolis %>% 
-  ggplot(aes(x=island))+
-  geom_bar(aes(fill=island))+
-  labs(title="Number of Anole Species Sampled from Each Island",
-       x="Island",
-       y="Number of Species")
+glimpse(sharks)
 ```
 
-```
-Cuba has the most species (26).
-```
-
-**7. (2 points) The morphology of anoles varies based on their habitat. Let's explore this variation, but first we need to correct for differences related to `body_length_mm`. Use mutate to make two new variables: 1. `ratio_of_hindlimb_to_body`, and 2. `ratio_of_tail_to_body`.**
+**2. (QQQ points) Provide a table and visual that shows how NA's are distributed in the data.**
 ```{r}
-anolis <- anolis %>% 
-  mutate(ratio_of_hindlimb_to_body = hindlimb_length_mm / body_length_mm,
-         ratio_of_tail_to_body = tail_length_mm / body_length_mm)
-```
-
-**8. (5 points) Which habitat type has the lowest `ratio_of_hindlimb_to_body`? Does this make sense biologically? Explain. Make a boxplot with jittered points showing `ratio_of_hindlimb_to_body` by `habitat`. Be sure to use `color` and `fill`.**
-```
-Twig habitat has the lowest ratio_of_hindlimb_to_body. This makes sense biologically because these lizards have shorter legs well-adapted to climbing and not running.
+miss_var_summary(sharks)
 ```
 
 ```{r}
-anolis %>%
-  ggplot(aes(x = habitat, y = ratio_of_hindlimb_to_body)) +
-  geom_boxplot(aes(color=habitat, fill=habitat), alpha=0.5) +
-  geom_jitter(aes(color=habitat), alpha=0.5, show.legend = FALSE, position = position_jitter(width = 0.2))+
-  labs(title = "Relative Hindlimb Length by Habitat",
-       x = "Habitat Type",
-       y = "Hindlimb length / body length")
+gg_miss_var(sharks)
 ```
 
-**9. (5 points) A longer tail provides better balance and agility. Create a plot that examines the relationship between body length and tail length. Color the points by habitat type and add a line of best fit. What does this plot suggest about the relationship between body length and tail length? What do you notice about lizards in the `Grass-bush` habitat?**
-
-```
-There is a positive relationship between body length and tail length, meaning that as body length increases, tail length also tends to increase. But, the Grass-bush lizards have proportionally longer tails.
-```
-
-```{r}
-anolis %>% 
-  ggplot(aes(x=body_length_mm, y=tail_length_mm))+
-  geom_point(aes(color=habitat))+
-  geom_smooth(method="lm", se=T)+
-  labs(title="Relationship between Body Length and Tail Length",
-       x="Body Length (mm)",
-       y="Tail Length (mm)")
-```
-
-**10. (3 points) Use `geom_density()` to compare the distribution of `ratio_of_tail_to_body` across habitat types. Which habitat appears to have the largest tail length relative to body size, and how much overlap is there among habitats?**
-
-```
-The `Grass-bush` habitat appears to have the largest tail length relative to body size because its distribution is shifted furthest to the right. There is still overlap among habitats, but Grass-bush species tend to have relatively longer tails overall.
-```
-
-```{r}
-anolis %>% 
-  ggplot(aes(x=ratio_of_tail_to_body, fill=habitat))+
-  geom_density(alpha=0.5)+
-  labs(title="Distribution of Relative Tail Length by Habitat",
-       x="Tail length / body length",
-       y="Density")
-```
-
-**11. (2 points) Toepad lamellae are transverse, plate-like structures found on the ventral surface of the digits. They are a key adaptation that allows anoles to cling to and move efficiently on smooth and vertical surfaces. What is the mean number of toepad lamellae for each habitat type?**
-```{r}
-anolis %>% 
-  group_by(habitat) %>% 
-  summarize(mean_lamellae = mean(toepad_lamellae_count, na.rm=TRUE))
-```
-
-**12. (3 points) The number of toepad lamellae is significantly different for trunk-crown species. But, is this consistent across all islands? Make a plot that shows the range in number of toepad lamellae by island for trunk-crown species only. Be sure to label your axes and add a title.**
-
-```
-No, the number of toepad lamellae is inconsistent across islands. So, even though the trunk-crown lizards have the highest average overall there seems to be variation among islands.
-```
-
-```{r}
-anolis %>% 
-  filter(habitat=="Trunk-crown") %>%
-  ggplot(aes(x=island, y=toepad_lamellae_count, fill=island))+
-  geom_boxplot()+
-  labs(title="Number of Toepad Lamellae by Island for Trunk-Crown Species",
-       x="Island",
-       y="Number of Toepad Lamellae")
-```
