@@ -41,26 +41,26 @@ library("naniar")
 ## About the data
 In the `data` folder, you will find data about shark incidents in California between 1950-2022. The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database.  
 
-The variables include:  
-- `incident_num`: A unique number assigned to the encounter.    
-- `month`: Month of the encounter.  
-- `day`: Day of the encounter.  
-- `year `: Year of the encounter.    
-- `time`: Time of the encounter.   
-- `county`: California county where the encounter occured.  
-- `location`: Location of the encounter. 
-- `mode`: Activity of the person who had the encounter.    
-- `injury`: Type of injury.  
-- `depth`: Depth where the injury occurred.  
-- `species`: Animal that caused the injury.    
-- `comment`: Details of the encounter.   
-- `longitude`: Longitude of the encounter.  
-- `latitude`: Latitude of the encounter.
-- `confirmed_source`: Source of the reported injury.  
-- `wfl_case_number`: Wildlife forensic lab case number.
+The variables include:
+- `incident_num`: a unique number assigned to the encounter
+- `month`: month of the encounter
+- `day`: day of the encounter
+- `year`: year of the encounter
+- `time`: time of the encounter
+- `county`: California county where the encounter occurred
+- `location`: location of the encounter
+- `mode`: activity of the person who had the encounter
+- `injury`: type of injury
+- `depth`: depth where the injury occurred
+- `species`: animal that caused the injury
+- `comment`: details of the encounter
+- `longitude`: longitude of the encounter
+- `latitude`: latitude of the encounter
+- `confirmed_source`: source of the reported injury
+- `wfl_case_number`: wildlife forensic lab case number
 
 ## Import the data
-Run the following code chunk to import the data. NA's in the data are inconsistently named, so I am managing this for you.
+Run the following code chunk to import the data. NA's in the data are inconsistently named, so I am managing this step for you.
 ```{r message=FALSE, warning=FALSE}
 sharks <- 
   read_csv("data/SharkIncidents_1950_2022_220302.csv", 
@@ -81,7 +81,10 @@ names(sharks)
 glimpse(sharks)
 ```
 
-**2. (QQQ points) Provide a table and visual that shows how NA's are distributed in the data.**
+**2. (QQQ points) Provide a table and visual that shows how NA's are distributed in the data. Which variables have the most missingness?**
+```
+The variables with the most missing values are `wfl_case_number`, `time`, `depth`, and `species`. The missingness is not evenly distributed across the data set.
+```
 ```{r}
 miss_var_summary(sharks)
 ```
@@ -90,3 +93,145 @@ miss_var_summary(sharks)
 gg_miss_var(sharks)
 ```
 
+**3. (QQQ points) Are there any shark-incident hotspots in California? Show the top three counties with the highest total number of incidents in a table, then make a plot that visualizes those counties. Which county has the highest number of incidents?**
+```
+The top three counties are San Diego, Humboldt, and a tie level at 19 incidents that includes San Mateo and Santa Barbara. San Diego has the highest number of incidents overall.
+```
+
+```{r}
+top_counties <- sharks %>%
+  count(county, sort = TRUE) %>%
+  slice_head(n = 3)
+
+top_counties
+```
+
+```{r}
+top_counties %>%
+  ggplot(aes(x = reorder(county, n), y = n, fill = county)) +
+  geom_col(color = "black", alpha = 0.85) +
+  coord_flip() +
+  labs(
+    title = "Top Three Counties for Shark Incidents",
+    x = "County",
+    y = "Number of Incidents"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+**4. (QQQ points) How do the number and types of injuries compare by county? Make a wide-format table that shows the number of injury types by county. Which county has the highest number of fatalities? Investigate the injury types with an "*". What does the "*" refer to?**
+
+```
+San Luis Obispo has the most fatalities. The injuries with an "*" either don't involve sharks, involve sharks attacking objects, or people provoking sharks to attack.
+```
+
+```{r}
+sharks %>% 
+  select(county, injury) %>% 
+  group_by(county, injury) %>%
+  summarise(total=n(), .groups='keep') %>% 
+  pivot_wider(names_from = injury, values_from = total)%>% 
+  arrange(desc(fatal))
+```
+
+**5. (QQQ points) In 1-2 sentences, explain why the wide version that you created above may be easier for some comparisons and why the long version is better for plotting.**
+```
+The wide version is easier for side-by-side comparison because each injury type has its own column. The long version is better for plotting because `ggplot2` works with grouped variables in a single column.
+```
+
+**6. (QQQ points) Use faceting to make a series of barplots that show the number and type of injuries by county. Improve readability with thoughtful axis labels, rotated text if needed, a clear theme, and an RColorBrewer palette.**
+```{r}
+library("RColorBrewer")
+```
+
+```{r}
+sharks %>%
+  count(county, injury) %>%
+  ggplot(aes(x = injury, y = n, fill = injury)) +
+  geom_col(color = "black", alpha = 0.85) +
+  facet_wrap(~county) +
+  labs(
+    title = "Injury Types by County",
+    x = "Injury Type",
+    y = "Number of Incidents"
+  ) +
+  scale_fill_brewer(palette = "Set2") +
+  theme_bw() +
+  theme(
+    legend.position = "none",
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+```
+
+**7. (QQQ points) Which activity is associated with the highest number of incidents? Make a summary table of activities sorted from highest to lowest.**
+```
+`Surfing / Boarding` is associated with the highest number of incidents.
+```
+```{r}
+mode_counts <- sharks %>%
+  count(mode, sort = TRUE)
+
+mode_counts
+```
+
+**8. (QQQ points) Make a plot that compares the number of incidents by activity. Reorder the activities from most common to least common and use at least one aesthetic improvement from the week 6 tutorials.**
+```{r}
+mode_counts %>%
+  ggplot(aes(x = reorder(mode, n), y = n, fill = mode)) +
+  geom_col(color = "black", alpha = 0.85) +
+  coord_flip() +
+  labs(
+    title = "Shark Incidents by Activity",
+    x = "Activity",
+    y = "Number of Incidents"
+  ) +
+  scale_fill_brewer(palette = "Dark2") +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+**9. (QQQ points) How does the number of incidents change by season (month)? Make a line plot that shows the number of incidents by month.**
+```
+The month with the highest number of incidents is October. The number increases over the summer and then decreases in Fall/ Winter.
+```
+
+```{r}
+sharks %>% 
+  count(month) %>% 
+  ggplot(aes(x=month, y=n))+
+  geom_line(color = "firebrick", linewidth = 1)+
+  geom_point(shape=5)+
+  scale_x_continuous(breaks = 1:12, minor_breaks = NULL)+
+  labs(title="Shark Incidents by Month",
+       x="Month",
+       y="Number of Incidents")+
+  theme_bw()
+```
+
+**10. (QQQ points) Focus on the four counties with the highest total number of incidents. Make a faceted line plot that compares the number of incidents by month across those counties. What similarities or differences do you notice?**
+```
+The top counties all show higher counts in warmer months, but the timing and sharpness of the peaks differ. Some counties have a more concentrated seasonal spike, while others are more spread across late summer and fall.
+```
+
+```{r}
+top4 <- sharks %>%
+  count(county, sort = TRUE) %>%
+  slice_head(n = 4) %>%
+  pull(county)
+
+sharks %>%
+  filter(county %in% top4) %>%
+  count(county, month) %>%
+  ggplot(aes(x = month, y = n)) +
+  geom_line(color = "firebrick", linewidth = 1) +
+  geom_point(size = 2) +
+  facet_wrap(~county) +
+  scale_x_continuous(breaks = 1:12, minor_breaks = NULL) +
+  labs(
+    title = "Monthly Shark Incidents in Top Four Counties",
+    x = "Month",
+    y = "Number of Incidents"
+  ) +
+  theme_bw()
+```
