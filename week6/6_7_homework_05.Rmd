@@ -116,6 +116,7 @@ top_counties %>%
     x = "County",
     y = "Number of Incidents"
   ) +
+  scale_fill_brewer(palette = "Set3")+
   theme_bw() +
   theme(legend.position = "none")
 ```
@@ -156,7 +157,7 @@ sharks %>%
     x = "Injury Type",
     y = "Number of Incidents"
   ) +
-  scale_fill_brewer(palette = "Set2") +
+  scale_fill_brewer(palette = "Set3") +
   theme_bw() +
   theme(
     legend.position = "none",
@@ -186,7 +187,7 @@ mode_counts %>%
     x = "Activity",
     y = "Number of Incidents"
   ) +
-  scale_fill_brewer(palette = "Dark2") +
+  scale_fill_brewer(palette = "Set3") +
   theme_minimal() +
   theme(legend.position = "none")
 ```
@@ -234,4 +235,36 @@ sharks %>%
     y = "Number of Incidents"
   ) +
   theme_bw()
+```
+
+**11. (QQQ points) How does the number of Great White Shark incidents compare with other species? Make a table that summarizes the number of incidents by `species` and `injury`. Be sure to remove any species listed as `NA`. What percentage of all non-missing species incidents involve Great White Sharks?**
+```
+91.8% of all incidents involve Great White Sharks.
+```
+
+```{r}
+sharks %>% 
+  filter(!is.na(species)) %>% 
+  count(species) %>% 
+  mutate(percent = n / sum(n) * 100) %>% 
+  arrange(desc(percent))
+```
+
+**12. (QQQ points) Based on your analysis in question 11, make a plot that shows these percentages by species. (note: it is OK to not sum the incidents involving `blue` and `Blue*` since they were provoked or not directed at people)**
+```{r}
+sharks %>% 
+  filter(!is.na(species)) %>% 
+  count(species) %>% 
+  mutate(percent = n / sum(n) * 100) %>% 
+  ggplot(aes(x = reorder(species, n), y = percent, fill = species)) +
+  geom_col(color = "black", alpha = 0.85) +
+  coord_flip() +
+  labs(
+    title = "Top Shark Species in the Incident Data",
+    x = "Species",
+    y = "Number of Incidents"
+  ) +
+  scale_fill_brewer(palette = "Set3") +
+  theme_bw() +
+  theme(legend.position = "none")
 ```
