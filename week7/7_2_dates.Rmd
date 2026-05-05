@@ -16,10 +16,10 @@ library("lubridate")
 ```
 
 ## About the Data
-To best understand how to work with dates, we need to see several examples of how dates are recorded.   
+To understand how to work with dates, it helps to compare several ways that dates are recorded in real data sets.
 
 ### Polar Bears
-The data are from: Rode, K.D., Wilson, R.R., Douglas, D.C., Muhlenbruch, V., Atwood, T.C., Regehr, E.V., Richardson, E.S., Pilfold, N.W., Derocher, A.E., Durner, G.M., Stirling, I., Amstrup, S.C., St. Martin, M., Pagano, A.M., and others, 2017, Spring fasting behavior in a marine apex predator provides an index of ecosystem productivity: Global Change Biology, v. 24, no. 1, p. 410–423, https://doi.org/10.1111/gcb.13933. 
+The [data](https://doi.org/10.1111/gcb.13933) are from Rode, K.D., Wilson, R.R., Douglas, D.C., Muhlenbruch, V., Atwood, T.C., Regehr, E.V., Richardson, E.S., Pilfold, N.W., Derocher, A.E., Durner, G.M., Stirling, I., Amstrup, S.C., St. Martin, M., Pagano, A.M., and others, 2017, *Spring fasting behavior in a marine apex predator provides an index of ecosystem productivity*, *Global Change Biology*, v. 24, no. 1, p. 410-423.
 ```{r message=FALSE, warning=FALSE}
 polar_bears <- 
   read_csv("data/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv") %>% 
@@ -27,55 +27,71 @@ polar_bears <-
 ```
 
 ### Sharks
-The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database. 
+The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from the State of California Shark Incident Database.
 ```{r message=FALSE, warning=FALSE}
 sharks <- 
-  read_csv("data/SharkIncidents_1950_2022_220302.csv", 
-           na=c("NA", "N/A", "Unknown", "NOT COUNTED", "", " ")) %>% 
+  read_csv("data/SharkIncidents_1950_2022_220302.csv",
+           na = c("NA", "N/A", "Unknown", "NOT COUNTED", "", " ")) %>% 
   clean_names()
 ```
 
 ### Sydney Beaches
-Office of Environment and Heritage in New South Wales, Australia. It contains enterococci counts in water samples obtained from Sydney beaches as part of the Beachwatch Water Quality Program.
+These data are from the Office of Environment and Heritage in New South Wales, Australia. They contain _Enterococci_ counts in water samples obtained from Sydney beaches as part of the Beachwatch Water Quality Program. [R-Ladies Sydney](https://rladiessydney.org/).
 ```{r message=FALSE, warning=FALSE}
 sydneybeaches <- read_csv("data/sydneybeaches.csv") %>% 
   clean_names()
 ```
 
 ## Importing data
-When we use `read_csv` (or another similar command) R does its best to assign data to the correct class based on its structure. In most cases this works well, but since dates are recorded in many formats R doesn't always assign dates correctly.
+When we use `read_csv()` or another import function, R does its best to assign each column to the correct class based on its structure. In most cases this works well, but dates are recorded in many formats, so R does not always interpret them correctly.
 
-A simple example of assigning dates correctly is the `polar_bears` data. Have a quick look and you will see that `capture_date` is assigned as class `date`. You can see that `capture_date` is recorded as `ymd`.
+The `polar_bears` data give a simple example where import works correctly. The `capture_date` column is recorded in ISO format (`YYYY-MM-DD`), so `read_csv()` recognizes it as a `Date`.
 ```{r}
 glimpse(polar_bears)
 ```
 
-If we compare to `sydneybeaches` you can see that because `/` were used in a `dmy` format, R interprets the date as class `character`.
+```{r}
+class(polar_bears$capture_date)
+inherits(polar_bears$capture_date, "Date") #asks if `capture_date` is class date
+```
+
+If we compare that to `sydneybeaches`, the `date` column is recorded using `/` in `day-month-year` order, so it is imported as `character`.
 ```{r}
 glimpse(sydneybeaches)
 ```
 
-Lastly, the sharks data has split the date into multiple columns. In this case, R interprets `month`, `day`, and `year` as numerics.
+```{r}
+class(sydneybeaches$date)
+inherits(sydneybeaches$date, "Date")
+```
+
+Lastly, the `sharks` data split the date across three columns. In this case, R interprets `month`, `day`, and `year` as numeric variables.
 ```{r}
 glimpse(sharks)
 ```
 
-Does it matter? The answer depends on what we intend to do in our analysis. But, for the sake of getting things right let's explore how we can approach dates. The package `lubridate` in the `tidyverse` makes this relatively simple.
+```{r}
+class(sharks$month)
+class(sharks$day)
+class(sharks$year)
+```
+
+Does it matter? The answer depends on what we intend to do in our analysis. But to keep things correct and flexible, it is usually best to store dates as proper `Date` values whenever possible. The `lubridate` package makes this relatively simple.
 
 ## `lubridate`
-The `lubridate` package was created to deal with dates of all types. There are many useful functions in `lubridate`, most of which are designed to make working with dates easier. For example, you can easily get the current date and time with `today()` and `now()`.
+The `lubridate` package was created to deal with dates and date-times of many types. For example, you can easily get the current date and time with `today()` and `now()`.
 
 ```{r}
-today() #gives you the date
+today() #date
 ```
 
 ```{r}
-now() #gives the date and time
+now() #date-time
 ```
 
-💡 Notice that the way R works with dates is a specific format `year-month-day`.  
+Notice that R prints dates in the standard `year-month-day` format.
 
-There are many different options for working with dates and date-times in lubridate including `ymd`, `mdy`, `dmy`, `mdy_hms`, `ymd_hms`. The formats below are common examples of how you might see dates in your data. I am storing them as objects so we can practice converting them.
+There are many useful parsing functions in `lubridate`, including `ymd()`, `mdy()`, `dmy()`, `mdy_hms()`, and `ymd_hms()`. The formats below are common examples of how you might see dates in your data.
 ```{r}
 dateformat1 <- "20200922"
 dateformat2 <- "09-22-2020"
@@ -84,83 +100,120 @@ dateformat4 <- "09-22-2020 17:00:00"
 dateformat5 <- "20200922 170000"
 ```
 
-## Converting dates 
-We can convert each of the examples above using lubridate.
+## Converting dates
+We can convert each of the examples above using `lubridate`.
 
-The first example is recorded as `year-month-day`. So, we tell `lubridate` how it is recorded and it converts it to the default format.
+This first example is recorded as `year-month-day`, so we use `ymd()`.
 ```{r}
 ymd(dateformat1)
+class(ymd(dateformat1))
+inherits(ymd(dateformat1), "Date")
 ```
 
 `month-day-year`
 ```{r}
 mdy(dateformat2)
+class(mdy(dateformat2))
+inherits(mdy(dateformat2), "Date")
 ```
 
 `day-month-year`
 ```{r}
 dmy(dateformat3)
+class(dmy(dateformat3))
+inherits(dmy(dateformat3), "Date")
 ```
 
 `month-day-year hours-minutes-seconds`
 ```{r}
 mdy_hms(dateformat4)
+class(mdy_hms(dateformat4))
 ```
 
 `year-month-day hours-minutes-seconds`
 ```{r}
 ymd_hms(dateformat5)
+class(ymd_hms(dateformat5))
 ```
 
+Notice that the first three examples return objects of class `Date`, while the date-time examples return `POSIXct` / `POSIXt`.
+
 ## Practice
-1. Look back at the `polar_bears` data. Why did R correctly assign `capture_date` as class `date`?
+1. Look back at the `polar_bears` data. Why did R correctly assign `capture_date` as class `Date`?
 ```
-Because it is recorded as year-month-day which is the default format.
+Because `capture_date` is recorded in ISO format (`YYYY-MM-DD`), which `read_csv()` can recognize automatically as a date.
 ```
 
 ```{r}
 glimpse(polar_bears)
+class(polar_bears$capture_date)
 ```
 
-2. Re-import `sydneybeaches` and convert date to class date.
+2. Re-import `sydneybeaches` and convert `date` to class `Date`.
 ```{r message=FALSE, warning=FALSE}
-sydneybeaches <- read_csv("data/sydneybeaches.csv") %>% 
+sydneybeaches_fixed <- read_csv("data/sydneybeaches.csv") %>% 
   clean_names() %>% 
-  mutate(date=dmy(date))
+  mutate(date = dmy(date))
 ```
 
 ```{r}
-glimpse(sydneybeaches)
+glimpse(sydneybeaches_fixed)
+```
+
+```{r}
+class(sydneybeaches_fixed$date)
+inherits(sydneybeaches_fixed$date, "Date")
 ```
 
 ## `unite()`
-You are already familiar with the command `separate()`. `unite()` does the opposite and is the first step to fix the date issue in the `sharks` data.
+You are already familiar with `separate()`. `unite()` does the opposite and can be used to combine date parts into a single character column before conversion.
 ```{r}
 names(sharks)
 ```
 
-For `unite()` we give the new column name, then tell R which columns to combine. The example below works because the columns are sequential.
+For `unite()`, we give the new column name and then tell R which columns to combine. The example below works because the date columns are stored sequentially.
 ```{r}
 sharks %>% 
   unite("date", month:year) %>% 
-  mutate(date=mdy(date))
+  mutate(date = mdy(date)) %>% 
+  select(date, county, location) %>% 
+  head()
 ```
 
-If you want to keep the original columns but make a new date column, this is the correct approach. Here we also specify the columns that will be united and give a separator.
+If you want to keep the original columns and also make a new date column, use `remove = FALSE`. Here we also specify the separator explicitly.
 ```{r}
-sharks %>%
+sharks_fixed_unite <- sharks %>%
   unite("date_chr", month, day, year, sep = "-", remove = FALSE) %>%
   mutate(date = mdy(date_chr))
 ```
 
-## `make_date()`
-The last and perhaps cleanest option is to use `make_date()` which avoids the `unite()` step and retains the original columns.
 ```{r}
-sharks %>%
+glimpse(sharks_fixed_unite)
+```
+
+```{r}
+class(sharks_fixed_unite$date)
+inherits(sharks_fixed_unite$date, "Date")
+```
+
+## `make_date()`
+An even cleaner option is `make_date()`, which avoids the `unite()` step and retains the original columns.
+```{r}
+sharks_fixed_make_date <- sharks %>%
   mutate(date = make_date(year, month, day))
 ```
 
+```{r}
+glimpse(sharks_fixed_make_date)
+```
 
+```{r}
+class(sharks_fixed_make_date$date)
+inherits(sharks_fixed_make_date$date, "Date")
+```
+
+This is often the easiest approach when your year, month, and day are already stored in separate columns.
 
 ## References and resources
-- [R for Data Science 2e](https://r4ds.hadley.nz/datetimes.html) 
+- [R for Data Science 2e: Dates and times](https://r4ds.hadley.nz/datetimes.html)
+- [lubridate reference](https://lubridate.tidyverse.org/)
