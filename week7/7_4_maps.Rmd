@@ -1,0 +1,144 @@
+---
+title: "Bubble Plots"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+```
+
+## Data
+For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
+
+I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
+```{r message=FALSE, warning=FALSE}
+gap <- read_csv("data/gapminder/gapminder.csv") %>% clean_names()
+```
+
+Before we start, let's get an idea of the data dimensions, variable names, structure, and how NA's are represented.
+```{r}
+dim(gap)
+```
+
+```{r}
+names(gap)
+```
+
+```{r}
+summary(gap)
+```
+
+```{r}
+miss_var_summary(gap)
+```
+
+```{r}
+gg_miss_var(gap)
+```
+
+💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
+
+## Bubble plot
+Gapminder's most famous visualization is a "bubble" (aka. scatter) plot that compares per capita gdp and life expectancy. Let's re-create this plot as a way of understanding the data and exploring some new aesthetics. One thing to notice is that the gapminder data extends far back time! Let's focus on the year `2000` to keep things simple.  
+
+What is the relationship between `gdp` and `lex`?
+```{r}
+gap %>% 
+  filter(year==2000) %>% 
+  ggplot(aes(x=gdp, y=lex))+
+  geom_point()
+```
+
+Notice that `gdp` has a large variance. We need to scale this in order to see the relationship. This is done using `scale_x_log10`. Notice that the relationship is positive.
+```{r}
+gap %>% 
+  filter(year==2000) %>% 
+  ggplot(aes(x=gdp, y=lex))+
+  geom_point()+
+  geom_smooth(method = "lm")+
+  scale_x_log10()
+```
+
+We can make the plot richer by scaling the size of the points to `population` and coloring by `continent`. I also adjust the transparency of the points using `alpha`.
+```{r}
+gap %>% 
+  filter(year == 2000) %>% 
+  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10() +
+  labs(
+    title = "GDP vs Life Expectancy (Year 2000)",
+    x = "GDP per capita (log scale)",
+    y = "Life Expectancy",
+    color = "Continent") 
+```
+
+This looks better, but there are a few more refinements we can add. Inside `scale_x_log10` we can adjust the labels to be dollars. `scale_size` allows us to be specific about the point size and since the legend isn't very helpful it can be removed. `ggplot` also has some built-in themes and I chose `theme_minimal`.
+```{r}
+gap %>% 
+  filter(year == 2000) %>% 
+  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10(labels = scales::label_dollar()) +
+  scale_size(range = c(2, 12), guide = "none") +
+  labs(
+    title = "GDP vs Life Expectancy (Year 2000)",
+    x = "GDP per capita (log scale)",
+    y = "Life Expectancy",
+    color = "Continent"
+  ) +
+  theme_minimal()
+```
+
+## Practice
+1. Make two bubble charts: 1) gdp vs. co2 in 1980, and 2) gdp vs. co2 in 2010. Be sure to incorporate the aesthetics you have learned in this tutorial. What do you notice? How have co2 emissions changed over this time period?
+
+```
+CO2 emissions have sharply increased for people where gdp is over $10,000.
+```
+
+1980
+```{r}
+gap %>% 
+  filter(year == 1980) %>% 
+  ggplot(aes(x = gdp, y = co2, size = pop, color = continent)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10(labels = scales::label_dollar()) +
+  scale_size(range = c(2, 12), guide = "none") +
+  labs(
+    title = "GDP vs CO2 Emissions (Year 1980)",
+    x = "GDP per capita (log scale)",
+    y = "CO2 Emissions per Capita (tonnes)",
+    color = "Continent"
+  ) +
+  theme_minimal()
+```
+
+2010
+```{r}
+gap %>% 
+  filter(year == 2010) %>% 
+  ggplot(aes(x = gdp, y = co2, size = pop, color = continent)) +
+  geom_point(alpha = 0.7) +
+  scale_x_log10(labels = scales::label_dollar()) +
+  scale_size(range = c(2, 12), guide = "none") +
+  labs(
+    title = "GDP vs CO2 Emissions (Year 2010)",
+    x = "GDP per capita (log scale)",
+    y = "CO2 Emissions per Capita (tonnes)",
+    color = "Continent"
+  ) +
+  theme_minimal()
+```
+
+## References and resources
+- [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
+- [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
+- [Gapminder](https://www.gapminder.org/data/)  
