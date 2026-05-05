@@ -1,5 +1,5 @@
 ---
-title: "Joins"
+title: "Joins - Suggested Revision"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -15,10 +15,12 @@ library("naniar")
 ```
 
 ## About the Data
-The `tidyverse` has several types of joins, and they can be confusing to interpret when applied to large datasets. For the first examples, we will use practice data based on the tutorial written by [Holly Emblem](https://hollyemblem.medium.com/joining-data-with-dplyr-in-r-874698eb8898).
+The `tidyverse` includes several kinds of joins, and they can be confusing at first. In this tutorial, we will use small practice tables to learn how joins behave, then apply that logic to a real data set.
 
-## Joining Files
-Sometimes data we need is stored in a separate file or becomes available later and we need to join it to our existing data in order to work with it. Let's use an easy example to explore some of the different types of joins.
+For the first examples, we will use practice data modified from the tutorial written by [Holly Emblem](https://hollyemblem.medium.com/joining-data-with-dplyr-in-r-874698eb8898).
+
+## Joining files
+Sometimes the data we need are stored in a separate file or become available later. In those cases, we often need to join one table to another before we can analyze the data.
 
 Let's assume we have a database of customers and their purchases.
 ```{r message=FALSE, warning=FALSE}
@@ -34,29 +36,35 @@ table_A
 table_B
 ```
 
-Notice that each customer has a unique ID. When performing joins, this is referred to as the **key**. `customer_ID` in `table_A` is the *primary key* and `customer_ID` in `table_B` is the *foreign key*.  
+Notice that each customer has a unique ID. When performing joins, this is referred to as the **key**. `customer_ID` in `table_A` is the *primary key* and `customer_ID` in `table_B` is the *foreign key*.
 
-This join is the simplest example where we have some data that we want to add to an existing dataset. Because we are going to add new columns (age, favorite) this is referred to as a mutating join.
+This join is the simplest example where we have data that we want to add to an existing data set. Because we are adding new columns, this is called a **mutating join**.
 
-The general syntax for joins is...
+The general syntax for joins is:
 ```{r}
-#join_type(firstTable, secondTable, by=columnTojoinOn)
+# join_type(first_table, second_table, by = "column_to_join_on")
 ```
 
-In my experience, the most common join is a `left_join()` where we are adding new columns to the end of an existing dataset.
+In practice, the most common join is a `left_join()`, where we keep all rows in the first table and add matching columns from the second table.
 ```{r}
-left_join(table_A, table_B, by="customer_ID")
+left_join(table_A, table_B, by = "customer_ID")
 ```
 
-But what happens if the two tables don't have the same `customer_ID`? In this case, customer 4 is not represented in `table_A`.
+In a `left_join()`, the number of rows in the output matches the number of rows in the first table.
+```{r}
+nrow(table_A)
+nrow(left_join(table_A, table_B, by = "customer_ID"))
+```
+
+But what happens if the two tables do not have the same `customer_ID` values? In this case, customer 4 is not represented in `table_A`.
 ```{r message=FALSE, warning=FALSE}
 table_C <- read_csv("data/table_C.csv")
 table_C
 ```
 
-Because there is no match to the primary key, that data is not added. Another way of thinking about this is that in a `left_join`, the number of rows will be equal to the number of rows in the first dataset (in this case `table_A`).
+Because there is no match to the key in `table_A`, that data is not added.
 ```{r}
-left_join(table_A, table_C, by="customer_ID")
+left_join(table_A, table_C, by = "customer_ID")
 ```
 
 What happens when there is data in the first table, but no matching data in the second table?
@@ -65,66 +73,96 @@ table_D <- read_csv("data/table_D.csv")
 table_D
 ```
 
-We get NA's.
+We get `NA` values in the new columns where there is no match.
 ```{r}
-left_join(table_A, table_D, by="customer_ID")
+left_join(table_A, table_D, by = "customer_ID")
 ```
 
-There are several other types of joins that are useful depending on the data. One thing to point out is that having a key-pair that exactly matches makes things much easier. The same goes for consistency in column names which is another reason I rely on `janitor`.  
+There are several other join types that are useful depending on the goal of the analysis.
 
-`right_join`
-The opposite of `left_join`. Notice that customer 4 is retained, but since there are no values for this customer in table_A we get NA's.
+## Other joins
+`right_join()`
+This is the opposite of `left_join()`. We keep all rows from the second table.
 ```{r}
-right_join(table_A, table_C, by="customer_ID")
+right_join(table_A, table_C, by = "customer_ID")
 ```
 
-`inner_join`  
-Where did customers 3 and 4 go? Since they are not on both tables, they were dropped.
+`inner_join()`
+Only rows with keys found in both tables are retained.
 ```{r}
-inner_join(table_A, table_D, by="customer_ID")
+inner_join(table_A, table_D, by = "customer_ID")
 ```
 
-`full_join`
-Notice that all customers are retained.
+`full_join()`
+All rows from both tables are retained.
 ```{r}
-full_join(table_A, table_C, by="customer_ID")
+full_join(table_A, table_C, by = "customer_ID")
 ```
 
-`anti_join`
-Provides the rows in the first table for which there are not matching values in the second table.
+`anti_join()`
+This returns rows in the first table that do **not** have a match in the second table.
 ```{r}
-anti_join(table_A, table_D, by="customer_ID")
+anti_join(table_A, table_D, by = "customer_ID")
 ```
+
+`semi_join()`
+This returns rows in the first table that **do** have a match in the second table. Unlike a mutating join, it does not add columns from the second table.
+```{r}
+semi_join(table_A, table_D, by = "customer_ID")
+```
+
+💡 `anti_join()` and `semi_join()` are especially useful for checking whether two files match before performing a larger join.
 
 ## Practice
-For this practice, we will use data from my research on _Usofila_ spiders. These spiders live mostly in caves and the data were collected by building a database of all the known museum specimens in the US. There are two files: 1. spider_records.csv which contains all the records of spiders and 2. spiders_locations.csv which contains the lat/long for each record. An accession number is a unique identifier for each specimen.
+For this practice, we will use data from research on *Usofila* spiders. These spiders live mostly in caves, and the data were collected by building a database of all known museum specimens in the United States.
 
-1. Load the two files as separate dataframes. Make sure to clean the column names.
+There are two files:
+1. `spider_records.csv`, which contains specimen records
+2. `spiders_locations.csv`, which contains latitude and longitude for each record
+
+An `accession number` is a unique identifier for each specimen.
+
+1. Load the two files as separate data frames. Make sure to clean the column names.
 ```{r message=FALSE, warning=FALSE}
 spider_records <- read_csv("data/spiders/spider_records.csv") %>% 
   clean_names()
 ```
 
-```{r, message = FALSE}
+```{r message=FALSE, warning=FALSE}
 spiders_locs <- read_csv("data/spiders/spiders_locations.csv") %>% 
   clean_names()
 ```
 
-2. Join the files using an appropriate key and join type.
+2. Check that the key column exists in both files.
+```{r}
+names(spider_records)
+names(spiders_locs)
+```
+
+3. Use `anti_join()` to check whether either file has accession numbers that are missing from the other.
+```{r}
+anti_join(spider_records, spiders_locs, by = "accession")
+```
+
+```{r}
+anti_join(spiders_locs, spider_records, by = "accession")
+```
+
+4. Join the files using an appropriate key and join type.
 ```{r}
 spiders_with_locs <- 
   left_join(spider_records, spiders_locs, by = "accession")
 ```
 
 ```{r}
-names(spiders_with_locs) #make sure it worked
+glimpse(spiders_with_locs)
 ```
 
-3. Save your final data to a `.csv` using `write_csv()`. Be sure to do this correctly, we will use it later!
+5. Save your final data to a `.csv` using `write_csv()`. We will use this file later.
 ```{r}
 write_csv(spiders_with_locs, file = "data/spiders/spiders_with_locs.csv")
 ```
 
 ## References and resources
-- [R for Data Science 2e](https://r4ds.hadley.nz/joins.html) 
+- [R for Data Science 2e: Joins](https://r4ds.hadley.nz/joins.html)
 - [Holly Emblem](https://hollyemblem.medium.com/joining-data-with-dplyr-in-r-874698eb8898)
