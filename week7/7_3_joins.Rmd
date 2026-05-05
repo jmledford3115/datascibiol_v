@@ -1,5 +1,5 @@
 ---
-title: "Bubble Plots"
+title: "Joins"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -14,131 +14,117 @@ library("janitor")
 library("naniar")
 ```
 
-## Data
-For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
+## About the Data
+The `tidyverse` has several types of joins, and they can be confusing to interpret when applied to large datasets. For the first examples, we will use practice data based on the tutorial written by [Holly Emblem](https://hollyemblem.medium.com/joining-data-with-dplyr-in-r-874698eb8898).
 
-I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
+## Joining Files
+Sometimes data we need is stored in a separate file or becomes available later and we need to join it to our existing data in order to work with it. Let's use an easy example to explore some of the different types of joins.
+
+Let's assume we have a database of customers and their purchases.
 ```{r message=FALSE, warning=FALSE}
-gap <- read_csv("data/gapminder/gapminder.csv") %>% clean_names()
-```
-
-Before we start, let's get an idea of the data dimensions, variable names, structure, and how NA's are represented.
-```{r}
-dim(gap)
+table_A <- read_csv("data/table_A.csv")
+table_B <- read_csv("data/table_B.csv")
 ```
 
 ```{r}
-names(gap)
+table_A
 ```
 
 ```{r}
-summary(gap)
+table_B
 ```
 
+Notice that each customer has a unique ID. When performing joins, this is referred to as the **key**. `customer_ID` in `table_A` is the *primary key* and `customer_ID` in `table_B` is the *foreign key*.  
+
+This join is the simplest example where we have some data that we want to add to an existing dataset. Because we are going to add new columns (age, favorite) this is referred to as a mutating join.
+
+The general syntax for joins is...
 ```{r}
-miss_var_summary(gap)
+#join_type(firstTable, secondTable, by=columnTojoinOn)
 ```
 
+In my experience, the most common join is a `left_join()` where we are adding new columns to the end of an existing dataset.
 ```{r}
-gg_miss_var(gap)
+left_join(table_A, table_B, by="customer_ID")
 ```
 
-💡 These initial steps are included as part of each tutorial. Once you have familiarity with the data, these steps are OK to skip.  
-
-## Bubble plot
-Gapminder's most famous visualization is a "bubble" (aka. scatter) plot that compares per capita gdp and life expectancy. Let's re-create this plot as a way of understanding the data and exploring some new aesthetics. One thing to notice is that the gapminder data extends far back time! Let's focus on the year `2000` to keep things simple.  
-
-What is the relationship between `gdp` and `lex`?
-```{r}
-gap %>% 
-  filter(year==2000) %>% 
-  ggplot(aes(x=gdp, y=lex))+
-  geom_point()
+But what happens if the two tables don't have the same `customer_ID`? In this case, customer 4 is not represented in `table_A`.
+```{r message=FALSE, warning=FALSE}
+table_C <- read_csv("data/table_C.csv")
+table_C
 ```
 
-Notice that `gdp` has a large variance. We need to scale this in order to see the relationship. This is done using `scale_x_log10`. Notice that the relationship is positive.
+Because there is no match to the primary key, that data is not added. Another way of thinking about this is that in a `left_join`, the number of rows will be equal to the number of rows in the first dataset (in this case `table_A`).
 ```{r}
-gap %>% 
-  filter(year==2000) %>% 
-  ggplot(aes(x=gdp, y=lex))+
-  geom_point()+
-  geom_smooth(method = "lm")+
-  scale_x_log10()
+left_join(table_A, table_C, by="customer_ID")
 ```
 
-We can make the plot richer by scaling the size of the points to `population` and coloring by `continent`. I also adjust the transparency of the points using `alpha`.
-```{r}
-gap %>% 
-  filter(year == 2000) %>% 
-  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
-  geom_point(alpha = 0.7) +
-  scale_x_log10() +
-  labs(
-    title = "GDP vs Life Expectancy (Year 2000)",
-    x = "GDP per capita (log scale)",
-    y = "Life Expectancy",
-    color = "Continent") 
+What happens when there is data in the first table, but no matching data in the second table?
+```{r message=FALSE, warning=FALSE}
+table_D <- read_csv("data/table_D.csv")
+table_D
 ```
 
-This looks better, but there are a few more refinements we can add. Inside `scale_x_log10` we can adjust the labels to be dollars. `scale_size` allows us to be specific about the point size and since the legend isn't very helpful it can be removed. `ggplot` also has some built-in themes and I chose `theme_minimal`.
+We get NA's.
 ```{r}
-gap %>% 
-  filter(year == 2000) %>% 
-  ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
-  geom_point(alpha = 0.7) +
-  scale_x_log10(labels = scales::label_dollar()) +
-  scale_size(range = c(2, 12), guide = "none") +
-  labs(
-    title = "GDP vs Life Expectancy (Year 2000)",
-    x = "GDP per capita (log scale)",
-    y = "Life Expectancy",
-    color = "Continent"
-  ) +
-  theme_minimal()
+left_join(table_A, table_D, by="customer_ID")
+```
+
+There are several other types of joins that are useful depending on the data. One thing to point out is that having a key-pair that exactly matches makes things much easier. The same goes for consistency in column names which is another reason I rely on `janitor`.  
+
+`right_join`
+The opposite of `left_join`. Notice that customer 4 is retained, but since there are no values for this customer in table_A we get NA's.
+```{r}
+right_join(table_A, table_C, by="customer_ID")
+```
+
+`inner_join`  
+Where did customers 3 and 4 go? Since they are not on both tables, they were dropped.
+```{r}
+inner_join(table_A, table_D, by="customer_ID")
+```
+
+`full_join`
+Notice that all customers are retained.
+```{r}
+full_join(table_A, table_C, by="customer_ID")
+```
+
+`anti_join`
+Provides the rows in the first table for which there are not matching values in the second table.
+```{r}
+anti_join(table_A, table_D, by="customer_ID")
 ```
 
 ## Practice
-1. Make two bubble charts: 1) gdp vs. co2 in 1980, and 2) gdp vs. co2 in 2010. Be sure to incorporate the aesthetics you have learned in this tutorial. What do you notice? How have co2 emissions changed over this time period?
+For this practice, we will use data from my research on _Usofila_ spiders. These spiders live mostly in caves and the data were collected by building a database of all the known museum specimens in the US. There are two files: 1. spider_records.csv which contains all the records of spiders and 2. spiders_locations.csv which contains the lat/long for each record. An accession number is a unique identifier for each specimen.
 
-```
-CO2 emissions have sharply increased for people where gdp is over $10,000.
+1. Load the two files as separate dataframes. Make sure to clean the column names.
+```{r message=FALSE, warning=FALSE}
+spider_records <- read_csv("data/spiders/spider_records.csv") %>% 
+  clean_names()
 ```
 
-1980
+```{r, message = FALSE}
+spiders_locs <- read_csv("data/spiders/spiders_locations.csv") %>% 
+  clean_names()
+```
+
+2. Join the files using an appropriate key and join type.
 ```{r}
-gap %>% 
-  filter(year == 1980) %>% 
-  ggplot(aes(x = gdp, y = co2, size = pop, color = continent)) +
-  geom_point(alpha = 0.7) +
-  scale_x_log10(labels = scales::label_dollar()) +
-  scale_size(range = c(2, 12), guide = "none") +
-  labs(
-    title = "GDP vs CO2 Emissions (Year 1980)",
-    x = "GDP per capita (log scale)",
-    y = "CO2 Emissions per Capita (tonnes)",
-    color = "Continent"
-  ) +
-  theme_minimal()
+spiders_with_locs <- 
+  left_join(spider_records, spiders_locs, by = "accession")
 ```
 
-2010
 ```{r}
-gap %>% 
-  filter(year == 2010) %>% 
-  ggplot(aes(x = gdp, y = co2, size = pop, color = continent)) +
-  geom_point(alpha = 0.7) +
-  scale_x_log10(labels = scales::label_dollar()) +
-  scale_size(range = c(2, 12), guide = "none") +
-  labs(
-    title = "GDP vs CO2 Emissions (Year 2010)",
-    x = "GDP per capita (log scale)",
-    y = "CO2 Emissions per Capita (tonnes)",
-    color = "Continent"
-  ) +
-  theme_minimal()
+names(spiders_with_locs) #make sure it worked
+```
+
+3. Save your final data to a `.csv` using `write_csv()`. Be sure to do this correctly, we will use it later!
+```{r}
+write_csv(spiders_with_locs, file = "data/spiders/spiders_with_locs.csv")
 ```
 
 ## References and resources
-- [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
-- [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
-- [Gapminder](https://www.gapminder.org/data/)  
+- [R for Data Science 2e](https://r4ds.hadley.nz/joins.html) 
+- [Holly Emblem](https://hollyemblem.medium.com/joining-data-with-dplyr-in-r-874698eb8898)

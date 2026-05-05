@@ -1,4 +1,4 @@
-customer_ID,age,gender,favorite
-1,50,M,t_shirts
-2,44,F,leggings
-4,30,F,jumpers
+customer_ID,age,favorite
+1,50,t_shirts
+2,44,leggings
+3,30,jumpers
