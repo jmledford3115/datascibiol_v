@@ -148,94 +148,34 @@ leaflet(spiders) %>%
 ```
 
 ## Practice
-For this practice we will use data on the distribution of grizzly bears in Alaska. The data are from: https://rcweb.dartmouth.edu/~f002d69/workshops/index_rspatial.html) represent sightings of grizzly bears (Ursos arctos) in Alaska.
-
-1. Load the `grizzly` data and evaluate its structure.
+For this practice, we will use the shark attack data to visualize where the attacks occurred. The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database.  
 ```{r message=FALSE, warning=FALSE}
-grizzly <- read_csv("data/bear-sightings.csv") %>%
-  clean_names()
+sharks <- read_csv("data/SharkIncidents_1950_2022_220302.csv") %>% 
+  clean_names() %>% 
+  mutate(across(c(longitude, latitude), as.numeric)) %>% 
+  drop_na(longitude, latitude)
 ```
 
+1. Using the steps from the tutorial, plot the locations for all of the shark incidents that are fatalities.
 ```{r}
-summary(grizzly)
+fatalities <- sharks %>% 
+  filter(injury=="fatal") %>% 
+  st_as_sf(coords = c("longitude", "latitude"),
+           crs = 4326,
+           remove = FALSE)
 ```
 
-2. Convert the bear coordinates to an `sf` object.
-```{r}
-grizzly_sf <- grizzly %>%
-  st_as_sf(coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
-```
-
-```{r}
-class(grizzly_sf)
-```
-
-```{r}
-st_bbox(grizzly_sf)
-```
-
-3. Build a simple Alaska basemap using the `maps` package.
-```{r}
-alaska <- st_as_sf(
-  maps::map("world", regions = "USA:Alaska", plot = FALSE, fill = TRUE)
-) %>%
-  st_set_crs(4326)
-```
-
-```{r}
-alaska
-```
-
-4. Plot the grizzly bear observations on top of Alaska.
 ```{r}
 ggplot() +
-  geom_sf(data = alaska, fill = "grey95", color = "grey40", linewidth = 0.4) +
-  geom_sf(data = grizzly_sf, color = "firebrick", size = 0.8, alpha = 0.6) +
+  geom_sf(data = ca_counties, fill = "grey95", color = "black", linewidth = 0.2) +
+  geom_sf(data = fatalities, color = "firebrick", size = 1.2, alpha = 0.8) +
   labs(
-    title = "Grizzly Bear Sightings in Alaska",
+    title = "California Shark Fatalities",
     x = "Longitude",
     y = "Latitude"
   ) +
-  theme_bw()
+  theme_minimal()
 ```
-
-5. Build an interactive version using `leaflet`.
-```{r}
-grizzly_bounds <- grizzly %>%
-  summarize(
-    lon_min = min(longitude, na.rm = TRUE),
-    lon_max = max(longitude, na.rm = TRUE),
-    lat_min = min(latitude, na.rm = TRUE),
-    lat_max = max(latitude, na.rm = TRUE)
-  )
-```
-
-```{r}
-leaflet(grizzly) %>%
-  addTiles() %>%
-  addCircleMarkers(
-    lng = ~longitude,
-    lat = ~latitude,
-    radius = 2,
-    stroke = FALSE,
-    fillOpacity = 0.7
-  ) %>%
-  addScaleBar(position = "bottomleft") %>%
-  fitBounds(
-    lng1 = grizzly_bounds$lon_min,
-    lat1 = grizzly_bounds$lat_min,
-    lng2 = grizzly_bounds$lon_max,
-    lat2 = grizzly_bounds$lat_max
-  )
-```
-
-## Key points
-
-- `st_as_sf()` converts a regular data frame with coordinate columns into a spatial object.
-- `crs = 4326` indicates longitude/latitude in WGS84.
-- `st_bbox()` is a quick way to inspect the spatial extent of the data.
-- `geom_sf()` is the easiest modern way to build static maps in R.
-- `leaflet::addTiles()` gives an interactive map without requiring a proprietary API key.
 
 ## References and resources
 - [sf](https://r-spatial.github.io/sf/)
