@@ -1,5 +1,5 @@
 ---
-title: "Joins - Suggested Revision"
+title: "Joins"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -114,7 +114,7 @@ semi_join(table_A, table_D, by = "customer_ID")
 💡 `anti_join()` and `semi_join()` are especially useful for checking whether two files match before performing a larger join.
 
 ## Practice
-For this practice, we will use data from research on *Usofila* spiders. These spiders live mostly in caves, and the data were collected by building a database of all known museum specimens in the United States.
+For this practice, we will use data from my unpublished research on *Usofila* spiders. These spiders live mostly in soil and cave habitats, and the data were collected by building a database of all known museum specimens in the United States.
 
 There are two files:
 1. `spider_records.csv`, which contains specimen records

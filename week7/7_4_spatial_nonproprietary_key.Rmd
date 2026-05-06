@@ -1,0 +1,245 @@
+---
+title: "Spatial Data"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+There are many ways to work with spatial data in R. In this tutorial, we will use a simple workflow based primarily on open and freely available spatial data sources rather than proprietary basemaps. Proprietary basemaps (such as Google Maps) are visually appealing, but often include usage restrictions or require API keys.  
+
+We will use:
+
+- `sf` for working with vector spatial data (`sf` stands for simple features)
+- `ggplot2` for creating static maps
+- `leaflet` for building interactive maps
+- `tigris` for downloading map shapefiles
+
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+library("sf")
+library("leaflet")
+library("tigris")
+options(tigris_use_cache = TRUE)
+```
+
+## About the data
+We use data from my unpublished research on *Usofila* spiders. These spiders live mostly in soil and cave habitats, and the data were assembled in lab `7_3_joins.Rmd`.
+
+The file `spiders_with_locs.csv` contains:
+
+- specimen records
+- latitude and longitude
+
+There is one coordinate error in the data set, so I remove records with latitude values greater than 42. That keeps the California records in the expected spatial range.
+
+```{r message=FALSE, warning=FALSE}
+spiders <- read_csv("data/spiders/spiders_with_locs.csv") %>%
+  clean_names() %>%
+  filter(latitude <= 42)
+```
+
+## Vector vs. raster data
+In this lesson, we are using `vector` data. Vector data represent geographic features as points, lines, and polygons.
+
+- points: specimen localities, towns, sampling sites
+- lines: rivers, roads, trails
+- polygons: states, counties, parks
+
+`Raster` data represent space as a grid of cells, where each cell stores a value such as elevation, temperature, or precipitation.
+
+Since our goal is to map spider locations, we are working with point data, which are a kind of vector data.
+
+## Convert coordinates to a spatial object
+Right now, the spider data are a regular data frame with numeric longitude and latitude columns. To work with them as spatial data, we have to convert them to an `sf` object.
+
+```{r}
+spiders_sf <- spiders %>%
+  st_as_sf(coords = c("longitude", "latitude"), # tells R which columns have the lat/long
+           crs = 4326, # specifies the coordinate reference system
+           remove = FALSE) # keeps the original longitude and latitude columns in the dataframe
+```
+
+💡 The `crs = 4326` argument tells R that the coordinates are stored as longitude and latitude using `WGS84`, which is a common coordinate reference system for point data.
+
+## Bounding boxes
+A bounding box is the smallest rectangle that contains all of the points in a spatial object. Bounding boxes are useful because they quickly show the geographic range of a data set and help define a map extent.
+
+```{r}
+st_bbox(spiders_sf)
+```
+
+## Build a simple basemap with `tigris`
+To get started, we first need to build a basemap. We are going to store the map as a new object `california`. As part of the code, we tell `tigris` that the class of the data is `sf`.
+```{r message=FALSE, warning=FALSE}
+california <- states(class = "sf") %>% 
+  filter(NAME == "California")
+```
+
+Now we can have a look at the map.
+```{r}
+ggplot(california) +
+  geom_sf()
+```
+
+The map above looks nice, but it would be helpful to define the California counties. So, we download a new map.
+```{r message=FALSE, warning=FALSE}
+ca_counties <- counties(state = "CA", class = "sf")
+```
+
+Now, the counties are well defined.
+```{r}
+ggplot(ca_counties) +
+  geom_sf()
+```
+
+## Static map with `geom_sf()`
+Now we can build a simple static map by layering the California polygon and the spider points.
+
+```{r}
+ggplot() +
+  geom_sf(data = ca_counties) +
+  geom_sf(data = spiders_sf, color = "black", size = 1, alpha = 0.7) +
+  labs(
+    title = "California Usofila Records",
+    x = "Longitude",
+    y = "Latitude")+
+  theme_minimal()
+```
+
+## Interactive map with `leaflet`
+If we want an interactive map, we can use `leaflet`. This allows users to zoom and pan around the map while keeping the workflow simple.
+
+We can compute the map bounds directly from the data.
+```{r}
+spider_bounds <- spiders %>%
+  summarize(
+    lon_min = min(longitude, na.rm = TRUE),
+    lon_max = max(longitude, na.rm = TRUE),
+    lat_min = min(latitude, na.rm = TRUE),
+    lat_max = max(latitude, na.rm = TRUE)
+  )
+
+spider_bounds
+```
+
+Now build the map using default `OpenStreetMap` tiles.
+```{r}
+leaflet(spiders) %>%
+  addTiles() %>%
+  addCircleMarkers(
+    lng = ~longitude,
+    lat = ~latitude,
+    radius = 2,
+    stroke = FALSE,
+    fillOpacity = 0.7
+  ) %>%
+  addScaleBar(position = "bottomleft") %>%
+  fitBounds(
+    lng1 = spider_bounds$lon_min,
+    lat1 = spider_bounds$lat_min,
+    lng2 = spider_bounds$lon_max,
+    lat2 = spider_bounds$lat_max
+  )
+```
+
+## Practice
+For this practice we will use data on the distribution of grizzly bears in Alaska. The data are from: https://rcweb.dartmouth.edu/~f002d69/workshops/index_rspatial.html) represent sightings of grizzly bears (Ursos arctos) in Alaska.
+
+1. Load the `grizzly` data and evaluate its structure.
+```{r message=FALSE, warning=FALSE}
+grizzly <- read_csv("data/bear-sightings.csv") %>%
+  clean_names()
+```
+
+```{r}
+summary(grizzly)
+```
+
+2. Convert the bear coordinates to an `sf` object.
+```{r}
+grizzly_sf <- grizzly %>%
+  st_as_sf(coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
+```
+
+```{r}
+class(grizzly_sf)
+```
+
+```{r}
+st_bbox(grizzly_sf)
+```
+
+3. Build a simple Alaska basemap using the `maps` package.
+```{r}
+alaska <- st_as_sf(
+  maps::map("world", regions = "USA:Alaska", plot = FALSE, fill = TRUE)
+) %>%
+  st_set_crs(4326)
+```
+
+```{r}
+alaska
+```
+
+4. Plot the grizzly bear observations on top of Alaska.
+```{r}
+ggplot() +
+  geom_sf(data = alaska, fill = "grey95", color = "grey40", linewidth = 0.4) +
+  geom_sf(data = grizzly_sf, color = "firebrick", size = 0.8, alpha = 0.6) +
+  labs(
+    title = "Grizzly Bear Sightings in Alaska",
+    x = "Longitude",
+    y = "Latitude"
+  ) +
+  theme_bw()
+```
+
+5. Build an interactive version using `leaflet`.
+```{r}
+grizzly_bounds <- grizzly %>%
+  summarize(
+    lon_min = min(longitude, na.rm = TRUE),
+    lon_max = max(longitude, na.rm = TRUE),
+    lat_min = min(latitude, na.rm = TRUE),
+    lat_max = max(latitude, na.rm = TRUE)
+  )
+```
+
+```{r}
+leaflet(grizzly) %>%
+  addTiles() %>%
+  addCircleMarkers(
+    lng = ~longitude,
+    lat = ~latitude,
+    radius = 2,
+    stroke = FALSE,
+    fillOpacity = 0.7
+  ) %>%
+  addScaleBar(position = "bottomleft") %>%
+  fitBounds(
+    lng1 = grizzly_bounds$lon_min,
+    lat1 = grizzly_bounds$lat_min,
+    lng2 = grizzly_bounds$lon_max,
+    lat2 = grizzly_bounds$lat_max
+  )
+```
+
+## Key points
+
+- `st_as_sf()` converts a regular data frame with coordinate columns into a spatial object.
+- `crs = 4326` indicates longitude/latitude in WGS84.
+- `st_bbox()` is a quick way to inspect the spatial extent of the data.
+- `geom_sf()` is the easiest modern way to build static maps in R.
+- `leaflet::addTiles()` gives an interactive map without requiring a proprietary API key.
+
+## References and resources
+- [sf](https://r-spatial.github.io/sf/)
+- [leaflet for R](https://rstudio.github.io/leaflet/)
+- [R for Data Science 2e: Coordinate Systems](https://r4ds.hadley.nz/layers.html#coordinate-systems)
+- [ggplot2: Elegant Graphics for Data Analysis (3e)](https://ggplot2-book.org/maps.html)
+- [tigris](https://www.rdocumentation.org/packages/tigris/versions/2.2.1)

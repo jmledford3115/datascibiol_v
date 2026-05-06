@@ -39,4 +39,8 @@ install.packages("ggthemes")
 install.packages("paletteer")
 install.packages("ggsci")
 install.packages("gtools")
+install.packages("ggmap")
+install.packages("leaflet")
+install.packages("sf")
+install.packages("tigris")
 ```
