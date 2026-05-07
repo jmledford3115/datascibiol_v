@@ -63,6 +63,13 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Homework](../week6/6_7_homework_05.html)
 
 7. **Lab 7**
+   - [Intro](../week7/7_1_intro.html)
+   - [Dates](../week7/7_2_dates.html)
+   - [Joins](../week7/7_3_joins.html)
+   - [Spatial Data: Vector 1](../week7/7_4_spatial_vector1.html)
+   - [Spatial Data: Vector 2](../week7/7_5_spatial_vector2.html)
+   - [Spatial Data: Raster](../week7/7_6_spatial_raster.html)
+   - [Homework](../week7/7_7_homework_06.html)
 
 8. **Lab 8**
 
