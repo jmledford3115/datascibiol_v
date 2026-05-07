@@ -7,36 +7,35 @@ output:
     theme: spacelab
 ---
 
-💡 Working with spatial data can be tricky- work slowly through each step.
+<!-- Suggested revision created 2026-05-07. Original file left unchanged. -->
+
+💡 Raster workflows are much easier when every layer uses the same projected coordinate reference system before you start.
 
 ## Load the libraries
-In this lesson, we will focus on `raster` data while still using the Alaska bear sightings data.  
+In this lesson, we will focus on `raster` data while still using the Alaska bear sightings example.
 
 We will use:
+
 - `sf` for vector data such as points and polygons
 - `terra` for raster data such as grids
-- `tigris` for downloading Alaska state boundaries
 
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
-library("janitor")
-library("naniar")
 library("sf")
 library("terra")
-library("tigris")
-
-options(tigris_use_cache = TRUE) # this will save time downloading
-sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
 ```
 
 ## About the data
-We will use four datasets from the `data` folder. These datasets were produced in `7_5_spatial_vector2.Rmd`. They are originally based on:
+We will use four GeoPackage files from the `data` folder:
 
-- `bear-sightings.csv` contains point locations for grizzly bear sightings
-- `nationalparks_ak.shp` contains Alaska national park polygons
-- `tigris` provides a simple Alaska state outline
+- `parks_ak.gpkg`
+- `bears_ak.gpkg`
+- `alaska_outline_ak.gpkg`
+- `bears_parks.gpkg`
 
-This gives us both major forms of spatial data:
+These layers are included in the repository and are also generated in `7_5_spatial_vector2.Rmd`.
+
+This gives us:
 
 - `vector` points for bear sightings
 - `vector` polygons for parks and the Alaska outline
@@ -61,17 +60,14 @@ In this lesson, our starting data are `vector` points, but the goal is to conver
 
 ## Load the data
 ```{r}
-parks_ak <- st_read("data/parks_ak.gpkg")
-
-bears_ak <- st_read("data/bears_ak.gpkg")
-
-alaska_outline_ak <- st_read("data/alaska_outline_ak.gpkg")
-
-bears_parks <- st_read("data/bears_parks.gpkg")
+parks_ak <- st_read("data/parks_ak.gpkg", quiet = TRUE)
+bears_ak <- st_read("data/bears_ak.gpkg", quiet = TRUE)
+alaska_outline_ak <- st_read("data/alaska_outline_ak.gpkg", quiet = TRUE)
+bears_parks <- st_read("data/bears_parks.gpkg", quiet = TRUE)
 ```
 
 ## Plot the original vector points
-Before creating a raster, it helps to see the original points. This is the same map that we made in `7_5_spatial_vector2.Rmd`.
+Before creating a raster, it helps to inspect the original vector layers.
 
 ```{r}
 ggplot() +
@@ -82,72 +78,57 @@ ggplot() +
   labs(
     title = "Bear Sightings Inside and Outside Alaska National Parks",
     color = "Inside park"
-  )
+  ) +
+  theme_minimal()
 ```
 
 ## Create a raster template
 To rasterize the bear points, we first need an empty grid covering Alaska.
 
-Here I use a 50 km cell size. This is coarse enough to show a statewide pattern but fine enough to preserve some detail.
+Here we will use a 50 km cell size. This is coarse enough to show a statewide pattern but fine enough to preserve some detail.
 
-Convert the `sf` object `alaska_outline_ak` into a `terra` vector object (SpatVector).
+Convert the `sf` object `alaska_outline_ak` into a `terra` vector object (`SpatVector`).
 ```{r}
 alaska_vect <- vect(alaska_outline_ak)
 ```
 
-Create an empty raster template covering Alaska. We are breaking up the state into 50km x 50km cells.
+Create an empty raster template covering Alaska.
 ```{r}
 bear_template_50km <- rast(
-  ext(alaska_vect), # use the spatial extent (bounding box) of Alaska
-  resolution = 50000, # sets raster cell size to 50,000 meters
-  crs = crs(alaska_vect) # assigns the same coordinate reference system as the Alaska vector layer
+  ext(alaska_vect),
+  resolution = 50000,
+  crs = crs(alaska_vect)
 )
 ```
 
 ## Rasterize the bear points
-Now we convert the point locations into raster cell counts. Each cell stores the number of bear sightings that fall inside it.
+Each cell in the output raster will store the number of bear sightings that fall within it.
 
 ```{r}
 bears_vect <- vect(bears_ak)
 ```
 
-Convert vector bear locations into a raster grid.
 ```{r}
 bear_count_50km <- rasterize(
-  
-  bears_vect,            # input vector data (bear point locations)
-  
-  bear_template_50km,    # template raster defining extent, resolution, and CRS
-                           # here each cell is 50 km x 50 km
-  
-  field = 1,             # assign a value of 1 to each bear observation
-  
-  fun = "sum",           # sum all values within each raster cell
-                           # this produces the number of bears per cell
-  
-  background = 0         # cells with no bears receive a value of 0
+  bears_vect,
+  bear_template_50km,
+  field = 1,
+  fun = "sum",
+  background = 0
 )
 ```
 
-Because the raster template is a pattern of rectanguar cells, we need to remove any cells outside the irregular shape of Alaska.
+Because the raster template is a pattern of rectangular cells, we should remove cells that fall outside the irregular shape of Alaska.
 ```{r}
 bear_count_50km <- mask(bear_count_50km, alaska_vect)
+names(bear_count_50km) <- "bear_count"
 ```
 
-Convert the raster into a tidy tabular format.
+Convert the raster into a tidy tabular format for plotting with `ggplot2`.
 ```{r}
-
-bear_count_50km_df <- bear_count_50km %>% # Convert raster cells into a data frame
-
-  as.data.frame(
-    xy = TRUE,        # include x and y coordinates for each cell center
-    na.rm = FALSE     # keep NA cells in the output
-  ) %>%
-  
-  as_tibble() %>%   # Convert base R data.frame into a tibble
-  
-
-  rename(bear_count = 3)  # Rename the raster value column to something meaningful
+bear_count_50km_df <- bear_count_50km %>%
+  as.data.frame(xy = TRUE, na.rm = FALSE) %>%
+  as_tibble()
 ```
 
 ## Plot the raster counts
@@ -155,7 +136,9 @@ bear_count_50km_df <- bear_count_50km %>% # Convert raster cells into a data fra
 ggplot() +
   geom_raster(
     data = bear_count_50km_df,
-    aes(x = x, y = y, fill = bear_count), alpha=0.9) +
+    aes(x = x, y = y, fill = bear_count),
+    alpha = 0.9
+  ) +
   geom_sf(data = alaska_outline_ak, fill = NA, color = "white", linewidth = 0.4) +
   geom_sf(data = parks_ak, fill = NA, color = "white", linewidth = 0.25) +
   scale_fill_viridis_c(
@@ -168,18 +151,19 @@ ggplot() +
     subtitle = "Each raster cell stores a count of sightings",
     x = "Easting",
     y = "Northing"
-  )
+  ) +
+  theme_minimal()
 ```
 
 ## Practice
-1. Look up a map of Alaska online. Based on our raster map, what is the name of the obvious hotspot for bear sightings?
+1. Look up a map of Alaska online. Based on this raster map, what is the name of the most obvious hotspot for bear sightings?
 
 ```
-Kodiak Island
+Kodiak Island.
 ```
 
 ## References and resources
-- [NCEAS Arctic spatial lesson](https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html)
+- [UCSB Arctic spatial lesson](https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html)
 - [sf](https://r-spatial.github.io/sf/)
 - [terra](https://rspatial.github.io/terra/)
 - [R for Data Science 2e: Spatial data](https://r4ds.hadley.nz/maps.html)

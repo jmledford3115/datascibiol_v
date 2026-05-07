@@ -7,16 +7,17 @@ output:
     theme: spacelab
 ---
 
-💡 Working with spatial data can be tricky- work slowly through each step.
+💡 Working with spatial data can be tricky, so move slowly and check your objects as you go.
 
 ## Load the libraries
-There are many ways to work with spatial data in R. In this tutorial, we will develop a simple workflow that plots locations on a basemap. These types of maps are often used in biology to show the location of samples or distributions of species. 
+There are many ways to work with spatial data in R. In this tutorial, we will build a simple workflow that plots collection localities on a basemap. These kinds of maps are common in biology when we want to show sample locations or species distributions.
 
 We will use:
 
-- `sf` for working with vector spatial data (`sf` stands for simple features)
-- `ggplot2` for creating static maps
-- `leaflet` for building interactive maps
+- `sf` for vector spatial data (`sf` stands for simple features)
+- `ggplot2` for static maps
+- `leaflet` for interactive maps
+- `mapview` for quick interactive spatial previews
 - `tigris` for downloading map shapefiles
 
 ```{r message=FALSE, warning=FALSE}
@@ -25,26 +26,30 @@ library("janitor")
 library("naniar")
 library("sf")
 library("leaflet")
+library("mapview")
 library("tigris")
 
-options(tigris_use_cache = TRUE) # this will save time downloading
-sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
+options(tigris_use_cache = TRUE)
+sf_use_s2(FALSE)
 ```
 
 ## About the data
-We use data from my unpublished research on *Usofila* spiders. These spiders live mostly in soil and cave habitats, and the data were assembled in lab `7_3_joins.Rmd`.
+We will use data from my unpublished research on *Usofila* spiders. These spiders live mostly in soil and cave habitats, and the records were assembled in `7_3_joins.Rmd`.
 
 The file `spiders_with_locs.csv` contains:
 
 - specimen records
 - latitude and longitude
 
-There is one coordinate error in the data set, so I remove records with latitude values greater than 42. That keeps the California records in the expected spatial range.
+There is at least one coordinate error in the dataset, so we will keep only records that fall within a plausible California bounding box.
 
 ```{r message=FALSE, warning=FALSE}
 spiders <- read_csv("data/spiders/spiders_with_locs.csv") %>%
   clean_names() %>%
-  filter(latitude <= 42)
+  filter(
+    between(latitude, 32, 42),
+    between(longitude, -125, -114)
+  )
 ```
 
 ## Vector vs. raster data
@@ -56,63 +61,65 @@ In this lesson, we are using `vector` data. Vector data represent geographic fea
 
 `Raster` data represent space as a grid of cells, where each cell stores a value such as elevation, temperature, or precipitation.
 
-Since our goal is to map spider locations, we are working with point data, which are a kind of vector data.
+Since our goal is to map spider localities, we are working with point data, which are a kind of vector data.
 
 ## Convert coordinates to a spatial object
-Right now, the spider data are a regular data frame with numeric longitude and latitude columns. To work with them as spatial data, we have to convert them to an `sf` object.
+Right now, the spider data are a regular data frame with numeric longitude and latitude columns. To work with them as spatial data, we need to convert them to an `sf` object.
 
 ```{r}
 spiders_sf <- spiders %>%
-  st_as_sf(coords = c("longitude", "latitude"), # tells R which columns have the lat/long
-           crs = 4326, # specifies the coordinate reference system
-           remove = FALSE) # keeps the original longitude and latitude columns in the dataframe
+  st_as_sf(
+    coords = c("longitude", "latitude"),
+    crs = 4326,
+    remove = FALSE
+  )
 ```
 
-💡 The `crs = 4326` argument tells R that the coordinates are stored as longitude and latitude using `WGS84`, which is a common coordinate reference system for point data.
+💡 The `crs = 4326` argument tells R that the coordinates are stored as longitude and latitude in `WGS84`, a very common coordinate reference system for point data.
 
 ## Bounding boxes
-A bounding box is the smallest rectangle that contains all of the points in a spatial object. Bounding boxes are useful because they quickly show the geographic range of a data set and help define a map extent.
+A bounding box is the smallest rectangle that contains all points in a spatial object. Bounding boxes are useful because they quickly show the geographic range of a dataset and help define map extent.
 
 ```{r}
 st_bbox(spiders_sf)
 ```
 
 ## Build a simple basemap with `tigris`
-To get started, we first need to build a basemap. We are going to store the map as a new object `california`. As part of the code, we tell `tigris` that the class of the data is `sf`.
+To get started, we first need a basemap. We will store the California state polygon as a new object called `california`. By setting `class = "sf"`, `tigris` returns the layer as an `sf` object.
 
 ```{r message=FALSE, warning=FALSE}
-california <- states(class = "sf") %>% 
+california <- states(class = "sf") %>%
   filter(NAME == "California")
 ```
 
-Now we can have a look at the map.
+Now take a look at the state outline.
 ```{r}
 ggplot(california) +
   geom_sf()
 ```
 
-The map above looks nice, but it would be helpful to show the California counties. So, we download a new map.
+The state map is helpful, but county boundaries add more context, so we will download those too.
 ```{r message=FALSE, warning=FALSE}
 ca_counties <- counties(state = "CA", class = "sf")
 ```
 
-Now, the counties are well defined.
 ```{r}
 ggplot(ca_counties) +
   geom_sf()
 ```
 
 ## Static map with `geom_sf()`
-Now we can build a simple map by layering the California polygon and the spider points. Many of the `ggplot` aesthetics you learned work here.
+Now we can build a simple map by layering the county polygons and the spider points.
 
 ```{r}
 ggplot() +
-  geom_sf(data = ca_counties) +
+  geom_sf(data = ca_counties, fill = "grey97", color = "grey70", linewidth = 0.2) +
   geom_sf(data = spiders_sf, color = "black", size = 1, alpha = 0.7) +
   labs(
     title = "California Usofila Records",
     x = "Longitude",
-    y = "Latitude")+
+    y = "Latitude"
+  ) +
   theme_minimal()
 ```
 
@@ -120,13 +127,13 @@ ggplot() +
 1. Based on these records, which area(s) in California should additional sampling be directed?
 
 ```
-Southern California
+Southern California.
 ```
 
 ## Interactive map with `leaflet`
 If we want an interactive map, we can use `leaflet`. This allows users to zoom and pan around the map while keeping the workflow simple.
 
-We can compute the map bounds directly from the data.
+We can compute the map bounds directly from the cleaned data.
 ```{r}
 spider_bounds <- spiders %>%
   summarize(
@@ -160,40 +167,41 @@ leaflet(spiders) %>%
 ```
 
 ## Interactive map with `mapview`
-As long as you have converted your data to a spatial object in `sf`, and the coordinate reference system is `4326` then you can also make an interactive map using `mapview`. The `mapview` package allows you to select different map types.
+Once your data have been converted to `sf`, `mapview` gives you a fast way to inspect them interactively. It works best when the layer is in a latitude/longitude CRS such as `4326`.
 
-This checks the coordinate reference system. It is `4326` so we are all set.
 ```{r}
 st_crs(spiders_sf)
 ```
 
-If it wasn't `4326`, it can be changed by the following.
+If the CRS were missing or incorrect, we would fix it before mapping.
 ```{r}
 spiders_sf <- st_as_sf(spiders, coords = c("longitude", "latitude"))
 st_crs(spiders_sf) <- 4326
 ```
 
-Then add `mapview`.
 ```{r}
 mapview(spiders_sf)
 ```
 
 ## Practice
-For this practice, we will use the shark attack data to visualize where the attacks occurred. The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database.  
+For this practice, we will use shark incident data to visualize where attacks occurred. The [dataset](https://sandbox.data.ca.gov/dataset/shark-incident-database-california) is from the California Open Data portal.
+
 ```{r message=FALSE, warning=FALSE}
-sharks <- read_csv("data/SharkIncidents_1950_2022_220302.csv") %>% 
-  clean_names() %>% 
-  mutate(across(c(longitude, latitude), as.numeric)) %>% 
+sharks <- read_csv("data/SharkIncidents_1950_2022_220302.csv") %>%
+  clean_names() %>%
+  mutate(across(c(longitude, latitude), as.numeric)) %>%
   drop_na(longitude, latitude)
 ```
 
-1. Using the steps from the tutorial, plot the locations for all of the shark incidents that are fatalities.
+1. Using the steps from the tutorial, plot the locations for all shark incidents that were fatal.
 ```{r}
-fatalities <- sharks %>% 
-  filter(injury=="fatal") %>% 
-  st_as_sf(coords = c("longitude", "latitude"),
-           crs = 4326,
-           remove = FALSE)
+fatalities <- sharks %>%
+  filter(injury == "fatal") %>%
+  st_as_sf(
+    coords = c("longitude", "latitude"),
+    crs = 4326,
+    remove = FALSE
+  )
 ```
 
 ```{r}
@@ -216,7 +224,7 @@ mapview(fatalities)
 ## References and resources
 - [sf](https://r-spatial.github.io/sf/)
 - [leaflet for R](https://rstudio.github.io/leaflet/)
-- [R for Data Science 2e: Coordinate Systems](https://r4ds.hadley.nz/layers.html#coordinate-systems)
+- [R for Data Science 2e: Coordinate systems](https://r4ds.hadley.nz/layers.html#coordinate-systems)
 - [ggplot2: Elegant Graphics for Data Analysis (3e)](https://ggplot2-book.org/maps.html)
 - [tigris](https://www.rdocumentation.org/packages/tigris/versions/2.2.1)
-- [PaulaMoraga](https://www.paulamoraga.com/book-spatial/r-packages-to-download-open-spatial-data.html)
+- [Paula Moraga: Spatial data resources](https://www.paulamoraga.com/book-spatial/r-packages-to-download-open-spatial-data.html)
