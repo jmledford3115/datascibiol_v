@@ -1,5 +1,5 @@
 ---
-title: "Spatial Data"
+title: "Spatial Data: Vector 1"
 date: "`r Sys.Date()`"
 lang: en
 output:

@@ -1,0 +1,330 @@
+---
+title: "Spatial Raster Data with Bear Sightings"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+In this lesson, we will focus on `raster` data while still using the Alaska bear sightings data.  
+
+We will use:
+- `sf` for vector data such as points and polygons
+- `terra` for raster data such as grids
+- `tigris` for downloading Alaska state boundaries
+
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+library("sf")
+library("terra")
+library("tigris")
+
+options(tigris_use_cache = TRUE) # this will save time downloading
+sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
+```
+
+## About the data
+We will use three datasets from the `data` folder. These datasets were produced in `7_5_spatial_vector2.Rmd`. They are originally based on:
+
+- `bear-sightings.csv` contains point locations for grizzly bear sightings
+- `nationalparks_ak.shp` contains Alaska national park polygons
+- `tigris` provides a simple Alaska state outline
+
+This gives us both major forms of spatial data:
+
+- `vector` points for bear sightings
+- `vector` polygons for parks and the Alaska outline
+- `raster` grids that we will build from the bear points
+
+## Vector vs. raster data
+`Vector` data represent spatial features as points, lines, and polygons.
+
+- points: specimen records, towns, sampling sites
+- lines: rivers, roads, movement paths
+- polygons: counties, states, parks
+
+`Raster` data represent space as a grid of equally sized cells. Each cell stores a value.
+
+- elevation
+- temperature
+- precipitation
+- land cover
+- counts or densities across space
+
+In this lesson, our starting data are `vector` points, but the goal is to convert those points into `raster` layers that summarize where bear sightings are concentrated.
+
+## Load the data
+```{r}
+parks_ak <- st_read("data/parks_ak.gpkg")
+
+bears_ak <- st_read("data/bears_ak.gpkg")
+
+alaska_outline_ak <- st_read("data/alaska_outline_ak.gpkg")
+
+bears_parks <- st_read("data/bears_parks.gpkg")
+```
+
+## Plot the original vector points
+Before creating a raster, it helps to see the original points. This is the same map that we made in `7_5_spatial_vector2.Rmd`.
+
+```{r}
+ggplot() +
+  geom_sf(data = alaska_outline_ak, fill = "grey97", color = "grey35", linewidth = 0.4) +
+  geom_sf(data = parks_ak, fill = "grey90", color = "forestgreen", linewidth = 0.6) +
+  geom_sf(data = bears_parks, aes(color = in_park), size = 0.9, alpha = 0.7) +
+  scale_color_manual(values = c("No" = "grey65", "Yes" = "firebrick")) +
+  labs(
+    title = "Bear Sightings Inside and Outside Alaska National Parks",
+    color = "Inside park"
+  )
+```
+
+## Create a raster template
+To rasterize the bear points, we first need an empty grid covering Alaska.
+
+Here I use a 50 km cell size. This is coarse enough to show a statewide pattern but fine enough to preserve some spatial detail.
+
+Convert the `sf` object `alaska_outline_ak` into a `terra` vector object (SpatVector).
+```{r}
+alaska_vect <- vect(alaska_outline_ak)
+```
+
+Create an empty raster template covering Alaska. We are breaking up the state into 50km x 50km cells.
+```{r}
+bear_template_50km <- rast(
+  ext(alaska_vect), # use the spatial extent (bounding box) of Alaska
+  resolution = 50000, # sets raster cell size to 50,000 meters
+  crs = crs(alaska_vect) # assigns the same coordinate reference system as the Alaska vector layer
+)
+```
+
+## Rasterize the bear points
+Now we convert the point locations into raster cell counts. Each cell stores the number of bear sightings that fall inside it.
+
+```{r}
+bears_vect <- vect(bears_ak)
+```
+
+```{r}
+bear_count_50km <- rasterize(
+  bears_vect,
+  bear_template_50km,
+  field = 1,
+  fun = "sum",
+  background = 0
+)
+```
+
+```{r}
+bear_count_50km <- mask(bear_count_50km, alaska_vect)
+```
+
+## Plot the raster counts
+```{r}
+bear_count_50km_df <- as.data.frame(bear_count_50km, 
+                                    xy = TRUE, 
+                                    na.rm = FALSE) %>%
+  rename(bear_count = 3)
+```
+
+```{r}
+ggplot() +
+  geom_raster(
+    data = bear_count_50km_df,
+    aes(x = x, y = y, fill = bear_count)
+  ) +
+  geom_sf(data = alaska_outline_ak, fill = NA, color = "grey25", linewidth = 0.35) +
+  geom_sf(data = parks_ak, fill = NA, color = "white", linewidth = 0.25) +
+  scale_fill_viridis_c(
+    option = "C",
+    na.value = "grey92",
+    name = "Bear sightings"
+  ) +
+  labs(
+    title = "Bear Sightings Rasterized to 50 km Cells",
+    subtitle = "Each raster cell stores a count of sightings",
+    x = "Easting",
+    y = "Northing"
+  )
+```
+
+
+
+
+
+
+
+
+
+
+
+
+## How does resolution change the map?
+Raster maps depend strongly on cell size. A larger cell size smooths the pattern and hides local detail. A smaller cell size preserves more detail but can look patchy.
+
+Here is a second raster built with 100 km cells.
+
+```{r}
+bear_template_100km <- rast(
+  ext(alaska_vect),
+  resolution = 100000,
+  crs = crs(alaska_vect)
+)
+
+bear_count_100km <- rasterize(
+  bears_vect,
+  bear_template_100km,
+  field = 1,
+  fun = "sum",
+  background = 0
+)
+
+bear_count_100km <- mask(bear_count_100km, alaska_vect)
+```
+
+```{r}
+bear_count_100km_df <- as.data.frame(bear_count_100km, xy = TRUE, na.rm = FALSE) %>%
+  rename(bear_count = 3)
+```
+
+```{r}
+ggplot() +
+  geom_raster(
+    data = bear_count_100km_df,
+    aes(x = x, y = y, fill = bear_count)
+  ) +
+  geom_sf(data = alaska_outline_ak, fill = NA, color = "grey25", linewidth = 0.35) +
+  geom_sf(data = parks_ak, fill = NA, color = "white", linewidth = 0.25) +
+  scale_fill_viridis_c(
+    option = "C",
+    na.value = "grey92",
+    name = "Bear sightings"
+  ) +
+  labs(
+    title = "Bear Sightings Rasterized to 100 km Cells",
+    subtitle = "Larger cells create a coarser map",
+    x = "Easting",
+    y = "Northing"
+  ) +
+  theme_minimal()
+```
+
+## Make a simple density surface with `focal()`
+A count raster shows where observations fall, but we may want a smoother map that emphasizes nearby clusters. One simple approach is a focal sum, which adds values from neighboring cells.
+
+```{r}
+window_3x3 <- matrix(1, nrow = 3, ncol = 3)
+
+bear_density <- focal(
+  bear_count_50km,
+  w = window_3x3,
+  fun = "sum",
+  na.policy = "omit"
+)
+```
+
+```{r}
+bear_density_df <- as.data.frame(bear_density, xy = TRUE, na.rm = FALSE) %>%
+  rename(local_density = 3)
+```
+
+```{r}
+ggplot() +
+  geom_raster(
+    data = bear_density_df,
+    aes(x = x, y = y, fill = local_density)
+  ) +
+  geom_sf(data = alaska_outline_ak, fill = NA, color = "grey25", linewidth = 0.35) +
+  geom_sf(data = parks_ak, fill = NA, color = "white", linewidth = 0.25) +
+  scale_fill_viridis_c(
+    option = "magma",
+    na.value = "grey92",
+    name = "Nearby\nsightings"
+  ) +
+  labs(
+    title = "Neighborhood Density of Bear Sightings",
+    subtitle = "Focal sum of each 50 km cell and its neighbors",
+    x = "Easting",
+    y = "Northing"
+  ) +
+  theme_minimal()
+```
+
+## Raster summaries inside polygons
+The NCEAS lesson uses `st_join()` to attach points to polygons and summarize population by region. For raster data, a common equivalent is `terra::extract()`, which summarizes raster values inside polygons.
+
+Here, we ask: how many rasterized bear sightings fall inside each park polygon?
+
+```{r}
+park_bear_counts <- extract(
+  bear_count_50km,
+  vect(parks_ak),
+  fun = sum,
+  na.rm = TRUE
+)
+
+park_bear_counts
+```
+
+Now join those summaries back to the park polygons.
+
+```{r}
+parks_bears <- parks_ak %>%
+  mutate(ID = row_number()) %>%
+  left_join(park_bear_counts, by = "ID") %>%
+  mutate(sum = replace_na(sum, 0))
+```
+
+```{r}
+parks_bears %>%
+  st_drop_geometry() %>%
+  select(Unit_Name, sum) %>%
+  arrange(desc(sum))
+```
+
+## Map the park summaries
+```{r}
+ggplot() +
+  geom_sf(data = alaska_outline_ak, fill = "grey97", color = "grey40", linewidth = 0.3) +
+  geom_sf(data = parks_bears, aes(fill = sum), color = "white", linewidth = 0.3) +
+  scale_fill_viridis_c(
+    option = "plasma",
+    name = "Bear sightings\nin park cells"
+  ) +
+  labs(
+    title = "Raster-Based Bear Sightings by Park",
+    subtitle = "Park values are extracted from the 50 km bear count raster",
+    x = "Easting",
+    y = "Northing"
+  ) +
+  theme_minimal()
+```
+
+## Compare vector and raster thinking
+This is a useful conceptual difference:
+
+- with `vector` points, we often ask which polygon contains each point
+- with `raster` data, we often ask what value each cell has, or what the cells sum to inside a polygon
+
+Both approaches are valid, but they answer slightly different questions.
+
+## Practice
+1. Change the raster resolution from `50000` to `25000`. How does the map change?
+2. Change the focal window from `3 x 3` to `5 x 5`. What happens to the density surface?
+3. Which parks have the largest raster-based bear totals?
+
+## Key to questions
+1. A smaller cell size creates a more detailed map, but it usually looks patchier because fewer sightings fall in each cell.
+2. A larger focal window smooths the surface more strongly and emphasizes broad hotspots rather than local peaks.
+3. The exact ranking depends on the raster resolution, which is an important reminder that raster summaries are scale-dependent.
+
+## References and resources
+- [NCEAS Arctic spatial lesson](https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html)
+- [sf](https://r-spatial.github.io/sf/)
+- [terra](https://rspatial.github.io/terra/)
+- [R for Data Science 2e: Spatial data](https://r4ds.hadley.nz/maps.html)
+- [tigris](https://www.rdocumentation.org/packages/tigris)

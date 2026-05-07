@@ -1,0 +1,269 @@
+---
+title: "Spatial Data: Vector 2"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+There are many ways to work with spatial data in R. In this lesson, we will focus on two packages:
+
+- `sf` for `vector` data such as points and polygons
+- `terra` for `raster` data such as grids
+- `tigris` for downloading map shapefiles
+
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+library("sf")
+library("terra")
+library("tigris")
+```
+
+## About the data
+For this tutorial we will use data on the distribution of grizzly bears in Alaska. The data are from: https://rcweb.dartmouth.edu/~f002d69/workshops/index_rspatial.html) represent sightings of grizzly bears (Ursos arctos) in Alaska.
+
+- `bear-sightings.csv` contains point locations for bear sightings
+- `nationalparks_ak.shp` contains park polygons
+
+This gives us a nice example because we can work with both:
+
+- `vector` point data for the bears
+- `vector` polygon data for the parks
+- a `raster` grid created from the bear sightings
+
+## Vector vs. raster data
+`Vector` data represent geographic features as points, lines, and polygons.
+
+- points: sampling sites, towns, specimen records
+- lines: rivers, roads, migration paths
+- polygons: parks, counties, states
+
+`Raster` data represent space as a grid of cells, where each cell stores a value.
+
+- elevation
+- precipitation
+- temperature
+- land cover
+- counts or densities across space
+
+In this lesson, we will begin with vector data and then create a raster layer from the point observations.
+
+## Load the `bears` data
+```{r message=FALSE, warning=FALSE}
+bears <- read_csv("data/bear-sightings.csv") %>%
+  clean_names()
+```
+
+Have a look at the `bears` data.
+```{r}
+glimpse(bears)
+```
+
+## Convert `bears` data coordinates to a spatial object
+Right now, the `bears` data are a regular data frame with numeric longitude and latitude columns. To work with them as spatial data, we have to convert them to an `sf` object.
+
+```{r}
+bears_sf <- bears %>%
+  st_as_sf(coords = c("longitude", "latitude"), # tells R which columns have the lat/long
+           crs = 4326, # specifies the coordinate reference system
+           remove = FALSE) # keeps the original longitude and latitude columns in the dataframe
+```
+
+💡 The `crs = 4326` argument tells R that the coordinates are stored as longitude and latitude using `WGS84`, which is a common coordinate reference system for point data.
+
+## Load the `parks` data
+```{r message=FALSE, warning=FALSE}
+parks <- st_read("data/nationalparks_ak/nationalparks_ak.shp", quiet = TRUE)
+```
+
+Have a look at the park polygons.
+```{r, eval=FALSE}
+View(parks)
+```
+
+## Load the `alaska_outline` data
+```{r message=FALSE, warning=FALSE, results='hide'}
+alaska_outline <- states(class = "sf") %>% 
+  filter(NAME == "Alaska")
+```
+
+Now we can have a look at the map. Notice that the map is very wide because of the Aleutian Islands. We need to rescale this to make it easier to view.
+```{r}
+ggplot(alaska_outline) +
+  geom_sf()
+```
+
+## Bounding boxes
+A bounding box is the smallest rectangle that contains all of the points in a spatial object. Bounding boxes are useful because they quickly show the geographic range of a data set and help define a map extent. This gives us a rough idea of how the map should scaled.
+
+```{r}
+st_bbox(bears_sf)
+```
+
+It can help to play with the `xlim` and `ylim` to get the map dimensions right. But, because of the issue with the Aleutian Islands we are going to use a different projection.
+```{r}
+ggplot(alaska_outline) +
+  geom_sf() +
+  coord_sf(
+    xlim = c(-171, -130),
+    ylim = c(52, 71)
+  )
+```
+
+## Coordinate reference systems
+We should always check that layers use compatible coordinate reference systems.
+```{r}
+st_crs(parks) #WGS 84
+```
+
+```{r}
+st_crs(bears_sf) #WGS 84
+```
+
+```{r}
+st_crs(alaska_outline) #NAD 83
+```
+
+## Adjust the projection
+For Alaska, a useful projection is Alaska Albers (`EPSG:3338`). It helps with the skew at higher latitudes.
+
+Here is our original, non-scaled map again.
+```{r}
+ggplot(alaska_outline) +
+  geom_sf() +
+  labs(title = "EPSG:4326")
+```
+
+Here is the transformed `Alaska Albers` projection.
+```{r}
+ggplot(st_transform(alaska_outline, 3338)) +
+  geom_sf() +
+  labs(title = "EPSG:3338")
+```
+
+Here is a list of other kinds of projections for reference.
+
+| Projection           | EPSG   | Notes                                    |
+| -------------------- | ------ | ---------------------------------------- |
+| WGS84                | 4326   | Raw longitude/latitude                   |
+| Web Mercator         | 3857   | Common web maps; strong polar distortion |
+| NAD83 / Conus Albers | 5070   | Designed for lower 48 states             |
+| Alaska Albers        | 3338   | Specifically designed for Alaska         |
+| UTM Zones            | varies | Good locally, poor statewide             |
+
+## Adjust the data
+We need to make sure all layers are using the same projection. In this case, it will be `Alaska Albers` encoded by `3338`.
+```{r message=FALSE, warning=FALSE}
+sf_use_s2(FALSE) #this deals with issues that can arise because of spherical projections
+```
+
+```{r}
+parks_ak <- parks %>%
+  st_make_valid() %>%
+  st_transform(3338)
+```
+
+```{r}
+bears_ak <- bears_sf %>%
+  st_transform(3338)
+```
+
+```{r}
+alaska_outline_ak <- alaska_outline %>%
+  st_transform(3338)
+```
+
+## Plot vector data
+Now we can make a static map with `ggplot2` and `geom_sf()`. Notice that we are using all three layers.
+```{r}
+ggplot() +
+  geom_sf(data = alaska_outline_ak, fill = "grey97", color = "grey35", linewidth = 0.4) +
+  geom_sf(data = parks_ak, fill = "grey90", color = "forestgreen", linewidth = 0.3) +
+  geom_sf(data = bears_ak, color = "firebrick", size = 0.8, alpha = 0.6) +
+  labs(
+    title = "Grizzly Bear Sightings in Alaska",
+    subtitle = "Bear sightings over Alaska state and national park boundaries",
+    x = "Easting",
+    y = "Northing"
+  )
+```
+
+## Spatial overlay with `sf`
+One of the objectives of the original study was to determine the proportion of bear sightings that occurred inside park boundaries.
+
+We can do this with a spatial join. This operation asks: “Which park polygon contains each bear observation point?” The park name is then attached to the `bears_ak` dataset.
+```{r}
+bears_parks <- st_join( # spatially join two sf objects
+  bears_ak,             # the primary sf object containing bear locations
+  
+  parks_ak %>%          # the sf object containing park polygons
+    select(Unit_Name),  # keep only the Unit_Name column to simplify output
+  
+  left = TRUE,          # keep all bear observations even if they do not fall inside a park
+  
+  join = st_within      # match bears to parks only when a bear point falls within a park polygon
+)
+```
+
+Notice that the bears that do not occur in parks are listed as `NA`. We will use that below.
+```{r, eval=FALSE}
+View(bears_parks)
+```
+
+We can use `mutate` and `if_else` assign `Yes` for bears inside a park and `No` for bears outside a park.
+```{r}
+bears_parks <- bears_parks %>%
+  mutate(in_park = if_else(is.na(Unit_Name), "No", "Yes"))
+```
+
+What fraction of bear sightings were inside/outside a national park?
+
+`tabyl()`
+```{r}
+bears_parks %>% 
+  st_drop_geometry() %>%
+  tabyl(in_park)
+```
+
+`group_by()` and `summarize()`
+```{r}
+bears_parks %>%
+  st_drop_geometry() %>%
+  count(in_park) %>%
+  mutate(prop = n / sum(n))
+```
+
+We can now use the joined data to map the bears inside/outside park boundaries.
+```{r}
+ggplot() +
+  geom_sf(data = alaska_outline_ak, fill = "grey97", color = "grey35", linewidth = 0.4) +
+  geom_sf(data = parks_ak, fill = "grey90", color = "forestgreen", linewidth = 0.6) +
+  geom_sf(data = bears_parks, aes(color = in_park), size = 0.9, alpha = 0.7) +
+  scale_color_manual(values = c("No" = "grey65", "Yes" = "firebrick")) +
+  labs(
+    title = "Bear Sightings Inside and Outside Alaska National Parks",
+    color = "Inside park"
+  )
+```
+
+## Saving our work
+We are going to re-use these files in `7_6_spatial_raster.Rmd`. In order to be efficient, let's save our work.
+```{r message=FALSE, warning=FALSE, results='hide'}
+st_write(parks_ak, "data/parks_ak.gpkg", delete_dsn = TRUE)
+
+st_write(bears_ak, "data/bears_ak.gpkg", delete_dsn = TRUE)
+
+st_write(alaska_outline_ak, "data/alaska_outline_ak.gpkg", delete_dsn = TRUE)
+
+st_write(bears_parks, "data/bears_parks.gpkg", delete_dsn = TRUE)
+```
+
+## References and resources
+- [sf](https://r-spatial.github.io/sf/)
+- [terra](https://rspatial.github.io/terra/)
+- [R for Data Science 2e: Spatial data](https://r4ds.hadley.nz/maps.html)
+- [UCSB Spatial Data](https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html)
