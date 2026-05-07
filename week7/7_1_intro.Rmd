@@ -12,17 +12,15 @@ library("tidyverse")
 ```
 
 ## Week 7 Goals  
-During week 7, we will learn to work with dates, joins, and maps. At this point in the course, you should be very comfortable working with the core tidyverse functions. If you are struggling, [please reach out!](mailto:jmledford@ucdavis.edu)  
-
-This week will also feature a tutorial on AI. I will give some "must know" information about its development, use, and ethical challenges. Since AI is changing rapidly, this part of the week will be on video. Stay tuned for details!  
+During week 7, we will learn to work with dates, joins, and spatial data. At this point in the course, you should be very comfortable working with the core tidyverse functions. If you are struggling, [please reach out!](mailto:jmledford@ucdavis.edu)  
 
 **At the end of week 7, you will be able to:**    
-1. QQQ.  
-2. QQQ.  
-3. QQQ.  
-4. QQQ.  
-5. QQQ.  
-6. QQQ.  
+1. Import dates recorded in different formats and convert them to proper `Date` objects using `lubridate`.  
+2. Combine data from multiple files using appropriate join types and key columns in the `tidyverse`.  
+3. Convert tabular data with latitude and longitude into `sf` spatial objects and inspect their coordinate reference systems.  
+4. Build static and interactive vector maps in R using `ggplot2`, `leaflet`, and `mapview`.  
+5. Compare coordinate reference systems, transform spatial layers to a common projection, and use spatial joins to relate points to polygons.  
+6. Create and interpret raster layers from point data, then apply these workflows to answer biological questions with real data.  
 
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    

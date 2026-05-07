@@ -27,7 +27,7 @@ polar_bears <-
 ```
 
 ### Sharks
-The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from the State of California Shark Incident Database.
+The [data](https://sandbox.data.ca.gov/dataset/shark-incident-database-california) are from the State of California Shark Incident Database.
 ```{r message=FALSE, warning=FALSE}
 sharks <- 
   read_csv("data/SharkIncidents_1950_2022_220302.csv",
