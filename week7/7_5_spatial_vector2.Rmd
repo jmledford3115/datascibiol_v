@@ -7,6 +7,8 @@ output:
     theme: spacelab
 ---
 
+💡 Working with spatial data can be tricky- work slowly through each step.
+
 ## Load the libraries
 There are many ways to work with spatial data in R. In this lesson, we will focus on two packages:
 
@@ -21,19 +23,21 @@ library("naniar")
 library("sf")
 library("terra")
 library("tigris")
+
+options(tigris_use_cache = TRUE) # this will save time downloading
+sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
 ```
 
 ## About the data
-For this tutorial we will use data on the distribution of grizzly bears in Alaska. The data are from: https://rcweb.dartmouth.edu/~f002d69/workshops/index_rspatial.html) represent sightings of grizzly bears (Ursos arctos) in Alaska.
+For this tutorial we will use data on the distribution of grizzly bears in Alaska. The data are from: https://rcweb.dartmouth.edu/~f002d69/workshops/index_rspatial.html) and represent sightings of grizzly bears (Ursos arctos) in Alaska.
 
 - `bear-sightings.csv` contains point locations for bear sightings
 - `nationalparks_ak.shp` contains park polygons
 
-This gives us a nice example because we can work with both:
+This gives us a nice example because we can work with:
 
 - `vector` point data for the bears
 - `vector` polygon data for the parks
-- a `raster` grid created from the bear sightings
 
 ## Vector vs. raster data
 `Vector` data represent geographic features as points, lines, and polygons.
@@ -50,7 +54,7 @@ This gives us a nice example because we can work with both:
 - land cover
 - counts or densities across space
 
-In this lesson, we will begin with vector data and then create a raster layer from the point observations.
+In this lesson, we will use multiple sources of data to build a layered map that shows the distribution of grizzly bears compared to national park boundaries in Alaska.
 
 ## Load the `bears` data
 ```{r message=FALSE, warning=FALSE}
@@ -125,11 +129,11 @@ st_crs(bears_sf) #WGS 84
 ```
 
 ```{r}
-st_crs(alaska_outline) #NAD 83
+st_crs(alaska_outline) #NAD83
 ```
 
 ## Adjust the projection
-For Alaska, a useful projection is Alaska Albers (`EPSG:3338`). It helps with the skew at higher latitudes.
+For Alaska, a useful projection is Alaska Albers (`EPSG:3338`). It helps with the skew at higher latitudes and deals with the Aleutian Islands issue noted above.
 
 Here is our original, non-scaled map again.
 ```{r}
@@ -142,7 +146,7 @@ Here is the transformed `Alaska Albers` projection.
 ```{r}
 ggplot(st_transform(alaska_outline, 3338)) +
   geom_sf() +
-  labs(title = "EPSG:3338")
+  labs(title = "Alaska Albers, EPSG:3338")
 ```
 
 Here is a list of other kinds of projections for reference.
@@ -157,14 +161,11 @@ Here is a list of other kinds of projections for reference.
 
 ## Adjust the data
 We need to make sure all layers are using the same projection. In this case, it will be `Alaska Albers` encoded by `3338`.
-```{r message=FALSE, warning=FALSE}
-sf_use_s2(FALSE) #this deals with issues that can arise because of spherical projections
-```
 
 ```{r}
 parks_ak <- parks %>%
-  st_make_valid() %>%
-  st_transform(3338)
+  st_make_valid() %>% # repair and standardize the geometry
+  st_transform(3338) # transform to Alaska Albers
 ```
 
 ```{r}
@@ -192,6 +193,21 @@ ggplot() +
   )
 ```
 
+## Practice
+1. Adjust the aesthetics of the map to try and make the park boundaries stand out more compared to the points.
+```{r}
+ggplot() +
+  geom_sf(data = alaska_outline_ak, fill = "grey97", color = "grey35", linewidth = 0.4) +
+  geom_sf(data = parks_ak, fill = "grey90", color = "forestgreen", linewidth = 0.8) +
+  geom_sf(data = bears_ak, color = "firebrick", size = 0.8, alpha = 0.6) +
+  labs(
+    title = "Grizzly Bear Sightings in Alaska",
+    subtitle = "Bear sightings over Alaska state and national park boundaries",
+    x = "Easting",
+    y = "Northing"
+  )
+```
+
 ## Spatial overlay with `sf`
 One of the objectives of the original study was to determine the proportion of bear sightings that occurred inside park boundaries.
 
@@ -209,27 +225,32 @@ bears_parks <- st_join( # spatially join two sf objects
 )
 ```
 
-Notice that the bears that do not occur in parks are listed as `NA`. We will use that below.
+Notice that the bears that do not occur in parks are listed under `Unit_Name` as `NA`. We will use that below.
 ```{r, eval=FALSE}
 View(bears_parks)
 ```
 
-We can use `mutate` and `if_else` assign `Yes` for bears inside a park and `No` for bears outside a park.
+We can use `mutate` and `if_else` to assign `Yes` for bears inside a park and `No` for bears outside a park.
 ```{r}
 bears_parks <- bears_parks %>%
   mutate(in_park = if_else(is.na(Unit_Name), "No", "Yes"))
 ```
 
-What fraction of bear sightings were inside/outside a national park?
+## Practice
+1. What fraction of bear sightings were inside/outside a national park?
+
+```
+17.2% inside, 82.7% outside.
+```
 
 `tabyl()`
 ```{r}
 bears_parks %>% 
-  st_drop_geometry() %>%
+  st_drop_geometry() %>% # this removes the geometry so the summary is cleaner
   tabyl(in_park)
 ```
 
-`group_by()` and `summarize()`
+`group_by()` and `summarize()` will also work.
 ```{r}
 bears_parks %>%
   st_drop_geometry() %>%
@@ -237,6 +258,7 @@ bears_parks %>%
   mutate(prop = n / sum(n))
 ```
 
+## Using the `bears_parks` joined data to make a map
 We can now use the joined data to map the bears inside/outside park boundaries.
 ```{r}
 ggplot() +
@@ -251,7 +273,7 @@ ggplot() +
 ```
 
 ## Saving our work
-We are going to re-use these files in `7_6_spatial_raster.Rmd`. In order to be efficient, let's save our work.
+We are going to re-use these files in `7_6_spatial_raster.Rmd`. In order to be efficient, let's save our work. It's OK to ignore the output message.
 ```{r message=FALSE, warning=FALSE, results='hide'}
 st_write(parks_ak, "data/parks_ak.gpkg", delete_dsn = TRUE)
 

@@ -7,8 +7,10 @@ output:
     theme: spacelab
 ---
 
+💡 Working with spatial data can be tricky- work slowly through each step.
+
 ## Load the libraries
-There are many ways to work with spatial data in R. In this tutorial, we will use a simple workflow based primarily on open and freely available spatial data sources rather than proprietary basemaps. Proprietary basemaps (such as Google Maps) are visually appealing, but often include usage restrictions or require API keys.  
+There are many ways to work with spatial data in R. In this tutorial, we will develop a simple workflow that plots locations on a basemap. These types of maps are often used in biology to show the location of samples or distributions of species. 
 
 We will use:
 
@@ -24,7 +26,9 @@ library("naniar")
 library("sf")
 library("leaflet")
 library("tigris")
-options(tigris_use_cache = TRUE)
+
+options(tigris_use_cache = TRUE) # this will save time downloading
+sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
 ```
 
 ## About the data
@@ -75,6 +79,7 @@ st_bbox(spiders_sf)
 
 ## Build a simple basemap with `tigris`
 To get started, we first need to build a basemap. We are going to store the map as a new object `california`. As part of the code, we tell `tigris` that the class of the data is `sf`.
+
 ```{r message=FALSE, warning=FALSE}
 california <- states(class = "sf") %>% 
   filter(NAME == "California")
@@ -86,7 +91,7 @@ ggplot(california) +
   geom_sf()
 ```
 
-The map above looks nice, but it would be helpful to define the California counties. So, we download a new map.
+The map above looks nice, but it would be helpful to show the California counties. So, we download a new map.
 ```{r message=FALSE, warning=FALSE}
 ca_counties <- counties(state = "CA", class = "sf")
 ```
@@ -98,7 +103,7 @@ ggplot(ca_counties) +
 ```
 
 ## Static map with `geom_sf()`
-Now we can build a simple static map by layering the California polygon and the spider points.
+Now we can build a simple map by layering the California polygon and the spider points. Many of the `ggplot` aesthetics you learned work here.
 
 ```{r}
 ggplot() +
@@ -109,6 +114,13 @@ ggplot() +
     x = "Longitude",
     y = "Latitude")+
   theme_minimal()
+```
+
+## Practice
+1. Based on these records, which area(s) in California should additional sampling be directed?
+
+```
+Southern California
 ```
 
 ## Interactive map with `leaflet`
@@ -147,6 +159,25 @@ leaflet(spiders) %>%
   )
 ```
 
+## Interactive map with `mapview`
+As long as you have converted your data to a spatial object in `sf`, and the coordinate reference system is `4326` then you can also make an interactive map using `mapview`. The `mapview` package allows you to select different map types.
+
+This checks the coordinate reference system. It is `4326` so we are all set.
+```{r}
+st_crs(spiders_sf)
+```
+
+If it wasn't `4326`, it can be changed by the following.
+```{r}
+spiders_sf <- st_as_sf(spiders, coords = c("longitude", "latitude"))
+st_crs(spiders_sf) <- 4326
+```
+
+Then add `mapview`.
+```{r}
+mapview(spiders_sf)
+```
+
 ## Practice
 For this practice, we will use the shark attack data to visualize where the attacks occurred. The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database.  
 ```{r message=FALSE, warning=FALSE}
@@ -177,9 +208,15 @@ ggplot() +
   theme_minimal()
 ```
 
+2. Use `mapview` to produce an interactive map of `fatalities`.
+```{r}
+mapview(fatalities)
+```
+
 ## References and resources
 - [sf](https://r-spatial.github.io/sf/)
 - [leaflet for R](https://rstudio.github.io/leaflet/)
 - [R for Data Science 2e: Coordinate Systems](https://r4ds.hadley.nz/layers.html#coordinate-systems)
 - [ggplot2: Elegant Graphics for Data Analysis (3e)](https://ggplot2-book.org/maps.html)
 - [tigris](https://www.rdocumentation.org/packages/tigris/versions/2.2.1)
+- [PaulaMoraga](https://www.paulamoraga.com/book-spatial/r-packages-to-download-open-spatial-data.html)

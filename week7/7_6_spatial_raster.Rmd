@@ -1,0 +1,186 @@
+---
+title: "Spatial Data: Raster"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+💡 Working with spatial data can be tricky- work slowly through each step.
+
+## Load the libraries
+In this lesson, we will focus on `raster` data while still using the Alaska bear sightings data.  
+
+We will use:
+- `sf` for vector data such as points and polygons
+- `terra` for raster data such as grids
+- `tigris` for downloading Alaska state boundaries
+
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+library("sf")
+library("terra")
+library("tigris")
+
+options(tigris_use_cache = TRUE) # this will save time downloading
+sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
+```
+
+## About the data
+We will use four datasets from the `data` folder. These datasets were produced in `7_5_spatial_vector2.Rmd`. They are originally based on:
+
+- `bear-sightings.csv` contains point locations for grizzly bear sightings
+- `nationalparks_ak.shp` contains Alaska national park polygons
+- `tigris` provides a simple Alaska state outline
+
+This gives us both major forms of spatial data:
+
+- `vector` points for bear sightings
+- `vector` polygons for parks and the Alaska outline
+- `raster` grids that we will build from the bear points
+
+## Vector vs. raster data
+`Vector` data represent spatial features as points, lines, and polygons.
+
+- points: specimen records, towns, sampling sites
+- lines: rivers, roads, movement paths
+- polygons: counties, states, parks
+
+`Raster` data represent space as a grid of equally sized cells. Each cell stores a value.
+
+- elevation
+- temperature
+- precipitation
+- land cover
+- counts or densities across space
+
+In this lesson, our starting data are `vector` points, but the goal is to convert those points into `raster` layers that summarize where bear sightings are concentrated.
+
+## Load the data
+```{r}
+parks_ak <- st_read("data/parks_ak.gpkg")
+
+bears_ak <- st_read("data/bears_ak.gpkg")
+
+alaska_outline_ak <- st_read("data/alaska_outline_ak.gpkg")
+
+bears_parks <- st_read("data/bears_parks.gpkg")
+```
+
+## Plot the original vector points
+Before creating a raster, it helps to see the original points. This is the same map that we made in `7_5_spatial_vector2.Rmd`.
+
+```{r}
+ggplot() +
+  geom_sf(data = alaska_outline_ak, fill = "grey97", color = "grey35", linewidth = 0.4) +
+  geom_sf(data = parks_ak, fill = "grey90", color = "forestgreen", linewidth = 0.6) +
+  geom_sf(data = bears_parks, aes(color = in_park), size = 0.9, alpha = 0.7) +
+  scale_color_manual(values = c("No" = "grey65", "Yes" = "firebrick")) +
+  labs(
+    title = "Bear Sightings Inside and Outside Alaska National Parks",
+    color = "Inside park"
+  )
+```
+
+## Create a raster template
+To rasterize the bear points, we first need an empty grid covering Alaska.
+
+Here I use a 50 km cell size. This is coarse enough to show a statewide pattern but fine enough to preserve some detail.
+
+Convert the `sf` object `alaska_outline_ak` into a `terra` vector object (SpatVector).
+```{r}
+alaska_vect <- vect(alaska_outline_ak)
+```
+
+Create an empty raster template covering Alaska. We are breaking up the state into 50km x 50km cells.
+```{r}
+bear_template_50km <- rast(
+  ext(alaska_vect), # use the spatial extent (bounding box) of Alaska
+  resolution = 50000, # sets raster cell size to 50,000 meters
+  crs = crs(alaska_vect) # assigns the same coordinate reference system as the Alaska vector layer
+)
+```
+
+## Rasterize the bear points
+Now we convert the point locations into raster cell counts. Each cell stores the number of bear sightings that fall inside it.
+
+```{r}
+bears_vect <- vect(bears_ak)
+```
+
+Convert vector bear locations into a raster grid.
+```{r}
+bear_count_50km <- rasterize(
+  
+  bears_vect,            # input vector data (bear point locations)
+  
+  bear_template_50km,    # template raster defining extent, resolution, and CRS
+                           # here each cell is 50 km x 50 km
+  
+  field = 1,             # assign a value of 1 to each bear observation
+  
+  fun = "sum",           # sum all values within each raster cell
+                           # this produces the number of bears per cell
+  
+  background = 0         # cells with no bears receive a value of 0
+)
+```
+
+Because the raster template is a pattern of rectanguar cells, we need to remove any cells outside the irregular shape of Alaska.
+```{r}
+bear_count_50km <- mask(bear_count_50km, alaska_vect)
+```
+
+Convert the raster into a tidy tabular format.
+```{r}
+
+bear_count_50km_df <- bear_count_50km %>% # Convert raster cells into a data frame
+
+  as.data.frame(
+    xy = TRUE,        # include x and y coordinates for each cell center
+    na.rm = FALSE     # keep NA cells in the output
+  ) %>%
+  
+  as_tibble() %>%   # Convert base R data.frame into a tibble
+  
+
+  rename(bear_count = 3)  # Rename the raster value column to something meaningful
+```
+
+## Plot the raster counts
+```{r}
+ggplot() +
+  geom_raster(
+    data = bear_count_50km_df,
+    aes(x = x, y = y, fill = bear_count), alpha=0.9) +
+  geom_sf(data = alaska_outline_ak, fill = NA, color = "white", linewidth = 0.4) +
+  geom_sf(data = parks_ak, fill = NA, color = "white", linewidth = 0.25) +
+  scale_fill_viridis_c(
+    option = "C",
+    na.value = NA,
+    name = "Bear sightings"
+  ) +
+  labs(
+    title = "Bear Sightings Rasterized to 50 km Cells",
+    subtitle = "Each raster cell stores a count of sightings",
+    x = "Easting",
+    y = "Northing"
+  )
+```
+
+## Practice
+1. Look up a map of Alaska online. Based on our raster map, what is the name of the obvious hotspot for bear sightings?
+
+```
+Kodiak Island
+```
+
+## References and resources
+- [NCEAS Arctic spatial lesson](https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html)
+- [sf](https://r-spatial.github.io/sf/)
+- [terra](https://rspatial.github.io/terra/)
+- [R for Data Science 2e: Spatial data](https://r4ds.hadley.nz/maps.html)
+- [tigris](https://www.rdocumentation.org/packages/tigris)

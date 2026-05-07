@@ -1,5 +1,5 @@
 ---
-title: "Homework 5"
+title: "Homework 6"
 author: "Your Student ID Here"
 date: "`r Sys.Date()`"
 output:
@@ -27,244 +27,192 @@ _Late work is not accepted, please budget your time accordingly._
 Your answer here.
 ```
 
-**All plots must have a title and clearly labeled axes to earn credit. For the plots in this homework, the expectation is that the aesthetics will be consistent, clear, and engaging!**
-
 ## Load the libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
 library("naniar")
-```
+library("sf")
+library("leaflet")
+library("tigris")
+library("spocc")
+library("mapview")
 
-💡 Depending on how you plan to use aesthetics in plots, you may need to load additional libraries.  
+options(tigris_use_cache = TRUE) # this will save time downloading
+sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
+```
 
 ## About the data
-In the `data` folder, you will find data about shark incidents in California between 1950-2022. The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database.  
+We will use the `spocc` (SPecies OCCurrence) package to download observations of a salamander _Ensatina eschscholtzii_ in California. _Ensatina_ occurs along the Western US and there are [several subspecies](https://en.wikipedia.org/wiki/Ensatina), many of which have bright coloration.
 
-The variables include:
-- `incident_num`: a unique number assigned to the encounter
-- `month`: month of the encounter
-- `day`: day of the encounter
-- `year`: year of the encounter
-- `time`: time of the encounter
-- `county`: California county where the encounter occurred
-- `location`: location of the encounter
-- `mode`: activity of the person who had the encounter
-- `injury`: type of injury
-- `depth`: depth where the injury occurred
-- `species`: animal that caused the injury
-- `comment`: details of the encounter
-- `longitude`: longitude of the encounter
-- `latitude`: latitude of the encounter
-- `confirmed_source`: source of the reported injury
-- `wfl_case_number`: wildlife forensic lab case number
+We will pull records from [iNaturalist](https://www.inaturalist.org/) where people upload observations of a species.
 
-## Import the data
-Run the following code chunk to import the data. NA's in the data are inconsistently named, so I am managing this step for you.
+I am doing some cleaning for you, but the rest will be up to you!
+
+Download the observations from [iNaturalist](https://www.inaturalist.org/)
 ```{r message=FALSE, warning=FALSE}
-sharks <- 
-  read_csv("data/SharkIncidents_1950_2022_220302.csv", 
-           na=c("NA", "N/A", "Unknown", "NOT COUNTED", "", " ")) %>% 
-  clean_names()
+salamander_raw <- occ(
+  query = "Ensatina eschscholtzii", # the species we are interested in
+  from = "inat", # the database ww will search
+  has_coords = TRUE, # specifying observations with lat/long
+  limit = 1000 # the number of records
+)
 ```
 
-**1. (QQQ points) Use at least two summary functions of your choice to get an idea of the structure of the data.**
+Remove NA's and convert coordinates to class `numeric`.
 ```{r}
-dim(sharks)
+salamander_no_nas <- occ2df(salamander_raw) %>% 
+  drop_na(latitude, longitude) %>% # get rid of an NA coordinates
+  mutate(across(c(latitude, longitude), as.numeric)) # convert to numeric
 ```
 
+**1. (QQQ points) Do some online research and find the latitude and longitude limits for California. Use `filter` to restrict the data only to observations within California. Store this new dataframe as `salamander_ca`.**
 ```{r}
-names(sharks)
+salamander_ca <- salamander_no_nas %>% 
+  filter(
+    longitude >= -124.4,
+    longitude <= -114.1,
+    latitude >= 32.5,
+    latitude <= 42.1)
 ```
 
+**2. (QQQ points) Use `sf` to convert `salamander_ca` to a spatial object. Store this new object as `salamander_aa`. We will use coordinate reference system, `crs=4326`. Check to see that `salamander_aa` is stored under the correct coordinate reference system.**
 ```{r}
-glimpse(sharks)
-```
-
-**2. (QQQ points) Provide a table and visual that shows how NA's are distributed in the data. Which variables have the most missingness?**
-```
-The variables with the most missing values are `wfl_case_number`, `time`, `depth`, and `species`. The missingness is not evenly distributed across the data set.
-```
-```{r}
-miss_var_summary(sharks)
-```
-
-```{r}
-gg_miss_var(sharks)
-```
-
-**3. (QQQ points) Are there any shark-incident hotspots in California? Show the top three counties with the highest total number of incidents in a table, then make a plot that visualizes those counties. Which county has the highest number of incidents?**
-```
-The top three counties are San Diego, Humboldt, and a tie level at 19 incidents that includes San Mateo and Santa Barbara. San Diego has the highest number of incidents overall.
+salamander_aa <- salamander_ca %>%
+  st_as_sf(coords = c("longitude", "latitude"), # tells R which columns have the lat/long
+           crs = 4326, # specifies the coordinate reference system
+           remove = FALSE) # keeps the original longitude and latitude columns in the dataframe
 ```
 
 ```{r}
-top_counties <- sharks %>%
-  count(county, sort = TRUE) %>%
-  slice_head(n = 3)
+st_crs(salamander_aa) #EPSG:4326 
+```
 
-top_counties
+**3. (QQQ points) Download the base map of California. Store this as a new object `california`. In this case, it will be best to not have county outlines.**
+```{r message=FALSE, warning=FALSE}
+california <- states(class = "sf") %>% 
+  filter(NAME == "California")
+```
+
+**4. (QQQ points) Check the coordinate reference system for `california`. You should notice that it is `NAD83`.**
+```{r}
+st_crs(california) #NAD83
+```
+
+**5. (QQQ points) Convert the `california` california coordinate reference system from `NAD83` to `4326`. Store this as a new object `california_aa`. Double check to see that you made the change.**
+```{r}
+california_aa <- california %>%
+  st_transform(4326)
 ```
 
 ```{r}
-top_counties %>%
-  ggplot(aes(x = reorder(county, n), y = n, fill = county)) +
-  geom_col(color = "black", alpha = 0.85) +
-  coord_flip() +
+st_crs(california_aa) #EPSG:4326 
+```
+
+**6. (QQQ points) Show a preliminary map of California.**
+```{r}
+ggplot(california_aa) +
+  geom_sf()
+```
+**7. (QQQ points) Make a simple map that shows the distribution of _Ensatina_ in California. Make sure to include a title, appropriate labels, and aesthetics.**
+```{r}
+ggplot() +
+  geom_sf(data=california_aa)+
+  geom_sf(data = salamander_aa, size = 1, alpha = 0.7)+
   labs(
-    title = "Top Three Counties for Shark Incidents",
-    x = "County",
-    y = "Number of Incidents"
+    title = "California Ensatina Records",
+    x = "Longitude",
+    y = "Latitude")+
+  theme_minimal()
+```
+
+**8. (QQQ points) Load the shapefile (just like in 7_6_spatial_raster.Rmd) for California's ecoregions and store it as a new object `ecoregions`. The file name is `USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg`. These data were downloaded from the [California Open Data Portal.](https://data.ca.gov/dataset/30x30-ecoregions)**
+```{r}
+ecoregions <- st_read("data/USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg")
+```
+
+**9. (QQQ points) Check the coordinate reference system for `ecoregions`.**
+```{r}
+st_crs(ecoregions) #NAD83
+```
+
+**10. (QQQ points) Transform the coordinate reference system for `ecoregions` to `4326`. Store this as a new object `ecoregions_aa`.**
+```{r}
+ecoregions_aa <- ecoregions %>%
+  st_transform(4326)
+```
+
+```{r}
+st_crs(ecoregions_aa)
+```
+
+**11. (QQQ points) Build a map that overlays each of these layers; i.e. the outline of California with defined ecoregions and the salamander locations. Make sure the map has clear labels and aesthetics. You should fill the ecoregions by `ECOREGION_SECTION`.**
+
+With a legend.
+```{r}
+ggplot() +
+  geom_sf(data = california_aa, fill = NA, color = "grey80") +
+  geom_sf(
+    data = ecoregions_aa,
+    aes(fill = ECOREGION_SECTION),
+    color = "black",
+    alpha = 0.75
   ) +
-  scale_fill_brewer(palette = "Set3")+
-  theme_bw() +
-  theme(legend.position = "none")
-```
-
-**4. (QQQ points) How do the number and types of injuries compare by county? Make a wide-format table that shows the number of injury types by county. Which county has the highest number of fatalities? Investigate the injury types with an "*". What does the "*" refer to?**
-
-```
-San Luis Obispo has the most fatalities. The injuries with an "*" either don't involve sharks, involve sharks attacking objects, or people provoking sharks to attack.
-```
-
-```{r}
-sharks %>% 
-  select(county, injury) %>% 
-  group_by(county, injury) %>%
-  summarise(total=n(), .groups='keep') %>% 
-  pivot_wider(names_from = injury, values_from = total)%>% 
-  arrange(desc(fatal))
-```
-
-**5. (QQQ points) In 1-2 sentences, explain why the wide version that you created above may be easier for some comparisons and why the long version is better for plotting.**
-```
-The wide version is easier for side-by-side comparison because each injury type has its own column. The long version is better for plotting because `ggplot2` works with grouped variables in a single column.
-```
-
-**6. (QQQ points) Use faceting to make a series of barplots that show the number and type of injuries by county. Improve readability with thoughtful axis labels, rotated text if needed, a clear theme, and an RColorBrewer palette.**
-```{r}
-library("RColorBrewer")
-```
-
-```{r}
-sharks %>%
-  count(county, injury) %>%
-  ggplot(aes(x = injury, y = n, fill = injury)) +
-  geom_col(color = "black", alpha = 0.85) +
-  facet_wrap(~county) +
+  geom_sf(data = salamander_aa,
+          color = "black",
+          size = 1,
+          alpha = 0.6) +
   labs(
-    title = "Injury Types by County",
-    x = "Injury Type",
-    y = "Number of Incidents"
+    title = "Ensatina eschscholtzii Records",
+    subtitle = "by CA Ecoregion",
+    x = "Longitude",
+    y = "Latitude",
+    fill = "Ecoregion"
   ) +
-  scale_fill_brewer(palette = "Set3") +
   theme_bw() +
+  guides(fill = guide_legend(ncol = 2)) +
   theme(
-    legend.position = "none",
-    axis.text.x = element_text(angle = 45, hjust = 1)
+    legend.text = element_text(size = 8),
+    legend.title = element_text(size = 10),
+    legend.key.height = unit(0.4, "cm")
   )
 ```
 
-**7. (QQQ points) Which activity is associated with the highest number of incidents? Make a summary table of activities sorted from highest to lowest.**
-```
-`Surfing / Boarding` is associated with the highest number of incidents.
-```
+Without a legend.
 ```{r}
-mode_counts <- sharks %>%
-  count(mode, sort = TRUE)
-
-mode_counts
-```
-
-**8. (QQQ points) Make a plot that compares the number of incidents by activity. Reorder the activities from most common to least common and use at least one aesthetic improvement from the week 6 tutorials.**
-```{r}
-mode_counts %>%
-  ggplot(aes(x = reorder(mode, n), y = n, fill = mode)) +
-  geom_col(color = "black", alpha = 0.85) +
-  coord_flip() +
-  labs(
-    title = "Shark Incidents by Activity",
-    x = "Activity",
-    y = "Number of Incidents"
+ggplot() +
+  geom_sf(data = california_aa, fill = NA, color = "grey80") +
+  geom_sf(
+    data = ecoregions_aa,
+    aes(fill = ECOREGION_SECTION),
+    color = "black",
+    linewidth = 0.2,
+    alpha = 0.75
   ) +
-  scale_fill_brewer(palette = "Set3") +
-  theme_minimal() +
+  geom_sf(data = salamander_aa,
+          color = "black",
+          size = 1,
+          alpha = 0.6) +
+  labs(
+    title = "Ensatina eschscholtzii Records",
+    subtitle = "by CA Ecoregion",
+    x = "Longitude",
+    y = "Latitude"
+  )+
+  theme_bw()+
   theme(legend.position = "none")
 ```
 
-**9. (QQQ points) How does the number of incidents change by season (month)? Make a line plot that shows the number of incidents by month.**
+**12. (QQQ points) Do some research online about _Ensatina eschscholtzii_ in California. Based on our maps, what do you notice about its distribution? Does it support or refute the hypothesis of a "ring species"?**
+
 ```
-The month with the highest number of incidents is October. The number increases over the summer and then decreases in Fall/ Winter.
+_Ensatina eschscholtzii_ is absent from the Central Valley. This supports the hypothesis that it is a ring species (although we aren't genetically testing zones in where they meet in the North and South ).
 ```
 
+**13. (QQQ points) Use the `salamander_aa` data to make an interactive map using `mapview`.**
 ```{r}
-sharks %>% 
-  count(month) %>% 
-  ggplot(aes(x=month, y=n))+
-  geom_line(color = "firebrick", linewidth = 1)+
-  geom_point(shape=5)+
-  scale_x_continuous(breaks = 1:12, minor_breaks = NULL)+
-  labs(title="Shark Incidents by Month",
-       x="Month",
-       y="Number of Incidents")+
-  theme_bw()
+mapview(salamander_aa)
 ```
 
-**10. (QQQ points) Focus on the four counties with the highest total number of incidents. Make a faceted line plot that compares the number of incidents by month across those counties. What similarities or differences do you notice?**
-```
-The top counties all show higher counts in warmer months, but the timing and sharpness of the peaks differ. Some counties have a more concentrated seasonal spike, while others are more spread across late summer and fall.
-```
-
-```{r}
-top4 <- sharks %>%
-  count(county, sort = TRUE) %>%
-  slice_head(n = 4) %>%
-  pull(county)
-
-sharks %>%
-  filter(county %in% top4) %>%
-  count(county, month) %>%
-  ggplot(aes(x = month, y = n)) +
-  geom_line(color = "firebrick", linewidth = 1) +
-  geom_point(size = 2) +
-  facet_wrap(~county) +
-  scale_x_continuous(breaks = 1:12, minor_breaks = NULL) +
-  labs(
-    title = "Monthly Shark Incidents in Top Four Counties",
-    x = "Month",
-    y = "Number of Incidents"
-  ) +
-  theme_bw()
-```
-
-**11. (QQQ points) How does the number of Great White Shark incidents compare with other species? Make a table that summarizes the number of incidents by `species` and `injury`. Be sure to remove any species listed as `NA`. What percentage of all non-missing species incidents involve Great White Sharks?**
-```
-91.8% of all incidents involve Great White Sharks.
-```
-
-```{r}
-sharks %>% 
-  filter(!is.na(species)) %>% 
-  count(species) %>% 
-  mutate(percent = n / sum(n) * 100) %>% 
-  arrange(desc(percent))
-```
-
-**12. (QQQ points) Based on your analysis in question 11, make a plot that shows these percentages by species. (note: it is OK to not sum the incidents involving `blue` and `Blue*` since they were provoked or not directed at people)**
-```{r}
-sharks %>% 
-  filter(!is.na(species)) %>% 
-  count(species) %>% 
-  mutate(percent = n / sum(n) * 100) %>% 
-  ggplot(aes(x = reorder(species, n), y = percent, fill = species)) +
-  geom_col(color = "black", alpha = 0.85) +
-  coord_flip() +
-  labs(
-    title = "Top Shark Species in the Incident Data",
-    x = "Species",
-    y = "Number of Incidents"
-  ) +
-  scale_fill_brewer(palette = "Set3") +
-  theme_bw() +
-  theme(legend.position = "none")
-```
+## References and resources
+- [SPOCC](https://docs.ropensci.org/spocc/articles/spocc.html)

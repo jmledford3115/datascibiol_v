@@ -43,4 +43,6 @@ install.packages("ggmap")
 install.packages("leaflet")
 install.packages("sf")
 install.packages("tigris")
+install.packages("spocc", dependencies = TRUE)
+install.packages("mapview")
 ```
