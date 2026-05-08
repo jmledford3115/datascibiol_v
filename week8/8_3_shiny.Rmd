@@ -1,0 +1,23 @@
+---
+title: "Shiny Aesthetics"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+library("shiny")
+```
+
+## About the data
+
+
+## References and resources
+-   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
+-   [Mastering Shiny](https://mastering-shiny.org/index.html)
