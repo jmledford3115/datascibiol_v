@@ -11,8 +11,8 @@ output:
 library("tidyverse")
 ```
 
-## Week 7 Goals  
-During week 8, we will learn to build apps using `shiny`.
+## Week 8 Goals  
+During week 8, we will learn to build apps using `shiny`. While simple `shiny` apps are relatively straightforward, making complex apps with nice aesthetics can be tricky. This is an excellent example of where AI can help.
 
 **At the end of week 8, you will be able to:**    
 1. QQQ.  
