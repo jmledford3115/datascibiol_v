@@ -1,5 +1,5 @@
 ---
-title: "Week 7 Introduction"
+title: "Week 8 Introduction"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -12,11 +12,9 @@ library("tidyverse")
 ```
 
 ## Week 7 Goals  
-During week 7, we will learn to work with dates, joins, and maps. At this point in the course, you should be very comfortable working with the core tidyverse functions. If you are struggling, [please reach out!](mailto:jmledford@ucdavis.edu)  
+During week 8, we will learn to build apps using `shiny`.
 
-This week will also feature a tutorial on AI. I will give some "must know" information about its development, use, and ethical challenges. Since AI is changing rapidly, this part of the week will be on video. Stay tuned for details!  
-
-**At the end of week 7, you will be able to:**    
+**At the end of week 8, you will be able to:**    
 1. QQQ.  
 2. QQQ.  
 3. QQQ.  
