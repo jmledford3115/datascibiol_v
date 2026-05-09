@@ -16,6 +16,287 @@ library("shiny")
 ```
 
 ## About the data
+For this lab, we will use data on the gestation length of eutherian mammals. The data are from: Thodoris Danis, Antonis Rokas; The evolution of gestation length in eutherian mammals. Proc. Biol. Sci. 1 October 2024; 291 (2033): 20241412. https://doi.org/10.1098/rspb.2024.1412
+
+Key Variables:
+- `Species`: Species name.
+- `Order`: Taxonomic order.
+- `Body Mass`: The body mass of each mammalian species, measured in grams (g).
+- `Longevity`: The expected lifespan of each species, measured in years.
+- `Gestation Length`: The length of pregnancy for each species, measured in days.
+
+```{r message=FALSE, warning=FALSE}
+gestation <- read_csv("data/mammals_data/Data_S1.csv") %>% 
+  clean_names() %>% 
+  rename(body_mass=bodymass,
+         gestation_length=gestationength)
+```
+
+## Practice
+Before we start making apps, let's explore the data.
+
+1. Use one or more summary function(s) of your choice to get an idea of the dimensions, variable names, and structure of the data.
+```{r}
+dim(gestation)
+```
+
+```{r}
+names(gestation)
+```
+
+```{r}
+glimpse(gestation)
+```
+
+2. Use `naniar` to evaluate missingness in the data.
+```{r}
+miss_var_summary(gestation)
+```
+
+## Aesthetics
+There are many ways to adjust shiny apps for better visual appeal. Let's start with some more practice and then add aesthetic details.  
+
+Build an app that allows users to select a mammalian `order` and a variable of interest (`body_mass`, `longevity`, or `gestation_length`) and then plots the density distribution of that variable for the selected order.
+
+This app will be a little more complicated because there are two reactions. Before making the app, we should build a static plot so we know where we are going.
+```{r}
+gestation %>% 
+  
+```
+
+
+```{r, eval=F, echo=T}
+ui <- fluidPage(
+  
+  titlePanel("Distribution of Gestation Length by Order"),
+  
+  selectInput("x", 
+              "Select Order", 
+              choices = sort(unique(gestation$order)),
+              selected="Afrosoricida"),
+  
+    selectInput("y", 
+              "Select Variable", 
+              choices = c("body_mass", "longevity", "gestation_length"),
+              selected="gestation_length"),
+  
+    helpText("Data from: Thodoris Danis, Antonis Rokas; The evolution of gestation length in eutherian mammals. Proc. Biol. Sci. 1 October 2024; 291 (2033): 20241412. https://doi.org/10.1098/rspb.2024.1412"),
+  
+  plotOutput("plot", width="500px", height="400px")
+  
+)
+
+server <- function(input, output, session) {
+  
+  output$plot <- renderPlot({
+    
+    gestation %>% 
+      filter(input$x==.data[["order"]]) %>%
+      ggplot(aes(.data[[input$y]]))+
+      geom_density(fill="steelblue", 
+                   color="black", 
+                   alpha=0.6)+
+      theme_minimal()
+  })
+  
+}
+
+shinyApp(ui, server)
+```
+
+## ui Layout with `shinydashboard`
+We have a functional app, but the layout doesn't look very nice. We can change that with many different methods (and specialized libraries), but shiny dashboards are simple to use and offer a lot of functionality for making apps look professional quickly.  
+
+We won't use `fluidPage()` with `shinydashboard` but rather `dashboardPage()`. A shiny dashboard contains a minimum of a header, a sidebar, and a body.
+```{r, eval=F, echo=T}
+ui <- 
+  dashboardPage(
+    
+  
+  dashboardHeader(title = "This is the Header"),
+ 
+  dashboardSidebar(title = "This is the Sidebar"),
+  
+  dashboardBody() # this is where the output will go
+)
+
+server <- function(input, output) { }
+
+shinyApp(ui, server)
+```
+
+Let's add our ui and server elements to make a functional dashboard. We will put our ui elements in the `dashboardBody()`. For now, we will turn off the sidebar.
+```{r, eval=F, echo=T}
+ui <- dashboardPage(
+  
+  dashboardHeader(title = "Distribution of Gestation Length by Order"), #adds a title
+  
+  dashboardSidebar(disable=T), #turns off the sidebar
+  
+  dashboardBody(
+  
+    selectInput("x", 
+              "Select Order", 
+              choices = sort(unique(gestation$order)),
+              selected="Afrosoricida"),
+  
+    selectInput("y", 
+              "Select Variable", 
+              choices = c("bodymass", "longevity", "gestationlength"),
+              selected="gestationlength"),
+  
+    plotOutput("plot", width="500px", height="400px")
+  
+)
+)
+
+server <- function(input, output) { }
+
+shinyApp(ui, server)
+```
+
+Now let's add our server functions.
+```{r, eval=F, echo=T}
+ui <- dashboardPage(
+  
+  dashboardHeader(title = "Distribution of Gestation Length by Order"), #adds a title
+  
+  dashboardSidebar(disable=T), #turns off the sidebar
+  
+  dashboardBody(
+  
+    selectInput("x", 
+              "Select Order", 
+              choices = sort(unique(gestation$order)),
+              selected="Afrosoricida"),
+  
+    selectInput("y", 
+              "Select Variable", 
+              choices = c("bodymass", "longevity", "gestationlength"),
+              selected="gestationlength"),
+  
+    plotOutput("plot", width="500px", height="400px")
+  
+)
+)
+
+server <- function(input, output, session) {
+  
+  output$plot <- renderPlot({
+    
+    gestation %>% 
+      filter(input$x==.data[["order"]]) %>%
+      ggplot(aes(.data[[input$y]]))+
+      geom_density(fill="steelblue", 
+                   color="black", 
+                   alpha=0.6)+
+      theme_light()
+  })
+  
+}
+
+shinyApp(ui, server)
+```
+
+What if you want to turn on the sidebar and put the inputs there? We can do that by moving the `selectInput()` functions to the `dashboardSidebar()`.
+```{r, eval=F, echo=T}
+ui <- dashboardPage(
+  
+  dashboardHeader(title = "Distribution of Gestation Length by Order"), #adds a title
+  
+    dashboardSidebar(
+    
+      selectInput("x", 
+                "Select Order", 
+                choices = sort(unique(gestation$order)),
+                selected = "Afrosoricida"),
+    
+      selectInput("y", 
+                "Select Variable", 
+                choices = c("bodymass", "longevity", "gestationlength"),
+                selected = "gestationlength")
+  ),
+  
+  dashboardBody(
+    plotOutput("plot", width = "500px", height = "400px")
+  )
+)
+
+server <- function(input, output, session) {
+  
+  output$plot <- renderPlot({
+    
+    gestation %>% 
+      filter(input$x==.data[["order"]]) %>%
+      ggplot(aes(.data[[input$y]]))+
+      geom_density(fill="steelblue", 
+                   color="black", 
+                   alpha=0.6)+
+      theme_light()
+  })
+  
+}
+
+shinyApp(ui, server)
+```
+
+Whew! We made it! We created a nice looking app with `shinydashboard`. And now we can easily see how even a basic shiny app can become messy and why it's always helpful to include lots of annotations. chatGPT can really help troubleshoot errors and is especially helpful with annotation.    
+
+## Practice
+Let's try to build an app that allows users to explore sex composition of wolf packs by `pop`. These data are from: Brandell, Ellen E (2021), Serological dataset and R code for: Patterns and processes of pathogen exposure in gray wolves across North America, Dryad, [Dataset](https://doi.org/10.5061/dryad.5hqbzkh51)  
+
+1. Start by loading and exploring the data.
+```{r message=FALSE, warning=FALSE}
+wolves <- read_csv("data/wolves_data/wolves_dataset.csv") %>% clean_names()
+```
+
+```{r}
+names(wolves)
+```
+
+2. For the app, here is a faceted version of what we are looking for. We want the reactive part to be `pop` and you should try to use `shinydashboard`.
+```{r}
+wolves %>% 
+  filter(sex!="NA") %>% 
+  ggplot(aes(x=sex, fill=sex))+
+  geom_bar()+
+  facet_wrap(~pop)
+```
+
+```{r, eval=F, echo=T}
+ui <- dashboardPage(
+  
+  dashboardHeader(
+    title="Sex Composition by Wolf Population"),
+  
+    dashboardSidebar(disable=TRUE),
+
+    dashboardBody(
+    
+    selectInput("x",
+                "Select Population",
+                choices = sort(unique(wolves$pop)),
+                selected="AK.PEN"),
+    
+    plotOutput("plot", width="500px", height="400px")
+  )
+  )
+
+server <- function(input, output) {
+
+  output$plot <- renderPlot({
+
+      wolves %>%
+      filter(pop == input$x) %>%
+      ggplot(aes(x = sex, fill = sex)) +
+      geom_bar(alpha = 0.8, color="black") +
+      labs(x = "Sex", y = NULL) +
+      theme_minimal()
+  })
+}
+
+shinyApp(ui, server)
+```
 
 
 ## References and resources
