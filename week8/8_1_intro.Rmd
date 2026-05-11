@@ -22,5 +22,14 @@ During week 8, we will learn to build apps using `shiny`. While simple `shiny` a
 5. QQQ.  
 6. QQQ.  
 
+## Shiny Examples
+In the lab 8 folder, there are several example shiny apps that I have written as examples. You should draw on these examples when working on the practice problems and the homework. They include:  
+
+- `8_5_shiny_example_01`
+- `8_6_shiny_example_02`
+- `8_7_shiny_example_03`
+- `8_8_shiny_example_04`
+- `8_9_shiny_example_05`
+
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    

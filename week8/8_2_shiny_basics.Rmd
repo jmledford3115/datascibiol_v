@@ -105,7 +105,7 @@ server <- function(input, output) {
 shinyApp(ui, server)
 ```
 
-Let's repeat the process for the y variable input. It's a good idea to run the app now to make sure the `ui` is doing what we want. There is no plot, you should just see the dropdown menus.
+Let's repeat the process for the y variable input. Since the y axis is the same as the x axis, the choices are identical. It's a good idea to run the app now to make sure the `ui` is doing what we want. There is no plot, you should just see the dropdown menus.
 
 ```{r, eval=F, echo=T}
 ui <- fluidPage(
@@ -269,15 +269,15 @@ homerange <- read_csv("data/homerange_data/Tamburelloetal_HomeRangeDatabase.csv"
 ```
 
 2. Use one or more summary function(s) to get an idea of the dimensions, names, and structure of the data.
-```{r}
+```{r, eval=FALSE}
 dim(homerange)
 ```
 
-```{r}
+```{r, eval=FALSE}
 names(homerange)
 ```
 
-```{r}
+```{r, eval=FALSE}
 glimpse(homerange)
 ```
 
@@ -286,7 +286,7 @@ glimpse(homerange)
 miss_var_summary(homerange)
 ```
 
-4. Build a shiny app that produces a bar plot of `locomotion`, with fill mapped to either `trophic_guild` or `thermoregulation`. I am providing the static plots below. Users should be able to select the fill variable.
+4. Build a shiny app that produces a bar plot of `locomotion`, with fill mapped to either `trophic_guild` or `thermoregulation`. I am providing the static plots below. Users should be able to select the `fill` variable.
 
 `trophic_guild`
 ```{r}
