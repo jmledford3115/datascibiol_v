@@ -1,5 +1,5 @@
 ---
-title: "Shiny Aesthetics"
+title: "Shiny Example 01"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -11,676 +11,163 @@ output:
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
-library("naniar")
 library("shiny")
+library("shinythemes")
 ```
-
-## About `shiny` apps and AI
-Shiny apps quickly become complicated and have many lines of sensitive code. It can be frustrating to build an app and only have it fail because of a minor syntax error. This is one place where AI can be a big help- it is very good at finding misplaced parentheses, commas, misspellings, etc. It is also good at annotating lines of code so you know what each function is doing.
-
-## My process
-When making a new app, my process is to first build something simple to make sure the idea is workable. To do this, I often take snippets from simple example apps and adjust them to suit my needs. Once I have a working app, I then feed it to AI and make further adjustments that improve performance and aesthetics.
-
-The key idea here is that I don't start with AI and "vibe code" my app. This is how over-reliance and dependency start!
-
-In this tutorial, I will give some examples of adjusting aesthetics to make your apps look more professional. This is a good start so you can see what shiny can do.
-
-Since you don't have a bank of example apps to draw on, I will provide examples for you. When doing the practice problems and working on the homework, you should draw on these to help.
 
 ## About the data
-For this tutorial, we will use the `penguins` data from the package `palmerpenguins`. The data include size measurements, clutch observations, and blood isotope ratios for adult foraging Adélie, Chinstrap, and Gentoo penguins observed on islands in the Palmer Archipelago near Palmer Station, Antarctica. You can learn more about the data [here](https://allisonhorst.github.io/palmerpenguins/).  
+For this example app, we will use: [Homerange](https://datadryad.org/dataset/doi%3A10.5061/dryad.q5j65). The data are a database of mean species masses and corresponding home range sizes for 569 vertebrate species. The data are from: Tamburello N, Cote IM, Dulvy NK (2015) Energy and the scaling of animal space use. The American Naturalist 186(2):196-211. https://doi.org/10.1086/682070.  
 
-Since the data are part of the library, they do not need to be imported.
-
+## Import the data
+Import the data. There are a few NA issues that need correction.
 ```{r message=FALSE, warning=FALSE}
-library("palmerpenguins")
+homerange <- read_csv("data/homerange_data/Tamburelloetal_HomeRangeDatabase.csv", na = c("", "NA", "\\")) %>% clean_names()
 ```
 
-## Headers
-There are many ways to improve the aesthetics of shiny apps. To demonstrate some options, let's go back to the app we built using the penguins data in `8_2_shiny.Rmd`. 
-`titlePanel` adds a header to the app, and `helpText` can be used to provide more context or information on the data source. Notice they are a part of the `fluidPage`.
-```{r, eval=F, echo=T}
-ui <- fluidPage(
-  
-  titlePanel("Palmerpenguins: Shiny App"),
-
-    selectInput("x", 
-                "Select X Variable", 
-                choices = c("bill_length_mm", 
-                            "bill_depth_mm", 
-                            "flipper_length_mm", 
-                            "body_mass_g"), 
-                selected = "bill_length_mm"),
-
-    selectInput("y", 
-                "Select Y Variable", 
-                choices = c("bill_length_mm", 
-                            "bill_depth_mm", 
-                            "flipper_length_mm", 
-                            "body_mass_g"), 
-                selected = "body_mass_g"),
-  
-  helpText("Data from: https://allisonhorst.github.io/palmerpenguins/"),
-
-    plotOutput("plot", 
-               width="500px", 
-               height="400px")
-)
-
-server <- function(input, output, session) {
-
-  output$plot <- renderPlot({
-
-    ggplot(data=penguins, 
-           aes(x=.data[[input$x]], 
-               y=.data[[input$y]], 
-               color=species))+
-      geom_point(na.rm=T)+
-      theme_light(base_size=14)
-  })
-  
-}
-
-shinyApp(ui, server)
-```
-
-## `sidebarLayout`
-This is a great way to add a professional look to your app and get away from the single column look. Make sure to expand the window so you can see the effect. Notice that there is a `sidebarPanel` where the drop down menus go and a `mainPanel` where the plot sits.
-
+## `ggplot`
+The plot serves as a rough sketch for the app.
 ```{r}
+homerange %>%
+  filter(class=="actinopterygii") %>% # this is where the reaction will be
+  ggplot(aes(x=log10_mass, 
+                 y=log10_hra,
+                 color=taxon))+
+      geom_point(size=3, alpha=0.8)+
+      labs(x="Log 10 Mass",
+           y="Log 10 Homerange")+
+      theme_minimal()
+```
+
+
+## `shinyapp`
+This app allows the user to choose the taxonomic `class` for a scatterplot. This is done by making the reaction associated with `filter`.
+```{r}
+unique(homerange$class)
+```
+
+```{r, eval=FALSE}
 ui <- fluidPage(
   
-  titlePanel("Palmerpenguins: Shiny App"),
-
+  theme = shinythemes::shinytheme("cosmo"),
+  
+  titlePanel("Log 10 Mass vs. Homerange by Taxonomic Class"),
+  
   sidebarLayout(
 
     sidebarPanel(
-
-      selectInput("x", 
-                  "Select X Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "bill_length_mm"),
-
-      selectInput("y", 
-                  "Select Y Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "body_mass_g")
+      
+                selectInput("x", 
+                            "Select Taxonomic Class", 
+                            choices = c("actinopterygii", 
+                              "aves", 
+                              "mammalia", 
+                              "reptilia"),
+                            selected="actinopterygii"),
     ),
-
+    
     mainPanel(
-      plotOutput("plot", 
-                 width = "500px", 
-                 height = "400px"),
+                plotOutput("plot", width="500px", 
+                           height="400px"),
       
-      helpText("Data from: https://allisonhorst.github.io/palmerpenguins/")
-    )
-  )
+      helpText("Data from: Tamburello N, Cote IM, Dulvy NK (2015) Energy and the scaling of animal space use. The American Naturalist 186(2):196-211.")
+)
+)
 )
 
 server <- function(input, output, session) {
-
   output$plot <- renderPlot({
-
-    ggplot(data = penguins, 
-           aes(x = .data[[input$x]], 
-               y = .data[[input$y]], 
-               color = species)) +
-      geom_point(na.rm = TRUE) +
-      theme_light(base_size = 14)
-
+    
+    homerange %>% 
+      filter(class==input$x) %>%
+      ggplot(aes(x=log10_mass, 
+                 y=log10_hra,
+                 color=taxon))+
+      geom_point(size=3, alpha=0.8)+
+      labs(x="Log 10 Mass",
+           y="Log 10 Homerange")+
+      theme_minimal()
   })
 }
 
 shinyApp(ui, server)
 ```
 
-## [shinydashboard](https://rstudio.github.io/shinydashboard/)
-
-A `shinydashboard` organizes shiny inputs and outputs into a clean, professional look. You don't see it, but shiny is organized in a 12 column bootstrap grid. `shinydashboard` is the same, but it adds a header, sidebar, and main title area.
-
-First, load the library.
-```{r message=FALSE, warning=FALSE}
-library("shinydashboard")
-```
-
-We won't use `fluidPage()` with `shinydashboard` but rather `dashboardPage()`. A shiny dashboard contains a minimum of a header, a sidebar, and a body. You can use `skin="color choice"` to change the default color, which is blue.
-```{r, eval=F, echo=T}
-ui <- 
-  dashboardPage(skin = "green",
-    
-  dashboardHeader(title = "This is the Header"),
- 
-  dashboardSidebar(title = "This is the Sidebar"),
-  
-  dashboardBody() # this is where the output will go
-)
-
-server <- function(input, output) { }
-
-shinyApp(ui, server)
-```
-
-Let's add our ui and server elements to make a functional dashboard. We will put our ui elements in the `dashboardBody()`. For now, we will turn off the sidebar.
-```{r, eval=F, echo=T}
-ui <- dashboardPage(skin = "green",
-  
-  dashboardHeader(title = "Palmerpenguins: Shiny App"), #adds a title
-  
-  dashboardSidebar(disable=T), #turns off the sidebar
-  
-  dashboardBody(
-  
-    selectInput("x", 
-                  "Select X Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "bill_length_mm"),
-
-      selectInput("y", 
-                  "Select Y Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "body_mass_g"),
-  
-    plotOutput("plot", width="500px", height="400px")
-  
-)
-)
-
-server <- function(input, output) { }
-
-shinyApp(ui, server)
-```
-
-Now let's add our server functions.
-```{r, eval=F, echo=T}
-ui <- dashboardPage(skin = "green",
-  
-  dashboardHeader(title = "Palmerpenguins: Shiny App"), #adds a title
-  
-  dashboardSidebar(disable=T), #turns off the sidebar
-  
-  dashboardBody(
-  
-    selectInput("x", 
-                  "Select X Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "bill_length_mm"),
-
-      selectInput("y", 
-                  "Select Y Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "body_mass_g"),
-  
-    plotOutput("plot", width="500px", height="400px")
-  
-)
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
-    
-    ggplot(data = penguins, 
-           aes(x = .data[[input$x]], 
-               y = .data[[input$y]], 
-               color = species)) +
-      geom_point(na.rm = TRUE) +
-      theme_light(base_size = 14)
-  })
-  
-}
-
-shinyApp(ui, server)
-```
-
-What if you want to turn on the sidebar and put the inputs there? We can do that by moving the `selectInput()` functions to the `dashboardSidebar()`.
-```{r, eval=F, echo=T}
-ui <- dashboardPage(skin = "green",
-  
-  dashboardHeader(title = "Palmerpenguins: Shiny App"), #adds a title
-  
-  dashboardSidebar(
-  
-    selectInput("x", 
-                  "Select X Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "bill_length_mm"),
-
-      selectInput("y", 
-                  "Select Y Variable", 
-                  choices = c("bill_length_mm", 
-                              "bill_depth_mm", 
-                              "flipper_length_mm", 
-                              "body_mass_g"), 
-                  selected = "body_mass_g")
-  ),
-  
-    dashboardBody(
-      plotOutput("plot", width="500px", height="400px")
-  
-)
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
-    
-    ggplot(data = penguins, 
-           aes(x = .data[[input$x]], 
-               y = .data[[input$y]], 
-               color = species)) +
-      geom_point(na.rm = TRUE) +
-      theme_light(base_size = 14)
-  })
-  
-}
-
-shinyApp(ui, server)
-```
-
-Boxes also provide a nice way of organizing your output(s). Notice that they go in the `dashboardBody`.
-```{r}
-ui <- dashboardPage(
-  
-  skin = "green",
-  
-  dashboardHeader(
-    title = "Palmerpenguins: Shiny App"
-  ),
-  
-  dashboardSidebar(
-    
-    selectInput(
-      "x", 
-      "Select X Variable", 
-      choices = c(
-        "bill_length_mm", 
-        "bill_depth_mm", 
-        "flipper_length_mm", 
-        "body_mass_g"
-      ), 
-      selected = "bill_length_mm"
-    ),
-
-    selectInput(
-      "y", 
-      "Select Y Variable", 
-      choices = c(
-        "bill_length_mm", 
-        "bill_depth_mm", 
-        "flipper_length_mm", 
-        "body_mass_g"
-      ), 
-      selected = "body_mass_g"
-    )
-  ),
-  
-  dashboardBody(
-    
-    fluidRow(
-      
-      box(
-        title = "Scatterplot",
-        width = 8,
-        status = "success",
-        solidHeader = TRUE,
-        
-        plotOutput(
-          "plot",
-          width = "100%",
-          height = "400px"
-        )
-      ),
-      
-      box(
-        title = "Dataset Information",
-        width = 4,
-        status = "success",
-        solidHeader = TRUE,
-        
-        p("Dataset: Palmer Penguins"),
-        p("Species included: Adelie, Chinstrap, Gentoo"),
-        p("Source: palmerpenguins package")
-      )
-    )
-  )
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
-    
-    ggplot(
-      data = penguins, 
-      aes(
-        x = .data[[input$x]], 
-        y = .data[[input$y]], 
-        color = species
-      )
-    ) +
-      geom_point(
-        size = 3,
-        alpha = 0.8,
-        na.rm = TRUE
-      ) +
-      theme_light(base_size = 14)
-  })
-}
-
-shinyApp(ui, server)
-```
-
-
-
-
-
-
-
-## About the data
-For this lab, we will use data on the gestation length of eutherian mammals. The data are from: Thodoris Danis, Antonis Rokas; The evolution of gestation length in eutherian mammals. Proc. Biol. Sci. 1 October 2024; 291 (2033): 20241412. https://doi.org/10.1098/rspb.2024.1412
-
-Key Variables:
-- `Species`: Species name.
-- `Order`: Taxonomic order.
-- `Body Mass`: The body mass of each mammalian species, measured in grams (g).
-- `Longevity`: The expected lifespan of each species, measured in years.
-- `Gestation Length`: The length of pregnancy for each species, measured in days.
-
-```{r message=FALSE, warning=FALSE}
-gestation <- read_csv("data/mammals_data/Data_S1.csv") %>% 
-  clean_names() %>% 
-  rename(body_mass=bodymass,
-         gestation_length=gestationength)
-```
-
-## Practice
-Before we start making apps, let's explore the data.
-
-1. Use one or more summary function(s) of your choice to get an idea of the dimensions, variable names, and structure of the data.
-```{r}
-dim(gestation)
-```
-
-```{r}
-names(gestation)
-```
-
-```{r}
-glimpse(gestation)
-```
-
-2. Use `naniar` to evaluate missingness in the data.
-```{r}
-miss_var_summary(gestation)
-```
-
-## Aesthetics
-There are many ways to adjust shiny apps for better visual appeal. Let's start by building an app using the `gestation` data that allows users to select a mammalian `order` and a variable of interest (`body_mass`, `longevity`, or `gestation_length`) and then plots the density distribution of that variable for the selected order.
-
-This app will be a little more complicated because there are two reactions. Before making the app, we should build a static plot so we know where we are going.
-```{r}
-gestation %>%
-  filter(order=="Rodentia") %>% 
-  ggplot(aes(x=body_mass))+
-  geom_density(fill="steelblue", color="black", alpha=0.6)
-```
-
-
-```{r, eval=F, echo=T}
+Line of best fit as a `checkboxInput`
+```{r, eval=FALSE}
 ui <- fluidPage(
   
-  titlePanel("Distribution of Gestation Length by Order"),
+  theme = shinythemes::shinytheme("cosmo"),
   
-  selectInput("x", 
-              "Select Order", 
-              choices = sort(unique(gestation$order)),
-              selected="Afrosoricida"),
+  titlePanel("Log 10 Mass vs. Homerange by Taxonomic Class"),
   
-    selectInput("y", 
-              "Select Variable", 
-              choices = c("body_mass", "longevity", "gestation_length"),
-              selected="gestation_length"),
-  
-    helpText("Data from: Thodoris Danis, Antonis Rokas; The evolution of gestation length in eutherian mammals. Proc. Biol. Sci. 1 October 2024; 291 (2033): 20241412. https://doi.org/10.1098/rspb.2024.1412"),
-  
-  plotOutput("plot", width="500px", height="400px")
-  
+  sidebarLayout(
+    
+    sidebarPanel(
+      
+      selectInput(
+        "x", 
+        "Select Taxonomic Class", 
+        choices = c("actinopterygii", 
+                              "aves", 
+                              "mammalia", 
+                              "reptilia"),
+        selected = "actinopterygii"),
+      
+      checkboxInput(
+        "show_lm",
+        "Show line of best fit",
+        value = FALSE
+      )
+    ),
+    
+    mainPanel(
+      plotOutput(
+        "plot", 
+        width = "500px", 
+        height = "400px"
+      ),
+      
+      helpText("Data from: Tamburello N, Cote IM, Dulvy NK (2015) Energy and the scaling of animal space use. The American Naturalist 186(2):196-211.")
+    )
+  )
 )
 
 server <- function(input, output, session) {
   
   output$plot <- renderPlot({
     
-    gestation %>% 
-      filter(input$x==.data[["order"]]) %>%
-      ggplot(aes(.data[[input$y]]))+
-      geom_density(fill="steelblue", 
-                   color="black", 
-                   alpha=0.6)+
+    p <- homerange %>% 
+      filter(class == input$x) %>%
+      ggplot(aes(
+        x = log10_mass, 
+        y = log10_hra,
+        color = taxon
+      )) +
+      geom_point(size = 3, alpha = 0.8) +
+      labs(
+        x = "Log 10 Mass",
+        y = "Log 10 Homerange"
+      ) +
       theme_minimal()
-  })
-  
-}
-
-shinyApp(ui, server)
-```
-
-## ui Layout with `shinydashboard`
-We have a functional app, but the layout doesn't look very nice. We can change that with many different methods (and specialized libraries), but shiny dashboards are simple to use and offer a lot of functionality for making apps look professional quickly.  
-
-We won't use `fluidPage()` with `shinydashboard` but rather `dashboardPage()`. A shiny dashboard contains a minimum of a header, a sidebar, and a body.
-```{r, eval=F, echo=T}
-ui <- 
-  dashboardPage(
     
-  
-  dashboardHeader(title = "This is the Header"),
- 
-  dashboardSidebar(title = "This is the Sidebar"),
-  
-  dashboardBody() # this is where the output will go
-)
-
-server <- function(input, output) { }
-
-shinyApp(ui, server)
-```
-
-Let's add our ui and server elements to make a functional dashboard. We will put our ui elements in the `dashboardBody()`. For now, we will turn off the sidebar.
-```{r, eval=F, echo=T}
-ui <- dashboardPage(
-  
-  dashboardHeader(title = "Distribution of Gestation Length by Order"), #adds a title
-  
-  dashboardSidebar(disable=T), #turns off the sidebar
-  
-  dashboardBody(
-  
-    selectInput("x", 
-              "Select Order", 
-              choices = sort(unique(gestation$order)),
-              selected="Afrosoricida"),
-  
-    selectInput("y", 
-              "Select Variable", 
-              choices = c("bodymass", "longevity", "gestationlength"),
-              selected="gestationlength"),
-  
-    plotOutput("plot", width="500px", height="400px")
-  
-)
-)
-
-server <- function(input, output) { }
-
-shinyApp(ui, server)
-```
-
-Now let's add our server functions.
-```{r, eval=F, echo=T}
-ui <- dashboardPage(
-  
-  dashboardHeader(title = "Distribution of Gestation Length by Order"), #adds a title
-  
-  dashboardSidebar(disable=T), #turns off the sidebar
-  
-  dashboardBody(
-  
-    selectInput("x", 
-              "Select Order", 
-              choices = sort(unique(gestation$order)),
-              selected="Afrosoricida"),
-  
-    selectInput("y", 
-              "Select Variable", 
-              choices = c("bodymass", "longevity", "gestationlength"),
-              selected="gestationlength"),
-  
-    plotOutput("plot", width="500px", height="400px")
-  
-)
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
+    if (input$show_lm) {
+      p <- p +
+        geom_smooth(
+          method = "lm",
+          se = TRUE,
+          color = "black"
+        )
+    }
     
-    gestation %>% 
-      filter(input$x==.data[["order"]]) %>%
-      ggplot(aes(.data[[input$y]]))+
-      geom_density(fill="steelblue", 
-                   color="black", 
-                   alpha=0.6)+
-      theme_light()
-  })
-  
-}
-
-shinyApp(ui, server)
-```
-
-What if you want to turn on the sidebar and put the inputs there? We can do that by moving the `selectInput()` functions to the `dashboardSidebar()`.
-```{r, eval=F, echo=T}
-ui <- dashboardPage(
-  
-  dashboardHeader(title = "Distribution of Gestation Length by Order"), #adds a title
-  
-    dashboardSidebar(
-    
-      selectInput("x", 
-                "Select Order", 
-                choices = sort(unique(gestation$order)),
-                selected = "Afrosoricida"),
-    
-      selectInput("y", 
-                "Select Variable", 
-                choices = c("bodymass", "longevity", "gestationlength"),
-                selected = "gestationlength")
-  ),
-  
-  dashboardBody(
-    plotOutput("plot", width = "500px", height = "400px")
-  )
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
-    
-    gestation %>% 
-      filter(input$x==.data[["order"]]) %>%
-      ggplot(aes(.data[[input$y]]))+
-      geom_density(fill="steelblue", 
-                   color="black", 
-                   alpha=0.6)+
-      theme_light()
-  })
-  
-}
-
-shinyApp(ui, server)
-```
-
-Whew! We made it! We created a nice looking app with `shinydashboard`. And now we can easily see how even a basic shiny app can become messy and why it's always helpful to include lots of annotations. chatGPT can really help troubleshoot errors and is especially helpful with annotation.    
-
-## Practice
-Let's try to build an app that allows users to explore sex composition of wolf packs by `pop`. These data are from: Brandell, Ellen E (2021), Serological dataset and R code for: Patterns and processes of pathogen exposure in gray wolves across North America, Dryad, [Dataset](https://doi.org/10.5061/dryad.5hqbzkh51)  
-
-1. Start by loading and exploring the data.
-```{r message=FALSE, warning=FALSE}
-wolves <- read_csv("data/wolves_data/wolves_dataset.csv") %>% clean_names()
-```
-
-```{r}
-names(wolves)
-```
-
-2. For the app, here is a faceted version of what we are looking for. We want the reactive part to be `pop` and you should try to use `shinydashboard`.
-```{r}
-wolves %>% 
-  filter(sex!="NA") %>% 
-  ggplot(aes(x=sex, fill=sex))+
-  geom_bar()+
-  facet_wrap(~pop)
-```
-
-```{r, eval=F, echo=T}
-ui <- dashboardPage(
-  
-  dashboardHeader(
-    title="Sex Composition by Wolf Population"),
-  
-    dashboardSidebar(disable=TRUE),
-
-    dashboardBody(
-    
-    selectInput("x",
-                "Select Population",
-                choices = sort(unique(wolves$pop)),
-                selected="AK.PEN"),
-    
-    plotOutput("plot", width="500px", height="400px")
-  )
-  )
-
-server <- function(input, output) {
-
-  output$plot <- renderPlot({
-
-      wolves %>%
-      filter(pop == input$x) %>%
-      ggplot(aes(x = sex, fill = sex)) +
-      geom_bar(alpha = 0.8, color="black") +
-      labs(x = "Sex", y = NULL) +
-      theme_minimal()
+    p
   })
 }
 
 shinyApp(ui, server)
 ```
-
 
 ## References and resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinydashboard](https://rstudio.github.io/shinydashboard/)
+-   [shinythemes](https://rstudio.github.io/shinythemes/)

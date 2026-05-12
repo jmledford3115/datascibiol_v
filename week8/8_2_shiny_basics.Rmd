@@ -333,3 +333,6 @@ shinyApp(ui, server)
 ## References and resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
+-   [shinydashboard](https://rstudio.github.io/shinydashboard/)
+-   [shinythemes](https://rstudio.github.io/shinythemes/)
+

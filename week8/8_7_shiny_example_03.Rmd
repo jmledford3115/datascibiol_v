@@ -1,0 +1,93 @@
+---
+title: "Shiny Example 03"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("shiny")
+library("shinythemes")
+```
+
+## About the data
+For this example app, we will use data on African elephants. These data are from: Phyllis C. Lee, Luc F. Bussière, C. Elizabeth Webber, Joyce H. Poole, Cynthia J. Moss; Enduring consequences of early experiences: 40 year effects on survival and success among African elephants (Loxodonta africana). Biol Lett 23 April 2013; 9 (2): 20130011. https://doi.org/10.1098/rsbl.2013.0011
+
+## Import the data
+Import the data.
+```{r message=FALSE, warning=FALSE}
+elephants <- read_csv("data/elephants_data/elephants.csv") %>%
+  clean_names()
+```
+
+## `ggplot`
+The plot serves as a rough sketch for the app.
+```{r}
+elephants %>% 
+      ggplot(aes(
+        x= sex,
+        y= height,
+        fill=sex))+
+      geom_boxplot(alpha=0.8)+
+      labs(x="Sex", y="Height")+
+      theme_minimal()
+```
+
+## `shinyapp`
+This app uses `radioButtons()` to let the user switch between `age` and `height` on the y-axis. Inside `ggplot()`, `.data[[input$y]]` uses the selected variable name from the UI to map the correct column at runtime.
+```{r, eval=FALSE}
+ui <- fluidPage(
+  
+  theme = shinythemes::shinytheme("cosmo"),
+  
+  titlePanel("Range of Elephant Height or Age by Sex"),
+                
+   sidebarLayout(
+
+    sidebarPanel(
+    
+      radioButtons("y", 
+                "Select Variable", 
+                choices = c("age", "height"),
+                selected = "age")
+  ),
+  
+    mainPanel(
+    
+      plotOutput("plot", 
+                 width = "500px", 
+                 height = "450px"),
+            helpText("Data from: Phyllis C. Lee, Luc F. Bussière, C. Elizabeth Webber, Joyce H. Poole, Cynthia J. Moss; Enduring consequences of early experiences: 40 year effects on survival and success among African elephants (Loxodonta africana). Biol Lett 23 April 2013; 9 (2): 20130011")
+)
+)
+)
+
+server <- function(input, output, session) {
+  
+  output$plot <- renderPlot({
+    
+    elephants %>% 
+      ggplot(aes(
+        x= sex,
+        y= .data[[input$y]],
+        fill=sex))+
+      geom_boxplot(alpha=0.8)+
+      labs(x="Sex", y=input$y)+
+      theme_minimal()
+  })
+  
+}
+
+shinyApp(ui, server)
+```
+
+## References and resources
+-   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
+-   [Mastering Shiny](https://mastering-shiny.org/index.html)
+-   [shinydashboard](https://rstudio.github.io/shinydashboard/)
+-   [shinythemes](https://rstudio.github.io/shinythemes/)
