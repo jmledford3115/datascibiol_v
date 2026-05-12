@@ -46,4 +46,5 @@ install.packages("tigris")
 install.packages("spocc", dependencies = TRUE)
 install.packages("mapview")
 install.packages("shinythemes")
+install.packages("rsconnect")
 ```
