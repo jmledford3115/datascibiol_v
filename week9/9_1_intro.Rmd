@@ -12,7 +12,7 @@ library("tidyverse")
 ```
 
 ## Week 9 Goals  
-During week 7, we will learn to use the command line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows.
+During week 7, we will learn to use the command-line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows.
 
 **At the end of week 9, you will be able to:**    
 1. QQQ.  

@@ -5,8 +5,8 @@ lang: en
 output:
   html_document:
     theme: spacelab
-    toc: true
-    toc_float: true
+    toc: false
+    toc_float: false
     number_sections: false
 ---
 
