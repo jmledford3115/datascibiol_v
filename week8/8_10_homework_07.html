@@ -599,9 +599,10 @@ server &lt;- function(input, output, session) {
 shinyApp(ui, server)</code></pre>
 <p><strong>7. (QQQ points) Build an app that allows users to evaluate
 mean <code>body_mass</code>, <code>longevity</code>, and
-<code>gestation_length</code> by taxonomic order. The output should be a
-data table where users can control the number of orders displayed. Use
-the example below as a reference.</strong></p>
+<code>gestation_length</code> within a selected taxonomic
+<code>order</code>. The output should be a data table where users can
+control the number of genera displayed. Use the example below as a
+reference.</strong></p>
 <pre class="r"><code>gestation %&gt;% 
   select(genus, species, order, body_mass, longevity, gestation_length) %&gt;% 
   filter(order==&quot;Artiodactyla&quot;) %&gt;% # allow users to choose the order
@@ -660,14 +661,21 @@ server &lt;- function(input, output, session) {
       rename(
         Genus = genus,
         `Mean Body Mass (g)` = body_mass,
-        `Mean Longevity (months)` = longevity,
-        `Mean Gestation Length (months)` = gestation_length
+        `Mean Longevity (years)` = longevity,
+        `Mean Gestation Length (days)` = gestation_length
       ) %&gt;% 
       slice_head(n = input$n_rows)
   })
 }
 
 shinyApp(ui, server)</code></pre>
+<p><strong>8. (QQQ points) Deploy both apps on
+<code>shinyapps.io</code>. Provide URL’S for each app
+below.</strong></p>
+<pre><code>https://bis15.shinyapps.io/mammals_gestation_scatter/
+
+https://bis15.shinyapps.io/mammals_gestation_table/
+</code></pre>
 </div>
 
 

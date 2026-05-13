@@ -12,10 +12,11 @@ ui <- fluidPage(
 server <- function(input, output, session) {
   
   output$plot <- renderPlot({
-    ggplot(iris, aes_string(x = input$x, y = input$y, col = "Species")) + geom_point() + theme_light(base_size = 18)
+    ggplot(iris, aes(x = .data[[input$x]], y = .data[[input$y]], col = Species)) +
+      geom_point() +
+      theme_light(base_size = 18)
   })
 
 }
 
 shinyApp(ui, server)
-

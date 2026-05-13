@@ -72,6 +72,16 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Homework](../week7/7_7_homework_06.html)
 
 8. **Lab 8**
+   - [Intro](../week8/8_1_intro.html)
+   - [Shiny Basics](../week8/8_2_shiny_basics.html)
+   - [Shiny Aesthetics](../week8/8_3_shiny_aesthetics.html)
+   - [Shiny R Script](../week8/8_4_shiny_script.html)
+   - [Shiny Example 01](../week8/8_5_shiny_example_01.html)
+   - [Shiny Example 02](../week8/8_6_shiny_example_02.html)
+   - [Shiny Example 03](../week8/8_7_shiny_example_03.html)
+   - [Shiny Example 04](../week8/8_8_shiny_example_04.html)
+   - [Shiny Example 05](../week8/8_9_shiny_example_05.html)
+   - [Homework](../week8/8_10_homework_07.html)
 
 9. **Lab 9**
 

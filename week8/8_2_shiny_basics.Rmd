@@ -31,7 +31,7 @@ library("shiny")
 ```
 
 ### Shiny Example
-Shiny apps can be designed to do almost anything you can imagine. They are very useful for making specialized tools for specific needs in business and research, or just for fun! Let's run a basic example. You should have the file `plot_iris.R` in your working directory. Use the drop down menus to change the x and y axes on the plot.
+Shiny apps can be designed to do almost anything you can imagine. They are very useful for making specialized tools for specific needs in business and research, or just for fun! Let's run a basic example. You should have the file `plot_iris.R` in your `week8` folder. Use the drop down menus to change the x and y axes on the plot.
 
 ```{r, eval=F, echo=T}
 runApp("week8/plot_iris.R")
@@ -335,4 +335,3 @@ shinyApp(ui, server)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinydashboard](https://rstudio.github.io/shinydashboard/)
 -   [shinythemes](https://rstudio.github.io/shinythemes/)
-

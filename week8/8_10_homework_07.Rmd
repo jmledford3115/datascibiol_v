@@ -180,7 +180,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-**7. (QQQ points) Build an app that allows users to evaluate mean `body_mass`, `longevity`, and `gestation_length` by taxonomic order. The output should be a data table where users can control the number of orders displayed. Use the example below as a reference.**
+**7. (QQQ points) Build an app that allows users to evaluate mean `body_mass`, `longevity`, and `gestation_length` within a selected taxonomic `order`. The output should be a data table where users can control the number of genera displayed. Use the example below as a reference.**
 ```{r}
 gestation %>% 
   select(genus, species, order, body_mass, longevity, gestation_length) %>% 
@@ -235,8 +235,8 @@ server <- function(input, output, session) {
       rename(
         Genus = genus,
         `Mean Body Mass (g)` = body_mass,
-        `Mean Longevity (months)` = longevity,
-        `Mean Gestation Length (months)` = gestation_length
+        `Mean Longevity (years)` = longevity,
+        `Mean Gestation Length (days)` = gestation_length
       ) %>% 
       slice_head(n = input$n_rows)
   })
