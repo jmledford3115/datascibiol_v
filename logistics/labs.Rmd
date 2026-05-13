@@ -49,11 +49,11 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Histograms and Density Plots](../week4/4_5_ggplot_histograms.html)
    - [Homework](../week4/4_6_homework_04.html)
 
-5. **Lab 5/ Exam 1**
+5. **Exam 1**
    - [Exam Instructions](../week5/5_1_exam_instructions.html)
    - [Exam 1](../week5/5_2_exam1.html)
    
-6. **Lab 6**
+6. **Lab 5**
    - [Intro](../week6/6_1_intro.html)
    - [Bubble Plots](../week6/6_2_ggplot_bubble.html)
    - [Line Plots](../week6/6_3_ggplot_line.html)
@@ -62,7 +62,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Pivots](../week6/6_6_pivots.html)
    - [Homework](../week6/6_7_homework_05.html)
 
-7. **Lab 7**
+7. **Lab 6**
    - [Intro](../week7/7_1_intro.html)
    - [Dates](../week7/7_2_dates.html)
    - [Joins](../week7/7_3_joins.html)
@@ -71,7 +71,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Spatial Data: Raster](../week7/7_6_spatial_raster.html)
    - [Homework](../week7/7_7_homework_06.html)
 
-8. **Lab 8**
+8. **Lab 7**
    - [Intro](../week8/8_1_intro.html)
    - [Shiny Basics](../week8/8_2_shiny_basics.html)
    - [Shiny Aesthetics](../week8/8_3_shiny_aesthetics.html)
@@ -83,6 +83,6 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
    - [Shiny Example 05](../week8/8_9_shiny_example_05.html)
    - [Homework](../week8/8_10_homework_07.html)
 
-9. **Lab 9**
+9. **Lab 8**
 
-10. **Lab 10/ Exam 2**
+10. **Exam 2**
