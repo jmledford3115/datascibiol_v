@@ -124,7 +124,7 @@ The easiest way to launch an app online is to use `shinyapps.io`. Unless there i
 
 1. Load the library.
 ```{r}
-library(rsconnect)
+library("rsconnect")
 ```
 
 2. Create a free account at shinyapps.io. In your account dashboard, find your token/secret, then run the setup code they provide.

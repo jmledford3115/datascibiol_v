@@ -12,24 +12,24 @@ library("tidyverse")
 ```
 
 ## Week 8 Goals  
-During week 8, we will learn to build apps using `shiny`. While simple `shiny` apps are relatively straightforward, making complex apps with nice aesthetics can be tricky. This is an excellent example of where AI can help.
+During week 8, we will learn to build apps using `shiny`. While simple `shiny` apps are relatively straightforward, making complex apps with nice aesthetics can be tricky. This is an excellent example of where AI can help. If you haven't already done so, work through the AI tutorials on Canvas.  
 
 **At the end of week 8, you will be able to:**    
-1. QQQ.  
-2. QQQ.  
-3. QQQ.  
-4. QQQ.  
-5. QQQ.  
-6. QQQ.  
+1. Explain the basic structure of a `shiny` app, including the roles of `ui`, `server`, and `shinyApp()`.  
+2. Build simple `shiny` inputs such as `selectInput()`, `radioButtons()`, `checkboxInput()`, and `sliderInput()`.  
+3. Use reactive inputs inside functions such as `renderPlot()`, `renderTable()`, and `renderLeaflet()` to update app outputs.  
+4. Create simple interactive plots and tables by connecting user inputs to `ggplot2`, `dplyr`, and tabular summaries.  
+5. Improve the appearance and organization of apps with `titlePanel()`, `helpText()`, `sidebarLayout()`, and `shinythemes`.  
+6. Save a `shiny` app as an R script, run it locally, and deploy it online.  
 
 ## Shiny Examples
 In the lab 8 folder, there are several example shiny apps that I have written as examples. You should draw on these examples when working on the practice problems and the homework. They include:  
 
-- `8_5_shiny_example_01`
-- `8_6_shiny_example_02`
-- `8_7_shiny_example_03`
-- `8_8_shiny_example_04`
-- `8_9_shiny_example_05`
+- `8_5_shiny_example_01`: scatterplot example with `filter` reactivity.
+- `8_6_shiny_example_02`: density plot example with `filter` reactivity.
+- `8_7_shiny_example_03`: boxplot example with `radioButtons`.
+- `8_8_shiny_example_04`: tabular data example.
+- `8_9_shiny_example_05`: mapping example.
 
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
