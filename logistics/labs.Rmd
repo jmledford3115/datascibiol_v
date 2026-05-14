@@ -67,14 +67,14 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
 
 ---
 
-## Exam 1
+## Lab5: Exam 1
 
 - [Exam Instructions](../week5/5_1_exam_instructions.html)
 - [Exam 1](../week5/5_2_exam1.html)
 
 ---
 
-## Lab 5
+## Lab 6
 
 - [Intro](../week6/6_1_intro.html)
 - [Bubble Plots](../week6/6_2_ggplot_bubble.html)
@@ -86,7 +86,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
 
 ---
 
-## Lab 6
+## Lab 7
 
 - [Intro](../week7/7_1_intro.html)
 - [Dates](../week7/7_2_dates.html)
@@ -98,7 +98,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
 
 ---
 
-## Lab 7
+## Lab 8
 
 - [Intro](../week8/8_1_intro.html)
 - [Shiny Basics](../week8/8_2_shiny_basics.html)
@@ -113,12 +113,12 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
 
 ---
 
-## Lab 8
+## Lab 9
 
 Links will be posted soon.
 
 ---
 
-## Exam 2
+## Lab 10: Exam 2
 
 Links will be posted soon.
