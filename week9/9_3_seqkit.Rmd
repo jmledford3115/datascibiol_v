@@ -1,0 +1,350 @@
+---
+title: "SeqKit"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+```
+
+## `SeqKit`
+
+The program [SeqKit](https://bioinf.shenwei.me/seqkit/) is a handy tool for manipulating `fasta` files. It is filled with options, but we will only work through some simple examples here. It is already installed in the [sandbox.bio](https://sandbox.bio/playgrounds/terminal) `bash` terminal. This tutorial is based on the [seqkit](https://sandbox.bio/tutorials/seqkit-intro) tutorial on `sandbox.bio`, but is slightly condensed.
+
+### `stats`
+
+The `stats` command provides basic information about a `fasta` file including format, type, number of sequences, and length statistics. Have a look at the `hiv_seqs.fas` file using the command below.
+```bash
+seqkit stats hiv_seqs.fas 
+```
+You should see that there are 62 DNA sequences with an average length of 2610.6 nucleotides.
+
+We can get a little more information using the following:
+```bash
+seqkit stats hiv_seqs.fas --all
+```
+
+Notice that the ratio of G-C is 42.18%. Because G pairs with C using three hydrogen bonds (instead of two for A–T), GC-rich DNA is typically more thermally stable. For HIV, there is an unusually A-rich genome, meaning it contains a high proportion of adenine and relatively low GC content compared with many organisms. The GC content of HIV-1 is typically around 35–40%.
+
+If we have multiple fasta files in the same directory, we can also use a wildcard `*`.
+```bash
+seqkit stat *.fas
+```
+
+### `seq`
+
+The `seq` command is helpful for extracting, filtering, and reformatting `fasta` files. To get the names of the sequences in `hiv_seqs.fas`, we use:
+```bash
+seqkit seq --name hiv_seqs.fas
+```
+
+Or, if you just want a few:
+```bash
+seqkit seq --name hiv_seqs.fas | head
+```
+
+
+
+## A word of caution
+
+As you work through the tutorial, there will be a lot of opportunities for you to passively copy/paste and run code. In some cases, this is necessary (and I will point these out to you) but in nearly every other case I recommend that you type out the code. This will help you remember the commands and experience the "joy" of making and correcting errors.  
+
+## Definitions
+
+Before getting started, it's important to understand some basic terms.  
+
+- `LINUX`: An open-source Unix-like operating system widely used in science, programming, servers, and high-performance computing.
+- `UNIX`: A family of operating systems originally developed in the 1970s. UNIX introduced many concepts still used in modern computing, including the file system structure and command-line tools.
+- `Command-line`: A text-based way of interacting with a computer by typing commands instead of clicking buttons in a graphical interface.
+- `Shell`: A program that interprets commands entered in the command-line and communicates with the operating system.
+- `Bash`: A popular Unix shell and command language. Bash allows users to navigate files, run programs, automate tasks, and write scripts.
+
+## Why use a command-line?
+
+A GUI (graphical user interface) like R Studio makes it easier to interact with programs because you can point and click to accomplish tasks. They also have a lot of visual flexibility which makes programming more intuitive. But, they do often hide a lot from the user. A command-line interface is more precise because the user explicitly types commands to tell the computer exactly what to do. Although this can feel less forgiving, it provides greater control and makes complex or repetitive tasks easier to automate.
+
+There is also the issue that many programs written by biologists don't have a GUI. They must be used from the command-line.
+
+Finally, command-line skills are essential for working on remote servers and high-performance computing clusters. Modern genomic datasets are often too large to analyze efficiently on a personal computer, so biologists use powerful remote computing systems that are accessed through the command-line.
+
+## Access to the command-line
+
+We will practice UNIX commands in a [bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell on `sandbox.bio`. If you use a Mac computer, you can also open the Terminal application locally, although modern Macs usually start in the `zsh` shell by default.
+
+Windows is not a UNIX-based operating system, so the default command-line environment is different from the one used here. One way to access a Bash-like shell on Windows is to use [Git Bash](https://gitforwindows.org/).  
+
+💡 To keep things consistent for everyone, I will use the terminal in [sandbox.bio](https://sandbox.bio/playgrounds/terminal).
+
+## [sandbox.bio](https://sandbox.bio/)
+
+Navigate to `sandbox.bio` and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials here that beyond the class!
+
+## Terminal Basics
+
+To get started, complete the short tutorial [terminal-basics](https://sandbox.bio/tutorials/terminal-basics). This tutorial will give you some practice running basic commands that we will build on below. As you work, be sure to answer the practice problems!
+
+## Practice
+
+1. What does the command `pwd` stand for? List the files that are in the `sandbox.bio` working directory.
+
+```
+print working directory
+orders.tsv, ref.fa, ref.fa.bak
+```
+
+2. What is the last line (only) in the file `orders.tsv`? Show the line and the code that you used.
+
+```
+tail -n 1 orders.tsv
+1834    1       Chicken Salad Bowl
+```
+
+3. How many orders contained "Chicken"? Show the count and the code that you used.
+
+```
+grep "Chicken" orders.tsv | wc -l
+1560
+```
+
+4. In the terminal type `date`. Copy/paste the output below.
+
+```
+Wed May 13 22:50:11 UTC 2026
+```
+
+💡 Close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `bash` shell [sandbox.bio](https://sandbox.bio/playgrounds/terminal). As you work through the rest of the tutorial, be sure to enter the commands and practice!
+
+## Structure of a UNIX command
+
+Most UNIX commands have a similar structure:
+```
+COMMAND OPTIONS FILEPATH
+```
+
+For example, in the `sandbox.bio` tutorial, you used:
+```bash
+head -n 5 orders.tsv
+```
+
+`head` is the command, `-n 5` are the options, and `orders.tsv` is the filepath. This last one is a little strange here because the file is in your current working directory, but it could be somewhere else! In that case, we would need to specify the path.  
+
+## Essentials
+
+Working in a command-line can mean a lot of typing. Fortunately, there are a few tricks to help. The up and down arrows will cycle through your most recent commands. So, it is easy to scroll back and edit commands to save typing. Just like in R, `bash` also has tab complete- this will become super important as we progress.
+
+Give it a try! In `bash` use the up and down arrows to see your recent commands. You can also use:
+```bash
+history
+```
+
+💡 Use tab complete! Instead of typing out `history`, type "his" then hit `tab`.
+
+## Navigation
+
+### `ls`
+
+In a graphical environment (like your desktop), it is easy to open and close folders and files. It is also easy to keep track of where you are on your computer. Files and folders are organized in a specific way on the hard drive; this organization is called the **file structure** or **file system**. In this tutorial, folders will be referred to as **directories**.  
+
+In the command-line, we use typed commands to navigate directories and to create, move, copy, and delete files. This may feel cumbersome at first, but these skills are essential for working efficiently.  
+
+As you already know, the command `pwd` prints your **current working directory**. Before doing anything, it is a good idea to know where you are starting from. Type the following command into `bash`:
+
+```bash
+pwd
+```
+
+When I run this command, I see:
+
+```bash
+/home/sandbox
+```
+
+This output tells me exactly where I am in the `sandbox.bio` computer.  
+
+Next, we often want to know what files and directories are present in the current working directory. To do this, use the "list" command `ls`:
+
+```bash
+ls
+```
+
+When I run this command, I see:
+
+```bash
+genome.fa       seqkit-intro     terminal-basics
+```
+
+This output is fine, but I often prefer to see more information. If we just use `ls` it can be hard to tell whether or not something is a file or directory and how big the files are, etc. There are lots of options for `ls`. Type the following to see the manual for `ls`.
+```bash
+man ls # press q to quit the manual
+```
+
+Here are the options I most frequently use- give them a try to see how they present information.
+```bash
+ls -F
+ls -l
+ls -lh
+ls ..
+```
+
+### Practice
+
+1. What is the difference between `ls -l` and `ls -l -h`?
+```
+ls -l is long format
+ls -lh makes the long format human readable; i.e. the file sizes are in easy to read units
+```
+
+2. What is the command to show a long format, human readable list of files in the `terminal-basics` directory?
+```bash
+ls -lh terminal-basics/
+```
+
+### Paths and changing directories
+
+There are two ways to specify a directory: **relative** path and
+**absolute** path. Everything so far has been the relative path. The command `ls ..` listed the directory above your current directory.
+
+What if you want to list a directory somewhere else? To specify the absolute path, you precede the path with a forward slash. For example, to list the absolute root of the Unix file system, you would type the following:
+```bash
+ls /
+```
+
+To change your working directory, you use the `cd` (change directory) command. Try changing to the root directory
+```bash
+cd /
+pwd
+ls
+```
+
+Now return to your home directory by executing `cd` without any arguments.
+```bash
+cd
+pwd
+ls
+```
+
+### Making files and directories
+
+Make sure that you are in your `/home/sandbox` directory. The command to make a new file is `touch`.
+```bash
+touch test_file
+```
+
+And to remove a file, we use `rm`.
+```bash
+rm test_file
+```
+
+Now let's create a file with some content in it. Type the following:
+```bash
+cat > test_file
+```
+
+After you hit return, you will notice that you do not return to a command-line prompt. Type in a historical quote: "Stop quoting laws at us. We carry swords. -Pompey"
+
+To end the file, you need to send the end-of-file character, which is `control-D`. To see the contents of the new file, type:
+```bash
+cat test_file
+```
+
+We can edit the file using `nano`.
+```bash
+nano test_file
+```
+
+Let's add another quote. "The only certainty is that nothing is certain. -Pliny the Elder" Once the edit is made, check to make sure it worked!
+```bash
+cat test_file
+```
+
+To keep things organized, remove the file.
+```bash
+rm test_file
+```
+
+What about making a directory? In your `/home/sandbox` we will make a new directory called `input`.
+```bash
+mkdir input
+```
+
+Make sure it worked!
+```bash
+ls
+```
+
+### About the data
+
+The sequences in `hiv.fas` come from African primate species infected with different SIVs. There are also three non-African species, all from Asia, that have been infected with SIVs in captivity: the pig-tailed macaque, the rhesus macaque and the stump-tailed macaque. The SIVs from all of these primate species are referred to by a three-letter code. For example, the SIV from the sooty mangabey is called SIVSMM and the sequence in the alignment or tree is labelled SIV-SMM.
+
+We need to add the data to the `input` directory. Because we are using a virtual instance of `bash`, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal) click the sprocket. Then click `Import files`. Choose the file `data/hiv.fas`
+
+If you use `ls` you will see that `hiv.fas` is not in the `input` directory. How do we move it?
+```bash
+mv hiv.fas input
+```
+
+Make sure it worked!
+```bash
+ls input/
+```
+
+Change to the input directory. Then use `mv` to rename `hiv.fas` to `hiv_seqs.fas`. It is strange, but `mv` is also used to rename files.
+```bash
+cd input
+mv hiv.fas hiv_seqs.fas
+```
+
+💡 A quick word about `fasta` or `fas` files. A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description.
+
+
+### Practice
+
+1. In your `/home/sandbox` directory, make a new directory called `output`. Copy/paste the code you used below.
+```bash
+mkdir output
+```
+
+## `grep`
+`grep` is a command-line tool used to search for patterns or text within files. It scans through a file and returns lines that contain a matching word or pattern. You used this when you searched the `orders.tsv` file in [terminal-basics](https://sandbox.bio/tutorials/terminal-basics).
+
+`grep` is very useful in bioinformatics. Let's say we are looking for a specific accession number in our `hiv_seqs.fas` file.
+
+Is the accession number `>M30502` present in the `hiv_seqs.fas` file?
+```bash
+grep '^>M30502' hiv_seqs.fas
+```
+My output looks like:
+```bash
+>M30502
+```
+So, we know the accession number is there, but we don't see the nucleotides. The following will show the nucleotides for the `>M30502` sequence.
+```bash
+grep -A 1 '^>M30502' hiv_seqs.fas # show 1 line after the matching line
+```
+
+Don't forget we can also use `grep` and any other UNIX command with pipes. These are represented by `|` in UNIX. Here we count how many sequences are present in the file `hiv_seqs.fas`. I get 62.
+```bash
+grep '^>' hiv_seqs.fas | wc -l
+```
+
+## Practice
+In the data folder for week 9, there is a file called `qiang_et_al_2021.fas`. The [data](https://datadryad.org/dataset/doi:10.5061/dryad.9zw3r22f9) are from: Lepidoptera caterpillars barcodes in FASTA format, Ming-Qiang et al. 2021. The dataset contains COI barcodes of Lepidoptera caterpillars collected from a subtropical forest in Jiangxi, China.
+
+1. Upload `qiang_et_al_2021.fas` to `sandbox.bio` and move it into the `input` directory. Show the code that you used to make the move below.
+```bash
+mv qiang_et_al_2021.fas input
+```
+
+2. How many sequences are in the `qiang_et_al_2021.fas` file? Show the number and the code you used.
+```bash
+1600
+grep '^>' input/qiang_et_al_2021.fas | wc -l
+```
+
+## References and resources
+-   [Sandbox Bio](https://sandbox.bio)
+-   [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)

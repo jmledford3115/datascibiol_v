@@ -13,11 +13,7 @@ library("tidyverse")
 
 ## Preface
 
-The tutorials and exercises that you will complete in this tutorial are drawn from a combination of resources. They include tutorials from `sandbox.bio` and "Just Enough Unix for Bioinformatics". The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis which I highly recommend.
-
-## A word of caution
-
-As you work through the tutorial, there will be a lot of opportunities for you to passively copy/paste and run code. In some cases, this is necessary (and I will point these out to you) but in nearly every other case I recommend that you type out the code. This will help you remember the commands and experience the "joy" of making and correcting errors.  
+The exercises in this tutorial are drawn from and inspired by a combination of resources. They include examples from `sandbox.bio` and "Just Enough Unix for Bioinformatics". The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis (which I highly recommend).
 
 ## Definitions
 
@@ -31,15 +27,15 @@ Before getting started, it's important to understand some basic terms.
 
 ## Why use a command-line?
 
-A GUI (graphical user interface) like R Studio makes it easier to interact with programs because you can point and click to accomplish tasks. They also have a lot of visual flexibility which makes programming more intuitive. But, they do often hide a lot from the user. A command-line interface is more precise because the user explicitly types commands to tell the computer exactly what to do. Although this can feel less forgiving, it provides greater control and makes complex or repetitive tasks easier to automate.
+A **GUI** (graphical user interface) like R Studio makes it easier to interact with programs because you can point and click to accomplish tasks. They also have a lot of visual flexibility which makes programming more intuitive. But, they often hide a lot from the user. A command-line interface is more precise because the user explicitly types commands to tell the computer what to do. Although this can feel less forgiving, it provides greater control and makes complex or repetitive tasks easier to automate.
 
 There is also the issue that many programs written by biologists don't have a GUI. They must be used from the command-line.
 
-Finally, command-line skills are essential for working on remote servers and high-performance computing clusters. Modern genomic datasets are often too large to analyze efficiently on a personal computer, so biologists use powerful remote computing systems that are accessed through the command-line.
+Finally, command-line skills are essential for working on remote servers and high-performance computing clusters. Modern genomic datasets are often too large to analyze efficiently on a personal computer, so biologists use powerful remote systems that are accessed through the command-line.
 
 ## Access to the command-line
 
-We will practice UNIX commands in a [bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell on `sandbox.bio`. If you use a Mac computer, you can also open the Terminal application locally, although modern Macs usually start in the `zsh` shell by default.
+We will practice UNIX commands in a [bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell on `sandbox.bio`. If you use a Mac computer, you can also open the **Terminal** application locally, although modern Macs usually start in the `zsh` shell by default.
 
 Windows is not a UNIX-based operating system, so the default command-line environment is different from the one used here. One way to access a Bash-like shell on Windows is to use [Git Bash](https://gitforwindows.org/).  
 
@@ -47,7 +43,7 @@ Windows is not a UNIX-based operating system, so the default command-line enviro
 
 ## [sandbox.bio](https://sandbox.bio/)
 
-Navigate to `sandbox.bio` and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials here that beyond the class!
+Navigate to `sandbox.bio` and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials here that go beyond the class!
 
 ## Terminal Basics
 
@@ -82,7 +78,7 @@ grep "Chicken" orders.tsv | wc -l
 Wed May 13 22:50:11 UTC 2026
 ```
 
-💡 Close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `bash` shell [sandbox.bio](https://sandbox.bio/playgrounds/terminal). As you work through the rest of the tutorial, be sure to enter the commands and practice!
+💡 When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). As you work through the rest of the tutorial, be sure to enter the commands and practice!
 
 ## Structure of a UNIX command
 
@@ -91,7 +87,7 @@ Most UNIX commands have a similar structure:
 COMMAND OPTIONS FILEPATH
 ```
 
-For example, in the `sandbox.bio` tutorial, you used:
+For example, in the `terminal-basics` tutorial, you used:
 ```bash
 head -n 5 orders.tsv
 ```
@@ -117,7 +113,7 @@ In a graphical environment (like your desktop), it is easy to open and close fol
 
 In the command-line, we use typed commands to navigate directories and to create, move, copy, and delete files. This may feel cumbersome at first, but these skills are essential for working efficiently.  
 
-As you already know, the command `pwd` prints your **current working directory**. Before doing anything, it is a good idea to know where you are starting from. Type the following command into `bash`:
+As you already know, the command `pwd` prints your **current working directory**. Before doing anything else, it is a good idea to know where you are starting from. Type the following command into `bash`:
 
 ```bash
 pwd
@@ -143,7 +139,7 @@ When I run this command, I see:
 genome.fa       seqkit-intro     terminal-basics
 ```
 
-This output is fine, but I often prefer to see more information. If we just use `ls` it can be hard to tell whether or not something is a file or directory and how big the files are, etc. There are lots of options for `ls`. Type the following to see the manual for `ls`.
+This output is fine, but I prefer to see more information. If we just use `ls` it can be hard to tell whether or not something is a file or directory and how big the files are, etc. There are lots of options for `ls`. Type the following to see the manual for the `ls` command.
 ```bash
 man ls # press q to quit the manual
 ```
@@ -179,7 +175,7 @@ What if you want to list a directory somewhere else? To specify the absolute pat
 ls /
 ```
 
-To change your working directory, you use the `cd` (change directory) command. Try changing to the root directory
+To change your working directory, you use the `cd` (change directory) command. Try changing to the root directory.
 ```bash
 cd /
 pwd
@@ -217,7 +213,7 @@ To end the file, you need to send the end-of-file character, which is `control-D
 cat test_file
 ```
 
-We can edit the file using `nano`.
+We can edit the file using `nano`. This is a built-in text editor.
 ```bash
 nano test_file
 ```
@@ -226,6 +222,8 @@ Let's add another quote. "The only certainty is that nothing is certain. -Pliny 
 ```bash
 cat test_file
 ```
+
+💡 As we move on to real data, it is important to keep in mind that sequence data can be very large! Even though your computer will do it, you wouldn't want to open a genome using `nano` or show it using `cat`. This is where `head` and other bioinformatics tools become helpful.
 
 To keep things organized, remove the file.
 ```bash
@@ -246,9 +244,9 @@ ls
 
 The sequences in `hiv.fas` come from African primate species infected with different SIVs. There are also three non-African species, all from Asia, that have been infected with SIVs in captivity: the pig-tailed macaque, the rhesus macaque and the stump-tailed macaque. The SIVs from all of these primate species are referred to by a three-letter code. For example, the SIV from the sooty mangabey is called SIVSMM and the sequence in the alignment or tree is labelled SIV-SMM.
 
-We need to add the data to the `input` directory. Because we are using a virtual instance of `bash`, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal) click the sprocket. Then click `Import files`. Choose the file `data/hiv.fas`
+We need to add the `hiv.fas` data to the `input` directory. Because we are using a virtual instance of `bash`, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal) click the sprocket. Then click `Import files`. Choose the file `data/hiv.fas`
 
-If you use `ls` you will see that `hiv.fas` is not in the `input` directory. How do we move it?
+If you use `ls` you will see that `hiv.fas` is not in the `input` directory. How do we move it? The `mv` command stands for move.
 ```bash
 mv hiv.fas input
 ```
@@ -258,18 +256,17 @@ Make sure it worked!
 ls input/
 ```
 
-Change to the input directory. Then use `mv` to rename `hiv.fas` to `hiv_seqs.fas`. It is strange, but `mv` is also used to rename files.
+Change to the `input` directory. Then use `mv` to rename `hiv.fas` to `hiv_seqs.fas`. It is strange, but `mv` is also used to rename files.
 ```bash
 cd input
 mv hiv.fas hiv_seqs.fas
 ```
 
-💡 A quick word about `fasta` or `fas` files. A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description.
-
+💡 A quick word about `fasta` or `fas` files. A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description. One example of an identifier is called an accession number and is a unique number given to each sequence.
 
 ### Practice
 
-1. In your `/home/sandbox` directory, make a new directory called `output`. Copy/paste the code you used below.
+1. In your `/home/sandbox` directory, make a new directory called `output`. Copy/paste the code you used to do this below.
 ```bash
 mkdir output
 ```
@@ -279,7 +276,7 @@ mkdir output
 
 `grep` is very useful in bioinformatics. Let's say we are looking for a specific accession number in our `hiv_seqs.fas` file.
 
-Is the accession number `>M30502` in the `hiv_seqs.fas` file?
+Is the accession number `>M30502` present in the `hiv_seqs.fas` file?
 ```bash
 grep '^>M30502' hiv_seqs.fas
 ```
@@ -292,13 +289,13 @@ So, we know the accession number is there, but we don't see the nucleotides. The
 grep -A 1 '^>M30502' hiv_seqs.fas # show 1 line after the matching line
 ```
 
-Don't forget we can also use `grep` and any other UNIX command with pipes. These are represented by `|` in UNIX. Here we count how many sequences are present in `hiv_seqs.fas`. I get 62.
+Don't forget we can also use `grep` and any other UNIX command with pipes. These are represented by `|` in UNIX. Here we count how many sequences are present in the file `hiv_seqs.fas`. I get 62.
 ```bash
 grep '^>' hiv_seqs.fas | wc -l
 ```
 
 ## Practice
-In the data folder for week 9, there is a file called `qiang_et_al_2021.fas`. The [data](https://datadryad.org/dataset/doi:10.5061/dryad.9zw3r22f9) are from: Lepidoptera caterpillars barcodes in FASTA format, Ming-Qiang et al. 2021. The dataset contains COI barcodes of Lepidoptera caterpillars collected from a subtropical forest in Jiangxi, China.
+In the data folder for week 9, there is a file called `qiang_et_al_2021.fas`. The [data](https://datadryad.org/dataset/doi:10.5061/dryad.9zw3r22f9) are from: Lepidoptera caterpillars barcodes in FASTA format, Ming-Qiang et al. 2021. The dataset contains COI (a mitochondrial gene) barcodes of Lepidoptera caterpillars collected from a subtropical forest in Jiangxi, China.
 
 1. Upload `qiang_et_al_2021.fas` to `sandbox.bio` and move it into the `input` directory. Show the code that you used to make the move below.
 ```bash

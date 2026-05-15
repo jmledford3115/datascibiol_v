@@ -12,7 +12,7 @@ library("tidyverse")
 ```
 
 ## Week 9 Goals  
-During week 9, we will learn to use the command-line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows.  
+During week 9, we will learn to use the command-line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows.
 
 **At the end of week 9, you will be able to:**    
 1. QQQ.  
@@ -21,6 +21,12 @@ During week 9, we will learn to use the command-line and several bioinformatics 
 4. QQQ.  
 5. QQQ.  
 6. QQQ.  
+
+## A word of caution
+As you work through the tutorials, there will be opportunities for you to passively copy/paste and run code. In some cases, this is OK but I _strongly recommend_ that you type out the code. This will help you remember the commands and experience the "joy" of making and correcting errors.
+
+## Basic DNA biology
+Since we will be working with DNA, RNA, and protein data it is important that you are very comfortable with basic DNA biology. I expect that you understand the general structure of DNA and the central dogma. If you need a refresher, have a look at this [YouTube video](https://www.youtube.com/watch?v=K05Fy0np90A).
 
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
