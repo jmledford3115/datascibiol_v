@@ -12,11 +12,9 @@ library("tidyverse")
 ```
 
 ## Preface
-
 The exercises in this tutorial are drawn from and inspired by a combination of resources. They include examples from `sandbox.bio` and "Just Enough Unix for Bioinformatics". The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis (which I highly recommend).
 
 ## Definitions
-
 Before getting started, it's important to understand some basic terms.  
 
 - `LINUX`: An open-source Unix-like operating system widely used in science, programming, servers, and high-performance computing.
@@ -26,7 +24,6 @@ Before getting started, it's important to understand some basic terms.
 - `Bash`: A popular Unix shell and command language. Bash allows users to navigate files, run programs, automate tasks, and write scripts.
 
 ## Why use a command-line?
-
 A **GUI** (graphical user interface) like R Studio makes it easier to interact with programs because you can point and click to accomplish tasks. They also have a lot of visual flexibility which makes programming more intuitive. But, they often hide a lot from the user. A command-line interface is more precise because the user explicitly types commands to tell the computer what to do. Although this can feel less forgiving, it provides greater control and makes complex or repetitive tasks easier to automate.
 
 There is also the issue that many programs written by biologists don't have a GUI. They must be used from the command-line.
@@ -34,7 +31,6 @@ There is also the issue that many programs written by biologists don't have a GU
 Finally, command-line skills are essential for working on remote servers and high-performance computing clusters. Modern genomic datasets are often too large to analyze efficiently on a personal computer, so biologists use powerful remote systems that are accessed through the command-line.
 
 ## Access to the command-line
-
 We will practice UNIX commands in a [bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell on `sandbox.bio`. If you use a Mac computer, you can also open the **Terminal** application locally, although modern Macs usually start in the `zsh` shell by default.
 
 Windows is not a UNIX-based operating system, so the default command-line environment is different from the one used here. One way to access a Bash-like shell on Windows is to use [Git Bash](https://gitforwindows.org/).  
@@ -42,15 +38,12 @@ Windows is not a UNIX-based operating system, so the default command-line enviro
 💡 To keep things consistent for everyone, I will use the terminal in [sandbox.bio](https://sandbox.bio/playgrounds/terminal).
 
 ## [sandbox.bio](https://sandbox.bio/)
-
 Navigate to `sandbox.bio` and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials here that go beyond the class!
 
 ## Terminal Basics
-
 To get started, complete the short tutorial [terminal-basics](https://sandbox.bio/tutorials/terminal-basics). This tutorial will give you some practice running basic commands that we will build on below. As you work, be sure to answer the practice problems!
 
 ## Practice
-
 1. What does the command `pwd` stand for? List the files that are in the `sandbox.bio` working directory.
 
 ```
@@ -95,7 +88,6 @@ head -n 5 orders.tsv
 `head` is the command, `-n 5` are the options, and `orders.tsv` is the filepath. This last one is a little strange here because the file is in your current working directory, but it could be somewhere else! In that case, we would need to specify the path.  
 
 ## Essentials
-
 Working in a command-line can mean a lot of typing. Fortunately, there are a few tricks to help. The up and down arrows will cycle through your most recent commands. So, it is easy to scroll back and edit commands to save typing. Just like in R, `bash` also has tab complete- this will become super important as we progress.
 
 Give it a try! In `bash` use the up and down arrows to see your recent commands. You can also use:
@@ -108,7 +100,6 @@ history
 ## Navigation
 
 ### `ls`
-
 In a graphical environment (like your desktop), it is easy to open and close folders and files. It is also easy to keep track of where you are on your computer. Files and folders are organized in a specific way on the hard drive; this organization is called the **file structure** or **file system**. In this tutorial, folders will be referred to as **directories**.  
 
 In the command-line, we use typed commands to navigate directories and to create, move, copy, and delete files. This may feel cumbersome at first, but these skills are essential for working efficiently.  
@@ -153,7 +144,6 @@ ls ..
 ```
 
 ### Practice
-
 1. What is the difference between `ls -l` and `ls -l -h`?
 ```
 ls -l is long format
@@ -166,7 +156,6 @@ ls -lh terminal-basics/
 ```
 
 ### Paths and changing directories
-
 There are two ways to specify a directory: **relative** path and
 **absolute** path. Everything so far has been the relative path. The command `ls ..` listed the directory above your current directory.
 
@@ -190,8 +179,7 @@ ls
 ```
 
 ### Making files and directories
-
-Make sure that you are in your `/home/sandbox` directory. The command to make a new file is `touch`.
+Make sure that you are in your `/home/sandbox` directory. The command to make a new file is `touch`. Here, I am making a new file "test_file".
 ```bash
 touch test_file
 ```
@@ -240,15 +228,14 @@ Make sure it worked!
 ls
 ```
 
-### About the data
+## Load the data
+In the data folder for week 9, there is a file called `anolis.fas`. The [data](https://doi.org/10.1126/science.279.5359.2115) are from: Losos, Jonathan B., Todd R. Jackman, Allan Larson, Kevin de Queiroz, and Lourdes Rodrı́guez-Schettino. “Contingency and Determinism in Replicated Adaptive Radiations of Island Lizards.” Science 279, 5359 (1998): 2115–2118.
 
-The sequences in `hiv.fas` come from African primate species infected with different SIVs. There are also three non-African species, all from Asia, that have been infected with SIVs in captivity: the pig-tailed macaque, the rhesus macaque and the stump-tailed macaque. The SIVs from all of these primate species are referred to by a three-letter code. For example, the SIV from the sooty mangabey is called SIVSMM and the sequence in the alignment or tree is labelled SIV-SMM.
+We need to add the `anolis.fas` data to the `input` directory we just created. Because we are using a virtual instance of `bash`, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal) click the sprocket. Then click `Import files`. Choose the file `anolis.fas`.
 
-We need to add the `hiv.fas` data to the `input` directory. Because we are using a virtual instance of `bash`, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal) click the sprocket. Then click `Import files`. Choose the file `data/hiv.fas`
-
-If you use `ls` you will see that `hiv.fas` is not in the `input` directory. How do we move it? The `mv` command stands for move.
+If you use `ls` you will see that `anolis.fas` is not in the `input` directory. How do we move it? The `mv` command stands for move.
 ```bash
-mv hiv.fas input
+mv anolis.fas input
 ```
 
 Make sure it worked!
@@ -256,56 +243,64 @@ Make sure it worked!
 ls input/
 ```
 
-Change to the `input` directory. Then use `mv` to rename `hiv.fas` to `hiv_seqs.fas`. It is strange, but `mv` is also used to rename files.
+Change your working directory to `input`. Then use `mv` to rename `anolis.fas` to `anolis_dna.fas`. It is strange, but `mv` is also used to rename files.
 ```bash
 cd input
-mv hiv.fas hiv_seqs.fas
+mv anolis.fas anolis_dna.fas
 ```
 
-💡 A quick word about `fasta` or `fas` files. A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description. One example of an identifier is called an accession number and is a unique number given to each sequence.
+💡 What is a `fasta` file? A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description.
 
-### Practice
+## `grep`
+`grep` is a command-line tool used to search for patterns or text within files. It scans through a file and returns lines that contain a matching word or pattern. You used this when you searched the `orders.tsv` file in [terminal-basics](https://sandbox.bio/tutorials/terminal-basics).
 
+`grep` is very useful in bioinformatics. Let's say we are looking for a specific species in our `anolis_dna.fas` file.
+
+Is the species `>Anolis_valencienni` present in the `anolis_dna.fas` file?
+```bash
+grep '^>Anolis_valencienni' `anolis_dna.fas`
+```
+My output looks like:
+```bash
+>Anolis_valencienni
+```
+So, we know the species is there, but we don't see the nucleotides. The following will show the first line of nucleotides for the `>Anolis_valencienni` sequence.
+```bash
+grep -A 1 '^>Anolis_valencienni' anolis_dna.fas # show 1 line after the matching line
+```
+
+Don't forget we can also use `grep` and any other UNIX command with pipes. These are represented by `|` in UNIX. Here we count how many sequences are present in the file `anolis_dna.fas`. I get 17.
+```bash
+grep '^>' anolis_dna.fas | wc -l
+```
+
+## Practice
 1. In your `/home/sandbox` directory, make a new directory called `output`. Copy/paste the code you used to do this below.
 ```bash
 mkdir output
 ```
 
-## `grep`
-`grep` is a command-line tool used to search for patterns or text within files. It scans through a file and returns lines that contain a matching word or pattern. You used this when you searched the `orders.tsv` file in [terminal-basics](https://sandbox.bio/tutorials/terminal-basics).
-
-`grep` is very useful in bioinformatics. Let's say we are looking for a specific accession number in our `hiv_seqs.fas` file.
-
-Is the accession number `>M30502` present in the `hiv_seqs.fas` file?
+2. Use `grep` to show a list of all the species included in `anolis_dna.fas`. Show the list of species and the code you used below.
 ```bash
-grep '^>M30502' hiv_seqs.fas
-```
-My output looks like:
-```bash
->M30502
-```
-So, we know the accession number is there, but we don't see the nucleotides. The following will show the nucleotides for the `>M30502` sequence.
-```bash
-grep -A 1 '^>M30502' hiv_seqs.fas # show 1 line after the matching line
-```
+grep '^>' anolis_dna.fas
 
-Don't forget we can also use `grep` and any other UNIX command with pipes. These are represented by `|` in UNIX. Here we count how many sequences are present in the file `hiv_seqs.fas`. I get 62.
-```bash
-grep '^>' hiv_seqs.fas | wc -l
-```
-
-## Practice
-In the data folder for week 9, there is a file called `qiang_et_al_2021.fas`. The [data](https://datadryad.org/dataset/doi:10.5061/dryad.9zw3r22f9) are from: Lepidoptera caterpillars barcodes in FASTA format, Ming-Qiang et al. 2021. The dataset contains COI (a mitochondrial gene) barcodes of Lepidoptera caterpillars collected from a subtropical forest in Jiangxi, China.
-
-1. Upload `qiang_et_al_2021.fas` to `sandbox.bio` and move it into the `input` directory. Show the code that you used to make the move below.
-```bash
-mv qiang_et_al_2021.fas input
-```
-
-2. How many sequences are in the `qiang_et_al_2021.fas` file? Show the number and the code you used.
-```bash
-1600
-grep '^>' input/qiang_et_al_2021.fas | wc -l
+>Leiocephalus_barahonensis
+>Anolis_alutaceus
+>Anolis_angusticeps
+>Anolis_chlorocyanus
+>Anolis_cristatellus
+>Anolis_cybotes
+>Anolis_evermanni
+>Anolis_grahami
+>Anolis_lineatopus
+>Anolis_occultus
+>Anolis_olssoni
+>Anolis_ophiolepis
+>Anolis_porcatus
+>Anolis_pulchellus
+>Anolis_sagrei
+>Anolis_sheplani
+>Anolis_valencienni
 ```
 
 ## References and resources
