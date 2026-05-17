@@ -21,7 +21,7 @@ The **National Center for Biotechnology Information (NCBI)** is part of the U.S.
 
 You can think of NCBI as a large digital library of biological data. When researchers generate new DNA or protein sequences, they often deposit them into NCBI databases so the data are publicly available to the scientific community.
 
-**Website:** : [NCBI](https://www.ncbi.nlm.nih.gov)
+**Website:** [NCBI](https://www.ncbi.nlm.nih.gov)
 
 In this tutorial, you will be introduced to NCBI and learn how biological sequence data can be accessed and analyzed from the command line. We will focus primarily on BLAST because it is one of the most widely used tools in bioinformatics for identifying sequence similarity, inferring gene identity, and exploring evolutionary relationships.
 
@@ -36,7 +36,7 @@ When you run a **BLAST** search, you provide a **query sequence**. BLAST then se
 
 BLAST does not compare the entire query sequence against every database sequence from beginning to end (this would be too slow). Instead, it uses a faster search strategy based on short sequence matches.
 
-# 1. Break the Query into Short Words
+### 1. Break the Query into Short Words
 
 BLAST first breaks the query sequence into short overlapping pieces called **words**.
 
@@ -60,7 +60,7 @@ ACG
 
 These short words are used as starting points for the search. Different searches use different word sizes.
 
-# 2. Search for Matching Words in the Database
+### 2. Search for Matching Words in the Database
 
 BLAST searches the selected database for matches to these short words. These matches are called **seed matches**.
 
@@ -80,7 +80,7 @@ as a match between the query sequence and the database.
 
 The word size does not change during the search. Instead, the seed match serves as a starting point for building a longer alignment.
 
-# 3. Extend the Seed Matches
+### 3. Extend the Seed Matches
 
 Once a promising seed match is found, BLAST extends the alignment in both directions to determine whether nearby regions are also similar.
 
@@ -102,7 +102,7 @@ In this step, the **alignment becomes longer**, but the original **word size sta
 
 BLAST continues extending the alignment as long as the alignment score improves.
 
-# 4. Score the Alignment
+### 4. Score the Alignment
 
 BLAST calculates a score for each alignment.
 
@@ -122,7 +122,7 @@ Query:     ATGCGTACG
 Database:  GGGCGTACT
 ```
 
-# 5. Evaluate Statistical Significance
+### 5. Evaluate Statistical Significance
 
 BLAST estimates how likely it is that an alignment occurred by chance using an **E-value** (*expectation value*).
 
@@ -137,7 +137,7 @@ For example:
 | 0.01 | possibly significant |
 | 1e-50 | extremely significant |
 
-# 6. Return the Best Matches
+### 6. Return the Best Matches
 
 BLAST returns a ranked list of sequences that best match the query sequence.
 
@@ -187,21 +187,21 @@ We are going to start by using the web interface for BLAST. There are a lot of o
 
 2. Click the appropriate Nucleotide Blast (blastn)
 
-3. Select the folder that contains our query sequence, **a_valencienni.fas** or copy/paste the sequence in the **Enter Query Sequence** text box. If you double click the file it should open in a text editor.
+3. Upload the file **a_valencienni.fas** using **Choose File**, or copy/paste the sequence into the **Enter Query Sequence** text box. If you double-click the file, it should open in a text editor.
 
-4. Under **"Database"**, make sure it is set for **core nucleotide database(core_nt)**. Optimize for "Highly similar sequences (megablast)". Under "Algorithm parameters", set the "Max target sequences" to 50.
+4. Under **"Database"**, make sure it is set to **core nucleotide database (core_nt)**. Set **Optimize for** to **Highly similar sequences (megablast)**. Under **Algorithm parameters**, set **Max target sequences** to 50.
 
 5. Click the **"BLAST"** button and wait for results (this can take 30 seconds to several minutes).
 
 💡 It may seem odd that we are blasting a sequence that we already know, but we are doing this to make sure things are working as expected. We'll get practice using blast on unknown sequences shortly.
 
 6. Examine your results:
-   -**Max Score** - the highest alignment score between your query and a database sequence. (Higher is better.)
-   - **Total Score** — the sum of scores for all alignments between your query and a database sequence. (Higher is better.)
-   - **E-value** —  parameter that describes the number of hits one can “expect” to see by chance when searching a database of a particular size. (Lower is better)
-   - **% Identity** — what percentage of aligned positions match exactly.
-   - **Query Cover** — what percentage of your query sequence is covered by the alignment.
-   - **Accession Number** — a unique identifier for the database entry that matched your query. You can click on this to learn more about the sequence.
+   - **Max Score** — the highest alignment score between your query and a database sequence. Higher is better.
+   - **Total Score** — the sum of scores for all alignments between your query and a database sequence. Higher is better.
+   - **E-value** — a parameter that describes the number of hits one can expect to see by chance when searching a database of a particular size. Lower is better.
+   - **% Identity** — the percentage of aligned positions that match exactly.
+   - **Query Cover** — the percentage of your query sequence covered by the alignment.
+   - **Accession Number** — a unique identifier for the matching database entry. You can click on it to learn more about the sequence.
    
 ### Practice
 1. What was your top hit? What is the `Max Score`, `E-value`, `% Identity`, `Query Cover`, and `Accession Number`?
@@ -221,9 +221,12 @@ Anolis valencienni
 Jackman,T.R., Irschick,D.J., De Queiroz,K., Losos,J.B. and Larson,A. Molecular phylogenetic perspective on evolution of lizards of the Anolis grahami series, J. Exp. Zool. 294 (1), 1-16 (2002)
 ```
 
-3. Even though we already have the sequence, let's download it from NCBI. Unclick `select all`, then click your top hit. Click `Download` and choose `FASTA (completesequence)`. Rename the file `a_valencienni_AF294312.1.fas`.
+3. Even though we already have the sequence, let's download it from NCBI. Clear `Select all`, then select only your top hit. Click `Download` and choose the FASTA download option for the complete sequence. Rename the file `a_valencienni_AF294312.1.fas`.
 
-4. We need to add the `a_valencienni_AF294312.1.fas` data to the `input` directory in [sandbox.bio](https://sandbox.bio/playgrounds/terminal). In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal) click the sprocket. Then click `Import files`. Choose the file `a_valencienni_AF294312.1.fas`. You will need to use `mv` to move the file to `input`.
+4. We need to add `a_valencienni_AF294312.1.fas` to the `input` directory in [sandbox.bio](https://sandbox.bio/playgrounds/terminal). In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal), click the sprocket, then click `Import files`. Choose `a_valencienni_AF294312.1.fas`. If the file is not already in `input`, move it there with:
+```bash
+mv a_valencienni_AF294312.1.fas input/
+```
 
 ## Running BLAST from the Command Line
 
@@ -255,11 +258,13 @@ makeblastdb \
 
 In this command:
 
--   `blastn` specifies nucleotide blast.
--   `query` is the name of the query sequence file.
--   `db nt` specifies the nucleotide database.
--   `remote` tells the terminal to search the online NCBI database.
--   `results.txt` is the output of the search.
+-   `makeblastdb` builds a BLAST database from a FASTA file.
+-   `-in anolis_nd2.fasta` specifies the input FASTA file containing the sequences for the database.
+-   `-out anolis_nd2` sets the base name for the database files that will be created.
+-   `-dbtype nucl` tells BLAST that this is a nucleotide database.
+-   `-title "Anolis ND2"` gives the database a descriptive name.
+-   `-parse_seqids` tells BLAST to keep the sequence identifiers from the FASTA headers.
+-   `-blastdb_version 4` creates the database using BLAST database version 4.
 
 It will take a few moments for the database build. Once it is done, check the files using `ls -l`. You should see some new files:
 ```
@@ -286,9 +291,12 @@ blastn \
 
 In this command:
 
--   `blastn` specifies nucleotide blast.
--   `query` is the name of the query sequence file.
--   `db nt` specifies the nucleotide database that we made.
+-   `blastn` runs a nucleotide-versus-nucleotide BLAST search.
+-   `-query a_valencienni_AF294312.1.fas` specifies the query sequence file.
+-   `-db anolis_nd2` specifies the local BLAST database you created with `makeblastdb`.
+-   `-outfmt "6 qseqid sseqid pident length evalue stitle"` tells BLAST to write tabular output with those six columns.
+-   `-max_target_seqs 10` limits the output to the top 10 matching sequences.
+-   `>> blast_results.tsv` appends the BLAST results to `blast_results.tsv` after the header row created by `echo`.
 
 We can easily customize the output, depending on what we need.
 
@@ -299,14 +307,13 @@ We can easily customize the output, depending on what we need.
 | `pident`   | percent identity             |
 | `length`   | alignment length             |
 | `evalue`   | E-value                      |
-| `bitscore` | normalized alignment score   |
 | `stitle`   | subject sequence title       |
 
 ## Practice
 1. In the `data` folder, there is a file called `mystery_anolis_seq.fasta`. Upload this file to your `input` folder of your [sandbox.bio](https://sandbox.bio/playgrounds/terminal) terminal. Run a blast search in the terminal using the `anolis_nd2` database.
 
 ```bash
-echo -e "qseqid\tsseqid\tpident\tlength\tevalue\tstitle" > blast_results.tsv
+echo -e "qseqid\tsseqid\tpident\tlength\tevalue\tstitle" > blast_results2.tsv
 
 blastn \
   -query mystery_anolis_seq.fasta \
