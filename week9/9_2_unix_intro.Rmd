@@ -1,5 +1,5 @@
 ---
-title: "Intro to UNIX"
+title: "Introduction to UNIX"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -11,8 +11,8 @@ output:
 library("tidyverse")
 ```
 
-## Preface
-The exercises in this tutorial are drawn from and inspired by a combination of resources. They include examples from `sandbox.bio` and "Just Enough Unix for Bioinformatics". The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis (which I highly recommend).
+## Introduction
+The exercises in this tutorial are drawn from and inspired by a combination of resources. They include examples from `sandbox.bio` and "Just Enough Unix for Bioinformatics". The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis.
 
 ## Definitions
 Before getting started, it's important to understand some basic terms.  
@@ -35,48 +35,48 @@ We will practice UNIX commands in a [bash](https://en.wikipedia.org/wiki/Bash_(U
 
 Windows is not a UNIX-based operating system, so the default command-line environment is different from the one used here. One way to access a Bash-like shell on Windows is to use [Git Bash](https://gitforwindows.org/).  
 
-💡 To keep things consistent for everyone, I will use the terminal in [sandbox.bio](https://sandbox.bio/playgrounds/terminal).
+> Tip: To keep things consistent for everyone, we will use the terminal in [sandbox.bio](https://sandbox.bio/playgrounds/terminal).
 
-## [sandbox.bio](https://sandbox.bio/)
-Navigate to `sandbox.bio` and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials here that go beyond the class!
+## sandbox.bio
+Navigate to [sandbox.bio](https://sandbox.bio/) and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials there that go beyond the class.
 
 ## Terminal Basics
 To get started, complete the short tutorial [terminal-basics](https://sandbox.bio/tutorials/terminal-basics). This tutorial will give you some practice running basic commands that we will build on below. As you work, be sure to answer the practice problems!
 
-## Practice
+### Practice
 1. What does the command `pwd` stand for? List the files that are in the `sandbox.bio` working directory.
 
-```
+```text
 print working directory
 orders.tsv, ref.fa, ref.fa.bak
 ```
 
 2. What is the last line (only) in the file `orders.tsv`? Show the line and the code that you used.
 
-```
+```text
 tail -n 1 orders.tsv
 1834    1       Chicken Salad Bowl
 ```
 
 3. How many orders contained "Chicken"? Show the count and the code that you used.
 
-```
+```text
 grep "Chicken" orders.tsv | wc -l
 1560
 ```
 
 4. In the terminal type `date`. Copy/paste the output below.
 
-```
+```text
 Wed May 13 22:50:11 UTC 2026
 ```
 
-💡 When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). As you work through the rest of the tutorial, be sure to enter the commands and practice!
+> Tip: When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). As you work through the rest of the tutorial, be sure to enter the commands and practice.
 
 ## Structure of a UNIX command
 
 Most UNIX commands have a similar structure:
-```
+```text
 COMMAND OPTIONS FILEPATH
 ```
 
@@ -95,7 +95,7 @@ Give it a try! In `bash` use the up and down arrows to see your recent commands.
 history
 ```
 
-💡 Use tab complete! Instead of typing out `history`, type "his" then hit `tab`.
+> Tip: Use tab complete. Instead of typing out `history`, type `his` and then press `tab`.
 
 ## Navigation
 
@@ -145,7 +145,7 @@ ls ..
 
 ### Practice
 1. What is the difference between `ls -l` and `ls -l -h`?
-```
+```text
 ls -l is long format
 ls -lh makes the long format human readable; i.e. the file sizes are in easy to read units
 ```
@@ -211,7 +211,7 @@ Let's add another quote. "The only certainty is that nothing is certain. -Pliny 
 cat test_file
 ```
 
-💡 As we move on to real data, it is important to keep in mind that sequence data can be very large! Even though your computer will do it, you wouldn't want to open a genome using `nano` or show it using `cat`. This is where `head` and other bioinformatics tools become helpful.
+> Tip: As we move on to real data, it is important to keep in mind that sequence data can be very large. Even though your computer will do it, you would not want to open a genome using `nano` or show it using `cat`. This is where `head` and other bioinformatics tools become helpful.
 
 To keep things organized, remove the file.
 ```bash
@@ -249,7 +249,7 @@ cd input
 mv anolis.fas anolis_dna.fas
 ```
 
-💡 What is a `fasta` file? A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description.
+> Tip: A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description.
 
 ## `grep`
 `grep` is a command-line tool used to search for patterns or text within files. It scans through a file and returns lines that contain a matching word or pattern. You used this when you searched the `orders.tsv` file in [terminal-basics](https://sandbox.bio/tutorials/terminal-basics).
@@ -258,7 +258,7 @@ mv anolis.fas anolis_dna.fas
 
 Is the species `>Anolis_valencienni` present in the `anolis_dna.fas` file?
 ```bash
-grep '^>Anolis_valencienni' `anolis_dna.fas`
+grep '^>Anolis_valencienni' anolis_dna.fas
 ```
 My output looks like:
 ```bash
@@ -274,7 +274,7 @@ Don't forget we can also use `grep` and any other UNIX command with pipes. These
 grep '^>' anolis_dna.fas | wc -l
 ```
 
-## Practice
+### Practice
 1. In your `/home/sandbox` directory, make a new directory called `output`. Copy/paste the code you used to do this below.
 ```bash
 mkdir output
@@ -308,5 +308,5 @@ grep '^>' anolis_dna.fas
 grep -A 1 '^>Anolis_lineatopus' anolis_dna.fas
 ```
 ## References and resources
--   [Sandbox Bio](https://sandbox.bio)
--   [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)
+- [Sandbox Bio](https://sandbox.bio)
+- [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)
