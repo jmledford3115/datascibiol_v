@@ -13,42 +13,162 @@ library("tidyverse")
 
 ## `SeqKit`
 
-The program [SeqKit](https://bioinf.shenwei.me/seqkit/) is a handy tool for manipulating `fasta` files. It is filled with options, but we will only work through some simple examples here. It is already installed in the [sandbox.bio](https://sandbox.bio/playgrounds/terminal) `bash` terminal. This tutorial is based on the [seqkit](https://sandbox.bio/tutorials/seqkit-intro) tutorial on `sandbox.bio`, but is slightly condensed.
+The program [SeqKit](https://bioinf.shenwei.me/seqkit/) is a handy tool for manipulating `fasta` files. It is filled with options, but we will only work through some simple examples here. It is already installed in the [sandbox.bio](https://sandbox.bio/playgrounds/terminal) `bash` terminal. This tutorial is based on the [seqkit](https://sandbox.bio/tutorials/seqkit-intro) tutorial on `sandbox.bio`, but is slightly expanded.
 
 ### `stats`
 
-The `stats` command provides basic information about a `fasta` file including format, type, number of sequences, and length statistics. Have a look at the `hiv_seqs.fas` file using the command below.
+The `stats` command summarizes a `fasta` file. It reports information such as file format, sequence type, number of sequences, and sequence length statistics. Have a look at the `anolis_dna.fas` file using the command below.
 ```bash
-seqkit stats hiv_seqs.fas 
+seqkit stats anolis_dna.fas 
 ```
-You should see that there are 62 DNA sequences with an average length of 2610.6 nucleotides.
+You should see that there are 17 DNA sequences with an average length of 1,410.5 nucleotides.
+
+In this command:
+
+-   `seqkit` runs the program.
+-   `stats` tells `seqkit` to summarize the contents of the file.
+-   `anolis_dna.fas` is the input `fasta` file we want to inspect.
 
 We can get a little more information using the following:
 ```bash
-seqkit stats hiv_seqs.fas --all
+seqkit stats anolis_dna.fas --all
 ```
 
-Notice that the ratio of G-C is 42.18%. Because G pairs with C using three hydrogen bonds (instead of two for A–T), GC-rich DNA is typically more thermally stable. For HIV, there is an unusually A-rich genome, meaning it contains a high proportion of adenine and relatively low GC content compared with many organisms. The GC content of HIV-1 is typically around 35–40%.
+In this command:
 
-If we have multiple fasta files in the same directory, we can also use a wildcard `*`.
-```bash
-seqkit stat *.fas
-```
+-   `--all` asks `seqkit` to report additional statistics, including things like GC content and N50.
+
+Notice that the ratio of G-C is 37.94%. Because G pairs with C using three hydrogen bonds (instead of two for A–T), GC-rich DNA is typically more thermally stable. The typical G-C ratio for reptiles/amphibians is ~38–44% so this looks slightly low but is close to normal.
 
 ### `seq`
 
-The `seq` command is helpful for extracting, filtering, and reformatting `fasta` files. To get the names of the sequences in `hiv_seqs.fas`, we use:
+The `seq` command is helpful for extracting, filtering, and reformatting `fasta` files. We can do some of this with regular `grep`, but `seqkit` is better designed for sequence data. For example, to get the names of the sequences in `anolis_dna.fas`, we use:
 ```bash
-seqkit seq --name hiv_seqs.fas
+seqkit seq --name anolis_dna.fas
 ```
 
-Or, if you just want a few:
+In this command:
+
+-   `seq` tells `seqkit` to work with the sequence records themselves.
+-   `--name` prints only the sequence names from each header line.
+
+To see the entire sequence for a species, we use:
 ```bash
-seqkit seq --name hiv_seqs.fas | head
+seqkit grep -p "Anolis_valencienni" anolis_dna.fas
 ```
 
+In this command:
 
+-   `grep` searches sequence records for a pattern.
+-   `-p` gives the pattern to search for.
+-   `"Anolis_valencienni"` is the text pattern we want to match; i.e. the species in this case.
 
+### `fx2tab`
+
+The `fx2tab` command converts a `fasta` file into a tab-delimited table. This is useful when you want to inspect one sequence per row.
+```bash
+seqkit fx2tab -n -l -g anolis_dna.fas
+```
+
+In this command:
+
+-   `fx2tab` converts `fasta` or `fastq` records into a table.
+-   `-n` prints the sequence name.
+-   `-l` prints the sequence length.
+-   `-g` prints GC content.
+-   `anolis_dna.fas` is the input file.
+
+This gives a compact table showing the name, length, and GC content of each sequence. It is a nice way to see that most of the `Anolis` sequences are similar in length, while `Leiocephalus_barahonensis` (the outgroup) is shorter.
+
+### `sort`
+
+We can combine commands with pipes to sort the sequences by length. This is a good example of using `seqkit` tools together.
+```bash
+seqkit sort -l anolis_dna.fas | seqkit fx2tab -n -l
+```
+
+In this command:
+
+-   `sort` tells `seqkit` to sort the sequence records.
+-   `-l` tells `sort` to sort by sequence length.
+-   `|` is a pipe.  
+-   The second command, `seqkit fx2tab -n -l`, prints the sorted results as a table with names and lengths.
+
+This lets us quickly identify the shortest and longest sequences in the file.
+
+### `grep` with a regular expression
+
+We can also use `seqkit grep` to select only the sequences whose names begin with `Anolis_`, and then summarize only those sequences.
+```bash
+seqkit grep -r -p '^Anolis_' anolis_dna.fas | seqkit stats
+```
+
+In this command:
+
+-   `grep` searches the sequence records.
+-   `-r` tells `seqkit` to treat the pattern as a regular expression.
+-   `-p '^Anolis_'` looks for sequence names that start with `Anolis_`.
+-   `^` is a regular expression symbol meaning "start of the line".
+-   `| seqkit stats` summarizes only the records that matched.
+
+This is a useful example because the file contains one outgroup sequence, `Leiocephalus_barahonensis`, plus many `Anolis` species. This command removes the outgroup and gives summary statistics for only the `Anolis` sequences.
+
+### `subseq`
+
+Sometimes we do not want the whole sequence. We may want only one region from each record. The `subseq` command lets us extract part of a sequence using coordinates.
+```bash
+seqkit subseq -r 1:60 anolis_dna.fas
+```
+
+In this command:
+
+-   `subseq` extracts a subsequence from each record.
+-   `-r` gives the region to extract.
+-   `1:60` means "from position 1 through position 60".
+
+This prints just the first 60 nucleotides of each sequence. That is useful when we want to preview the beginning of each sequence without printing the full file.
+
+### `sample`
+
+If we want to pull out only a few records for a quick check, `sample` is helpful.
+```bash
+seqkit sample -n 3 -s 42 anolis_dna.fas
+```
+
+In this command:
+
+-   `sample` randomly selects sequence records.
+-   `-n 3` tells `seqkit` to sample 3 sequences.
+-   `-s 42` sets the random seed to 42.
+
+The seed is important because it makes the random sample reproducible. If you run the same command again with the same seed, you should get the same three sequences.
+
+## Practice
+
+1. Use `seqkit fx2tab` to make a table showing the name and length of each sequence in `anolis_dna.fas`.
+```bash
+seqkit fx2tab -n -l anolis_dna.fas
+```
+
+2. Use `seqkit sort` and a pipe to list the sequences from shortest to longest.
+```bash
+seqkit sort -l anolis_dna.fas | seqkit fx2tab -n -l
+```
+
+3. Use `seqkit grep` to show only the `Anolis` sequences, not the `Leiocephalus` outgroup.
+```bash
+seqkit grep -r -p '^Anolis_' anolis_dna.fas
+```
+
+4. Use `seqkit subseq` to print the first 30 nucleotides of each sequence.
+```bash
+seqkit subseq -r 1:30 anolis_dna.fas
+```
+
+5. Use `seqkit sample` to randomly select 2 sequences from the file. Set a seed so your result is reproducible.
+```bash
+seqkit sample -n 2 -s 42 anolis_dna.fas
+```
 
 ## References and resources
 -   [Sandbox Bio](https://sandbox.bio)

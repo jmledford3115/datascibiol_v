@@ -303,6 +303,10 @@ grep '^>' anolis_dna.fas
 >Anolis_valencienni
 ```
 
+3. Show the first line of the sequence for '>Anolis_lineatopus'.
+```bash
+grep -A 1 '^>Anolis_lineatopus' anolis_dna.fas
+```
 ## References and resources
 -   [Sandbox Bio](https://sandbox.bio)
 -   [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)
