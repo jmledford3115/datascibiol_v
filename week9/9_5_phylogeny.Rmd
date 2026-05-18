@@ -1,0 +1,317 @@
+---
+title: "Phylogeny"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+library("ape")
+library("ggtree")
+```
+
+## Background
+We are going to use the _Anolis_ sequence data to reconstruct their evolutionary history. A **phylogeny** is a branching diagram that shows evolutionary relationships among a group of organisms. Before we start, it is important to review some phylogenetic concepts so that we can interpret our results.
+
+When building phylogenies, we are usually focused on a specific taxonomic group. This is the "ingroup" and the focus of our scientific question; i.e. what are the relationships among the _Anoles_? But, we also need a group that is closely related to the ingroup but not actually part of it. This is the "outgroup". In the _Anolis_ data, this is the genus _Leiocephalus_. Eventually, we will use _Leiocephalus_ to "root" our phylogeny.
+
+While the steps of building a tree are relatively straightforward, the math behind building trees is very complex. We won't get into the algorithms and details of how building trees works. For that, I recommend EVE 103 (Phylogeny, Speciation & Macroevolution).
+
+The steps we will follow include:
+1. Aligning the DNA nucleotide sequence data to establish homology
+2. Estimating the tree using maximum likelihood (this includes model estimation)
+3. Visualizing the tree
+4. Using the tree to interpret relationships
+
+Understanding how to interpret trees is an important topic in several classes, but I recommend this [short video](URL) to get started. Without this background, the analyses that follow won't make much sense- take some time to review!
+
+## Step 1: Alignment
+In the data folder, we have a collection of sequences in `fasta` format called `anolis.fas`. If you recall, this includes 17 total sequences. The sequence data are from a single, protein-coding mitochondrial gene. You might think we can just proceed to analysis but the problem is that over time and several speciation events, the sequences have changed. Mutations, deletions, insertions, etc. are all possible. This means that the sequences can be of different lengths and we don't know they "line up" with each other. We need to establish homology; i.e. the positions of the bases need to be the same across all taxa. The result will be a data matrix with taxa on the left as rows and characters as columns.
+
+To make the alignment, we will use a program called [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html). Since our dataset is small, this will be a fast process. Follow the steps carefully below:
+
+1. Navigate to [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html) in your browser.
+2. Either paste the sequences or upload `anolis.fas`.
+3. There are a lot of options; leave them all as default.
+4. Under job name, type `anolis_aligned.fasta`.
+5. Click submit at the bottom of the page.
+6. When the alignment is finished, click `Fasta format` at the top to download.
+
+Before moving on, we need to look at the alignment. The idea is to notice areas where the sequences are well-aligned and areas where there are gaps or other issues. If the alignment came out really bad, then we would think about adjusting some of the parameters.
+
+Have a look at the alignment using [wasabi](http://was.bi/).
+
+1. Click the blank page at the top left
+2. Click `Import` to upload your aligned data.
+
+You should now see a color-coded (by nucleotide) data matrix. If you scroll to the right, you will see areas that line up nicely and others that have blank spaces- these are gaps. In this case the alignment looks pretty good so we won't make any adjustments.
+
+## Step 2: Phylogeny Estimation
+Most phylogenies are estimated using programs that run on command-line. The terminal on [sandbox.bio](https://sandbox.bio/playgrounds/terminal) has a program called FastTree installed, but I think we can do better.
+
+Navigate to [Raxml GUI 2.0](https://antonellilab.github.io/raxmlGUI/) and download/install the program for your operating system. When you open the program, you will see a nice graphical interface with several boxes. The boxes on the far right will show the commands being built and the progress.
+
+1. Under `input` load the `anolis_aligned.fasta` file.
+2. Once the file is imported, the box will turn green and give some basic information.
+3. In the analysis box, click `outgroup`. A drop down menu will appear and you should select _Leiocephalus_.
+4. Make adjustments to output so that your results go to a new folder `anolis_analysis`.
+5. Enter `anolis_phylogeny` for your `output name`.
+6. Click `Run Modeltest`. This will estimate the best nucleotide substitution model for your data. The program will automatically use this model, so you don't need to make any adjustments.
+7. On the far right, click `Run` and the analysis will start. You can watch the progress on the right, but it won't take long.
+8. Close the program.
+
+In your `anolis_analysis` folder, there will be several files. We are most interested in the ones that end with `.tre`.
+
+## Step 3: Tree Visualization
+There are many programs that help with tree visualization and manipulation. A good place to start is [iTol](https://itol.embl.de/).
+
+1. Click the `Upload` button and select `anolis_phylogeny.raxml.support.tre`. You should now see a tree!
+2. On the control panel at right, I like to adjust the position of taxon names. Under `label options` click the button `at tips`.
+3. Click on the `Advanced` tab and look for `Branch metadata display`. Click `Display` next to `Bootstraps/metadata`. Then click `text` and make the font size 16.
+4. Feel free to adjust any other aesthetics you like!
+5. Click `Export` and download as a `pdf`. Make sure to push the `Full Image` button. (you can also use a screenshot if you like!)
+
+![My Anolis Tree](images/anolis.png)
+
+💡 What is a bootstrap value? A bootstrap is a statistical method of evaluating support for a node. For the purposes of our class, any value less than 50% is suspicious and that relationship is weakly supported.
+
+### Tree Visualization in `ggtree`
+There are several R packages that help produce publication-quality phylogenies. The package `ggtree` uses similar syntax to `ggplot` so it will be familar.
+
+First, load in the phylogeny. In this case, I am going to load 
+```{r}
+tree <- read.tree("data/anolis_analysis/anolis_phylogeny.raxml.bestTree.tre")
+```
+
+The command `tree` provides basic information. Notice that this tree does not have bootstrap values.
+```{r}
+tree
+```
+
+There are a few convenient summary commands that are part of `ggtree`.
+```{r}
+Ntip(tree)      # number of taxa
+```
+
+```{r}
+Nnode(tree)     # number of internal nodes
+```
+
+```{r}
+tree$tip.label  # species names
+```
+
+To visualize a tree, we use `ggtree`. It uses a similar syntax to `ggplot`. In order to make the taxa appear without being cut off, we need to make a few adjustments on the x and y.
+```{r}
+ggtree(tree)+
+  geom_tiplab(size = 3)+
+  geom_treescale(
+    x = .9,
+    y = .8)
+```
+
+Of course, we can always add more aesthetics just like in `ggplot`.
+```{r}
+ggtree(tree, linewidth=0.7) +
+  geom_tiplab(
+    size = 3,
+    offset = 0.01,
+    fontface = "italic") +
+  xlim(0, 1)+
+  labs(title = "Anolis Phylogeny")+
+  geom_treescale(
+    x = .9,
+    y = .8,
+    width = 0.05,
+    fontsize = 3)+
+  theme(plot.title = element_text(
+      size = 16,
+      face = "bold",
+      hjust = 0.5))
+```
+
+## Step 4: Interpretation
+Recall in homework 4, we analyzed traits of _Anolis_ lizards. Because this is the same study, we have the chance to connect the morphology and phylogeny. On the Carribean Islands, the anoles have four different ecomorphs: grass-bush, trunk-crown, trunk-ground, twig.
+
+Load in the trait data as `eco_data`.
+```{r}
+eco_data <- read_csv("data/anolis_eco_data.csv")
+```
+
+Have a look at the structure of `eco_data`.
+```{r}
+glimpse(eco_data)
+```
+
+The tricky part is that the species names and tip labels must be an exact match.
+```{r}
+tree$tip.label
+```
+
+There is no trait data for the outgroup, `Leiocephalus_barahonensis`.
+```{r}
+eco_data$species
+```
+
+No we can plot the tree as normal, but color the tip labels by ecomorph.
+```{r}
+ggtree(tree, linewidth=0.7) %<+% 
+  eco_data +
+  geom_tiplab(aes(color = ecomorph), 
+              size = 3, 
+              offset = 0.01, 
+              fontface = "italic") +
+  labs(title = "Anolis Phylogeny",
+       color = "Ecomorph")+
+  geom_treescale(
+    x = .9,
+    y = .8,
+    width = 0.05,
+    fontsize = 3)
+```
+
+And, if we want to make a very fancy plot there are many options.
+```{r}
+ggtree(tree, linewidth = 0.7) %<+%
+  eco_data +
+  
+  geom_tippoint(
+    aes(color = ecomorph),
+    size = 3
+  ) +
+  
+  geom_tiplab(
+    size = 3,
+    offset = 0.015,
+    fontface = "italic",
+    color = "grey15"
+  ) +
+  
+  geom_treescale(
+    x = 0.9,
+    y = 1,
+    width = 0.05,
+    fontsize = 3
+  ) +
+  
+  scale_color_brewer(
+    palette = "Dark2"
+  ) +
+  
+  xlim(0, 1.25) +
+  
+  labs(
+    title = "Anolis Phylogeny",
+    subtitle = "Tips colored by ecomorph",
+    color = "Ecomorph"
+  ) +
+  
+  theme(
+    plot.title = element_text(
+      size = 18,
+      face = "bold",
+      hjust = 0.5
+    ),
+    
+    plot.subtitle = element_text(
+      size = 11,
+      hjust = 0.5
+    ),
+    
+    legend.position = "right",
+    
+    legend.title = element_text(
+      face = "bold"
+    ),
+    
+    plot.margin = margin(10, 50, 10, 10)
+  ) +
+  
+  coord_cartesian(clip = "off")
+```
+
+## Practice
+1. Instead of mapping ecomorph by species, produce the same phylogeny with island mapped to species.
+```{r}
+ggtree(tree, linewidth=0.7) %<+% 
+  eco_data +
+  geom_tiplab(aes(color = island), 
+              size = 3, 
+              offset = 0.01, 
+              fontface = "italic") +
+  labs(title = "Anolis Phylogeny",
+       color = "Island")+
+  geom_treescale(
+    x = .9,
+    y = .8,
+    width = 0.05,
+    fontsize = 3)
+```
+
+```{r}
+ggtree(tree, linewidth = 0.7) %<+%
+  eco_data +
+  
+  geom_tippoint(
+    aes(color = island),
+    size = 3
+  ) +
+  
+  geom_tiplab(
+    size = 3,
+    offset = 0.015,
+    fontface = "italic",
+    color = "grey15"
+  ) +
+  
+  geom_treescale(
+    x = 0.9,
+    y = 1,
+    width = 0.05,
+    fontsize = 3
+  ) +
+  
+  scale_color_brewer(
+    palette = "Set1"
+  ) +
+  
+  xlim(0, 1.25) +
+  
+  labs(
+    title = "Anolis Phylogeny",
+    subtitle = "Tips colored by island",
+    color = "Island"
+  ) +
+  
+  theme(
+    plot.title = element_text(
+      size = 18,
+      face = "bold",
+      hjust = 0.5
+    ),
+    
+    plot.subtitle = element_text(
+      size = 11,
+      hjust = 0.5
+    ),
+    
+    legend.title = element_text(
+      face = "bold"
+    ),
+    
+    plot.margin = margin(10, 50, 10, 10)
+  ) +
+  
+  coord_cartesian(clip = "off")
+```
+
+2. Have a close look at the phylogeny with the ecomorph data mapped by species. Compare this to the phylogeny with the islands mapped by species. Given both of these phylogenies, how do you interpret the evolution of the different ecomorphs?
+```
+The ecomorphs evolved independently on each island.
+```
+
+## References and resources
+- [Sandbox Bio](https://sandbox.bio)

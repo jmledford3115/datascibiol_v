@@ -1,0 +1,192 @@
+
+RAxML-NG v. 1.2.2 released on 30.04.2024 by The Exelixis Lab.
+Developed by: Alexey M. Kozlov and Alexandros Stamatakis.
+Contributors: Diego Darriba, Tomas Flouri, Benoit Morel, Sarah Lutteropp, Ben Bettisworth, Julia Haag, Anastasis Togkousidis.
+Latest version: https://github.com/amkozlov/raxml-ng
+Questions/problems/suggestions? Please visit: https://groups.google.com/forum/#!forum/raxml
+
+System: Apple M1 Max, 10 cores, 64 GB RAM
+
+RAxML-NG was called at 17-May-2026 18:53:52 as follows:
+
+/Applications/raxmlGUI.app/Contents/Resources/static/bin/raxml-ng --all --msa /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_aligned.fasta --model TVM+I+G --prefix /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny --seed 749298 --outgroup Leiocephalus_barahonensis --bs-metric tbe --tree rand{1} --bs-trees 100
+
+Analysis options:
+  run mode: ML tree search + bootstrapping (Transfer Bootstrap)
+  start tree(s): random (1)
+  bootstrap replicates: parsimony (100)
+  outgroup taxa: Leiocephalus_barahonensis
+  random seed: 749298
+  tip-inner: OFF
+  pattern compression: ON
+  per-rate scalers: OFF
+  site repeats: ON
+  logLH epsilon: general: 10.000000, brlen-triplet: 1000.000000
+  fast spr radius: AUTO
+  spr subtree cutoff: 1.000000
+  fast CLV updates: ON
+  branch lengths: proportional (ML estimate, algorithm: NR-FAST)
+  SIMD kernels: SSE3
+  parallelization: coarse-grained (auto), PTHREADS (auto)
+
+[00:00:00] Reading alignment from file: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_aligned.fasta
+[00:00:00] Loaded alignment with 17 taxa and 1468 sites
+
+WARNING: Fully undetermined columns found: 1
+
+NOTE: Reduced alignment (with duplicates and gap-only sites/taxa removed) 
+NOTE: was saved to: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny.raxml.reduced.phy
+
+Alignment comprises 1 partitions and 837 patterns
+
+Partition 0: noname
+Model: TVM+FO+I+G4m
+Alignment sites / patterns: 1467 / 837
+Gaps: 3.93 %
+Invariant sites: 41.38 %
+
+
+NOTE: Binary MSA file created: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny.raxml.rba
+
+Parallelization scheme autoconfig: 10 worker(s) x 1 thread(s)
+
+[00:00:00] Generating 1 random starting tree(s) with 17 taxa
+Parallel reduction/worker buffer size: 1 KB  / 0 KB
+
+[00:00:00] Data distribution: max. partitions/sites/weight per thread: 1 / 837 / 13392
+[00:00:00] Data distribution: max. searches per worker: 11
+
+Starting ML tree search with 1 distinct starting trees
+
+[00:00:02] [worker #0] ML tree search #1, logLikelihood: -13679.088371
+
+[00:00:02] ML tree search completed, best tree logLH: -13679.088371
+
+[00:00:02] Starting bootstrapping analysis with 100 replicates.
+
+[00:00:03] [worker #5] Bootstrap tree #6, logLikelihood: -13649.906395
+[00:00:03] [worker #3] Bootstrap tree #4, logLikelihood: -14175.570182
+[00:00:03] [worker #4] Bootstrap tree #5, logLikelihood: -13538.668168
+[00:00:03] [worker #0] Bootstrap tree #1, logLikelihood: -13829.862396
+[00:00:03] [worker #8] Bootstrap tree #9, logLikelihood: -13756.130385
+[00:00:03] [worker #6] Bootstrap tree #7, logLikelihood: -13796.465974
+[00:00:03] [worker #9] Bootstrap tree #10, logLikelihood: -13391.446014
+[00:00:03] [worker #1] Bootstrap tree #2, logLikelihood: -13110.022565
+[00:00:03] [worker #2] Bootstrap tree #3, logLikelihood: -13712.394087
+[00:00:03] [worker #7] Bootstrap tree #8, logLikelihood: -13681.177556
+[00:00:04] [worker #6] Bootstrap tree #17, logLikelihood: -13470.064490
+[00:00:04] [worker #4] Bootstrap tree #15, logLikelihood: -13363.123799
+[00:00:04] [worker #9] Bootstrap tree #20, logLikelihood: -14084.560439
+[00:00:04] [worker #0] Bootstrap tree #11, logLikelihood: -13694.442095
+[00:00:04] [worker #5] Bootstrap tree #16, logLikelihood: -13393.376715
+[00:00:04] [worker #3] Bootstrap tree #14, logLikelihood: -13405.735683
+[00:00:04] [worker #1] Bootstrap tree #12, logLikelihood: -12885.067117
+[00:00:04] [worker #7] Bootstrap tree #18, logLikelihood: -13412.929297
+[00:00:04] [worker #2] Bootstrap tree #13, logLikelihood: -13567.487830
+[00:00:04] [worker #8] Bootstrap tree #19, logLikelihood: -13371.721429
+[00:00:05] [worker #6] Bootstrap tree #27, logLikelihood: -13676.716664
+[00:00:05] [worker #4] Bootstrap tree #25, logLikelihood: -13443.119435
+[00:00:05] [worker #0] Bootstrap tree #21, logLikelihood: -13601.200379
+[00:00:05] [worker #3] Bootstrap tree #24, logLikelihood: -13541.409346
+[00:00:05] [worker #5] Bootstrap tree #26, logLikelihood: -13741.828106
+[00:00:05] [worker #1] Bootstrap tree #22, logLikelihood: -14026.682478
+[00:00:05] [worker #9] Bootstrap tree #30, logLikelihood: -13521.469470
+[00:00:06] [worker #7] Bootstrap tree #28, logLikelihood: -14080.531392
+[00:00:06] [worker #2] Bootstrap tree #23, logLikelihood: -13992.068514
+[00:00:06] [worker #8] Bootstrap tree #29, logLikelihood: -13688.936893
+[00:00:06] [worker #6] Bootstrap tree #37, logLikelihood: -13001.393434
+[00:00:06] [worker #5] Bootstrap tree #36, logLikelihood: -13726.524186
+[00:00:06] [worker #0] Bootstrap tree #31, logLikelihood: -13669.704505
+[00:00:06] [worker #4] Bootstrap tree #35, logLikelihood: -13433.251117
+[00:00:06] [worker #3] Bootstrap tree #34, logLikelihood: -13900.233483
+[00:00:07] [worker #1] Bootstrap tree #32, logLikelihood: -13766.306358
+[00:00:07] [worker #9] Bootstrap tree #40, logLikelihood: -13786.673729
+[00:00:07] [worker #2] Bootstrap tree #33, logLikelihood: -13942.019463
+[00:00:07] [worker #7] Bootstrap tree #38, logLikelihood: -13613.869043
+[00:00:07] [worker #8] Bootstrap tree #39, logLikelihood: -13551.143924
+[00:00:07] [worker #6] Bootstrap tree #47, logLikelihood: -13391.495093
+[00:00:08] [worker #0] Bootstrap tree #41, logLikelihood: -13521.568407
+[00:00:08] [worker #4] Bootstrap tree #45, logLikelihood: -13062.490107
+[00:00:08] [worker #1] Bootstrap tree #42, logLikelihood: -13696.122100
+[00:00:08] [worker #5] Bootstrap tree #46, logLikelihood: -13671.386580
+[00:00:08] [worker #3] Bootstrap tree #44, logLikelihood: -13484.158564
+[00:00:08] [worker #2] Bootstrap tree #43, logLikelihood: -13462.039625
+[00:00:08] [worker #9] Bootstrap tree #50, logLikelihood: -13824.150869
+[00:00:08] [worker #7] Bootstrap tree #48, logLikelihood: -13592.834998
+[00:00:08] [worker #8] Bootstrap tree #49, logLikelihood: -13255.494226
+[00:00:09] [worker #8] Bootstrap tree #59, logLikelihood: -13695.965643
+[00:00:09] [worker #3] Bootstrap tree #54, logLikelihood: -13228.862908
+[00:00:09] [worker #9] Bootstrap tree #60, logLikelihood: -13663.436642
+[00:00:09] [worker #6] Bootstrap tree #57, logLikelihood: -13842.628240
+[00:00:09] [worker #5] Bootstrap tree #56, logLikelihood: -13424.977707
+[00:00:10] [worker #1] Bootstrap tree #52, logLikelihood: -13575.999849
+[00:00:10] [worker #2] Bootstrap tree #53, logLikelihood: -13444.582953
+[00:00:10] [worker #7] Bootstrap tree #58, logLikelihood: -13340.649712
+[00:00:10] [worker #0] Bootstrap tree #51, logLikelihood: -13469.782171
+[00:00:10] [worker #4] Bootstrap tree #55, logLikelihood: -13971.626857
+[00:00:10] [worker #6] Bootstrap tree #67, logLikelihood: -13735.816158
+[00:00:10] [worker #8] Bootstrap tree #69, logLikelihood: -13974.799293
+[00:00:11] [worker #3] Bootstrap tree #64, logLikelihood: -13158.564367
+[00:00:11] [worker #9] Bootstrap tree #70, logLikelihood: -14093.126660
+[00:00:11] [worker #5] Bootstrap tree #66, logLikelihood: -13673.671738
+[00:00:11] [worker #1] Bootstrap tree #62, logLikelihood: -13667.673880
+[00:00:11] [worker #7] Bootstrap tree #68, logLikelihood: -14158.502509
+[00:00:11] [worker #2] Bootstrap tree #63, logLikelihood: -14298.924387
+[00:00:11] [worker #4] Bootstrap tree #65, logLikelihood: -13776.230621
+[00:00:11] [worker #0] Bootstrap tree #61, logLikelihood: -13094.908216
+[00:00:12] [worker #6] Bootstrap tree #77, logLikelihood: -13737.349985
+[00:00:12] [worker #3] Bootstrap tree #74, logLikelihood: -13661.881689
+[00:00:12] [worker #8] Bootstrap tree #79, logLikelihood: -13392.996100
+[00:00:12] [worker #9] Bootstrap tree #80, logLikelihood: -14215.062151
+[00:00:12] [worker #7] Bootstrap tree #78, logLikelihood: -13188.714349
+[00:00:12] [worker #5] Bootstrap tree #76, logLikelihood: -13582.140605
+[00:00:12] [worker #1] Bootstrap tree #72, logLikelihood: -13624.861334
+[00:00:12] [worker #2] Bootstrap tree #73, logLikelihood: -13576.026227
+[00:00:13] [worker #4] Bootstrap tree #75, logLikelihood: -13723.969231
+[00:00:13] [worker #0] Bootstrap tree #71, logLikelihood: -14095.058612
+[00:00:13] [worker #3] Bootstrap tree #84, logLikelihood: -13456.105502
+[00:00:13] [worker #8] Bootstrap tree #89, logLikelihood: -13683.276308
+[00:00:13] [worker #7] Bootstrap tree #88, logLikelihood: -14077.831751
+[00:00:13] [worker #9] Bootstrap tree #90, logLikelihood: -13396.269392
+[00:00:13] [worker #5] Bootstrap tree #86, logLikelihood: -13992.388509
+[00:00:13] [worker #6] Bootstrap tree #87, logLikelihood: -13430.160177
+[00:00:13] [worker #1] Bootstrap tree #82, logLikelihood: -13782.572881
+[00:00:14] [worker #2] Bootstrap tree #83, logLikelihood: -13935.243966
+[00:00:14] [worker #4] Bootstrap tree #85, logLikelihood: -13264.220849
+[00:00:14] [worker #0] Bootstrap tree #81, logLikelihood: -13806.942504
+[00:00:14] [worker #8] Bootstrap tree #99, logLikelihood: -13622.023363
+[00:00:14] [worker #3] Bootstrap tree #94, logLikelihood: -14080.336759
+[00:00:14] [worker #9] Bootstrap tree #100, logLikelihood: -13751.601551
+[00:00:14] [worker #7] Bootstrap tree #98, logLikelihood: -13435.381347
+[00:00:15] [worker #5] Bootstrap tree #96, logLikelihood: -13740.544427
+[00:00:15] [worker #6] Bootstrap tree #97, logLikelihood: -13525.238021
+[00:00:15] [worker #1] Bootstrap tree #92, logLikelihood: -13224.438961
+[00:00:15] [worker #4] Bootstrap tree #95, logLikelihood: -13668.948926
+[00:00:15] [worker #2] Bootstrap tree #93, logLikelihood: -14127.380559
+[00:00:15] [worker #0] Bootstrap tree #91, logLikelihood: -13777.974570
+
+Optimized model parameters:
+
+   Partition 0: noname
+   Rate heterogeneity: GAMMA (4 cats, mean),  alpha: 0.862121 (ML),  weights&rates: (0.250000,0.108692) (0.250000,0.430992) (0.250000,0.972786) (0.250000,2.487530) 
+   P-inv (ML): 0.286722
+   Base frequencies (ML): 0.366332 0.270421 0.085340 0.277907 
+   Substitution rates (ML): 0.772707 4.170156 1.113514 0.340746 4.170156 1.000000 
+
+
+Final LogLikelihood: -13679.088371
+
+AIC score: 27438.176743 / AICc score: 27440.476883 / BIC score: 27649.815734
+Free parameters (model + branch lengths): 40
+
+Best ML tree saved to: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny.raxml.bestTree
+Best ML tree with Transfer bootstrap (TBE) support values saved to: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny.raxml.support
+Optimized model saved to: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny.raxml.bestModel
+Bootstrap trees saved to: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny.raxml.bootstraps
+
+Execution log saved to: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny.raxml.log
+
+Analysis started: 17-May-2026 18:53:52 / finished: 17-May-2026 18:54:07
+
+Elapsed time: 15.787 seconds
+

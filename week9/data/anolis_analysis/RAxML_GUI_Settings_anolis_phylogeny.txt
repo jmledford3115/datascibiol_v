@@ -1,0 +1,6 @@
+The analysis was run using raxmlGUI 2.0 (version 2.0.17) as follows:
+Analysis: ML + transfer bootstrap expectation + consensus
+Binary: raxml-ng version 1.2.2
+Results saved to: /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis
+RAxML was called with these arguments:
+1.) --all --msa /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_aligned.fasta --model TVM+I+G --prefix /Users/switters/Desktop/datascibiol_v/week9/data/anolis_analysis/anolis_phylogeny --seed 749298 --outgroup Leiocephalus_barahonensis --bs-metric tbe --tree rand{1} --bs-trees 100
