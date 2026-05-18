@@ -28,8 +28,15 @@ The steps we will follow include:
 
 Understanding how to interpret trees is an important topic in several classes, but I recommend this [short video](URL) to get started. Without this background, the analyses that follow won't make much sense- take some time to review!
 
-## Step 1: Alignment
-In the data folder, we have a collection of sequences in `fasta` format called `anolis.fas`. If you recall, this includes 17 total sequences. The sequence data are from a single, protein-coding mitochondrial gene. You might think we can just proceed to analysis but the problem is that over time and several speciation events, the sequences have changed. Mutations, deletions, insertions, etc. are all possible. This means that the sequences can be of different lengths and we don't know they "line up" with each other. We need to establish homology; i.e. the positions of the bases need to be the same across all taxa. The result will be a data matrix with taxa on the left as rows and characters as columns.
+## Step 1: Sequence Alignment
+In the `data` folder, we have a FASTA file called `anolis.fas` containing 17 DNA sequences. These sequences are all from the same protein-coding mitochondrial gene, but each sequence comes from a different taxon.  
+
+Although the sequences represent the same gene, evolution has altered them over time through mutations, insertions, and deletions. As a result, the sequences may differ slightly in both nucleotide composition and length. Before we can infer a phylogeny, we must determine which nucleotide positions are evolutionarily comparable across all taxa.  
+
+This process is called **sequence alignment**. The goal of alignment is to establish **homology**, meaning that each column in the alignment represents nucleotides that descended from the same ancestral position. After alignment, the data are organized into a matrix in which:  
+
+- rows represent taxa (species or sequences), and  
+- columns represent homologous nucleotide positions (characters).  
 
 To make the alignment, we will use a program called [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html). Since our dataset is small, this will be a fast process. Follow the steps carefully below:
 
@@ -74,7 +81,7 @@ There are many programs that help with tree visualization and manipulation. A go
 4. Feel free to adjust any other aesthetics you like!
 5. Click `Export` and download as a `pdf`. Make sure to push the `Full Image` button. (you can also use a screenshot if you like!)
 
-![My Anolis Tree](images/anolis.png)
+![My Anolis Tree](images/anolis.png)   
 
 > Tip: What is a bootstrap value? A bootstrap is a statistical method used to evaluate support for a node. For the purposes of our class, any value less than 50% is suspicious and indicates weak support for that relationship.
 
@@ -327,7 +334,7 @@ ggtree(tree, linewidth = 0.7) %<+%
 
 2. Have a close look at the phylogeny with the ecomorph data mapped by species. Compare this to the phylogeny with the islands mapped by species. Given both of these phylogenies, how do you interpret the evolution of the different ecomorphs?
 ```text
-The ecomorphs evolved independently on each island.
+The ecomorphs evolved independently on each island. Each island has multiple ecomorphs.
 ```
 
 ## References and resources
