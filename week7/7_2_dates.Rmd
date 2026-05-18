@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -22,7 +22,7 @@ To understand how to work with dates, it helps to compare several ways that date
 The [data](https://doi.org/10.1111/gcb.13933) are from Rode, K.D., Wilson, R.R., Douglas, D.C., Muhlenbruch, V., Atwood, T.C., Regehr, E.V., Richardson, E.S., Pilfold, N.W., Derocher, A.E., Durner, G.M., Stirling, I., Amstrup, S.C., St. Martin, M., Pagano, A.M., and others, 2017, *Spring fasting behavior in a marine apex predator provides an index of ecosystem productivity*, *Global Change Biology*, v. 24, no. 1, p. 410-423.
 ```{r message=FALSE, warning=FALSE}
 polar_bears <- 
-  read_csv("data/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv") %>% 
+  read_csv("data/polar_bears/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv") %>% 
   clean_names()
 ```
 
@@ -214,6 +214,6 @@ inherits(sharks_fixed_make_date$date, "Date")
 
 This is often the easiest approach when your year, month, and day are already stored in separate columns.
 
-## References and resources
+## References and Resources
 - [R for Data Science 2e: Dates and times](https://r4ds.hadley.nz/datetimes.html)
 - [lubridate reference](https://lubridate.tidyverse.org/)

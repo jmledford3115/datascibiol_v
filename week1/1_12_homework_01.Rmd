@@ -27,7 +27,7 @@ _Late work is not accepted, please budget your time accordingly._
 Your answer here.
 ```
 
-## Load the libraries
+## Load the Libraries
 For most assignments, you will need to load the tidyverse. Additional libraries will be required later in the course.
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")

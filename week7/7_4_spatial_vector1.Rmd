@@ -9,7 +9,7 @@ output:
 
 💡 Working with spatial data can be tricky, so move slowly and check your objects as you go.
 
-## Load the libraries
+## Load the Libraries
 There are many ways to work with spatial data in R. In this tutorial, we will build a simple workflow that plots collection localities on a basemap. These kinds of maps are common in biology when we want to show sample locations or species distributions.
 
 We will use:
@@ -33,7 +33,7 @@ options(tigris_use_cache = TRUE)
 sf_use_s2(FALSE)
 ```
 
-## About the data
+## About the Data
 We will use data from my unpublished research on *Usofila* spiders. These spiders live mostly in soil and cave habitats, and the records were assembled in `7_3_joins.Rmd`.
 
 The file `spiders_with_locs.csv` contains:
@@ -221,7 +221,7 @@ ggplot() +
 mapview(fatalities)
 ```
 
-## References and resources
+## References and Resources
 - [sf](https://r-spatial.github.io/sf/)
 - [leaflet for R](https://rstudio.github.io/leaflet/)
 - [R for Data Science 2e: Coordinate systems](https://r4ds.hadley.nz/layers.html#coordinate-systems)

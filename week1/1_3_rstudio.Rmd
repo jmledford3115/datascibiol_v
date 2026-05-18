@@ -63,6 +63,6 @@ Both R and RStudio are frequently updated. Usually, when there is a new release 
 
 Keep in mind that when R and RStudio are updated, you must re-install any packages that you use.  
 
-## References
+## References and Resources
 - [R Programming for Data Science,](https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html) R.D. Peng. 2022.
 - [Ross Ihaka and Robert Gentleman.](https://www.tandfonline.com/doi/abs/10.1080/10618600.1996.10474713) R: A language for data analysis and graphics. _Journal of Computational and Graphical Statistics_, 5(3):299–314, 1996.  

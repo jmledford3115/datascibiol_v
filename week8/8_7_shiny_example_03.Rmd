@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -15,7 +15,7 @@ library("shiny")
 library("shinythemes")
 ```
 
-## About the data
+## About the Data
 For this example app, we will use data on African elephants. These data are from: Phyllis C. Lee, Luc F. Bussière, C. Elizabeth Webber, Joyce H. Poole, Cynthia J. Moss; Enduring consequences of early experiences: 40 year effects on survival and success among African elephants (Loxodonta africana). Biol Lett 23 April 2013; 9 (2): 20130011. https://doi.org/10.1098/rsbl.2013.0011
 
 ## Import the data
@@ -86,7 +86,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-## References and resources
+## References and Resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinydashboard](https://rstudio.github.io/shinydashboard/)

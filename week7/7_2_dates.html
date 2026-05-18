@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-07" />
+<meta name="date" content="2026-05-18" />
 
 <title>Dates</title>
 
@@ -374,13 +374,13 @@ display: none;
 
 
 <h1 class="title toc-ignore">Dates</h1>
-<h4 class="date">2026-05-07</h4>
+<h4 class="date">2026-05-18</h4>
 
 </div>
 
 
 <div id="load-the-libraries" class="section level2">
-<h2>Load the libraries</h2>
+<h2>Load the Libraries</h2>
 <pre class="r"><code>library(&quot;tidyverse&quot;)
 library(&quot;janitor&quot;)
 library(&quot;naniar&quot;)
@@ -400,7 +400,7 @@ others, 2017, <em>Spring fasting behavior in a marine apex predator
 provides an index of ecosystem productivity</em>, <em>Global Change
 Biology</em>, v. 24, no. 1, p. 410-423.</p>
 <pre class="r"><code>polar_bears &lt;- 
-  read_csv(&quot;data/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv&quot;) %&gt;% 
+  read_csv(&quot;data/polar_bears/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv&quot;) %&gt;% 
   clean_names()</code></pre>
 </div>
 <div id="sharks" class="section level3">
@@ -512,9 +512,9 @@ store dates as proper <code>Date</code> values whenever possible. The
 date-times of many types. For example, you can easily get the current
 date and time with <code>today()</code> and <code>now()</code>.</p>
 <pre class="r"><code>today() #date</code></pre>
-<pre><code>## [1] &quot;2026-05-07&quot;</code></pre>
+<pre><code>## [1] &quot;2026-05-18&quot;</code></pre>
 <pre class="r"><code>now() #date-time</code></pre>
-<pre><code>## [1] &quot;2026-05-07 15:02:55 PDT&quot;</code></pre>
+<pre><code>## [1] &quot;2026-05-18 15:44:19 PDT&quot;</code></pre>
 <p>Notice that R prints dates in the standard
 <code>year-month-day</code> format.</p>
 <p>There are many useful parsing functions in <code>lubridate</code>,
@@ -709,7 +709,7 @@ separator explicitly.</p>
 already stored in separate columns.</p>
 </div>
 <div id="references-and-resources" class="section level2">
-<h2>References and resources</h2>
+<h2>References and Resources</h2>
 <ul>
 <li><a href="https://r4ds.hadley.nz/datetimes.html">R for Data Science
 2e: Dates and times</a></li>

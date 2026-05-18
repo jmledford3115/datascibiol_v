@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load tidyverse
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 ```
@@ -32,7 +32,7 @@ To import a file, first make sure that you are in the correct working directory.
 getwd()
 ```
 
-## Load the data
+## Load the Data
 Here, we import a `.csv` file. Since we are using the tidyverse, we use the function `read_csv()`. The `readr` package provides this functionality and is included as part of the tidyverse.
 
 ```{r}

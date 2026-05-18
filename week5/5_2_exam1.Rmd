@@ -27,7 +27,7 @@ Your answer here.
 
 **All plots must have a title and clearly labeled axes to earn credit.**
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")

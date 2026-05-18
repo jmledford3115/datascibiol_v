@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -243,7 +243,7 @@ mean_entero %>%
   slice_max(mean_enterococci_cfu_100ml, n = 3)
 ```
 
-## References and resources
+## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-tidy.html) 
 - [Pivoting](https://cran.r-project.org/web/packages/tidyr/vignettes/pivot.html)  
 - [R-Ladies Sydney](https://rladiessydney.org/)  

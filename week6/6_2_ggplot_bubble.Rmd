@@ -7,14 +7,14 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
 library("naniar")
 ```
 
-## Data
+## About the Data
 For this tutorial, we are going to use data from [Gapminder](https://www.gapminder.org/data/). Gapminder is a nonprofit organization that collects data on countries around the world to produce visualizations and statistics that educate people on global development. I downloaded and compiled the data using the `gapminder_compile.Rmd` script in the `data` folder.  
 
 I selected four variables: 1) population (pop), 2) GDP per capita (gdp), 3) life expectancy (lex), and 4) CO2 emissions per capita (co2). The variable `geo` is an abbreviation of country name, `country` is the name of the country, and `continent` is the continent for that country.
@@ -138,7 +138,7 @@ gap %>%
   theme_minimal()
 ```
 
-## References and resources
+## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
 - [Gapminder](https://www.gapminder.org/data/)  

@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -15,7 +15,7 @@ library("naniar")
 library("palmerpenguins")
 ```
 
-## Data
+## About the Data
 For this tutorial, we will use the `penguins` data from the package `palmerpenguins`. The data include size measurements, clutch observations, and blood isotope ratios for adult foraging Adélie, Chinstrap, and Gentoo penguins observed on islands in the Palmer Archipelago near Palmer Station, Antarctica. You can learn more about the data [here](https://allisonhorst.github.io/palmerpenguins/).  
 
 Since the data are part of the loaded library, they do not need to be imported.  
@@ -119,7 +119,7 @@ ggplot(data=penguins,
   labs(title="Bill length (mm) vs. Bill depth (mm)")
 ```
 
-## References and resources
+## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
 - [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/index.html)

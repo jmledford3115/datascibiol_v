@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the tidyverse
+## Load the Libraries
 You will use the [dplyr](https://dplyr.tidyverse.org/) package extensively this week. `dplyr` is part of the tidyverse and is designed for data manipulation. It provides tools to filter, select, arrange, and summarize data frames. This is especially helpful when working with large datasets and makes `dplyr` one of the most frequently used packages in the tidyverse.
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")

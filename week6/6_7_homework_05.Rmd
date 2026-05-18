@@ -29,7 +29,7 @@ Your answer here.
 
 **All plots must have a title and clearly labeled axes to earn credit. For the plots in this homework, the expectation is that the aesthetics will be consistent, clear, and engaging!**
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -38,7 +38,7 @@ library("naniar")
 
 💡 Depending on how you plan to use aesthetics in plots, you may need to load additional libraries.  
 
-## About the data
+## About the Data
 In the `data` folder, you will find data about shark incidents in California between 1950-2022. The [data](https://catalog.data.gov/dataset/shark-incident-database-california-56167) are from: State of California- Shark Incident Database.  
 
 The variables include:

@@ -1,5 +1,5 @@
 ---
-title: "NA's"
+title: "Missing Data (NAs)"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 In addition to the tidyverse and janitor, we will be using naniar. This package is designed to help manage NA's.
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
@@ -20,7 +20,7 @@ When working with "wild" data, dealing with NA's is a fundamental part of the da
 
 One of the first things we do as data scientists is determine how NA's are represented and get an idea of their spread in a data set. We need to know how NA's are concentrated (or not) among our variables of interest.   
 
-## Load the data
+## Load the Data
 Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.csv`. The paper analyzes the life history characteristics of non-flying mammals. The [data](https://esapubs.org/archive/ecol/E084/093/) are from: **S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**  
 
 ## Import the data and clean the names  

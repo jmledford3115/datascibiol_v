@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -18,7 +18,7 @@ library("sf")
 library("mapview")
 ```
 
-## About the data
+## About the Data
 For this example app, we will use data from: Brandell, Ellen E (2021), Serological dataset and R code for: Patterns and processes of pathogen exposure in gray wolves across North America, Dryad, [Dataset](https://doi.org/10.5061/dryad.5hqbzkh51). The data include wolf population codes, year, sex, age category, latitude, longitude, and several habitat and disease variables.
 
 ## Import the data
@@ -183,7 +183,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-## References and resources
+## References and Resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinythemes](https://rstudio.github.io/shinythemes/)

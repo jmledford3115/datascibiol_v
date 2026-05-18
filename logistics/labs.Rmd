@@ -67,7 +67,7 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
 
 ---
 
-## Lab5: Exam 1
+## Lab 5: Exam 1
 
 - [Exam Instructions](../week5/5_1_exam_instructions.html)
 - [Exam 1](../week5/5_2_exam1.html)

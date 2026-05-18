@@ -7,14 +7,14 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
 library("naniar")
 ```
 
-## About the data
+## About the Data
 For this tutorial, we will use the `penguins` data from the package `palmerpenguins`. The data include size measurements, clutch observations, and blood isotope ratios for adult foraging Adélie, Chinstrap, and Gentoo penguins observed on islands in the Palmer Archipelago near Palmer Station, Antarctica. You can learn more about the data [here](https://allisonhorst.github.io/palmerpenguins/).  
 
 Since the data are part of the library, they do not need to be imported.
@@ -330,7 +330,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-## References and resources
+## References and Resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinydashboard](https://rstudio.github.io/shinydashboard/)

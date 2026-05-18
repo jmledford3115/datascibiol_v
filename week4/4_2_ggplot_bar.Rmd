@@ -1,5 +1,5 @@
 ---
-title: "Barplots"
+title: "Bar Plots"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -183,7 +183,7 @@ ggplot(data=penguins,
   labs(title="# Penguins for each Species by Island")
 ```
 
-## References and resources
+## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
 - [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/index.html)

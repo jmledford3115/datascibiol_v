@@ -27,7 +27,7 @@ _Late work is not accepted, please budget your time accordingly._
 Your answer here.
 ```
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -42,7 +42,7 @@ options(tigris_use_cache = TRUE) # this will save time downloading
 sf_use_s2(FALSE) # this deals with issues that can arise because of spherical projections
 ```
 
-## About the data
+## About the Data
 We will use the `spocc` (SPecies OCCurrence) package to download observations of a salamander _Ensatina eschscholtzii_ in California. _Ensatina_ occurs along the Western US and there are [several subspecies](https://en.wikipedia.org/wiki/Ensatina), many of which have bright coloration.
 
 We will pull records from [iNaturalist](https://www.inaturalist.org/) where people upload observations of a species.
@@ -51,19 +51,43 @@ I am doing some cleaning for you, but the rest will be up to you!
 
 Download the observations from [iNaturalist](https://www.inaturalist.org/)
 ```{r message=FALSE, warning=FALSE}
-salamander_raw <- occ(
-  query = "Ensatina eschscholtzii", # the species we are interested in
-  from = "inat", # the database ww will search
-  has_coords = TRUE, # specifying observations with lat/long
-  limit = 1000 # the number of records
-)
-```
+normalize_occ_coords <- function(df) {
+  lon_candidates <- c("longitude", "decimal_longitude", "decimallongitude", "long", "lng")
+  lat_candidates <- c("latitude", "decimal_latitude", "decimallatitude", "lat")
 
-Remove NA's and convert coordinates to class `numeric`.
-```{r}
-salamander_no_nas <- occ2df(salamander_raw) %>% 
-  drop_na(latitude, longitude) %>% # get rid of an NA coordinates
-  mutate(across(c(latitude, longitude), as.numeric)) # convert to numeric
+  lon_col <- intersect(lon_candidates, names(df))[1]
+  lat_col <- intersect(lat_candidates, names(df))[1]
+
+  if (is.na(lon_col) || is.na(lat_col)) {
+    stop("Could not find latitude/longitude columns in the downloaded occurrence data.")
+  }
+
+  df %>%
+    rename(
+      longitude = all_of(lon_col),
+      latitude = all_of(lat_col)
+    )
+}
+
+salamander_no_nas <- tryCatch(
+  {
+    occ(
+      query = "Ensatina eschscholtzii", # the species we are interested in
+      from = "inat", # the database we will search
+      has_coords = TRUE, # specifying observations with lat/long
+      limit = 1000 # the number of records
+    ) %>%
+      occ2df() %>%
+      clean_names() %>%
+      normalize_occ_coords() %>%
+      mutate(across(c(latitude, longitude), as.numeric)) %>%
+      drop_na(latitude, longitude)
+  },
+  error = function(e) {
+    message("iNaturalist download unavailable during knitting: ", e$message)
+    tibble(latitude = numeric(), longitude = numeric())
+  }
+)
 ```
 
 **1. (QQQ points) Do some online research and find the latitude and longitude limits for California. Use `filter` to restrict the data only to observations within California. Store this new dataframe as `salamander_ca`.**
@@ -211,8 +235,12 @@ _Ensatina eschscholtzii_ is absent from the Central Valley. This supports the hy
 
 **13. (QQQ points) Use the `salamander_aa` data to make an interactive map using `mapview`.**
 ```{r}
-mapview(salamander_aa)
+if (nrow(salamander_aa) == 0) {
+  "No salamander records were available during knitting, so the interactive map could not be generated."
+} else {
+  mapview(salamander_aa)
+}
 ```
 
-## References and resources
+## References and Resources
 - [SPOCC](https://docs.ropensci.org/spocc/articles/spocc.html)

@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -15,7 +15,7 @@ library("shiny")
 library("shinythemes")
 ```
 
-## About the data
+## About the Data
 For this example app, we will use: [Homerange](https://datadryad.org/dataset/doi%3A10.5061/dryad.q5j65). The data are a database of mean species masses and corresponding home range sizes for 569 vertebrate species. The data are from: Tamburello N, Cote IM, Dulvy NK (2015) Energy and the scaling of animal space use. The American Naturalist 186(2):196-211. https://doi.org/10.1086/682070.  
 
 ## Import the data
@@ -166,7 +166,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-## References and resources
+## References and Resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinydashboard](https://rstudio.github.io/shinydashboard/)

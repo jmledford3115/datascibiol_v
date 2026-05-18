@@ -1,5 +1,5 @@
 ---
-title: "case_when"
+title: "case_when()"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -20,7 +20,7 @@ library("gtools")
 options(scipen=999)
 ```
 
-## Data
+## About the Data
 Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.csv`. The paper analyzes the life history characteristics of non-flying mammals. The [data](https://esapubs.org/archive/ecol/E084/093/) are from: **S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**  
 
 Note that I am correcting the NA issue from `3_5_NAs.Rmd`.
@@ -120,7 +120,7 @@ life_history %>%
   tabyl(order, mass_cat)
 ```
 
-## References and resources
+## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  
 - [Gapminder](https://www.gapminder.org/data/)  

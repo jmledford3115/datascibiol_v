@@ -344,5 +344,5 @@ ggtree(tree, linewidth = 0.7) %<+%
 The ecomorphs evolved independently on each island. Each island has multiple ecomorphs.
 ```
 
-## References and resources
+## References and Resources
 - [Sandbox Bio](https://sandbox.bio)

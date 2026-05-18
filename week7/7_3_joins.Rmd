@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -163,6 +163,6 @@ glimpse(spiders_with_locs)
 write_csv(spiders_with_locs, file = "data/spiders/spiders_with_locs.csv")
 ```
 
-## References and resources
+## References and Resources
 - [R for Data Science 2e: Joins](https://r4ds.hadley.nz/joins.html)
 - [Holly Emblem](https://hollyemblem.medium.com/joining-data-with-dplyr-in-r-874698eb8898)

@@ -11,7 +11,7 @@ output:
 ## Background
 These data were collected from the [United Nations Food and Agriculture Organization](https://www.fao.org/fishery/en/collection/capture) on world fisheries. The data are stored in separate .csv files that must be cleaned and joined. The steps below show the process used to clean the data.
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -76,7 +76,7 @@ fisheries_clean <- fisheries3 %>%
     status)
 ```
 
-## Export the cleaned dataframe as `fisheries_clean.csv` in the `data/` folder
+## Export the cleaned dataframe as `fisheries_clean.csv`
 ```{r}
-write_csv(fisheries_clean, "data/fisheries_clean.csv")
+write_csv(fisheries_clean, "fisheries_clean.csv")
 ```

@@ -33,7 +33,7 @@ Since this homework uses the **command-line**, make sure to put all code in a `b
 Your code here.
 ```
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("ape")
@@ -45,7 +45,7 @@ When HIV was discovered in the 1980s, its origins were a mystery. It was known t
 
 **Retroviruses** are characterized by having RNA genomes, which once inside a host cell, are reverse transcribed into DNA and then integrated into the host cell’s genome. The integrated viral genome is known as a **provirus**. You will be analyzing proviral DNA sequences.
 
-## About the data
+## About the Data
 The sequences in this tutorial come from various African primate species known to be infected with different SIVs. There are also three non-African species, all from Asia, that have been infected with SIVs in captivity: the pig-tailed macaque, the rhesus macaque and the stump-tailed macaque. The SIVs from all of these primate species are referred to by the three-letter code given with each picture. For example, the SIV from the sooty mangabey is called SIVSMM and the sequence in the alignment or tree is labelled SIV-SMM.
 
 > Each sequence has a specific label:
@@ -154,5 +154,5 @@ HIV-2
 Chimpanzee
 ```
 
-## References and resources
+## References and Resources
 This homework is based on a tutorial on building phylogenies from the company [Geneious](https://www.geneious.com/tutorials/phylogenetic-trees).

@@ -9,7 +9,7 @@ output:
 
 💡 Working with spatial data can be tricky, so move slowly and check your coordinate reference systems often.
 
-## Load the libraries
+## Load the Libraries
 In this lesson, we will focus on vector spatial data.
 
 - `sf` for vector data such as points and polygons
@@ -25,7 +25,7 @@ options(tigris_use_cache = TRUE)
 sf_use_s2(FALSE)
 ```
 
-## About the data
+## About the Data
 For this tutorial, we will use data on the distribution of grizzly bears in Alaska. The example is adapted from a [Dartmouth spatial workshop](https://rcweb.dartmouth.edu/~f002d69/workshops/index_rspatial.html) and represents sightings of grizzly bears (*Ursus arctos*) in Alaska.
 
 - `bear-sightings.csv` contains point locations for bear sightings
@@ -278,7 +278,7 @@ st_write(alaska_outline_ak, "data/alaska_outline_ak.gpkg", delete_dsn = TRUE)
 st_write(bears_parks, "data/bears_parks.gpkg", delete_dsn = TRUE)
 ```
 
-## References and resources
+## References and Resources
 - [sf](https://r-spatial.github.io/sf/)
 - [R for Data Science 2e: Spatial data](https://r4ds.hadley.nz/maps.html)
 - [UCSB Arctic spatial lesson](https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html)

@@ -327,7 +327,7 @@ KT376313.1
 Anolis isolepis
 ```
 
-## References and resources
+## References and Resources
 - [Sandbox Bio](https://sandbox.bio)
 - [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)
 - [NCBI Help Manual](https://www.ncbi.nlm.nih.gov/books/NBK3831/)

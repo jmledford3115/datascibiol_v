@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the tidyverse
+## Load the Libraries
 A _library_ is a collection of functions and datasets that extend the capabilities of R. The tidyverse is a collection of R packages designed for data science, including tools for data manipulation, visualization, and analysis.
 
 In this course, we will use several packages from the tidyverse. You load the tidyverse with the following command:

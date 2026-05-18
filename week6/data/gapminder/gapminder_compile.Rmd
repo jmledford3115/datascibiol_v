@@ -12,14 +12,14 @@ output:
 ## Resources
 - [Gapminder](https://www.gapminder.org/data/)  
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library(tidyverse)
 library(janitor)
 library(countrycode)
 ```
 
-## Data
+## About the Data
 This script was used to compile the most recent data available from  [Gapminder](https://www.gapminder.org/data/). It includes data on population (`pop`), GDP per capita (`gdp`), life expectancy (`lex`), and consumption-based CO2 emissions per capita (`co2`).
 
 Load the individual datasets, clean them, and pivot to long format.

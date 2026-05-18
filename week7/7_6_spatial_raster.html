@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-07" />
+<meta name="date" content="2026-05-18" />
 
 <title>Spatial Data: Raster</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Spatial Data: Raster</h1>
-<h4 class="date">2026-05-07</h4>
+<h4 class="date">2026-05-18</h4>
 
 </div>
 
@@ -383,7 +383,7 @@ display: none;
 <p>💡 Raster workflows are much easier when every layer uses the same
 projected coordinate reference system before you start.</p>
 <div id="load-the-libraries" class="section level2">
-<h2>Load the libraries</h2>
+<h2>Load the Libraries</h2>
 <p>In this lesson, we will focus on <code>raster</code> data while still
 using the Alaska bear sightings example.</p>
 <p>We will use:</p>
@@ -396,7 +396,7 @@ library(&quot;sf&quot;)
 library(&quot;terra&quot;)</code></pre>
 </div>
 <div id="about-the-data" class="section level2">
-<h2>About the data</h2>
+<h2>About the Data</h2>
 <p>We will use four GeoPackage files from the <code>data</code>
 folder:</p>
 <ul>
@@ -438,7 +438,7 @@ the goal is to convert those points into <code>raster</code> layers that
 summarize where bear sightings are concentrated.</p>
 </div>
 <div id="load-the-data" class="section level2">
-<h2>Load the data</h2>
+<h2>Load the Data</h2>
 <pre class="r"><code>parks_ak &lt;- st_read(&quot;data/parks_ak.gpkg&quot;, quiet = TRUE)
 bears_ak &lt;- st_read(&quot;data/bears_ak.gpkg&quot;, quiet = TRUE)
 alaska_outline_ak &lt;- st_read(&quot;data/alaska_outline_ak.gpkg&quot;, quiet = TRUE)
@@ -533,7 +533,7 @@ the name of the most obvious hotspot for bear sightings?</li>
 <pre><code>Kodiak Island.</code></pre>
 </div>
 <div id="references-and-resources" class="section level2">
-<h2>References and resources</h2>
+<h2>References and Resources</h2>
 <ul>
 <li><a href="https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html">UCSB
 Arctic spatial lesson</a></li>

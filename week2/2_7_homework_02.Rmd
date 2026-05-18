@@ -27,7 +27,7 @@ _Late work is not accepted, please budget your time accordingly._
 Your answer here.
 ```
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")

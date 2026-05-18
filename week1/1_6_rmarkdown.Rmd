@@ -97,7 +97,7 @@ When you leave BIS 15, I expect that you will be able to produce clear, reproduc
 
 If you want to adjust the formatting of your RMarkdown file beyond the simple examples here, have a look at [R Markdown: The Definitive Guide](https://yihui.org/rmarkdown/), sections 2.5 and 2.6 are especially helpful.    
 
-## References
+## References and Resources
 - [R Markdown](https://rmarkdown.rstudio.com/)
 - [R Markdown: The Definitive Guide](https://yihui.org/rmarkdown/)
 - [Tables Generator](https://www.tablesgenerator.com/markdown_tables)

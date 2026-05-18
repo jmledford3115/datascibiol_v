@@ -228,7 +228,7 @@ Make sure it worked!
 ls
 ```
 
-## Load the data
+## Load the Data
 In the data folder for week 9, there is a file called `anolis.fas`. These data came from [D. Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos, ECOLOGICAL OPPORTUNITY AND THE RATE OF MORPHOLOGICAL EVOLUTION IN THE DIVERSIFICATION OF GREATER ANTILLEAN ANOLES, Evolution, Volume 64, Issue 9, 1 September 2010, Pages 2731–2745](https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true). The original research article is included in the `resources` folder.
 
 We need to add the `anolis.fas` data to the `input` directory we just created. Because we are using a virtual instance of Bash, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal), click the sprocket. Then click `Import files`. Choose the file `anolis.fas`.
@@ -307,6 +307,6 @@ grep '^>' anolis_dna.fas
 ```bash
 grep -A 1 '^>Anolis_lineatopus' anolis_dna.fas
 ```
-## References and resources
+## References and Resources
 - [Sandbox Bio](https://sandbox.bio)
 - [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)

@@ -7,14 +7,14 @@ output:
     theme: spacelab
 ---
 
-## Load the tidyverse and janitor
+## Load the Libraries
 In this lab we will use the tidyverse again but also introduce the package `janitor` which will help with data cleaning.
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
 ```
 
-## Load the data
+## Load the Data
 Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.csv`. The paper analyzes the life history characteristics of non-flying mammals. The [data](https://esapubs.org/archive/ecol/E084/093/) are from: **S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**  
 
 ## Practice

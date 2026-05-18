@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -16,7 +16,7 @@ library("shiny")
 library("shinythemes")
 ```
 
-## About the data
+## About the Data
 For this tutorial, we will use the built-in `msleep` data to build a basic app. The data are from: V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. _Proceedings of the National Academy of Sciences_, 104 (3):1051-1056, 2007.
 
 Have a look at the data.
@@ -147,7 +147,7 @@ rsconnect::deployApp()
 https://bis15.shinyapps.io/test/
 ```
 
-## References and resources
+## References and Resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinydashboard](https://rstudio.github.io/shinydashboard/)

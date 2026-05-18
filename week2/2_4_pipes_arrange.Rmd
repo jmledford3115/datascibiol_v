@@ -7,7 +7,7 @@ output:
     theme: spacelab
 ---
 
-## Load the tidyverse
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 ```

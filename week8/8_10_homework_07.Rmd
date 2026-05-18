@@ -29,7 +29,7 @@ Your answer here.
 
 💡 For shiny apps, make sure that the header in your code chunk is set to `eval=FALSE` or the document will not knit.  
 
-## Load the libraries
+## Load the Libraries
 ```{r message=FALSE, warning=FALSE}
 library("tidyverse")
 library("janitor")
@@ -38,7 +38,7 @@ library("shiny")
 library("shinythemes")
 ```
 
-## About the data
+## About the Data
 For this homework, we will use data focused on the evolution of gestation length in mammals. The [data](https://doi.org/10.1098/rspb.2024.1412) are from: Danis T, Rokas A. 2024 The evolution of gestation length in eutherian mammals. Proc. R. Soc. B 291: 20241412.
 
 The variables include:

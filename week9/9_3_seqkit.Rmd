@@ -170,6 +170,6 @@ seqkit subseq -r 1:30 anolis_dna.fas
 seqkit sample -n 2 -s 42 anolis_dna.fas
 ```
 
-## References and resources
+## References and Resources
 - [Sandbox Bio](https://sandbox.bio)
 - [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)
