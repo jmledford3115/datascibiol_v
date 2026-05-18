@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-17" />
+<meta name="date" content="2026-05-18" />
 
 <title>Introduction to BLAST</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Introduction to BLAST</h1>
-<h4 class="date">2026-05-17</h4>
+<h4 class="date">2026-05-18</h4>
 
 </div>
 
@@ -397,22 +397,22 @@ identify similarity</li>
 </ul>
 <p>You can think of NCBI as a large digital library of biological data.
 When researchers generate new DNA or protein sequences, they often
-deposit them into NCBI databases so the data are publicly available to
-the scientific community.</p>
+deposit them into NCBI databases so the data are available to the
+scientific community.</p>
 <p>In this tutorial, you will be introduced to NCBI and learn how
-biological sequence data can be accessed and analyzed from the command
-line. We will focus primarily on BLAST because it is one of the most
-widely used tools in bioinformatics for identifying sequence similarity,
-inferring gene identity, and exploring evolutionary relationships.</p>
+sequence data can be accessed and analyzed from the command line. We
+will focus primarily on BLAST because it is one of the most widely used
+tools in bioinformatics for identifying sequence similarity, inferring
+gene identity, and exploring evolutionary relationships.</p>
 </div>
 <div id="blast-basic-local-alignment-search-tool" class="section level2">
 <h2>BLAST — Basic Local Alignment Search Tool</h2>
 <p><strong>BLAST</strong> (<em>Basic Local Alignment Search Tool</em>)
 is a program that searches biological databases for sequences similar to
 a query sequence you provide. It works by breaking the query sequence
-into short sequence fragments (“words”), locating matching regions in a
-database, and then extending those matches to identify high-scoring
-local alignments.</p>
+into short sequence fragments (called “words”), locating matching
+regions in a database, and then extending those matches to identify
+high-scoring local alignments.</p>
 <p>BLAST is similar to a search engine, but instead of searching for
 words in web pages, it searches for similarity among DNA, RNA, or
 protein sequences.</p>
@@ -458,9 +458,8 @@ match serves as a starting point for building a longer alignment.</p>
 </div>
 <div id="extend-the-seed-matches" class="section level3">
 <h3>3. Extend the Seed Matches</h3>
-<p>Once a promising seed match is found, BLAST extends the alignment in
-both directions to determine whether nearby regions are also
-similar.</p>
+<p>Once a seed match is found, BLAST extends the alignment in both
+directions to determine whether nearby regions are also similar.</p>
 <p>For example, the initial seed match may be:</p>
 <pre class="text"><code>CGT</code></pre>
 <p>BLAST then checks neighboring positions and may extend the alignment
@@ -656,7 +655,7 @@ file, it should open in a text editor.</p></li>
 <blockquote>
 <p>Tip: It may seem odd that we are blasting a sequence that we already
 know, but we are doing this to make sure things are working as expected.
-We will get practice using BLAST on unknown sequences shortly.</p>
+We will get practice using BLAST on unknown sequences later.</p>
 </blockquote>
 <ol start="6" style="list-style-type: decimal">
 <li>Examine your results:
@@ -740,8 +739,8 @@ in it. Because this takes a long time, I did this step for you. I
 downloaded all <em>Anolis</em> sequences for the <code>ND2</code> gene
 from NCBI. That’s over 6000 sequences! This file is called
 <code>anolis_nd2.fasta</code> and it is in the data folder.</p>
-<p>Just as before, you need to upload this to the <code>input</code>
-directory in your <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>
+<p>Just as before, you need to upload <code>anolis_nd2.fasta</code> to
+the <code>input</code> directory in your <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>
 terminal. Then, navigate to your <code>input</code> directory; if
 <code>input</code> isn’t your current working directory this is not
 going to work!</p>

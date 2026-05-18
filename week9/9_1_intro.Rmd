@@ -12,7 +12,7 @@ library("tidyverse")
 ```
 
 ## Week 9 Goals  
-During week 9, we will learn to use the command-line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows.
+During week 9, we will learn to use the command-line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows. You will also learn how to use NCBI Blast and build phylogenies. Don't be surprised if these tutorials take more time to work through. Be patient, go slow, and ask questions if you get stuck.
 
 **At the end of week 9, you will be able to:**    
 1. Use the UNIX command-line to navigate directories, inspect files, and manage simple bioinformatics workflows.  
