@@ -115,7 +115,12 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
 
 ## Lab 9
 
-Links will be posted soon.
+- [Intro](../week9/9_1_intro.html)
+- [Introduction to UNIX](../week9/9_2_unix_intro.html)
+- [Introduction to SeqKit](../week9/9_3_seqkit.html)
+- [Introduction to BLAST](../week9/9_4_blast.html)
+- [Phylogeny](../week9/9_5_phylogeny.html)
+- [Homework](../week9/9_6_homework_08.html)
 
 ---
 
