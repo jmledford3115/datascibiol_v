@@ -76,22 +76,22 @@ There are many programs that help with tree visualization and manipulation. A go
 
 ![My Anolis Tree](images/anolis.png)
 
-💡 What is a bootstrap value? A bootstrap is a statistical method of evaluating support for a node. For the purposes of our class, any value less than 50% is suspicious and that relationship is weakly supported.
+> Tip: What is a bootstrap value? A bootstrap is a statistical method used to evaluate support for a node. For the purposes of our class, any value less than 50% is suspicious and indicates weak support for that relationship.
 
 ### Tree Visualization in `ggtree`
-There are several R packages that help produce publication-quality phylogenies. The package `ggtree` uses similar syntax to `ggplot` so it will be familar.
+There are several R packages that help produce publication-quality phylogenies. The package `ggtree` uses similar syntax to `ggplot`, so it will be familiar.
 
-First, load in the phylogeny. In this case, I am going to load 
+First, load in the phylogeny. In this case, we will load the best tree estimated by RAxML.
 ```{r}
 tree <- read.tree("data/anolis_analysis/anolis_phylogeny.raxml.bestTree.tre")
 ```
 
-The command `tree` provides basic information. Notice that this tree does not have bootstrap values.
+The command `tree` provides basic information. Notice that this tree does not have bootstrap values. That is because `anolis_phylogeny.raxml.bestTree.tre` stores only the best tree topology. The file you uploaded to iTol, `anolis_phylogeny.raxml.support.tre`, includes the bootstrap support values mapped onto that tree.
 ```{r}
 tree
 ```
 
-There are a few convenient summary commands that are part of `ggtree`.
+There are a few convenient summary commands for working with phylogenetic trees.
 ```{r}
 Ntip(tree)      # number of taxa
 ```
@@ -113,6 +113,12 @@ ggtree(tree)+
     y = .8)
 ```
 
+In this command:
+
+- `ggtree(tree)` initializes the tree plot.
+- `geom_tiplab(size = 3)` adds species labels at the tips.
+- `geom_treescale()` adds a branch length scale bar to the figure.
+
 Of course, we can always add more aesthetics just like in `ggplot`.
 ```{r}
 ggtree(tree, linewidth=0.7) +
@@ -133,8 +139,17 @@ ggtree(tree, linewidth=0.7) +
       hjust = 0.5))
 ```
 
+In this command:
+
+- `linewidth = 0.7` makes branches slightly thicker.
+- `offset = 0.01` moves the tip labels a little away from the branch tips.
+- `fontface = "italic"` formats the species names in italics.
+- `xlim(0, 1)` adds extra horizontal space so the labels are not cut off.
+- `labs(title = "Anolis Phylogeny")` adds a title.
+- `theme()` adjusts the title appearance.
+
 ## Step 4: Interpretation
-Recall in homework 4, we analyzed traits of _Anolis_ lizards. Because this is the same study, we have the chance to connect the morphology and phylogeny. On the Carribean Islands, the anoles have four different ecomorphs: grass-bush, trunk-crown, trunk-ground, twig.
+Recall in homework 4, we analyzed traits of _Anolis_ lizards. Because this is the same study, we have the chance to connect the morphology and phylogeny. On the Caribbean islands, the anoles have four different ecomorphs: grass-bush, trunk-crown, trunk-ground, twig.
 
 Load in the trait data as `eco_data`.
 ```{r}
@@ -156,7 +171,9 @@ There is no trait data for the outgroup, `Leiocephalus_barahonensis`.
 eco_data$species
 ```
 
-No we can plot the tree as normal, but color the tip labels by ecomorph.
+The operator `%<+%` joins the trait data to the tree, so the values in `eco_data$species` must match `tree$tip.label` exactly. Because the outgroup is missing from `eco_data`, it will not receive an ecomorph label.
+
+Now we can plot the tree as normal, but color the tip labels by ecomorph.
 ```{r}
 ggtree(tree, linewidth=0.7) %<+% 
   eco_data +
@@ -234,7 +251,7 @@ ggtree(tree, linewidth = 0.7) %<+%
 ```
 
 ## Practice
-1. Instead of mapping ecomorph by species, produce the same phylogeny with island mapped to species.
+1. Instead of coloring the tips by ecomorph, produce the same phylogeny with the tips colored by island.
 ```{r}
 ggtree(tree, linewidth=0.7) %<+% 
   eco_data +
@@ -309,7 +326,7 @@ ggtree(tree, linewidth = 0.7) %<+%
 ```
 
 2. Have a close look at the phylogeny with the ecomorph data mapped by species. Compare this to the phylogeny with the islands mapped by species. Given both of these phylogenies, how do you interpret the evolution of the different ecomorphs?
-```
+```text
 The ecomorphs evolved independently on each island.
 ```
 
