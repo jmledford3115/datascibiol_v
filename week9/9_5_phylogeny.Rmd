@@ -1,5 +1,5 @@
 ---
-title: "Phylogeny"
+title: "Week 9.5: Phylogeny"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -16,22 +16,22 @@ library("ggtree")
 ## Background
 We are going to use the _Anolis_ sequence data to reconstruct their evolutionary history. A **phylogeny** is a branching diagram that shows evolutionary relationships among a group of organisms. Before we start, it is important to review some phylogenetic concepts so that we can interpret our results.
 
-When building phylogenies, we are usually focused on a specific taxonomic group. This is the "ingroup" and the focus of our scientific question; i.e. what are the relationships among the _Anoles_? But, we also need a group that is closely related to the ingroup but not actually part of it. This is the "outgroup". In the _Anolis_ data, this is the genus _Leiocephalus_. Eventually, we will use _Leiocephalus_ to "root" our phylogeny.
+When building phylogenies, we are usually focused on a specific taxonomic group. This is the "ingroup" and the focus of our scientific question; i.e. what are the relationships among _Anolis_? But, we also need a group that is closely related to the ingroup but not actually part of it. This is the "outgroup". In the _Anolis_ data, this is the genus _Leiocephalus_. We use _Leiocephalus_ to "root" our phylogeny.
 
-While the steps of building a tree are relatively straightforward, the math behind building trees is very complex. We won't get into the algorithms and details of how building trees works. For that, I recommend EVE 103 (Phylogeny, Speciation & Macroevolution).
+While the steps of building a tree are relatively straightforward, the math behind building trees is very complex. We won't get into the algorithms and details of how alignments, model testing, and building trees works. For that, I recommend EVE 103 (Phylogeny, Speciation & Macroevolution).
 
 The steps we will follow include:
-1. Aligning the DNA nucleotide sequence data to establish homology
-2. Estimating the tree using maximum likelihood (this includes model estimation)
-3. Visualizing the tree
-4. Using the tree to interpret relationships
+1. Aligning the DNA nucleotide sequence data to establish homology.
+2. Estimating the tree using maximum likelihood (this includes model estimation).
+3. Visualizing the tree.
+4. Using the tree to interpret relationships.
 
-Understanding how to interpret trees is an important topic in several classes, but I recommend this [short video](URL) to get started. Without this background, the analyses that follow won't make much sense- take some time to review!
+Understanding how to interpret trees is an important topic in several classes, but I recommend this [short video](URL) to get started. Without this background, the analyses that follow will not make much sense, so take some time to review!
 
 ## Step 1: Sequence Alignment
 In the `data` folder, we have a FASTA file called `anolis.fas` containing 17 DNA sequences. These sequences are all from the same protein-coding mitochondrial gene, but each sequence comes from a different taxon.  
 
-Although the sequences represent the same gene, evolution has altered them over time through mutations, insertions, and deletions. As a result, the sequences may differ slightly in both nucleotide composition and length. Before we can infer a phylogeny, we must determine which nucleotide positions are evolutionarily comparable across all taxa.  
+Although the sequences represent the same gene, evolution has altered them over time through mutations, insertions, and deletions. As a result, the sequences may differ in both nucleotide composition and length. Before we can infer a phylogeny, we must determine which nucleotide positions are evolutionarily comparable across all taxa.  
 
 This process is called **sequence alignment**. The goal of alignment is to establish **homology**, meaning that each column in the alignment represents nucleotides that descended from the same ancestral position. After alignment, the data are organized into a matrix in which:  
 
@@ -54,12 +54,12 @@ Have a look at the alignment using [wasabi](http://was.bi/).
 1. Click the blank page at the top left
 2. Click `Import` to upload your aligned data.
 
-You should now see a color-coded (by nucleotide) data matrix. If you scroll to the right, you will see areas that line up nicely and others that have blank spaces- these are gaps. In this case the alignment looks pretty good so we won't make any adjustments.
+You should now see a color-coded (by nucleotide) data matrix. If you scroll to the right, you will see areas that line up nicely and others that have blank spaces. These are gaps. In this case the alignment looks pretty good, so we will not make any adjustments.
 
 ## Step 2: Phylogeny Estimation
-Most phylogenies are estimated using programs that run on command-line. The terminal on [sandbox.bio](https://sandbox.bio/playgrounds/terminal) has a program called FastTree installed, but I think we can do better.
+Most phylogenies are estimated using programs that run on the command line. The terminal on [sandbox.bio](https://sandbox.bio/playgrounds/terminal) has a program called FastTree installed, which is OK, but we can do better.
 
-Navigate to [Raxml GUI 2.0](https://antonellilab.github.io/raxmlGUI/) and download/install the program for your operating system. When you open the program, you will see a nice graphical interface with several boxes. The boxes on the far right will show the commands being built and the progress.
+Navigate to [Raxml GUI 2.0](https://antonellilab.github.io/raxmlGUI/) and download/install the program for your operating system. When you open the program, you will see a nice graphical interface with several boxes. The boxes on the far right show the commands being built and the progress.
 
 1. Under `input` load the `anolis_aligned.fasta` file.
 2. Once the file is imported, the box will turn green and give some basic information.
@@ -83,16 +83,18 @@ There are many programs that help with tree visualization and manipulation. A go
 
 ![My Anolis Tree](images/anolis.png)   
 
-> Tip: What is a bootstrap value? A bootstrap is a statistical method used to evaluate support for a node. For the purposes of our class, any value less than 50% is suspicious and indicates weak support for that relationship.
+> Tip: What is a bootstrap value? A bootstrap is a statistical method used to evaluate support for a node. For the purposes of our class, any value less than 50% is suspicious and indicates weak support for that relationship (node).
 
 ### Tree Visualization in `ggtree`
 There are several R packages that help produce publication-quality phylogenies. The package `ggtree` uses similar syntax to `ggplot`, so it will be familiar.
 
+#### Load the tree
 First, load in the phylogeny. In this case, we will load the best tree estimated by RAxML.
 ```{r}
 tree <- read.tree("data/anolis_analysis/anolis_phylogeny.raxml.bestTree.tre")
 ```
 
+#### Summarize the tree
 The command `tree` provides basic information. Notice that this tree does not have bootstrap values. That is because `anolis_phylogeny.raxml.bestTree.tre` stores only the best tree topology. The file you uploaded to iTol, `anolis_phylogeny.raxml.support.tre`, includes the bootstrap support values mapped onto that tree.
 ```{r}
 tree
@@ -111,10 +113,11 @@ Nnode(tree)     # number of internal nodes
 tree$tip.label  # species names
 ```
 
-To visualize a tree, we use `ggtree`. It uses a similar syntax to `ggplot`. In order to make the taxa appear without being cut off, we need to make a few adjustments on the x and y.
+#### Build a basic tree plot
+To visualize a tree, we use `ggtree`. It uses similar syntax to `ggplot`. In order to make the taxa appear without being cut off, we need to make a few adjustments to the x and y axes.
 ```{r}
-ggtree(tree)+
-  geom_tiplab(size = 3)+
+ggtree(tree) +
+  geom_tiplab(size = 3) +
   geom_treescale(
     x = .9,
     y = .8)
@@ -126,24 +129,25 @@ In this command:
 - `geom_tiplab(size = 3)` adds species labels at the tips.
 - `geom_treescale()` adds a branch length scale bar to the figure.
 
-Of course, we can always add more aesthetics just like in `ggplot`.
+#### Add styling
+Of course, we can always add more aesthetics, just like in `ggplot`.
 ```{r}
-ggtree(tree, linewidth=0.7) +
+ggtree(tree, linewidth = 0.7) +
   geom_tiplab(
     size = 3,
     offset = 0.01,
     fontface = "italic") +
-  xlim(0, 1)+
-  labs(title = "Anolis Phylogeny")+
+  xlim(0, 1) +
+  labs(title = "Anolis Phylogeny") +
   geom_treescale(
     x = .9,
     y = .8,
     width = 0.05,
-    fontsize = 3)+
+    fontsize = 3) +
   theme(plot.title = element_text(
-      size = 16,
-      face = "bold",
-      hjust = 0.5))
+    size = 16,
+    face = "bold",
+    hjust = 0.5))
 ```
 
 In this command:
@@ -156,13 +160,15 @@ In this command:
 - `theme()` adjusts the title appearance.
 
 ## Step 4: Interpretation
-Recall in homework 4, we analyzed traits of _Anolis_ lizards. Because this is the same study, we have the chance to connect the morphology and phylogeny. On the Caribbean islands, the anoles have four different ecomorphs: grass-bush, trunk-crown, trunk-ground, twig.
+Recall in homework 4, we analyzed traits of _Anolis_ lizards. Because this is data from the same study, we have the chance to connect the morphology and phylogeny. On the Caribbean islands, the anoles have four different ecomorphs: grass-bush, trunk-crown, trunk-ground, twig.
 
+### Load the trait data
 Load in the trait data as `eco_data`.
-```{r}
+```{r message=FALSE, warning=FALSE}
 eco_data <- read_csv("data/anolis_eco_data.csv")
 ```
 
+### Match species names
 Have a look at the structure of `eco_data`.
 ```{r}
 glimpse(eco_data)
@@ -180,16 +186,17 @@ eco_data$species
 
 The operator `%<+%` joins the trait data to the tree, so the values in `eco_data$species` must match `tree$tip.label` exactly. Because the outgroup is missing from `eco_data`, it will not receive an ecomorph label.
 
+### Map ecomorph data to the tree
 Now we can plot the tree as normal, but color the tip labels by ecomorph.
 ```{r}
-ggtree(tree, linewidth=0.7) %<+% 
+ggtree(tree, linewidth = 0.7) %<+%
   eco_data +
-  geom_tiplab(aes(color = ecomorph), 
-              size = 3, 
-              offset = 0.01, 
+  geom_tiplab(aes(color = ecomorph),
+              size = 3,
+              offset = 0.01,
               fontface = "italic") +
   labs(title = "Anolis Phylogeny",
-       color = "Ecomorph")+
+       color = "Ecomorph") +
   geom_treescale(
     x = .9,
     y = .8,
@@ -197,8 +204,8 @@ ggtree(tree, linewidth=0.7) %<+%
     fontsize = 3)
 ```
 
-And, if we want to make a very fancy plot there are many options.
-```{r}
+And, if we want to make a very fancy plot, there are many options.
+```{r message=FALSE, warning=FALSE}
 ggtree(tree, linewidth = 0.7) %<+%
   eco_data +
   
@@ -260,14 +267,14 @@ ggtree(tree, linewidth = 0.7) %<+%
 ## Practice
 1. Instead of coloring the tips by ecomorph, produce the same phylogeny with the tips colored by island.
 ```{r}
-ggtree(tree, linewidth=0.7) %<+% 
+ggtree(tree, linewidth = 0.7) %<+%
   eco_data +
-  geom_tiplab(aes(color = island), 
-              size = 3, 
-              offset = 0.01, 
+  geom_tiplab(aes(color = island),
+              size = 3,
+              offset = 0.01,
               fontface = "italic") +
   labs(title = "Anolis Phylogeny",
-       color = "Island")+
+       color = "Island") +
   geom_treescale(
     x = .9,
     y = .8,
@@ -275,7 +282,7 @@ ggtree(tree, linewidth=0.7) %<+%
     fontsize = 3)
 ```
 
-```{r}
+```{r message=FALSE, warning=FALSE}
 ggtree(tree, linewidth = 0.7) %<+%
   eco_data +
   

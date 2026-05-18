@@ -1,5 +1,5 @@
 ---
-title: "Introduction to BLAST"
+title: "Week 9.4: Introduction to BLAST"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -19,13 +19,13 @@ The **National Center for Biotechnology Information (NCBI)** is part of the U.S.
 - **RefSeq** — a curated, non-redundant collection of reference DNA, RNA, and protein sequences
 - **BLAST** (*Basic Local Alignment Search Tool*) — a tool used to compare biological sequences against databases to identify similarity
 
-You can think of NCBI as a large digital library of biological data. When researchers generate new DNA or protein sequences, they often deposit them into NCBI databases so the data are publicly available to the scientific community.
+You can think of NCBI as a large digital library of biological data. When researchers generate new DNA or protein sequences, they often deposit them into NCBI databases so the data are available to the scientific community.
 
-In this tutorial, you will be introduced to NCBI and learn how biological sequence data can be accessed and analyzed from the command line. We will focus primarily on BLAST because it is one of the most widely used tools in bioinformatics for identifying sequence similarity, inferring gene identity, and exploring evolutionary relationships.
+In this tutorial, you will be introduced to NCBI and learn how sequence data can be accessed and analyzed from the command line. We will focus primarily on BLAST because it is one of the most widely used tools in bioinformatics for identifying sequence similarity, inferring gene identity, and exploring evolutionary relationships.
 
 ## BLAST — Basic Local Alignment Search Tool
 
-**BLAST** (*Basic Local Alignment Search Tool*) is a program that searches biological databases for sequences similar to a query sequence you provide. It works by breaking the query sequence into short sequence fragments ("words"), locating matching regions in a database, and then extending those matches to identify high-scoring local alignments.
+**BLAST** (*Basic Local Alignment Search Tool*) is a program that searches biological databases for sequences similar to a query sequence you provide. It works by breaking the query sequence into short sequence fragments (called "words"), locating matching regions in a database, and then extending those matches to identify high-scoring local alignments.
 
 BLAST is similar to a search engine, but instead of searching for words in web pages, it searches for similarity among DNA, RNA, or protein sequences.
 
@@ -80,7 +80,7 @@ The word size does not change during the search. Instead, the seed match serves 
 
 ### 3. Extend the Seed Matches
 
-Once a promising seed match is found, BLAST extends the alignment in both directions to determine whether nearby regions are also similar.
+Once a seed match is found, BLAST extends the alignment in both directions to determine whether nearby regions are also similar.
 
 For example, the initial seed match may be:
 
@@ -191,7 +191,7 @@ We are going to start by using the web interface for BLAST. There are a lot of o
 
 5. Click the **"BLAST"** button and wait for results (this can take 30 seconds to several minutes).
 
-> Tip: It may seem odd that we are blasting a sequence that we already know, but we are doing this to make sure things are working as expected. We will get practice using BLAST on unknown sequences shortly.
+> Tip: It may seem odd that we are blasting a sequence that we already know, but we are doing this to make sure things are working as expected. We will get practice using BLAST on unknown sequences later.
 
 6. Examine your results:
    - **Max Score** — the highest alignment score between your query and a database sequence. Higher is better.
@@ -241,7 +241,7 @@ To make searches efficient, the typical workflow involves building a local datab
 
 We build a database using `makeblastdb`. But, before we can make the database we need to download all of the sequences that go in it. Because this takes a long time, I did this step for you. I downloaded all _Anolis_ sequences for the `ND2` gene from NCBI. That's over 6000 sequences! This file is called `anolis_nd2.fasta` and it is in the data folder.
 
-Just as before, you need to upload this to the `input` directory in your [sandbox.bio](https://sandbox.bio/playgrounds/terminal) terminal. Then, navigate to your `input` directory; if `input` isn't your current working directory this is not going to work!
+Just as before, you need to upload `anolis_nd2.fasta` to the `input` directory in your [sandbox.bio](https://sandbox.bio/playgrounds/terminal) terminal. Then, navigate to your `input` directory; if `input` isn't your current working directory this is not going to work!
 
 Now, run the following (it's OK to copy/paste):
 ```bash

@@ -1,5 +1,5 @@
 ---
-title: "Week 7 Introduction"
+title: "Week 9.1: Introduction"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -15,12 +15,12 @@ library("tidyverse")
 During week 9, we will learn to use the command-line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows.
 
 **At the end of week 9, you will be able to:**    
-1. QQQ.  
-2. QQQ.  
-3. QQQ.  
-4. QQQ.  
-5. QQQ.  
-6. QQQ.  
+1. Use the UNIX command-line to navigate directories, inspect files, and manage simple bioinformatics workflows.  
+2. Explain the structure of a command-line instruction, including the command, options, and file path.  
+3. Use `seqkit` to summarize, filter, sort, and extract information from `fasta` files.  
+4. Explain how BLAST works and choose an appropriate BLAST search type for a DNA or protein sequence.  
+5. Run BLAST searches using both the NCBI web interface and the command-line, and interpret key outputs such as percent identity, query cover, and E-value.  
+6. Describe the main steps in a phylogenetic analysis, including sequence alignment, tree estimation, visualization, and interpretation of evolutionary relationships.  
 
 ## A word of caution
 As you work through the tutorials, there will be opportunities for you to passively copy/paste and run code. In some cases, this is OK but I _strongly recommend_ that you type out the code. This will help you remember the commands and experience the "joy" of making and correcting errors.

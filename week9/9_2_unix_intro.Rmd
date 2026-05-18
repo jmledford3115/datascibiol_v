@@ -1,5 +1,5 @@
 ---
-title: "Introduction to UNIX"
+title: "Week 9.2: Introduction to UNIX"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -12,26 +12,26 @@ library("tidyverse")
 ```
 
 ## Introduction
-The exercises in this tutorial are drawn from and inspired by a combination of resources. They include examples from `sandbox.bio` and "Just Enough Unix for Bioinformatics". The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis.
+The exercises in this tutorial are inspired by a combination of resources. They include examples from `sandbox.bio` and "Just Enough Unix for Bioinformatics". The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis.
 
 ## Definitions
 Before getting started, it's important to understand some basic terms.  
 
-- `LINUX`: An open-source Unix-like operating system widely used in science, programming, servers, and high-performance computing.
 - `UNIX`: A family of operating systems originally developed in the 1970s. UNIX introduced many concepts still used in modern computing, including the file system structure and command-line tools.
+- `LINUX`: An open-source Unix-like operating system widely used in science, programming, servers, and high-performance computing.
 - `Command-line`: A text-based way of interacting with a computer by typing commands instead of clicking buttons in a graphical interface.
 - `Shell`: A program that interprets commands entered in the command-line and communicates with the operating system.
 - `Bash`: A popular Unix shell and command language. Bash allows users to navigate files, run programs, automate tasks, and write scripts.
 
 ## Why use a command-line?
-A **GUI** (graphical user interface) like R Studio makes it easier to interact with programs because you can point and click to accomplish tasks. They also have a lot of visual flexibility which makes programming more intuitive. But, they often hide a lot from the user. A command-line interface is more precise because the user explicitly types commands to tell the computer what to do. Although this can feel less forgiving, it provides greater control and makes complex or repetitive tasks easier to automate.
+A **GUI** (graphical user interface) like R Studio makes it easier to interact with programs because you can point and click to accomplish tasks. They also have a lot of visual flexibility which makes programming more intuitive. But, they often hide a lot from the user. A command-line interface is more precise because the user explicitly types commands to tell the computer what to do. Although this can feel less forgiving, it provides greater control and makes repetitive tasks easier to automate.
 
 There is also the issue that many programs written by biologists don't have a GUI. They must be used from the command-line.
 
 Finally, command-line skills are essential for working on remote servers and high-performance computing clusters. Modern genomic datasets are often too large to analyze efficiently on a personal computer, so biologists use powerful remote systems that are accessed through the command-line.
 
 ## Access to the command-line
-We will practice UNIX commands in a [bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell on `sandbox.bio`. If you use a Mac computer, you can also open the **Terminal** application locally, although modern Macs usually start in the `zsh` shell by default.
+We will practice UNIX commands in a [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) shell on `sandbox.bio`. If you use a Mac computer, you can also open the **Terminal** application locally, although modern Macs usually start in the `zsh` shell by default.
 
 Windows is not a UNIX-based operating system, so the default command-line environment is different from the one used here. One way to access a Bash-like shell on Windows is to use [Git Bash](https://gitforwindows.org/).  
 
@@ -71,7 +71,7 @@ grep "Chicken" orders.tsv | wc -l
 Wed May 13 22:50:11 UTC 2026
 ```
 
-> Tip: When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). As you work through the rest of the tutorial, be sure to enter the commands and practice.
+> Tip: When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `Bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). It is listed under `Playgrounds` as `Command-line`. As you work through the rest of the tutorial, be sure to enter the commands and practice.
 
 ## Structure of a UNIX command
 
@@ -88,9 +88,9 @@ head -n 5 orders.tsv
 `head` is the command, `-n 5` are the options, and `orders.tsv` is the filepath. This last one is a little strange here because the file is in your current working directory, but it could be somewhere else! In that case, we would need to specify the path.  
 
 ## Essentials
-Working in a command-line can mean a lot of typing. Fortunately, there are a few tricks to help. The up and down arrows will cycle through your most recent commands. So, it is easy to scroll back and edit commands to save typing. Just like in R, `bash` also has tab complete- this will become super important as we progress.
+Working on the command line can mean a lot of typing. Fortunately, there are a few tricks to help. The up and down arrows will cycle through your most recent commands. So, it is easy to scroll back and edit commands to save typing. Just like in R, Bash also has tab complete. This will become super important as we progress.
 
-Give it a try! In `bash` use the up and down arrows to see your recent commands. You can also use:
+Give it a try! In Bash, use the up and down arrows to see your recent commands. You can also use:
 ```bash
 history
 ```
@@ -104,7 +104,7 @@ In a graphical environment (like your desktop), it is easy to open and close fol
 
 In the command-line, we use typed commands to navigate directories and to create, move, copy, and delete files. This may feel cumbersome at first, but these skills are essential for working efficiently.  
 
-As you already know, the command `pwd` prints your **current working directory**. Before doing anything else, it is a good idea to know where you are starting from. Type the following command into `bash`:
+As you already know, the command `pwd` prints your **current working directory**. Before doing anything else, it is a good idea to know where you are starting from. Type the following command into Bash:
 
 ```bash
 pwd
@@ -135,7 +135,7 @@ This output is fine, but I prefer to see more information. If we just use `ls` i
 man ls # press q to quit the manual
 ```
 
-Here are the options I most frequently use- give them a try to see how they present information.
+Here are the options I most frequently use. Give them a try to see how they present information.
 ```bash
 ls -F
 ls -l
@@ -211,7 +211,7 @@ Let's add another quote. "The only certainty is that nothing is certain. -Pliny 
 cat test_file
 ```
 
-> Tip: As we move on to real data, it is important to keep in mind that sequence data can be very large. Even though your computer will do it, you would not want to open a genome using `nano` or show it using `cat`. This is where `head` and other bioinformatics tools become helpful.
+> Tip: As we move on to real data, it is important to keep in mind that sequence data can be very large. Even though your computer will do it, you would not want to open a genome using `nano` or show it using `cat`. This is where `head`, `tail` and other bioinformatics programs become helpful.
 
 To keep things organized, remove the file.
 ```bash
@@ -229,9 +229,9 @@ ls
 ```
 
 ## Load the data
-In the data folder for week 9, there is a file called `anolis.fas`. The [data](https://doi.org/10.1126/science.279.5359.2115) are from: Losos, Jonathan B., Todd R. Jackman, Allan Larson, Kevin de Queiroz, and Lourdes Rodrı́guez-Schettino. “Contingency and Determinism in Replicated Adaptive Radiations of Island Lizards.” Science 279, 5359 (1998): 2115–2118.
+In the data folder for week 9, there is a file called `anolis.fas`. These data came from [D. Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos, ECOLOGICAL OPPORTUNITY AND THE RATE OF MORPHOLOGICAL EVOLUTION IN THE DIVERSIFICATION OF GREATER ANTILLEAN ANOLES, Evolution, Volume 64, Issue 9, 1 September 2010, Pages 2731–2745](https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true). The original research article is included in the `resources` folder.
 
-We need to add the `anolis.fas` data to the `input` directory we just created. Because we are using a virtual instance of `bash`, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal) click the sprocket. Then click `Import files`. Choose the file `anolis.fas`.
+We need to add the `anolis.fas` data to the `input` directory we just created. Because we are using a virtual instance of Bash, the data need to be uploaded. In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal), click the sprocket. Then click `Import files`. Choose the file `anolis.fas`.
 
 If you use `ls` you will see that `anolis.fas` is not in the `input` directory. How do we move it? The `mv` command stands for move.
 ```bash

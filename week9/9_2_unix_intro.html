@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-17" />
+<meta name="date" content="2026-05-18" />
 
 <title>Introduction to UNIX</title>
 
@@ -374,31 +374,31 @@ display: none;
 
 
 <h1 class="title toc-ignore">Introduction to UNIX</h1>
-<h4 class="date">2026-05-17</h4>
+<h4 class="date">2026-05-18</h4>
 
 </div>
 
 
 <div id="introduction" class="section level2">
 <h2>Introduction</h2>
-<p>The exercises in this tutorial are drawn from and inspired by a
-combination of resources. They include examples from
-<code>sandbox.bio</code> and “Just Enough Unix for Bioinformatics”. The
-latter was developed by many excellent programmers (Profs. Korpf and
-Maloof), and is used in BIS 180L at UC Davis.</p>
+<p>The exercises in this tutorial are inspired by a combination of
+resources. They include examples from <code>sandbox.bio</code> and “Just
+Enough Unix for Bioinformatics”. The latter was developed by many
+excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L
+at UC Davis.</p>
 </div>
 <div id="definitions" class="section level2">
 <h2>Definitions</h2>
 <p>Before getting started, it’s important to understand some basic
 terms.</p>
 <ul>
-<li><code>LINUX</code>: An open-source Unix-like operating system widely
-used in science, programming, servers, and high-performance
-computing.</li>
 <li><code>UNIX</code>: A family of operating systems originally
 developed in the 1970s. UNIX introduced many concepts still used in
 modern computing, including the file system structure and command-line
 tools.</li>
+<li><code>LINUX</code>: An open-source Unix-like operating system widely
+used in science, programming, servers, and high-performance
+computing.</li>
 <li><code>Command-line</code>: A text-based way of interacting with a
 computer by typing commands instead of clicking buttons in a graphical
 interface.</li>
@@ -417,8 +417,8 @@ accomplish tasks. They also have a lot of visual flexibility which makes
 programming more intuitive. But, they often hide a lot from the user. A
 command-line interface is more precise because the user explicitly types
 commands to tell the computer what to do. Although this can feel less
-forgiving, it provides greater control and makes complex or repetitive
-tasks easier to automate.</p>
+forgiving, it provides greater control and makes repetitive tasks easier
+to automate.</p>
 <p>There is also the issue that many programs written by biologists
 don’t have a GUI. They must be used from the command-line.</p>
 <p>Finally, command-line skills are essential for working on remote
@@ -481,9 +481,10 @@ below.</li>
 <pre class="text"><code>Wed May 13 22:50:11 UTC 2026</code></pre>
 <blockquote>
 <p>Tip: When you are done, close <a href="https://sandbox.bio/tutorials/terminal-basics">terminal-basics</a>
-and open the <code>bash</code> shell on <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. As you
-work through the rest of the tutorial, be sure to enter the commands and
-practice.</p>
+and open the <code>bash</code> shell on <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. It is
+listed under <code>Playgrounds</code> as <code>Command-line</code>. As
+you work through the rest of the tutorial, be sure to enter the commands
+and practice.</p>
 </blockquote>
 </div>
 </div>
@@ -620,8 +621,8 @@ worked!</p>
 <p>Tip: As we move on to real data, it is important to keep in mind that
 sequence data can be very large. Even though your computer will do it,
 you would not want to open a genome using <code>nano</code> or show it
-using <code>cat</code>. This is where <code>head</code> and other
-bioinformatics tools become helpful.</p>
+using <code>cat</code>. This is where <code>head</code>,
+<code>tail</code> and other bioinformatics programs become helpful.</p>
 </blockquote>
 <p>To keep things organized, remove the file.</p>
 <pre class="bash"><code>rm test_file</code></pre>
@@ -635,11 +636,12 @@ will make a new directory called <code>input</code>.</p>
 <div id="load-the-data" class="section level2">
 <h2>Load the data</h2>
 <p>In the data folder for week 9, there is a file called
-<code>anolis.fas</code>. The <a href="https://doi.org/10.1126/science.279.5359.2115">data</a> are from:
-Losos, Jonathan B., Todd R. Jackman, Allan Larson, Kevin de Queiroz, and
-Lourdes Rodrı́guez-Schettino. “Contingency and Determinism in Replicated
-Adaptive Radiations of Island Lizards.” Science 279, 5359 (1998):
-2115–2118.</p>
+<code>anolis.fas</code>. These data came from <a href="https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true">D.
+Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos,
+ECOLOGICAL OPPORTUNITY AND THE RATE OF MORPHOLOGICAL EVOLUTION IN THE
+DIVERSIFICATION OF GREATER ANTILLEAN ANOLES, Evolution, Volume 64, Issue
+9, 1 September 2010, Pages 2731–2745</a>. The original research article
+is included in the <code>resources</code> folder.</p>
 <p>We need to add the <code>anolis.fas</code> data to the
 <code>input</code> directory we just created. Because we are using a
 virtual instance of <code>bash</code>, the data need to be uploaded. In

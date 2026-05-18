@@ -1,0 +1,6 @@
+The analysis was run using raxmlGUI 2.0 (version 2.0.17) as follows:
+Analysis: ML + transfer bootstrap expectation + consensus
+Binary: raxml-ng version 1.2.2
+Results saved to: /Users/switters/Desktop
+RAxML was called with these arguments:
+1.) --all --msa /Users/switters/Desktop/hiv_combined_aligned_modified.fasta --model GTR+I+G --prefix /Users/switters/Desktop/hiv_combined_aligned --seed 553952 --outgroup SIV-MON|Mona_monkey|AY340701 --bs-metric tbe --tree rand{1} --bs-trees 100

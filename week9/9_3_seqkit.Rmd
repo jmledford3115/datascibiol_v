@@ -1,5 +1,5 @@
 ---
-title: "Introduction to SeqKit"
+title: "Week 9.3: Introduction to SeqKit"
 date: "`r Sys.Date()`"
 lang: en
 output:
@@ -13,13 +13,13 @@ library("tidyverse")
 
 ## Introduction
 
-The program [SeqKit](https://bioinf.shenwei.me/seqkit/) is a handy tool for manipulating `fasta` files. It is filled with options, but we will only work through some simple examples here. It is already installed in the [sandbox.bio](https://sandbox.bio/playgrounds/terminal) `bash` terminal. This tutorial is based on the [seqkit](https://sandbox.bio/tutorials/seqkit-intro) tutorial on `sandbox.bio`, but is slightly expanded.
+The program [SeqKit](https://bioinf.shenwei.me/seqkit/) is a handy tool for manipulating `fasta` files. It is filled with options, but we will only work through some simple examples here. It is already installed in the [sandbox.bio](https://sandbox.bio/playgrounds/terminal) Bash terminal. This tutorial is based on the [seqkit](https://sandbox.bio/tutorials/seqkit-intro) tutorial on `sandbox.bio`, but is slightly expanded.
 
 ### `stats`
 
 The `stats` command summarizes a `fasta` file. It reports information such as file format, sequence type, number of sequences, and sequence length statistics. Have a look at the `anolis_dna.fas` file using the command below.
 ```bash
-seqkit stats anolis_dna.fas 
+seqkit stats anolis_dna.fas
 ```
 You should see that there are 17 DNA sequences with an average length of 1,410.5 nucleotides.
 
@@ -38,7 +38,7 @@ In this command:
 
 - `--all` asks `seqkit` to report additional statistics, including things like GC content and N50.
 
-Notice that the ratio of G-C is 37.94%. Because G pairs with C using three hydrogen bonds (instead of two for A–T), GC-rich DNA is typically more thermally stable. The typical G-C ratio for reptiles/amphibians is ~38–44% so this looks slightly low but is close to normal.
+Notice that the ratio of G-C is 37.94%. Because G pairs with C using three hydrogen bonds (instead of two for A–T), GC-rich DNA is typically more thermally stable. The typical G-C ratio for reptiles/amphibians is ~38–44% so this is close to normal.
 
 ### `seq`
 
