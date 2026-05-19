@@ -60,7 +60,7 @@ A boxplot is best because it compares the spread, median, and overall distributi
 ```
 
 ## About the Data
-In the week 4 folder there is a second folder called `data`. Inside the `data` folder, there is a .csv file called `anolis_dat.csv`. These data came from [D. Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos, ECOLOGICAL OPPORTUNITY AND THE RATE OF MORPHOLOGICAL EVOLUTION IN THE DIVERSIFICATION OF GREATER ANTILLEAN ANOLES, Evolution, Volume 64, Issue 9, 1 September 2010, Pages 2731–2745](https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true). The original research article is included in the data folder.  
+In the week 4 folder there is a second folder called `data`. Inside the `data` folder, there is a .csv file called `anolis_dat.csv`. These [data](https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true) came from D. Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos, Ecological opportunity and the rate of morphological evolution in the diversification of Greater Antillean anoles, Evolution, Volume 64, Issue 9, 1 September 2010, Pages 2731–2745. The original research article is included in the data folder.  
 
 _Anolis_ is a genus of lizards commonly known as anoles. Anoles are found throughout the Americas, but are especially diverse in the Caribbean. The data include morphological measurements for _Anolis_ lizards from the islands of the Greater Antilles. These data can be used to study patterns of morphological evolution and adaptation in _Anolis_ lizards.  
 

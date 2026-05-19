@@ -58,7 +58,7 @@ gestation <-
          body_mass=bodymass)
 ```
 
-**1. (QQQ points) Use at least two summary functions of your choice to get an idea of the structure of the data.**
+**1. (2 points) Use at least two summary functions of your choice to get an idea of the structure of the data.**
 ```{r}
 dim(gestation)
 ```
@@ -79,13 +79,13 @@ summary(gestation)
 gestation %>% distinct(order)
 ```
 
-**2. (QQQ points) The variable `species` includes two names separated by a space. Use separate to pull these apart into two new variables, `genus` and `species`.**
+**2. (2 points) The variable `species` includes two names separated by a space. Use separate to pull these apart into two new variables, `genus` and `species`.**
 ```{r}
 gestation <- gestation %>% 
   separate(species, into=c("genus", "species"), sep=" ")
 ```
 
-**3. (QQQ) Because the mammals in the data have large differences in `mass`, `gestation_length`, and `longevity` they need to be scaled for comparison. Use mutate to create three new variables for `body_mass`, `gestation_length`, and `longevity` that are scaled to log10.**
+**3. (3 points) Because the mammals in the data have large differences in `mass`, `gestation_length`, and `longevity` they need to be scaled for comparison. Use mutate to create three new variables for `body_mass`, `gestation_length`, and `longevity` that are scaled to log10.**
 ```{r}
 gestation <- gestation %>% 
   mutate(log10_body_mass=log10(body_mass),
@@ -93,7 +93,7 @@ gestation <- gestation %>%
          log10_longevity=log10(longevity))
 ```
 
-**4. (QQQ points) One of the conclusions in the study is that while `body_mass` and `gestation_length` are positively correlated, there are some orders of mammals where this is not the case. Start by building a scatterplot that shows the relationship between `log10_body_mass` and `log10_gestation_length`. Be sure to include a line of best fit to show the relationship.**
+**4. (3 points) One of the conclusions in the study is that while `body_mass` and `gestation_length` are positively correlated, there are some orders of mammals where this is not the case. Start by building a scatterplot that shows the relationship between `log10_body_mass` and `log10_gestation_length`. Be sure to include a line of best fit to show the relationship.**
 ```{r}
 gestation %>% 
   ggplot(aes(x=log10_body_mass, y=log10_gestation_length))+
@@ -106,7 +106,7 @@ gestation %>%
        y="Log10 Gestation Length")
 ```
 
-**5. (QQQ points) Building on the plot from question 4, build the same plot but this time compare `log10_body_mass` and `log10_longevity`.**
+**5. (3 points) Building on the plot from question 4, build the same plot but this time compare `log10_body_mass` and `log10_longevity`.**
 ```{r}
 gestation %>% 
   ggplot(aes(x=log10_body_mass, y=log10_longevity))+
@@ -119,7 +119,7 @@ gestation %>%
        y="Log10 Longevity")
 ```
 
-**6. (QQQ points) According to the study, the plots that you made in questions 4 and 5 don't tell the whole story because some orders of mammals have a different pattern. Build an app that produces a scatterplot but allows users to choose the y-axis and the taxonomic `order`. Be sure to include the line of best fit and clean aesthetics. Which taxonomic order(s) stand out as not following the normal (i.e., strongly positive) relationship for `log10_gestation_length` and `log10_longevity`?**
+**6. (9 points) According to the study, the plots that you made in questions 4 and 5 don't tell the whole story because some orders of mammals have a different pattern. Build an app that produces a scatterplot but allows users to choose the y-axis and the taxonomic `order`. Be sure to include the line of best fit and clean aesthetics. Which taxonomic order(s) stand out as not following the normal (i.e., strongly positive) relationship for `log10_gestation_length` and `log10_longevity`?**
 
 ```
 log10_gestation_length: Afrosoricida, Cetacea (weak), Pinnipeds
@@ -180,7 +180,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-**7. (QQQ points) Build an app that allows users to evaluate mean `body_mass`, `longevity`, and `gestation_length` within a selected taxonomic `order`. The output should be a data table where users can control the number of genera displayed. Use the example below as a reference.**
+**7. (9 points) Build an app that allows users to evaluate mean `body_mass`, `longevity`, and `gestation_length` within a selected taxonomic `order`. The output should be a data table where users can control the number of genera displayed. Use the example below as a reference.**
 ```{r}
 gestation %>% 
   select(genus, species, order, body_mass, longevity, gestation_length) %>% 
@@ -245,7 +245,7 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-**8. (QQQ points) Deploy both apps on `shinyapps.io`. Provide URL'S for each app below.**
+**8. (4 points) Deploy both apps on `shinyapps.io`. Provide URL'S for each app below.**
 ```
 https://bis15.shinyapps.io/mammals_gestation_scatter/
 

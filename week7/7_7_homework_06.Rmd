@@ -90,7 +90,7 @@ salamander_no_nas <- tryCatch(
 )
 ```
 
-**1. (QQQ points) Do some online research and find the latitude and longitude limits for California. Use `filter` to restrict the data only to observations within California. Store this new dataframe as `salamander_ca`.**
+**1. (2 points) Do some online research and find the latitude and longitude limits for California. Use `filter` to restrict the data only to observations within California. Store this new dataframe as `salamander_ca`.**
 ```{r}
 salamander_ca <- salamander_no_nas %>% 
   filter(
@@ -100,7 +100,7 @@ salamander_ca <- salamander_no_nas %>%
     latitude <= 42.1)
 ```
 
-**2. (QQQ points) Use `sf` to convert `salamander_ca` to a spatial object. Store this new object as `salamander_aa`. We will use coordinate reference system, `crs=4326`. Check to see that `salamander_aa` is stored under the correct coordinate reference system.**
+**2. (3 points) Use `sf` to convert `salamander_ca` to a spatial object. Store this new object as `salamander_aa`. We will use coordinate reference system, `crs=4326`. Check to see that `salamander_aa` is stored under the correct coordinate reference system.**
 ```{r}
 salamander_aa <- salamander_ca %>%
   st_as_sf(coords = c("longitude", "latitude"), # tells R which columns have the lat/long
@@ -112,18 +112,18 @@ salamander_aa <- salamander_ca %>%
 st_crs(salamander_aa) #EPSG:4326 
 ```
 
-**3. (QQQ points) Download the base map of California. Store this as a new object `california`. In this case, it will be best to not have county outlines.**
+**3. (2 points) Download the base map of California. Store this as a new object `california`. In this case, it will be best to not have county outlines.**
 ```{r message=FALSE, warning=FALSE}
 california <- states(class = "sf") %>% 
   filter(NAME == "California")
 ```
 
-**4. (QQQ points) Check the coordinate reference system for `california`. You should notice that it is `NAD83`.**
+**4. (1 point) Check the coordinate reference system for `california`. You should notice that it is `NAD83`.**
 ```{r}
 st_crs(california) #NAD83
 ```
 
-**5. (QQQ points) Convert the `california` california coordinate reference system from `NAD83` to `4326`. Store this as a new object `california_aa`. Double check to see that you made the change.**
+**5. (2 points) Convert the `california` california coordinate reference system from `NAD83` to `4326`. Store this as a new object `california_aa`. Double check to see that you made the change.**
 ```{r}
 california_aa <- california %>%
   st_transform(4326)
@@ -133,12 +133,12 @@ california_aa <- california %>%
 st_crs(california_aa) #EPSG:4326 
 ```
 
-**6. (QQQ points) Show a preliminary map of California.**
+**6. (1 point) Show a preliminary map of California.**
 ```{r}
 ggplot(california_aa) +
   geom_sf()
 ```
-**7. (QQQ points) Make a simple map that shows the distribution of _Ensatina_ in California. Make sure to include a title, appropriate labels, and aesthetics.**
+**7. (3 points) Make a simple map that shows the distribution of _Ensatina_ in California. Make sure to include a title, appropriate labels, and aesthetics.**
 ```{r}
 ggplot() +
   geom_sf(data=california_aa)+
@@ -150,17 +150,17 @@ ggplot() +
   theme_minimal()
 ```
 
-**8. (QQQ points) Load the shapefile (just like in 7_6_spatial_raster.Rmd) for California's ecoregions and store it as a new object `ecoregions`. The file name is `USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg`. These data were downloaded from the [California Open Data Portal.](https://data.ca.gov/dataset/30x30-ecoregions)**
+**8. (2 points) Load the shapefile (just like in 7_6_spatial_raster.Rmd) for California's ecoregions and store it as a new object `ecoregions`. The file name is `USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg`. These data were downloaded from the [California Open Data Portal.](https://data.ca.gov/dataset/30x30-ecoregions)**
 ```{r}
 ecoregions <- st_read("data/USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg")
 ```
 
-**9. (QQQ points) Check the coordinate reference system for `ecoregions`.**
+**9. (1 point) Check the coordinate reference system for `ecoregions`.**
 ```{r}
 st_crs(ecoregions) #NAD83
 ```
 
-**10. (QQQ points) Transform the coordinate reference system for `ecoregions` to `4326`. Store this as a new object `ecoregions_aa`.**
+**10. (2 points) Transform the coordinate reference system for `ecoregions` to `4326`. Store this as a new object `ecoregions_aa`.**
 ```{r}
 ecoregions_aa <- ecoregions %>%
   st_transform(4326)
@@ -170,7 +170,7 @@ ecoregions_aa <- ecoregions %>%
 st_crs(ecoregions_aa)
 ```
 
-**11. (QQQ points) Build a map that overlays each of these layers; i.e. the outline of California with defined ecoregions and the salamander locations. Make sure the map has clear labels and aesthetics. You should fill the ecoregions by `ECOREGION_SECTION`.**
+**11. (9 points) Build a map that overlays each of these layers; i.e. the outline of California with defined ecoregions and the salamander locations. Make sure the map has clear labels and aesthetics. You should fill the ecoregions by `ECOREGION_SECTION`.**
 
 With a legend.
 ```{r}
@@ -227,13 +227,13 @@ ggplot() +
   theme(legend.position = "none")
 ```
 
-**12. (QQQ points) Do some research online about _Ensatina eschscholtzii_ in California. Based on our maps, what do you notice about its distribution? Does it support or refute the hypothesis of a "ring species"?**
+**12. (3 points) Do some research online about _Ensatina eschscholtzii_ in California. Based on our maps, what do you notice about its distribution? Does it support or refute the hypothesis of a "ring species"?**
 
 ```
 _Ensatina eschscholtzii_ is absent from the Central Valley. This supports the hypothesis that it is a ring species (although we aren't genetically testing zones in where they meet in the North and South ).
 ```
 
-**13. (QQQ points) Use the `salamander_aa` data to make an interactive map using `mapview`.**
+**13. (4 points) Use the `salamander_aa` data to make an interactive map using `mapview`.**
 ```{r}
 if (nrow(salamander_aa) == 0) {
   "No salamander records were available during knitting, so the interactive map could not be generated."

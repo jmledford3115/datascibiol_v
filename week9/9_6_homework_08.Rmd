@@ -51,29 +51,29 @@ The sequences in this tutorial come from various African primate species known t
 > Each sequence has a specific label:
 > HIV or SIV | host or HIV type | Genbank accession number
 
-**1. (QQQ points) In the data folder, you will find a file `hiv.fas`. Upload this file to your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). Move the file to your `input` directory. What command(s) did you use to move this file?**
+**1. (1 point) In the data folder, you will find a file `hiv.fas`. Upload this file to your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). Move the file to your `input` directory. What command(s) did you use to move this file?**
 ```bash
 mv hiv.fas input
 ```
 
-**2. (QQQ points) How many DNA sequences are in `hiv.fas`? Provide the number and the code you used.**
+**2. (1 point) How many DNA sequences are in `hiv.fas`? Provide the number and the code you used.**
 ```bash
 There are 61 sequences.
 seqkit stats hiv.fas 
 ```
 
-**3. (QQQ points) What is the G-C ratio in `hiv.fas`? Provide the number and the code you used.**
+**3. (1 point) What is the G-C ratio in `hiv.fas`? Provide the number and the code you used.**
 ```bash
 The G-C ratio is 42.24%.
 seqkit stats hiv.fas --all
 ```
 
-**4. (QQQ points) What are the names of the taxa in `hiv.fas`? Provide the code you used (you don't need to copy/paste the list). Make sure you understand the structure of the names as described in `About the data`.**
+**4. (1 point) What are the names of the taxa in `hiv.fas`? Provide the code you used (you don't need to copy/paste the list). Make sure you understand the structure of the names as described in `About the data`.**
 ```bash
 seqkit seq --name hiv.fas
 ```
 
-**5. (QQQ points) What are the three longest sequences in `hiv.fas`? Provide the sequence IDs, length, and the code you used.**
+**5. (2 points) What are the three longest sequences in `hiv.fas`? Provide the sequence IDs, length, and the code you used.**
 ```bash
 SIV-LST|LHoests_monkey|AF328295 2748
 SIV-LST|LHoests_monkey|AF188116 2751
@@ -82,7 +82,7 @@ SIV-SUN|Sun-tailed_monkey|AF131870 2760
 seqkit sort -l hiv.fas | seqkit fx2tab -n -l
 ```
 
-**6. (QQQ points) How many sequences are in `hiv.fas` for HIV-1? How about HIV-2? What is the average sequence length for both? Provide the number, averages, and code you used.**
+**6. (3 points) How many sequences are in `hiv.fas` for HIV-1? How about HIV-2? What is the average sequence length for both? Provide the number, averages, and code you used.**
 ```bash
 seqkit grep -r -p '^HIV-1' hiv.fas | seqkit stats
 13, 2562
@@ -91,7 +91,7 @@ seqkit grep -r -p '^HIV-2' hiv.fas | seqkit stats
 7, 2,592.9
 ```
 
-**7. (QQQ points) I have downloaded genomes of SIV and HIV from Genbank. The sequences are named `proviral_genomes.fasta`. Upload this file to the `input` directory of your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). Then use `makeblastdb` to make a database with the name "proviral_genomes" for blast searches. Show the code you used below.**
+**7. (3 points) I have downloaded genomes of SIV and HIV from Genbank. The sequences are named `proviral_genomes.fasta`. Upload this file to the `input` directory of your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). Then use `makeblastdb` to make a database with the name "proviral_genomes" for blast searches. Show the code you used below.**
 ```bash
 makeblastdb \
    -in proviral_genomes.fasta \
@@ -102,7 +102,7 @@ makeblastdb \
    -blastdb_version 4
 ```
 
-**8. (QQQ points) In the `data` folder, there is a file named `hiv_unknown.fas`. Upload this file to the `input` directory of your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). Perform a blast search using the command-line and the `proviral_genomes` database. Show your top hit and the code you used.**
+**8. (4 points) In the `data` folder, there is a file named `hiv_unknown.fas`. Upload this file to the `input` directory of your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). Perform a blast search using the command-line and the `proviral_genomes` database. Show your top hit and the code you used.**
 ```bash
 blastn \
 -query hiv_unknown.fas \
@@ -113,17 +113,17 @@ blastn \
 MH681607.1:6261-8825    gb|M30502.1|    89.376  2598    0.0     Human immunodeficiency virus 2 isolate BEN, complete genome
 ```
 
-**9. (QQQ points) Use `cat` to add the `hiv_unknown.fas` sequence to `hiv.fas`. Name the new fasta file `hiv_combined.fas`.**
+**9. (1 point) Use `cat` to add the `hiv_unknown.fas` sequence to `hiv.fas`. Name the new fasta file `hiv_combined.fas`.**
 ```bash
 cat hiv.fas hiv_unknown.fas > hiv_combined.fas
 ```
 
-**10. (QQQ points) Use [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html) to align the sequences using default parameters. Once aligned, download the aligned data in `fasta` format. Examine the alignment in [wasabi](http://was.bi/). At what position in the matrix do you start to see a continuous block of aligned nucleotides with few gaps? (hint: the top row shows the nucleotide positions.)**
+**10. (3 points) Use [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html) to align the sequences using default parameters. Once aligned, download the aligned data in `fasta` format. Examine the alignment in [wasabi](http://was.bi/). At what position in the matrix do you start to see a continuous block of aligned nucleotides with few gaps? (hint: the top row shows the nucleotide positions.)**
 ```
 The continuous block begins around position 180.
 ```
 
-**11. (QQQ points) Open the data in RaxML. Select `SIV-MON; Mona monkey; AY340701` as the outgroup. Run `modeltest` and build the phylogeny. Be patient; this will take a few minutes. Once finished, load the tree using `read.tree` and show your results using `ggtree`.**
+**11. (10 points) Open the data in RaxML. Select `SIV-MON; Mona monkey; AY340701` as the outgroup. Run `modeltest` and build the phylogeny. Be patient; this will take a few minutes. Once finished, load the tree using `read.tree` and show your results using `ggtree`.**
 
 Load the tree.
 ```{r}
@@ -144,12 +144,12 @@ ggtree(tree, linewidth = 0.5) +
   xlim(0, 3)
 ```
 
-**12. (QQQ points) Based on the analysis, to which HIV group does our unknown sequence belong?**
+**12. (3 points) Based on the analysis, to which HIV group does our unknown sequence belong?**
 ```
 HIV-2
 ```
 
-**13. (QQQ points) Based on the analysis, what is the likely original host that gave rise to HIV-1?**
+**13. (2 points) Based on the analysis, what is the likely original host that gave rise to HIV-1?**
 ```
 Chimpanzee
 ```
