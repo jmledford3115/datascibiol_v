@@ -1,0 +1,317 @@
+---
+title: "Exam 2"
+author: "Your Student ID Here"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Instructions
+**This exam is due by 9:00p.** Late exams will _not_ be accepted. Please review the exam instructions so you know how to correctly submit the exam for grading. Failure to follow these instructions will result in a 20% deduction. Please ask questions if you need help- I will monitor Slack throughout the day.  
+
+This exam is worth 80 points towards your final grade.  
+
+## Examples
+**All executable code must be placed in R code chunks.**
+```{r}
+# Your code here.
+```
+
+💡 If you get stuck, comment out your code using `#` so your file will knit.  
+
+**All other answers (including written responses) must be enclosed in markdown.**
+```
+Your answer here.
+```
+
+**All plots must have a title and clearly labeled axes to earn credit.** 
+
+Since some questions on the exam use the **command-line**, make sure to put this code in a `bash` chunk.
+```bash
+Your code here.
+```
+
+## Please load the following libraries. 
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+library("janitor")
+library("naniar")
+library("ggmap")
+library("lubridate")
+library("shiny")
+library("shinydashboard")
+library("sf")
+library("leaflet")
+library("mapview")
+library("tigris")
+``` 
+
+## About the data
+This study is focused on the fasting behavior of polar bears (_Ursus maritimus_) in the Southern Beaufort (SB) and Chukchi seas (CS). The data were collected from 1983-2017 and include measurements of blood urea nitrogen (BUN) and creatinine, which are used to calculate a ratio that indicates whether a bear is fasting or not. The original paper is included in the data folder. _It may help to quickly read the abstract before starting the exam._  
+
+The data are from: Rode, K.D., Wilson, R.R., Douglas, D.C., Muhlenbruch, V., Atwood, T.C., Regehr, E.V., Richardson, E.S., Pilfold, N.W., Derocher, A.E., Durner, G.M., Stirling, I., Amstrup, S.C., St. Martin, M., Pagano, A.M., and others, 2017, Spring fasting behavior in a marine apex predator provides an index of ecosystem productivity: Global Change Biology, v. 24, no. 1, p. 410–423, https://doi.org/10.1111/gcb.13933.  
+
+## Data resources
+- https://data.usgs.gov/datacatalog/data/USGS:ASC141
+- https://www.sciencebase.gov/catalog/item/61a1a9e7d34eb622f69743d2
+
+The variables include:  
+- `bear_id`: A unique number given to each bear.    
+- `capture_date`: The data when the bear was tranquilized and assessed.  
+- `popn`: The population to which the bear belongs.  
+- `sex `: Sex of each bear.    
+- `age_class`: The age class of each bear (A=adult, S=subadult).   
+- `mating`: Whether or not the bear is pursuing a mate.  
+- `denning`: Whether or not the bear denned last year.  
+- `lat`: Latitude where the bear was located.  
+- `long`: Longitude where the bear was located.  
+- `urea_nitrogen`: Concentration of urea nitrogen.  
+- `creatinine`: Concentration of creatinine.  
+
+Run the code chunk below to load the data, clean the names, and do some tidying.
+```{r message=FALSE, warning=FALSE}
+polar_bears <- 
+  read_csv("data/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv") %>% 
+  clean_names() %>% 
+  select(-den_method, -no_cubs, -cub_age) %>%
+  filter(age_class==c("A", "S")) %>% 
+  mutate(sex=toupper(sex), 
+         age_class=toupper(age_class))
+```
+
+1. (QQQ points) List the variable names and get an idea of the data structure.
+```{r}
+names(polar_bears)
+```
+
+```{r}
+glimpse(polar_bears)
+```
+
+2. (QQQ points) How are NA's represented in the data? (hint: it is not `NA`).
+```
+NA values are represented as "unknown".
+```
+
+3. (QQQ points) Use `naniar` or `tidyverse` functions to replace all alternative representations of NA with actual NA's.
+```{r}
+polar_bears <- polar_bears %>% 
+  replace_with_na(replace = list(mating = "unknown",
+                                 denning = "unknown"))
+```
+
+4. (QQQ points) Use `naniar` to summarize the distribution of NA's in the data.
+```{r}
+polar_bears %>% 
+  miss_var_summary()
+```
+
+```{r}
+polar_bears %>% 
+  gg_miss_var()
+```
+
+5. (QQQ points) Is sampling even for both sexes? How about for each population? Make a count that shows the number of males and females sampled **by population** and make a plot to visualize the counts.
+```
+Sampling is close to even within each population, but there is a large difference between populations.
+```
+
+```{r}
+polar_bears %>% 
+  count(sex, popn)
+```
+
+```{r}
+polar_bears %>% 
+  ggplot(aes(x=popn, fill=sex))+
+  geom_bar(position="dodge", color="black", alpha=0.75)+
+  labs(
+    x = "Population by Sex",
+    y = "# Bears",
+    title = "Sampling of Bears by Sex")+
+  theme_minimal(base_size = 12)+
+  theme(legend.position = "top",
+        plot.title = element_text(face = "bold"))
+```
+
+6. (QQQ points) How many bears were sampled in each year for both populations? Make a line plot(s) to visualize sampling by year for both populations. (hint: you will need to pull apart the date to get the year in its own column)
+
+`separate`
+```{r}
+polar_bears %>% 
+  separate(capture_date, into=c("year", "month", "day"), sep="-")
+```
+
+`lubridate`
+```{r}
+polar_bears <- polar_bears %>%
+  mutate(capture_date = ymd(capture_date),
+    year = year(capture_date))
+```
+
+Non-faceted version
+```{r}
+polar_bears %>%
+  count(year, popn) %>%
+  ggplot(aes(year, n, color=popn)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  labs(
+    x = "Year",
+    y = "# Bears",
+    title = "Sampling of Bears by Population (1983-2017)",
+    color = "Population")+
+  scale_x_continuous(breaks=seq(1980, 2020, by=5))+
+  theme_minimal(base_size = 12)+
+  theme(legend.position = "top",
+        plot.title = element_text(face = "bold"))
+```
+
+Faceted version
+```{r}
+polar_bears %>%
+  count(year, popn) %>%
+  ggplot(aes(year, n, color=popn)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_x_continuous(breaks=seq(1980, 2020, by=5))+
+  labs(
+    x = "Year",
+    y = "# Bears",
+    title = "Sampling of Bears by Population (1983-2017)")+
+  facet_wrap(~popn)+
+  theme_minimal(base_size = 12)+
+  theme(legend.position = "top",
+        plot.title = element_text(face = "bold"))
+```
+
+7. (QQQ points) What are the min, median, mean, and max values for `urea_nitrogen` and `creatinine`?
+```{r}
+polar_bears %>% 
+  select(urea_nitrogen, creatinine) %>% 
+  summary()
+```
+
+8. (QQQ points) The ratio of `urea_nitrogen` to `creatinine` is used as an index of fasting. To calculate the ratio, we need to multiply `urea_nitrogen` by 0.466, then divide by `creatinine`. Create a new variable called `un_creat_ratio` that contains this calculation.
+```{r}
+polar_bears <- polar_bears %>%
+  mutate(un_creat_ratio = (urea_nitrogen*.466) / creatinine)
+```
+
+9. (QQQ points) The authors of the study categorized bears as fasting if their `un_creat_ratio` was less than or equal to 10. Use `case_when()` to create a new variable called `fasting` that categorizes bears as fasting or not.
+```{r}
+polar_bears <- polar_bears %>%
+  mutate(fasting = case_when(
+      un_creat_ratio <= 10 ~ "yes",
+      un_creat_ratio > 10 ~ "no"))
+```
+
+10. (QQQ points) The authors define two time periods in the study: 1) 1983-1999 and 2) 2000-2016. They found that the number of fasting bears increased between these two time periods in the SB population but decreased in the CS population. Make two tables (one for each time period) that show the percentage of fasting and non-fasting bears by population. Does your analysis support their conclusions?
+```
+Yes, the analysis supports their conclusions. For the SB population in 1983-1999 there were 66.6% fasting bears which increased to 79.8% in 2000-2016. Between 1983-1999 the CS population had 69.7% fasting bears but this decreased to 62.5% in 2000-2016.
+```
+
+```{r}
+polar_bears %>% 
+  filter(between(year, 1983, 1999)) %>% 
+  tabyl(popn, fasting) %>% 
+  adorn_percentages()
+```
+
+```{r}
+polar_bears %>% 
+  filter(between(year, 2000, 2016)) %>% 
+  tabyl(popn, fasting) %>% 
+  adorn_percentages()
+```
+
+11. (QQQ points) Where are the polar bears used in this study located? Make a static (i.e. not interactive) distribution map that shows the locations of  bears by population. (hint: use `color=pop` in the `aes()` of `geom_point()`)
+
+```{r}
+names(polar_bears)
+```
+
+```{r}
+polar_bears_sf <- polar_bears %>%
+  st_as_sf(
+    coords = c("long", "lat"),
+    crs = 4326,
+    remove = FALSE
+  )
+```
+
+
+
+
+```{r}
+polar_bears %>% 
+  select(lat, long) %>% 
+  summary()
+```
+
+```{r}
+lat <- c(62.46 , 72.70)
+long <- c(-173.1 , -134.8 )
+bbox <- make_bbox(long, lat, f=0.10)
+```
+
+```{r}
+map1 <- get_stadiamap(bbox, maptype="stamen_terrain", zoom = 6)
+```
+
+```{r}
+ggmap(map1) +
+  geom_point(data=polar_bears, aes(long, lat, color=popn), size=1.5)+
+  labs(x="Longitude", y="Latitude", title="Polar Bear Distribution by Population")
+```
+
+10. (10 points) Build a simple shiny app that shows the range of `un_creat_ratio` values for both populations. The user should be able to select the fill variable and choose between sex, mating, age_class, denning, and fasting.
+```{r, eval=F, echo=T}
+ui <- fluidPage(
+  
+  selectInput("y",
+              "Select Fill Variable",
+              choices = c("sex",
+                          "mating",
+                          "age_class",
+                          "denning",
+                          "fasting"),
+              selected = "sex"),
+  
+  plotOutput("plot", width="600px", height= "500px")
+  
+)
+
+server <- function(input, output, session) {
+  
+  output$plot <- renderPlot({
+    
+    polar_bears %>% 
+      ggplot(aes(x = popn,
+                 y = un_creat_ratio,
+                 fill = .data[[input$y]]))+
+      geom_boxplot(alpha=0.75)+
+      labs(title="Range of Urea Nitrogen to Creatinine Ratio",
+           x="Population")+
+      theme_minimal(base_size = 14)+
+  theme(legend.position = "top",
+        plot.title = element_text(face = "bold"))
+  })
+}
+
+shinyApp(ui, server)
+```
+
+
+```{r}
+
+```
+
+
+## Submit the Midterm
+1. Save your work and knit the .rmd file.  
+2. Open the .html file and "print" it to a .pdf file in Google Chrome (not Safari).    
+3. Go to the class Canvas page and open Gradescope.  
+4. Submit your .pdf file to the midterm assignment- be sure to assign the pages to the correct questions.  
+5. Commit and push your work to your repository. 
