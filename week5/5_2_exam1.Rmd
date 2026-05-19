@@ -10,7 +10,7 @@ output:
 ## Instructions
 **This exam is due by 9:00p.** Late exams will _not_ be accepted. Please review the exam instructions so you know how to correctly submit the exam for grading. Failure to follow these instructions will result in a 20% deduction. Please ask questions if you need help- I will monitor Slack throughout the day.  
 
-This exam is worth 85 points towards your final grade.  
+This exam is worth 80 points towards your final grade.  
 
 ## Examples
 **All executable code must be placed in R code chunks.**
@@ -47,19 +47,19 @@ The paper compares elephants sampled before intense poaching with elephants meas
 
 This proxy is imperfect, but it lets us investigate the paper's main ideas.  
 
-**1. (4 points) Before starting the analysis, read the abstract of the paper. In 2-3 sentences, describe the main biological question and identify the key response variables being measured.**
+**1. (3 points) Before starting the analysis, read the abstract of the paper. In 2-3 sentences, describe the main biological question and identify the key response variables being measured.**
 ```
 The study tests whether illegal ivory harvesting has reduced tusk size in African elephants by selectively removing individuals with large tusks. The authors compare tusk size relative to body size across historical populations (pre-poaching), surviving individuals, and elephants born after population recovery. Key variables include tusk length and circumference, along with proxies for age or body size such as shoulder height.
 ```
 
 ## Import and inspect the data
-**2. (4 points) Load `elephants.csv` as an object called `elephants`. Clean the variable names so they are lowercase with no spaces or special characters.**
+**2. (3 points) Load `elephants.csv` as an object called `elephants`. Clean the variable names so they are lowercase with no spaces or special characters.**
 ```{r}
 elephants <- read_csv("data/elephants.csv") %>%
   clean_names()
 ```
 
-**3. (5 points) Use at least two functions from recent tutorials to inspect the structure of the data. Include one function that shows variable names or structure, and one function that summarizes the dataset.**
+**3. (4 points) Use at least two functions from recent tutorials to inspect the structure of the data. Include one function that shows variable names or structure, and one function that summarizes the dataset.**
 ```{r}
 dim(elephants)
 ```
@@ -76,7 +76,7 @@ glimpse(elephants)
 summary(elephants)
 ```
 
-**4. (6 points) How are missing values represented? Produce a numerical summary of missingness and then write 1-2 sentences describing which variables have the most missing data.**
+**4. (5 points) How are missing values represented? Produce a numerical summary of missingness and then write 1-2 sentences describing which variables have the most missing data.**
 ```{r}
 miss_var_summary(elephants)
 ```
@@ -132,7 +132,7 @@ elephants <- elephants %>%
   )
 ```
 
-**6. (6 points) Show counts of how many elephants fall into each proxy group by sex.**
+**6. (5 points) Show counts of how many elephants fall into each proxy group by sex.**
 ```{r}
 elephants %>% 
   tabyl(cohort_proxy, sex)
