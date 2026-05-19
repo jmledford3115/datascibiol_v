@@ -39,22 +39,17 @@ library("janitor")
 library("naniar")
 library("ggmap")
 library("lubridate")
-library("shiny")
-library("shinydashboard")
 library("sf")
-library("leaflet")
 library("mapview")
 library("tigris")
+library("ape")
+library("ggtree")
 ``` 
 
 ## About the data
 This study is focused on the fasting behavior of polar bears (_Ursus maritimus_) in the Southern Beaufort (SB) and Chukchi seas (CS). The data were collected from 1983-2017 and include measurements of blood urea nitrogen (BUN) and creatinine, which are used to calculate a ratio that indicates whether a bear is fasting or not. The original paper is included in the data folder. _It may help to quickly read the abstract before starting the exam._  
 
 The data are from: Rode, K.D., Wilson, R.R., Douglas, D.C., Muhlenbruch, V., Atwood, T.C., Regehr, E.V., Richardson, E.S., Pilfold, N.W., Derocher, A.E., Durner, G.M., Stirling, I., Amstrup, S.C., St. Martin, M., Pagano, A.M., and others, 2017, Spring fasting behavior in a marine apex predator provides an index of ecosystem productivity: Global Change Biology, v. 24, no. 1, p. 410–423, https://doi.org/10.1111/gcb.13933.  
-
-## Data resources
-- https://data.usgs.gov/datacatalog/data/USGS:ASC141
-- https://www.sciencebase.gov/catalog/item/61a1a9e7d34eb622f69743d2
 
 The variables include:  
 - `bear_id`: A unique number given to each bear.    
@@ -94,25 +89,19 @@ glimpse(polar_bears)
 NA values are represented as "unknown".
 ```
 
-3. (QQQ points) Use `naniar` or `tidyverse` functions to replace all alternative representations of NA with actual NA's.
+3. (QQQ points) Use `naniar` or `tidyverse` functions to replace all alternative representations of NA with actual NA's. Use `naniar` to summarize the distribution of NA's in the data.
 ```{r}
 polar_bears <- polar_bears %>% 
   replace_with_na(replace = list(mating = "unknown",
                                  denning = "unknown"))
 ```
 
-4. (QQQ points) Use `naniar` to summarize the distribution of NA's in the data.
 ```{r}
 polar_bears %>% 
   miss_var_summary()
 ```
 
-```{r}
-polar_bears %>% 
-  gg_miss_var()
-```
-
-5. (QQQ points) Is sampling even for both sexes? How about for each population? Make a count that shows the number of males and females sampled **by population** and make a plot to visualize the counts.
+4. (QQQ points) Is sampling even for both sexes? How about for each population? Make a count that shows the number of males and females sampled **by population** and make a barplot to visualize the counts.
 ```
 Sampling is close to even within each population, but there is a large difference between populations.
 ```
@@ -135,7 +124,7 @@ polar_bears %>%
         plot.title = element_text(face = "bold"))
 ```
 
-6. (QQQ points) How many bears were sampled in each year for both populations? Make a line plot(s) to visualize sampling by year for both populations. (hint: you will need to pull apart the date to get the year in its own column)
+5. (QQQ points) How many bears were sampled in each year for both populations? Make a line plot(s) to visualize sampling by year for both populations. (hint: you will need to pull apart the date to get the year in its own column)
 
 `separate`
 ```{r}
@@ -186,20 +175,13 @@ polar_bears %>%
         plot.title = element_text(face = "bold"))
 ```
 
-7. (QQQ points) What are the min, median, mean, and max values for `urea_nitrogen` and `creatinine`?
-```{r}
-polar_bears %>% 
-  select(urea_nitrogen, creatinine) %>% 
-  summary()
-```
-
-8. (QQQ points) The ratio of `urea_nitrogen` to `creatinine` is used as an index of fasting. To calculate the ratio, we need to multiply `urea_nitrogen` by 0.466, then divide by `creatinine`. Create a new variable called `un_creat_ratio` that contains this calculation.
+6. (QQQ points) The ratio of `urea_nitrogen` to `creatinine` is used as an index of fasting. To calculate the ratio, we need to multiply `urea_nitrogen` by 0.466, then divide by `creatinine`. Create a new variable called `un_creat_ratio` that contains this calculation.
 ```{r}
 polar_bears <- polar_bears %>%
   mutate(un_creat_ratio = (urea_nitrogen*.466) / creatinine)
 ```
 
-9. (QQQ points) The authors of the study categorized bears as fasting if their `un_creat_ratio` was less than or equal to 10. Use `case_when()` to create a new variable called `fasting` that categorizes bears as fasting or not.
+7. (QQQ points) The authors of the study categorized bears as fasting if their `un_creat_ratio` was less than or equal to 10. Use `case_when()` to create a new variable called `fasting` that categorizes bears as fasting or not.
 ```{r}
 polar_bears <- polar_bears %>%
   mutate(fasting = case_when(
@@ -207,7 +189,7 @@ polar_bears <- polar_bears %>%
       un_creat_ratio > 10 ~ "no"))
 ```
 
-10. (QQQ points) The authors define two time periods in the study: 1) 1983-1999 and 2) 2000-2016. They found that the number of fasting bears increased between these two time periods in the SB population but decreased in the CS population. Make two tables (one for each time period) that show the percentage of fasting and non-fasting bears by population. Does your analysis support their conclusions?
+8. (QQQ points) The authors define two time periods in the study: 1) 1983-1999 and 2) 2000-2016. They found that the number of fasting bears increased between these two time periods in the SB population but decreased in the CS population. Make two tables (one for each time period) that show the percentage of fasting and non-fasting bears by population. Does your analysis support their conclusions?
 ```
 Yes, the analysis supports their conclusions. For the SB population in 1983-1999 there were 66.6% fasting bears which increased to 79.8% in 2000-2016. Between 1983-1999 the CS population had 69.7% fasting bears but this decreased to 62.5% in 2000-2016.
 ```
@@ -226,13 +208,10 @@ polar_bears %>%
   adorn_percentages()
 ```
 
-11. (QQQ points) Where are the polar bears used in this study located? Make a static (i.e. not interactive) distribution map that shows the locations of  bears by population. (hint: use `color=pop` in the `aes()` of `geom_point()`)
+9. (QQQ points) Where are the polar bears used in this study located? Make a static (i.e. not interactive) distribution map that shows the locations of  bears by population. Use different colors (`color=popn`) and/or shapes (`shape=popn`) to distinguish the SB and CS populations. Use the Alaska Albers projection.
 
-```{r}
-names(polar_bears)
-```
-
-```{r}
+Convert to `sf` object.
+```{r message=FALSE, warning=FALSE}
 polar_bears_sf <- polar_bears %>%
   st_as_sf(
     coords = c("long", "lat"),
@@ -241,73 +220,103 @@ polar_bears_sf <- polar_bears %>%
   )
 ```
 
+Download Alaska projection then transform to Alaska Albers.
+```{r message=FALSE, warning=FALSE}
+alaska_ak <- states(class = "sf") %>%
+  filter(NAME == "Alaska") %>%
+  st_transform(3338)
+```
 
+Check coordinate systems.
+```{r message=FALSE, warning=FALSE}
+st_crs(polar_bears_sf)
+```
 
+```{r message=FALSE, warning=FALSE}
+st_crs(alaska_ak)
+```
 
-```{r}
-polar_bears %>% 
-  select(lat, long) %>% 
-  summary()
+Transform `polar_bears_sf` to `3338`
+```{r message=FALSE, warning=FALSE}
+polar_bears_sf <- st_transform(polar_bears_sf, 3338)
 ```
 
 ```{r}
-lat <- c(62.46 , 72.70)
-long <- c(-173.1 , -134.8 )
-bbox <- make_bbox(long, lat, f=0.10)
+ggplot() +
+  geom_sf(data = alaska_ak, fill = "grey95", color = "grey40") +
+  geom_sf(
+    data = polar_bears_sf,
+    aes(color = popn, shape = popn),
+    size = 1
+  ) +
+  labs(
+    title = "Spring Fasting Behavior in Polar Bears",
+    subtitle = "Rode et al. (2017)",
+    x = "Easting",
+    y = "Northing",
+    color = "Population"
+  ) +
+  guides(shape = "none") +
+  theme_bw()
+```
+
+10. (QQQ points) Consider the map you produced and the general biology of polar bears. Why do you think most of the sampling locations look like they are in the water?
+```
+They were sampled when the sea was frozen; the polar bears are hunting on sea ice.
+```
+
+## About the data
+For the last part of the exam, we are going to use DNA nucleotide data to figure out the closest relative of polar bears. We are going to use data from the cytochrome oxidase _b_ gene. The [data](doi: 10.1016/j.ympev.2004.02.015) are from: Yu L, Li QW, Ryder OA, Zhang YP. Phylogeny of the bears (Ursidae) based on nuclear and mitochondrial genes. Mol. Phylogenet. Evol. 2004 Aug;32(2):480-94.
+
+11. (QQQ points) In the data folder, there is a file `cytochrome_b.fasta`. Upload this file to your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). How many DNA sequences are in `cytochrome_b.fasta` and what is the GC ratio? Provide the number and the code you used.
+```bash
+There are 8 sequences.
+G-C ration 43.94%
+seqkit stats cytochrome_b.fasta --all
+```
+
+12. (QQQ points) What are the names of the sequences in `cytochrome_b.fasta`? List them below along with the `bash` code you used.
+```bash
+seqkit seq --name cytochrome_b.fasta 
+
+AB020910.1 Ursus thibetanus mitochondrial gene for cytochrome b, complete cds
+U18899.1 Helarctos malayanus mitochondrion cytochrome b (cyt b) gene, complete cds
+U23552.1 Ailuropoda melanoleuca cytochrome b gene, mitochondrial gene encoding mitochondrial protein, complete cds
+U23554.1 Tremarctos ornatus cytochrome b gene, mitochondrial gene encoding mitochondrial protein, complete cds
+U23562.1 Melursus ursinus cytochrome b gene, mitochondrial gene encoding mitochondrial protein, isolate URUR2, complete cds
+AF303109.1 Ursus americanus mitochondrion, complete genome [cytochrome b extracted from complete genome]
+AF303110.1 Ursus arctos mitochondrion, complete genome [cytochrome b extracted from complete genome]
+AF303111.1 Ursus maritimus mitochondrion, complete genome [cytochrome b extracted from complete genome]
+```
+
+13. (QQQ points) In the data folder there is a file `unknown_bear`. Use [NCBI Blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi) to search for this sequence. List the `ACCESSION NUMBER` and `SOURCE` from Genbank.
+
+```bash
+OQ318965.1
+mitochondrion Ursus arctos (brown bear)
+```
+
+14. (QQQ points) Use [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html) to align `cytochrome_b.fasta` using default parameters. Once aligned, download the aligned data in `fasta` format as `cytochrome_b.fasta_aligned`. Be sure to check your alignment in [wasabi](http://was.bi/).
+
+15. (QQQ points) Open the data in RaxML. Select `Ailuropoda melanoleuca` (aka. Giant Panda) as the outgroup. Run `modeltest` and build the phylogeny. Once finished, load the tree using `read.tree` and show your results using `ggtree`.
+```{r}
+tree <- read.tree("data/cytochrome_b_aligned.raxml.bestTree.tre")
 ```
 
 ```{r}
-map1 <- get_stadiamap(bbox, maptype="stamen_terrain", zoom = 6)
+ggtree(tree, linewidth = 0.5) +
+  geom_tiplab(
+    size = 2.5,
+    offset = 0.02) +
+  geom_treescale(x = 0, y = 0) +
+  xlim(0, 2)
 ```
 
-```{r}
-ggmap(map1) +
-  geom_point(data=polar_bears, aes(long, lat, color=popn), size=1.5)+
-  labs(x="Longitude", y="Latitude", title="Polar Bear Distribution by Population")
+16. (QQQ points) Based on your phylogeny, what is the closest relative of polar bears (_Ursus maritimus_)? Provide the species name and common name.
 ```
-
-10. (10 points) Build a simple shiny app that shows the range of `un_creat_ratio` values for both populations. The user should be able to select the fill variable and choose between sex, mating, age_class, denning, and fasting.
-```{r, eval=F, echo=T}
-ui <- fluidPage(
-  
-  selectInput("y",
-              "Select Fill Variable",
-              choices = c("sex",
-                          "mating",
-                          "age_class",
-                          "denning",
-                          "fasting"),
-              selected = "sex"),
-  
-  plotOutput("plot", width="600px", height= "500px")
-  
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
-    
-    polar_bears %>% 
-      ggplot(aes(x = popn,
-                 y = un_creat_ratio,
-                 fill = .data[[input$y]]))+
-      geom_boxplot(alpha=0.75)+
-      labs(title="Range of Urea Nitrogen to Creatinine Ratio",
-           x="Population")+
-      theme_minimal(base_size = 14)+
-  theme(legend.position = "top",
-        plot.title = element_text(face = "bold"))
-  })
-}
-
-shinyApp(ui, server)
+Ursus arctos
+Brown Bear
 ```
-
-
-```{r}
-
-```
-
 
 ## Submit the Midterm
 1. Save your work and knit the .rmd file.  

@@ -1,0 +1,6 @@
+The analysis was run using raxmlGUI 2.0 (version 2.0.17) as follows:
+Analysis: ML + transfer bootstrap expectation + consensus
+Binary: raxml-ng version 1.2.2
+Results saved to: /Users/switters/Desktop/bears_phylogeny/alignments
+RAxML was called with these arguments:
+1.) --all --msa /Users/switters/Desktop/bears_phylogeny/alignments/cytochrome_b_aligned_modified.fasta --model HKY+G --prefix /Users/switters/Desktop/bears_phylogeny/alignments/cytochrome_b_aligned --seed 667670 --outgroup U23552_1_Ailuropoda_melanoleuca_cytochrome_b_gene__mitochondrial_gene_encoding_mitochondrial_protein__complete_cds --bs-metric tbe --tree rand{1} --bs-trees 1000

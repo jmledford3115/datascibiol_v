@@ -118,12 +118,12 @@ MH681607.1:6261-8825    gb|M30502.1|    89.376  2598    0.0     Human immunodefi
 cat hiv.fas hiv_unknown.fas > hiv_combined.fas
 ```
 
-**10. (3 points) Use [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html) to align the sequences using default parameters. Once aligned, download the aligned data in `fasta` format. Examine the alignment in [wasabi](http://was.bi/). At what position in the matrix do you start to see a continuous block of aligned nucleotides with few gaps? (hint: the top row shows the nucleotide positions.)**
+**10. (3 points) Use [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html) to align `hiv_combined.fas` using default parameters. Once aligned, download the aligned data in `fasta` format. Examine the alignment in [wasabi](http://was.bi/). At what position in the matrix do you start to see a continuous block of aligned nucleotides with few gaps? (hint: the top row shows the nucleotide positions.)**
 ```
 The continuous block begins around position 180.
 ```
 
-**11. (10 points) Open the data in RaxML. Select `SIV-MON; Mona monkey; AY340701` as the outgroup. Run `modeltest` and build the phylogeny. Be patient; this will take a few minutes. Once finished, load the tree using `read.tree` and show your results using `ggtree`.**
+**11. (10 points) Open the aligned data in RaxML. Select `SIV-MON; Mona monkey; AY340701` as the outgroup. Run `modeltest` and build the phylogeny. Be patient; this will take a few minutes. Once finished, load the tree using `read.tree` and show your results using `ggtree`.**
 
 Load the tree.
 ```{r}
