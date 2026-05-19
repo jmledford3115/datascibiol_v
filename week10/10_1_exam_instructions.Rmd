@@ -1,5 +1,5 @@
 ---
-title: "Exam 1 Instructions"
+title: "Exam 2 Instructions"
 date: "`r Sys.Date()`"
 output:
   html_document:
@@ -15,7 +15,7 @@ library("tidyverse")
 
 **The exam is due by 9:00p.** Late exams will _not_ be accepted. Please review the instructions below so you know how to submit the exam for grading. Failure to follow these instructions will result in a 10% deduction. Please ask questions if you need help- I will monitor Slack throughout the day.  
 
-This exam is worth **85 points** towards your final grade.  
+This exam is worth **80 points** towards your final grade.  
 
 In general, the expectations for the exams are similar to the homework but submission is different. Please carefully read the submission instructions below.    
 
@@ -29,7 +29,12 @@ Unlike the tutorials and homework, you will upload the exam to **Gradescope**. I
 5. Commit and push your work to your repository.  
 
 ## Other Expectations
-Your code must knit cleanly without errors. I expect that your knitted exam will have consistent formatting throughout. Plots should be clear and in color. Be sure to have a title and labeled axes as shown below.    
+Your code must knit cleanly without errors. I expect that your knitted exam will have consistent formatting throughout. Plots should be clear and in color. Be sure to have a title and labeled axes as shown below.  
+
+All command-line code should be written in a `bash` code chunk as follows:
+```bash
+Your code here.
+```
 
 💡 The idea behind the exams is that they are more like a report that you would submit in a professional setting. You are the analyst and I am the stakeholder or manager. No exam is perfect, so if you notice problems please post them to Slack.  
 

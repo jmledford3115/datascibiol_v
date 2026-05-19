@@ -126,4 +126,5 @@ Each lab corresponds to one week during the quarter. New labs will be posted on 
 
 ## Lab 10: Exam 2
 
-Links will be posted soon.
+- [Exam Instructions](../week10/10_1_exam_instructions.html)
+- [Exam 2](../week10/10_1_exam2.html)
