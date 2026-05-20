@@ -94,11 +94,11 @@ fisheries_clean <- read_csv("data/fisheries_clean.csv") %>%
 
 **9. (3 points) Use `count()` to determine which `status` category is most common in the fisheries data. Compare this to the meaning of the `status` codes below. What do you think this means for interpreting the data?** 
 
-A — Official data: Data reported directly by national authorities (generally considered the most authoritative).
-I — Imputed data: Values estimated by FAO based on available information when official data are missing or incomplete.
-N — Not available: No data available for that country/species/year.
-E — Estimated data: Approximate values provided (often by countries or FAO) when exact measurements are not available.
-Q — FAO estimate (questionable/adjusted): Values adjusted or derived by FAO that may involve additional assumptions or corrections beyond simple estimation.
+A — Official data: Data reported directly by national authorities (generally considered the most authoritative).  
+I — Imputed data: Values estimated by FAO based on available information when official data are missing or incomplete.  
+N — Not available: No data available for that country/species/year.  
+E — Estimated data: Approximate values provided (often by countries or FAO) when exact measurements are not available.  
+Q — FAO estimate (questionable/adjusted): Values adjusted or derived by FAO that may involve additional assumptions or corrections beyond simple estimation.  
 ```{r}
 
 ```

@@ -100,44 +100,6 @@ gap %>%
 ## Practice
 1. Make two bubble charts: 1) gdp vs. co2 in 1980, and 2) gdp vs. co2 in 2010. Be sure to incorporate the aesthetics you have learned in this tutorial. What do you notice? How have co2 emissions changed over this time period?
 
-```
-CO2 emissions have sharply increased for people where gdp is over $10,000.
-```
-
-1980
-```{r}
-gap %>% 
-  filter(year == 1980) %>% 
-  ggplot(aes(x = gdp, y = co2, size = pop, color = continent)) +
-  geom_point(alpha = 0.7) +
-  scale_x_log10(labels = scales::label_dollar()) +
-  scale_size(range = c(2, 12), guide = "none") +
-  labs(
-    title = "GDP vs CO2 Emissions (Year 1980)",
-    x = "GDP per capita (log scale)",
-    y = "CO2 Emissions per Capita (tonnes)",
-    color = "Continent"
-  ) +
-  theme_minimal()
-```
-
-2010
-```{r}
-gap %>% 
-  filter(year == 2010) %>% 
-  ggplot(aes(x = gdp, y = co2, size = pop, color = continent)) +
-  geom_point(alpha = 0.7) +
-  scale_x_log10(labels = scales::label_dollar()) +
-  scale_size(range = c(2, 12), guide = "none") +
-  labs(
-    title = "GDP vs CO2 Emissions (Year 2010)",
-    x = "GDP per capita (log scale)",
-    y = "CO2 Emissions per Capita (tonnes)",
-    color = "Continent"
-  ) +
-  theme_minimal()
-```
-
 ## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 
 - [ggplot2 cheatsheet](https://posit.co/resources/cheatsheets/)  

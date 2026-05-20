@@ -167,81 +167,18 @@ For this practice, we will use a data set compiled by the Office of Environment 
 This practice exercise loosely follows a tutorial from [R-Ladies Sydney](https://rladiessydney.org/). If you get stuck, check it out!  
 
 1. Start by loading `sydneybeaches.csv`. Are these data "tidy" according to tidyverse definitions? How do you know? Are they in wide or long format?
-```{r message=FALSE, warning=FALSE}
-sydneybeaches <- read_csv("data/sydneybeaches.csv") %>% 
-  clean_names()
-```
-
-```{r}
-head(sydneybeaches)
-```
-
-```
-The data appear to be tidy. Each variable has its own column, each observation has its own row, and each cell has its own value. Because sites are repeated across observation dates, the data are in long format.
-```
 
 2. We are only interested in the variables `site`, `date`, and `enterococci_cfu_100ml`. Make a new object focused on these variables only. Name the object `sydneybeaches_long`.
-```{r}
-sydneybeaches_long <- sydneybeaches %>% 
-  select(site, date, enterococci_cfu_100ml)
-```
-
-```{r}
-head(sydneybeaches_long)
-```
 
 3. Pivot the data such that the dates are column names and each beach only appears once, creating a wide-format data frame. Name the object `sydneybeaches_wide`.
-```{r}
-sydneybeaches_wide <- sydneybeaches_long %>% 
-  pivot_wider(names_from = date,
-              values_from = enterococci_cfu_100ml)
-```
-
-```{r}
-head(sydneybeaches_wide)
-```
 
 4. Use `separate()` to split the date into columns for day, month, and year. Do this on the `sydneybeaches_long` data.
-```{r}
-sydneybeaches_long %>% 
-  separate(date, into = c("day", "month", "year"), sep = "/")
-```
 
 5. What is the average `enterococci_cfu_100ml` by year for each beach? Think about which data you will use: long or wide.
-```{r}
-mean_entero <- 
-  sydneybeaches_long %>% 
-  separate(date, into = c("day", "month", "year"), sep = "/") %>% 
-  group_by(site, year) %>% 
-  summarize(mean_enterococci_cfu_100ml = mean(enterococci_cfu_100ml, na.rm = TRUE), .groups = "drop")
-mean_entero
-```
 
 6. Make the output from question 5 easier to read by pivoting it to wide format.
-```{r}
-mean_entero_wide <- mean_entero %>% 
-  pivot_wider(names_from = year,
-              values_from = mean_enterococci_cfu_100ml)
-mean_entero_wide
-```
 
 7. What was the most polluted beach in 2013?
-
-```
-Little Bay Beach
-```
-
-```{r}
-mean_entero %>% 
-  filter(year == "2013") %>% 
-  arrange(desc(mean_enterococci_cfu_100ml))
-```
-
-```{r}
-mean_entero %>% 
-  filter(year == "2013") %>% 
-  slice_max(mean_enterococci_cfu_100ml, n = 3)
-```
 
 ## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-tidy.html) 
