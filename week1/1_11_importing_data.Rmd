@@ -84,13 +84,13 @@ class(hot_springs$scientist)
 1. Change the class of the `spring` column to a factor.
 
 ```{r}
-hot_springs$spring <- as.factor(hot_springs$spring)
+
 ```
 
 2. What are the levels of the `spring` column?
 
 ```{r}
-levels(hot_springs$spring)
+
 ```
 
 ## Importing Data from a Published Study
@@ -157,35 +157,35 @@ Data source: S. K. Morgan Ernest. 2003. *Life history characteristics of placent
 [link](https://esapubs.org/archive/ecol/E084/093/)
 
 ```{r}
-mammals <- read_csv("data/mammal_lifehistories_v2.csv")
+
 ```
 
 2. Provide the dimensions of the data frame.
 
 ```{r}
-dim(mammals)
+
 ```
 
 3. Check the column names.
 
 ```{r}
-names(mammals)
+
 ```
 
 4. Use `str()` to examine the structure.
 
 ```{r}
-str(mammals)
+
 ```
 
 5. Provide a statistical summary.
 
 ```{r}
-summary(mammals)
+
 ```
 
 6. Use `table()` to count observations by mammal order.
 
 ```{r}
-table(mammals$order)
+
 ```

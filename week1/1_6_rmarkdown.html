@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>R Scripts vs. R Markdown</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">R Scripts vs. R Markdown</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -396,22 +396,23 @@ good way to take notes so you can go back and know how a particular code
 chunk functions.</p>
 <p>R scripts are frequently shared between programmers. But, especially
 for people with little or no programming knowledge, they can be hard to
-interpret. They also do not knit to other document formats. In order to
-add formatting and document structure, we use a different kind of
-document called <a href="https://rmarkdown.rstudio.com/">R Markdown</a>.
-R Markdown documents are denoted with <code>.Rmd</code>.</p>
+interpret. They also do not <strong>knit</strong> to other document
+formats. In order to add formatting and document structure, we use a
+different kind of document called <a href="https://rmarkdown.rstudio.com/">R Markdown</a>. R Markdown
+documents are denoted with <code>.Rmd</code>.</p>
 </div>
 <div id="r-markdown" class="section level2">
 <h2>R Markdown</h2>
 <p>R Markdown documents have a different structure and layout when
 compared to R scripts. Unlike R scripts, they can include formatting
 (italics, bold, etc.) and structure (headers, footers, etc). Because of
-the package <code>knitr</code>, we can knit an R Markdown document into
-several file types including html, pdf, and Microsoft Word. Knitting is
-done by clicking the yarn ball at the top of an R Markdown document.
-When a document is knitted, all included code chunks are processed. If
-there is an error or problem with your code, <em>the document will not
-knit</em>. This makes it a great way to check for errors.</p>
+the package <code>knitr</code>, we can <strong>knit</strong> an R
+Markdown document into several file types including html, pdf, and
+Microsoft Word. Knitting is done by clicking the yarn ball at the top of
+an R Markdown document. When a document is knitted, all included code
+chunks are processed. If there is an error or problem with your code,
+<em>the document will not knit</em>. This makes knitting a great way to
+check for errors.</p>
 <p>💡 There is a difference between Markdown and R Markdown. When a
 static (non-executable) document is needed, then Markdown is fine. But,
 it won’t run code. R Markdown is capable of running code and so is
@@ -434,7 +435,7 @@ date, and some formatting so the document looks nice online. The header
 is written in a language called <a href="https://en.wikipedia.org/wiki/YAML">YAML</a> which is intended to
 be an easy to read markup language for document formatting. There are
 lots of possible options to make the document fancy, but I keep things
-simple. I do always include the line <code>date: &quot;2026-05-18&quot;</code> so
+simple. I do always include the line <code>date: &quot;2026-05-20&quot;</code> so
 the date is embedded in the document each time I knit.</p>
 <div id="section-headers" class="section level3">
 <h3>Section Headers</h3>

@@ -46,18 +46,17 @@ my_vector_sequence
 ## Practice
 1. What is the class of `my_vector_sequence`?
 ```{r}
-class(my_vector_sequence)
+
 ```
 
 2. Change `my_vector_sequence` to class numeric.
 ```{r}
-my_vector_sequence <- as.numeric(my_vector_sequence)
-class(my_vector_sequence)
+
 ```
 
 3. What happens when you try to change `days_of_the_week` to a numeric?
 ```{r}
-as.numeric(days_of_the_week)
+
 ```
 
 ## Identifying vector elements

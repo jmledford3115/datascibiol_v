@@ -16,9 +16,9 @@ knitr::include_graphics("images/rlogo.jpg")
 ```
 
 ## R
-What is [R](https://www.r-project.org/)? R is a software environment and programming language used by data scientists worldwide. It is inspired by another programming language developed in the 1970's called S. An interesting point of reference is UNIX which was developed at the same time (both at Bell labs). If you use a mac computer, the operating system is based on UNIX.  
+What is [R](https://www.r-project.org/)? R is a software environment and programming language used by data scientists worldwide. It is inspired by another programming language developed in the 1970's called S. An interesting point of reference is that UNIX was developed at the same time (both at Bell labs). If you use a mac computer, the operating system is based on UNIX.  
 
-R was developed much later in the 1990's at the University of Auckland in New Zealand. Unlike S, R is open-source which means that it is free to use and modify. R is best known for its statistical functions and the ability to produce high-quality, publication-ready graphs and charts.  
+R was developed much later in the 1990's at the University of Auckland. Unlike S, R is open-source which means that it is free to use and modify. R is best known for its statistical functions and the ability to produce high-quality, publication-ready graphs and charts.  
 
 One of R's strengths is that users can develop packages for specific types of data and analyses. These packages greatly expand the capabilities of base R. In biology, it is common for scientists to develop packages that are broadly shared and used by the research community.  
 
@@ -57,7 +57,9 @@ knitr::include_graphics("images/rstudio_options.jpg")
 ```
 
 ## RStudio Tools and Help
-The last two important functions of RStudio that we introduce here relate to updates. If you navigate to **Tools>Check for Package Updates** a separate menu will appear that allows you to maintain installed packages. You won't be automatically prompted when a package goes out of date. Instead, functions that you have used in the past may just stop working! It's important to check for package updates regularly.
+The last two important functions of RStudio that we introduce here relate to updates. If you navigate to **Tools>Check for Package Updates** a separate menu will appear that allows you to maintain installed packages.
+
+Unlike your computer's operating system or a program like Microsoft Word, you won't be automatically prompted when a package goes out of date. Instead, functions that you have used in the past may just stop working! It's important to check for package updates regularly.
 
 Both R and RStudio are frequently updated. Usually, when there is a new release of R then RStudio follows. You can check for RStudio updates under **Help>Check for Updates**. When a new release of R/ RStudio happens, it is best to remove old versions for both then install R first followed by RStudio.
 

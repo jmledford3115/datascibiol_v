@@ -85,7 +85,7 @@ sum(treatment, control)
 ```
 
 To learn more about the sum function, use the help command `?`.
-```{r}
+```{r eval=FALSE}
 ?sum
 ```
 
@@ -126,20 +126,17 @@ mean(2, 8, 2)
 ## Practice
 1. Create three new objects, `venom_GT`, `chiron`, and `veyron`. These are the fastest cars in the world. Assign each car to its top speed. The venom_GT can go 270, chiron is 261, and veyron is 268. 
 ```{r}
-venom_GT <- 270
-chiron <- 261
-veyron <- 268
+
 ```
 
 2. Use arithmetic to calculate the mean top speed for the cars. Store the output as a new object `mean_speed`.
 ```{r}
-mean_speed <- (venom_GT + chiron + veyron) / 3
-mean_speed
+
 ```
 
 3. Use the function `mean()` to calculate the mean top speed for the cars.
 ```{r}
-mean(c(venom_GT, chiron, veyron))
+
 ```
 
 ## Types of Data
@@ -198,24 +195,26 @@ new_vector <- c(7, 6.2, 5, 9, NA, 4, 9.8, 7, 3, 2)
 
 1. Try using `is.na` or `anyNA` on new_vector to compare their outputs.
 ```{r}
-is.na(new_vector)
+
 ```
 
 ```{r}
-anyNA(new_vector)
+
 ```
 
 2. Calculate the mean of `new_vector`.
 ```{r}
-mean(new_vector)
+
 ```
 
 3. How do you interpret this result? What does this mean about NAs? 
-_If NA's are present and not removed, the mean won't be calculated._
+```
+
+```
 
 4. Recalculate the mean using the following code chunk. Why is the useful?  
 ```{r}
-mean(new_vector, na.rm = TRUE) #removes NA values
+
 ```
 
 💡 Before moving on to the next tutorial, make sure to clean your Environment panel by clicking the broom icon in the top right.  Or, you can run the following code chunk.

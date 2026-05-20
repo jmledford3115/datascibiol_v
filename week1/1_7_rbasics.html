@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-04-15" />
+<meta name="date" content="2026-05-20" />
 
 <title>R Basics</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">R Basics</h1>
-<h4 class="date">2026-04-15</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -511,27 +511,15 @@ of data structure is called a vector.</p>
 <div id="practice-1" class="section level2">
 <h2>Practice</h2>
 <ol style="list-style-type: decimal">
-<li>Create three new objects, <code>venom_GT</code>,
+<li><p>Create three new objects, <code>venom_GT</code>,
 <code>chiron</code>, and <code>veyron</code>. These are the fastest cars
 in the world. Assign each car to its top speed. The venom_GT can go 270,
-chiron is 261, and veyron is 268.</li>
+chiron is 261, and veyron is 268.</p></li>
+<li><p>Use arithmetic to calculate the mean top speed for the cars.
+Store the output as a new object <code>mean_speed</code>.</p></li>
+<li><p>Use the function <code>mean()</code> to calculate the mean top
+speed for the cars.</p></li>
 </ol>
-<pre class="r"><code>venom_GT &lt;- 270
-chiron &lt;- 261
-veyron &lt;- 268</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Use arithmetic to calculate the mean top speed for the cars. Store
-the output as a new object <code>mean_speed</code>.</li>
-</ol>
-<pre class="r"><code>mean_speed &lt;- (venom_GT + chiron + veyron) / 3
-mean_speed</code></pre>
-<pre><code>## [1] 266.3333</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>Use the function <code>mean()</code> to calculate the mean top speed
-for the cars.</li>
-</ol>
-<pre class="r"><code>mean(c(venom_GT, chiron, veyron))</code></pre>
-<pre><code>## [1] 266.3333</code></pre>
 </div>
 <div id="types-of-data" class="section level2">
 <h2>Types of Data</h2>
@@ -579,27 +567,17 @@ data.</p>
 the following code chunk.</p>
 <pre class="r"><code>new_vector &lt;- c(7, 6.2, 5, 9, NA, 4, 9.8, 7, 3, 2)</code></pre>
 <ol style="list-style-type: decimal">
-<li>Try using <code>is.na</code> or <code>anyNA</code> on new_vector to
-compare their outputs.</li>
+<li><p>Try using <code>is.na</code> or <code>anyNA</code> on new_vector
+to compare their outputs.</p></li>
+<li><p>Calculate the mean of <code>new_vector</code>.</p></li>
+<li><p>How do you interpret this result? What does this mean about
+NAs?</p></li>
 </ol>
-<pre class="r"><code>is.na(new_vector)</code></pre>
-<pre><code>##  [1] FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE</code></pre>
-<pre class="r"><code>anyNA(new_vector)</code></pre>
-<pre><code>## [1] TRUE</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Calculate the mean of <code>new_vector</code>.</li>
+<pre><code></code></pre>
+<ol start="4" style="list-style-type: decimal">
+<li>Recalculate the mean using the following code chunk. Why is the
+useful?</li>
 </ol>
-<pre class="r"><code>mean(new_vector)</code></pre>
-<pre><code>## [1] NA</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li><p>How do you interpret this result? What does this mean about NAs?
-<em>If NA’s are present and not removed, the mean won’t be
-calculated.</em></p></li>
-<li><p>Recalculate the mean using the following code chunk. Why is the
-useful?</p></li>
-</ol>
-<pre class="r"><code>mean(new_vector, na.rm = TRUE) #removes NA values</code></pre>
-<pre><code>## [1] 5.888889</code></pre>
 <p>💡 Before moving on to the next tutorial, make sure to clean your
 Environment panel by clicking the broom icon in the top right. Or, you
 can run the following code chunk.</p>

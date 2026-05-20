@@ -39,7 +39,7 @@ You need to make a clone of your GitHub repository on your desktop. This is wher
 6. When the path is correct, click `Clone`.
 
 ## Clone the Class Repository
-It will be useful to have a copy of the class repository cloned to your desktop. This will allow you to copy files from the class repository into your own repository so you can take notes, use practice examples, etc. Keep in mind that I make frequent updates to the class repository throughout the quarter so expect multiple pull requests. Follow the same instructions above, but you need to click "Clone a Repository from the Internet...". The name of the class repository is `datascibiol_v`.  
+It will be useful to have a copy of the class repository cloned to your desktop. This will allow you to copy files from the class repository into your own repository so you can take notes, use practice examples, etc. Keep in mind that I make frequent updates to the class repository so expect multiple pull requests. Follow the same instructions above, but you need to click "Clone a Repository from the Internet...". The name of the class repository is `datascibiol_v`.  
 
 ## Practice
 To get an idea of how you will work with GitHub Desktop, let's practice a `commit` and `push`.
@@ -51,12 +51,12 @@ To get an idea of how you will work with GitHub Desktop, let's practice a `commi
 
 ```
 title: "Dummy Push"
-author: "Your Name"
+author: "SID"
 date: "`r Sys.Date()`"
 output: html_document
 ```
 
-5. Replace "Your Name" with your actual name in the author field.
+5. Replace "Your Name" with your student ID in the author field.
 6. Save the file.
 7. At the top of RStudio, click the `Knit` button. It has a small, blue ball of yarn next to it. This will render the file into .html.
 8. Open GitHub Desktop.
