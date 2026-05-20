@@ -11,7 +11,7 @@
 
 <meta name="author" content="Your Student ID Here" />
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Homework 3</title>
 
@@ -376,7 +376,7 @@ display: none;
 
 <h1 class="title toc-ignore">Homework 3</h1>
 <h4 class="author">Your Student ID Here</h4>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -430,146 +430,28 @@ make analysis more contemporary.</p>
   filter(between(period, 1998, 2023))</code></pre>
 <p><strong>1. (2 points) Explore the data. Provide the dimensions, names
 of the variables, and a brief summary.</strong></p>
-<pre class="r"><code>dim(fisheries_clean)</code></pre>
-<pre><code>## [1] 504615      9</code></pre>
-<pre class="r"><code>names(fisheries_clean)</code></pre>
-<pre><code>## [1] &quot;period&quot;          &quot;continent&quot;       &quot;geo_region&quot;      &quot;country&quot;        
-## [5] &quot;scientific_name&quot; &quot;common_name&quot;     &quot;taxonomic_code&quot;  &quot;catch&quot;          
-## [9] &quot;status&quot;</code></pre>
-<pre class="r"><code>summary(fisheries_clean)</code></pre>
-<pre><code>##      period      continent          geo_region          country         
-##  Min.   :1998   Length:504615      Length:504615      Length:504615     
-##  1st Qu.:2004   Class :character   Class :character   Class :character  
-##  Median :2011   Mode  :character   Mode  :character   Mode  :character  
-##  Mean   :2011                                                           
-##  3rd Qu.:2017                                                           
-##  Max.   :2023                                                           
-##  scientific_name    common_name        taxonomic_code         catch        
-##  Length:504615      Length:504615      Length:504615      Min.   :      0  
-##  Class :character   Class :character   Class :character   1st Qu.:      0  
-##  Mode  :character   Mode  :character   Mode  :character   Median :      8  
-##                                                           Mean   :   4826  
-##                                                           3rd Qu.:    340  
-##                                                           Max.   :9575717  
-##     status         
-##  Length:504615     
-##  Class :character  
-##  Mode  :character  
-##                    
-##                    
-## </code></pre>
 <p><strong>2. (2 points) Are there any missing values in the data? If
 so, which variables contain missing values and how many are missing for
 each variable?</strong></p>
-<pre class="r"><code>fisheries_clean %&gt;%
-  miss_var_summary()</code></pre>
-<pre><code>## # A tibble: 9 × 3
-##   variable        n_miss pct_miss
-##   &lt;chr&gt;            &lt;int&gt;    &lt;num&gt;
-## 1 continent         2977    0.590
-## 2 geo_region        2977    0.590
-## 3 common_name       2450    0.486
-## 4 period               0    0    
-## 5 country              0    0    
-## 6 scientific_name      0    0    
-## 7 taxonomic_code       0    0    
-## 8 catch                0    0    
-## 9 status               0    0</code></pre>
 <p><strong>3. (2 points) How many countries are represented in the
 data?</strong></p>
-<pre class="r"><code>fisheries_clean %&gt;% 
-  summarize(n_countries = n_distinct(country))</code></pre>
-<pre><code>## # A tibble: 1 × 1
-##   n_countries
-##         &lt;int&gt;
-## 1         244</code></pre>
 <p><strong>4. (4 points) The variable <code>taxonomic_code</code> is a
 unique code assigned to a species. How many species are represented in
 the data?</strong></p>
-<pre><code>3717</code></pre>
-<pre class="r"><code>fisheries_clean%&gt;% 
-  summarize(taxonomic_codes = n_distinct(taxonomic_code))</code></pre>
-<pre><code>## # A tibble: 1 × 1
-##   taxonomic_codes
-##             &lt;int&gt;
-## 1            3717</code></pre>
+<pre><code></code></pre>
 <p><strong>5. (5 points) What were the top five countries that had the
 highest overall catch?</strong></p>
-<pre class="r"><code>fisheries_clean%&gt;% 
-  group_by(country) %&gt;% 
-  summarize(catch_total=sum(catch, na.rm=TRUE)) %&gt;% 
-  arrange(desc(catch_total)) %&gt;% 
-  slice_head(n = 5)</code></pre>
-<pre><code>## # A tibble: 5 × 2
-##   country                  catch_total
-##   &lt;chr&gt;                          &lt;dbl&gt;
-## 1 China                     386976470.
-## 2 Peru                      166830269.
-## 3 Indonesia                 149061184.
-## 4 United States of America  133911278.
-## 5 India                     116689251.</code></pre>
 <p><strong>6. (5 points) In 2023, what were the top 10 most caught
 species? To keep things simple, assume <code>common_name</code> is
 sufficient to identify species. What does <code>NEI</code> stand for in
 some of the common names (use an online search)? How might this be
 concerning from a fisheries management perspective?</strong></p>
-<pre class="r"><code>fisheries_clean %&gt;% 
-  filter(period == 2023) %&gt;%
-  group_by(common_name) %&gt;% 
-  summarize(catch_total=sum(catch, na.rm=TRUE)) %&gt;% 
-  arrange(desc(catch_total)) %&gt;% 
-  slice_head(n = 10)</code></pre>
-<pre><code>## # A tibble: 10 × 2
-##    common_name                    catch_total
-##    &lt;chr&gt;                                &lt;dbl&gt;
-##  1 Marine fishes NEI                 8553907.
-##  2 Freshwater fishes NEI             5880104.
-##  3 Alaska pollock(=Walleye poll.)    3543411.
-##  4 Skipjack tuna                     2954736.
-##  5 Anchoveta(=Peruvian anchovy)      2415709.
-##  6 Blue whiting(=Poutassou)          1739484.
-##  7 Pacific sardine                   1678237.
-##  8 Yellowfin tuna                    1601369.
-##  9 Atlantic herring                  1432807.
-## 10 Scads NEI                         1344190.</code></pre>
-<pre><code>NEI stands for &quot;not elsewhere included&quot;. This happens when multiple species are caught at the same time and are not identified. This is a problem for fisheries management because it is impossible to know what species were caught.</code></pre>
+<pre><code></code></pre>
 <p><strong>7. (3 points) For the species that was caught the most above
 (not NEI), which country had the highest catch in 2023?</strong></p>
-<pre class="r"><code>fisheries_clean %&gt;% 
-  filter(common_name == &quot;Alaska pollock(=Walleye poll.)&quot; &amp; period == 2023) %&gt;%
-  group_by(country) %&gt;% 
-  summarize(catch_total=sum(catch, na.rm=TRUE)) %&gt;% 
-  arrange(desc(catch_total))</code></pre>
-<pre><code>## # A tibble: 6 × 2
-##   country                               catch_total
-##   &lt;chr&gt;                                       &lt;dbl&gt;
-## 1 Russian Federation                       1893924 
-## 2 United States of America                 1433538 
-## 3 Japan                                     122900 
-## 4 Democratic People&#39;s Republic of Korea      58730 
-## 5 Republic of Korea                          28432.
-## 6 Canada                                      5887.</code></pre>
 <p><strong>8. (5 points) How has the catch of Alaska pollock changed
 over time? Provide a total catch amount by year, from
 1998-2023.</strong></p>
-<pre class="r"><code>fisheries_clean %&gt;%
-  filter(common_name==&quot;Alaska pollock(=Walleye poll.)&quot;) %&gt;% 
-  group_by(period) %&gt;% 
-  summarize(total_catch=sum(catch))</code></pre>
-<pre><code>## # A tibble: 26 × 2
-##    period total_catch
-##     &lt;dbl&gt;       &lt;dbl&gt;
-##  1   1998     4048878
-##  2   1999     3268728
-##  3   2000     2929654
-##  4   2001     3138640
-##  5   2002     2653209
-##  6   2003     2887962
-##  7   2004     2693091
-##  8   2005     2790974
-##  9   2006     2860487
-## 10   2007     2909418
-## # ℹ 16 more rows</code></pre>
 <p><strong>9. (3 points) Use <code>count()</code> to determine which
 <code>status</code> category is most common in the fisheries data.
 Compare this to the meaning of the <code>status</code> codes below. What
@@ -583,31 +465,12 @@ country/species/year. E — Estimated data: Approximate values provided
 — FAO estimate (questionable/adjusted): Values adjusted or derived by
 FAO that may involve additional assumptions or corrections beyond simple
 estimation.</p>
-<pre class="r"><code>fisheries_clean %&gt;% 
-  count(status, sort = TRUE)</code></pre>
-<pre><code>## # A tibble: 5 × 2
-##   status      n
-##   &lt;chr&gt;   &lt;int&gt;
-## 1 A      464485
-## 2 I       25674
-## 3 N       13594
-## 4 E         586
-## 5 Q         276</code></pre>
-<pre><code>Most values are official, but the second highest category is only an estimate. In terms of accuracy, it would be best to limit the data to official values.</code></pre>
+<pre><code></code></pre>
 <p><strong>10. (4 points) Use <code>table</code> or <code>tabyl</code>
 to make a two-way table comparing <code>continent</code> and
 <code>status</code>. Between 2000-2023, which continent has the highest
 number of <code>Q</code> status catches?</strong></p>
-<pre><code>Americas</code></pre>
-<pre class="r"><code>fisheries_clean %&gt;% 
-  tabyl(continent, status)</code></pre>
-<pre><code>##  continent      A   E    I    N   Q
-##     Africa  58361 260 7426 1324   0
-##   Americas  88964 112 6094 4308 276
-##       Asia 100380 164 7746 1083   0
-##     Europe 183874  34 1858 5316   0
-##    Oceania  29972  16 2550 1520   0
-##       &lt;NA&gt;   2934   0    0   43   0</code></pre>
+<pre><code></code></pre>
 </div>
 
 

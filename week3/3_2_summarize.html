@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Summarize</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Summarize</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -451,16 +451,16 @@ awake, brainwt, bodywt).</p>
 <ol style="list-style-type: decimal">
 <li>What are the units for each of the continuous variables?</li>
 </ol>
-<pre><code>sleep_total=hours
-sleep_rem=hours
-sleep_cycle=hours
-awake=hours
-brainwt=kg
-bodywt=kg</code></pre>
+<pre><code>sleep_total
+sleep_rem
+sleep_cycle
+awake
+brainwt
+bodywt</code></pre>
 <ol start="2" style="list-style-type: decimal">
 <li>Which variable has the highest number of NA’s?</li>
 </ol>
-<pre><code>sleep_cycle = 51 NA&#39;s</code></pre>
+<pre><code></code></pre>
 </div>
 <div id="summarize" class="section level2">
 <h2><code>summarize</code></h2>
@@ -525,18 +525,6 @@ result from these two issues.</p>
 <li>Adjust the code above to provide the same summary for the variable
 <code>sleep_cycle</code>.</li>
 </ol>
-<pre class="r"><code>msleep %&gt;% 
-  filter(bodywt&gt;200) %&gt;% 
-  summarize(mean_sleep_cycle_lg=mean(sleep_cycle, na.rm=TRUE),
-            min_sleep_cycle_lg=min(sleep_cycle, na.rm=TRUE),
-            max_sleep_cycle_lg=max(sleep_cycle, na.rm=TRUE),
-            sd_sleep_cycle_lg=sd(sleep_cycle, na.rm=TRUE),
-            total=n())</code></pre>
-<pre><code>## # A tibble: 1 × 5
-##   mean_sleep_cycle_lg min_sleep_cycle_lg max_sleep_cycle_lg sd_sleep_cycle_lg
-##                 &lt;dbl&gt;              &lt;dbl&gt;              &lt;dbl&gt;             &lt;dbl&gt;
-## 1               0.856              0.667                  1             0.171
-## # ℹ 1 more variable: total &lt;int&gt;</code></pre>
 <p>Unless you dealt with the NA’s as part of your code chunk, you should
 notice that the output shows the values for the new variables as NA.
 Even if one NA is present, you must tell R to remove the NA values from

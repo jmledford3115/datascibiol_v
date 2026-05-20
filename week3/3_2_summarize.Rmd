@@ -43,17 +43,17 @@ summary(msleep)
 ## Practice
 1. What are the units for each of the continuous variables?
 ```
-sleep_total=hours
-sleep_rem=hours
-sleep_cycle=hours
-awake=hours
-brainwt=kg
-bodywt=kg
+sleep_total
+sleep_rem
+sleep_cycle
+awake
+brainwt
+bodywt
 ```
 
 2. Which variable has the highest number of NA's?
 ```
-sleep_cycle = 51 NA's
+
 ```
 
 ## `summarize`
@@ -108,13 +108,7 @@ msleep %>%
 ## Practice
 1. Adjust the code above to provide the same summary for the variable `sleep_cycle`.
 ```{r}
-msleep %>% 
-  filter(bodywt>200) %>% 
-  summarize(mean_sleep_cycle_lg=mean(sleep_cycle, na.rm=TRUE),
-            min_sleep_cycle_lg=min(sleep_cycle, na.rm=TRUE),
-            max_sleep_cycle_lg=max(sleep_cycle, na.rm=TRUE),
-            sd_sleep_cycle_lg=sd(sleep_cycle, na.rm=TRUE),
-            total=n())
+
 ```
 
 Unless you dealt with the NA's as part of your code chunk, you should notice that the output shows the values for the new variables as NA. Even if one NA is present, you must tell R to remove the NA values from the calculation.

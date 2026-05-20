@@ -94,30 +94,22 @@ life_history %>%
 ## Practice
 1. Use `quantile` to calculate the quartiles for `gestation`. Store this as a new object `r`.
 ```{r}
-r <- quantile(life_history$gestation, na.rm=TRUE)
-r
+
 ```
 
 2. Use `mutate` and `case_when` to create a new variable `gestation_cat` with the categories "very_long", "long", "medium", "short".
 ```{r}
-life_history <- life_history %>%
-  mutate(gestation_cat = case_when(
-    gestation <= r[2] ~ "short",
-    gestation <= r[3] ~ "medium",
-    gestation <= r[4] ~ "long",
-    gestation >  r[4] ~ "very_long"
-  ))
-```
-
-3. Which `order` has the highest number of mammals in the `very_large` category?
 
 ```
-Artiodactyla
+
+3. Which `order` has the highest number of mammals in the `very_large` category? Show the `order` and the code you used.
+
+```
+
 ```
 
 ```{r}
-life_history %>% 
-  tabyl(order, mass_cat)
+
 ```
 
 ## References and Resources

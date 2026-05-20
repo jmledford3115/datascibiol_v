@@ -47,76 +47,49 @@ fisheries_clean <- read_csv("data/fisheries_clean.csv") %>%
 
 **1. (2 points) Explore the data. Provide the dimensions, names of the variables, and a brief summary.**
 ```{r}
-dim(fisheries_clean)
-```
 
-```{r}
-names(fisheries_clean)
-```
-
-```{r}
-summary(fisheries_clean)
 ```
 
 **2. (2 points) Are there any missing values in the data? If so, which variables contain missing values and how many are missing for each variable?**
 ```{r}
-fisheries_clean %>%
-  miss_var_summary()
+
 ```
 
 **3. (2 points) How many countries are represented in the data?**
 ```{r}
-fisheries_clean %>% 
-  summarize(n_countries = n_distinct(country))
+
 ```
 
 **4. (4 points) The variable `taxonomic_code` is a unique code assigned to a species. How many species are represented in the data?**  
 ```
-3717
+
 ```
 ```{r}
-fisheries_clean%>% 
-  summarize(taxonomic_codes = n_distinct(taxonomic_code))
+
 ```
 
 **5. (5 points) What were the top five countries that had the highest overall catch?**
 ```{r}
-fisheries_clean%>% 
-  group_by(country) %>% 
-  summarize(catch_total=sum(catch, na.rm=TRUE)) %>% 
-  arrange(desc(catch_total)) %>% 
-  slice_head(n = 5)
+
 ```
 
 **6. (5 points) In 2023, what were the top 10 most caught species? To keep things simple, assume `common_name` is sufficient to identify species. What does `NEI` stand for in some of the common names (use an online search)? How might this be concerning from a fisheries management perspective?**
 ```{r}
-fisheries_clean %>% 
-  filter(period == 2023) %>%
-  group_by(common_name) %>% 
-  summarize(catch_total=sum(catch, na.rm=TRUE)) %>% 
-  arrange(desc(catch_total)) %>% 
-  slice_head(n = 10)
+
 ```
 
 ```
-NEI stands for "not elsewhere included". This happens when multiple species are caught at the same time and are not identified. This is a problem for fisheries management because it is impossible to know what species were caught.
+
 ```
 
 **7. (3 points) For the species that was caught the most above (not NEI), which country had the highest catch in 2023?**
 ```{r}
-fisheries_clean %>% 
-  filter(common_name == "Alaska pollock(=Walleye poll.)" & period == 2023) %>%
-  group_by(country) %>% 
-  summarize(catch_total=sum(catch, na.rm=TRUE)) %>% 
-  arrange(desc(catch_total))
+
 ```
 
 **8. (5 points) How has the catch of Alaska pollock changed over time? Provide a total catch amount by year, from 1998-2023.**
 ```{r}
-fisheries_clean %>%
-  filter(common_name=="Alaska pollock(=Walleye poll.)") %>% 
-  group_by(period) %>% 
-  summarize(total_catch=sum(catch))
+
 ```
 
 **9. (3 points) Use `count()` to determine which `status` category is most common in the fisheries data. Compare this to the meaning of the `status` codes below. What do you think this means for interpreting the data?** 
@@ -127,20 +100,18 @@ N — Not available: No data available for that country/species/year.
 E — Estimated data: Approximate values provided (often by countries or FAO) when exact measurements are not available.
 Q — FAO estimate (questionable/adjusted): Values adjusted or derived by FAO that may involve additional assumptions or corrections beyond simple estimation.
 ```{r}
-fisheries_clean %>% 
-  count(status, sort = TRUE)
+
 ```
 
 ```
-Most values are official, but the second highest category is only an estimate. In terms of accuracy, it would be best to limit the data to official values.
+
 ```
 
 **10. (4 points) Use `table` or `tabyl` to make a two-way table comparing `continent` and `status`. Between 2000-2023, which continent has the highest number of `Q` status catches?**
 ```
-Americas
+
 ```
 
 ```{r}
-fisheries_clean %>% 
-  tabyl(continent, status)
+
 ```

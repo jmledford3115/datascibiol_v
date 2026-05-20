@@ -48,19 +48,12 @@ msleep %>%
 ## Practice
 1. Use `group_by()` and `summarize()` to produce a statistical summary of `sleep_total` by taxonomic `order`.
 ```{r}
-msleep %>% 
-  group_by(order) %>% 
-  summarize(min_sleep=min(sleep_total, na.rm=TRUE),
-            max_sleep=max(sleep_total, na.rm=TRUE),
-            mean_sleep=mean(sleep_total, na.rm=TRUE),
-            median_sleep=median(sleep_total, na.rm=TRUE),
-            sd_sleep=sd(sleep_total, na.rm=TRUE),
-            n=n())
+
 ```
 
 2. Notice that for some orders, the standard deviation is NA. Why is this the case?
 ```
-There is only one mammal representing some orders, so the standard deviation cannot be calculated.
+
 ```
 
 ## More than one grouping variable
@@ -90,9 +83,7 @@ msleep %>% # pass the msleep dataset into summarize
 ## Practice
 1. Use `across()` to calculate the mean for all sleep variables.
 ```{r}
-msleep %>% 
-  summarize(across(contains("sleep"),
-                   function(x) mean(x, na.rm = TRUE)))
+
 ```
 
 💡 It's also possible to use the same approach for multiple functions. This is similar to the code we used at the beginning, but much shorter. Have a look.

@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Counts</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Counts</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -522,55 +522,15 @@ smallest values in a specific column.</p>
 <li>Which taxonomic <code>order</code> is most represented in the
 data?</li>
 </ol>
-<pre><code>Rodentia</code></pre>
-<pre class="r"><code>msleep %&gt;% 
-  count(order, sort = TRUE)</code></pre>
-<pre><code>## # A tibble: 19 × 2
-##    order               n
-##    &lt;chr&gt;           &lt;int&gt;
-##  1 Rodentia           22
-##  2 Carnivora          12
-##  3 Primates           12
-##  4 Artiodactyla        6
-##  5 Soricomorpha        5
-##  6 Cetacea             3
-##  7 Hyracoidea          3
-##  8 Perissodactyla      3
-##  9 Chiroptera          2
-## 10 Cingulata           2
-## 11 Didelphimorphia     2
-## 12 Diprotodontia       2
-## 13 Erinaceomorpha      2
-## 14 Proboscidea         2
-## 15 Afrosoricida        1
-## 16 Lagomorpha          1
-## 17 Monotremata         1
-## 18 Pilosa              1
-## 19 Scandentia          1</code></pre>
+<pre><code></code></pre>
 <ol start="2" style="list-style-type: decimal">
-<li>Modify the code above so that it returns only the top three most
-represented orders.</li>
+<li><p>Modify the code above so that it returns only the top three most
+represented orders.</p></li>
+<li><p>Consider the following code chunk. In your own words, explain why
+it doesn’t produce results similar to those above? What is
+missing?</p></li>
 </ol>
-<pre class="r"><code>msleep %&gt;% 
-  count(order, sort = TRUE) %&gt;% 
-  slice_head(n = 3)</code></pre>
-<pre><code>## # A tibble: 3 × 2
-##   order         n
-##   &lt;chr&gt;     &lt;int&gt;
-## 1 Rodentia     22
-## 2 Carnivora    12
-## 3 Primates     12</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>Consider the following code chunk. In your own words, explain why it
-doesn’t produce results similar to those above? What is missing?</li>
-</ol>
-<pre class="r"><code>msleep %&gt;% 
-  summarize(n_vore=n())</code></pre>
-<pre><code>## # A tibble: 1 × 1
-##   n_vore
-##    &lt;int&gt;
-## 1     83</code></pre>
-<pre><code>R doesn&#39;t know which variable to act on so it is only giving a count of the number of rows. It also needs a way to group the vore types together so they can be counted.</code></pre>
+<pre><code></code></pre>
 </div>
 <div id="two-way-tables" class="section level2">
 <h2>Two-way tables</h2>
@@ -628,30 +588,6 @@ format”.</p>
 <li>How many mammals are in each <code>conservation</code> status by
 taxonomic <code>order</code>?</li>
 </ol>
-<pre class="r"><code>msleep %&gt;% 
-  tabyl(order, conservation) %&gt;% 
-  adorn_totals(&quot;row&quot;)</code></pre>
-<pre><code>##            order cd domesticated en lc nt vu NA_
-##     Afrosoricida  0            0  0  0  0  0   1
-##     Artiodactyla  1            3  0  2  0  0   0
-##        Carnivora  0            2  1  2  1  3   3
-##          Cetacea  1            0  0  0  0  1   1
-##       Chiroptera  0            0  0  1  0  0   1
-##        Cingulata  0            0  1  1  0  0   0
-##  Didelphimorphia  0            0  0  2  0  0   0
-##    Diprotodontia  0            0  0  0  0  0   2
-##   Erinaceomorpha  0            0  0  2  0  0   0
-##       Hyracoidea  0            0  0  3  0  0   0
-##       Lagomorpha  0            1  0  0  0  0   0
-##      Monotremata  0            0  0  0  0  0   1
-##   Perissodactyla  0            2  0  0  0  1   0
-##           Pilosa  0            0  0  0  0  0   1
-##         Primates  0            0  0  3  0  1   8
-##      Proboscidea  0            0  1  0  0  1   0
-##         Rodentia  0            2  1  7  3  0   9
-##       Scandentia  0            0  0  0  0  0   1
-##     Soricomorpha  0            0  0  4  0  0   1
-##            Total  2           10  4 27  4  7  29</code></pre>
 </div>
 <div id="distinct-and-n_distinct" class="section level2">
 <h2><code>distinct</code> and <code>n_distinct</code></h2>

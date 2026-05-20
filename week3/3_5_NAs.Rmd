@@ -159,33 +159,23 @@ Some key information:
 
 1. Import the data and do a little exploration. Be sure to clean the names if necessary.
 ```{r message=FALSE, warning=FALSE}
-cites <- read_csv("data/cites.csv") %>% clean_names()
+
 ```
 
 2. Use `naniar` to summarize the NA's in each variable. Think like a conservation biologist- do you have any concerns about the missingness in some of the variables? (hint: you can ignore `unit`, but look the others up using the link above)
 ```{r}
-miss_var_summary(cites)
+
 ```
 
 ```
-61.8% of the country of origin is missing, and the import/export quantities have high amounts of missing entries. How can trade be tracked without these numbers?
+
 ```
 
-3. Try using `group_by()` with `naniar`. Look specifically at `class` and `exporter_reported_quantity`. Which 5 taxonomic classes have the highest percentage of missing export data? Look these animals up online and provide a common name.
+3. Try using `group_by()` with `naniar`. Look specifically at `class` and `exporter_reported_quantity`. Which 5 taxonomic classes have the highest percentage of missing export data? Look these animals up online and provide a common name. Show the animals and the code you used.
 ```{r}
-cites %>%
-  filter(!is.na(class)) %>%
-  select(class, exporter_reported_quantity) %>% 
-  group_by(class) %>%
-  miss_var_summary() %>% 
-  arrange(desc(pct_miss)) %>%
-  head(5)
+
 ```
 
 ```
-Holothuroidea-Sea cucumbers-100%
-Dipneusti-Lungfish-75%
-Bivalvia-Mussels-61.3%
-Gastropoda-Snails-54.5%
-Elasmobranchii-Sharks-51.3%
+
 ```

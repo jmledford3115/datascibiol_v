@@ -91,29 +91,25 @@ msleep %>%
 ## Practice
 1. Which taxonomic `order` is most represented in the data?
 ```
-Rodentia
+
 ```
 
 ```{r}
-msleep %>% 
-  count(order, sort = TRUE)
+
 ```
 
 2. Modify the code above so that it returns only the top three most represented orders.
 ```{r}
-msleep %>% 
-  count(order, sort = TRUE) %>% 
-  slice_head(n = 3)
+
 ```
 
 3. Consider the following code chunk. In your own words, explain why it doesn't produce results similar to those above? What is missing?
 ```{r}
-msleep %>% 
-  summarize(n_vore=n())
+
 ```
 
 ```
-R doesn't know which variable to act on so it is only giving a count of the number of rows. It also needs a way to group the vore types together so they can be counted.
+
 ```
 
 ## Two-way tables
@@ -133,9 +129,7 @@ msleep %>%
 ## Practice
 1. How many mammals are in each `conservation` status by taxonomic `order`?
 ```{r}
-msleep %>% 
-  tabyl(order, conservation) %>% 
-  adorn_totals("row")
+
 ```
 
 ## `distinct` and `n_distinct`
