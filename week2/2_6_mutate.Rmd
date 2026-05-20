@@ -40,18 +40,12 @@ mammals %>%
 ## Practice
 1. Create a new column that converts `mass` from grams to kilograms. We are only interested in the columns `genus`, `species`, and `mass_kg`. Arrange the output in descending order.
 ```{r}
-mammals %>% 
-  mutate(mass_kg = mass/1000) %>%
-  select(genus, species, mass_kg) %>% 
-  arrange(desc(mass_kg))
+
 ```
 
 2. Create a new column that calculates the ratio of `wean_mass` to `gestation`. Because the `wean_gestation_ratio` is so small, scale the output by log10. We are only interested in the columns `genus`, `species`, and `wean_gestation_ratio`. Arrange the output in descending order.
 ```{r}
-mammals %>% 
-  mutate(wean_gestation_ratio = log10(wean_mass/gestation)) %>% 
-  select(genus, species, wean_gestation_ratio) %>% 
-  arrange(-wean_gestation_ratio)
+
 ```
 
 ## `mutate` and `across`
@@ -80,36 +74,33 @@ summary(mammals$max_life)
 ## Practice
 1. Make a new column that converts `max_life` into years. The new column should be called `max_life_yrs`. Re-run the summary above to get an idea of the distribution for `max_life_yrs`.
 ```{r}
+
+```
+
+2. Which species has a `max_life_yrs` of 114? Do a quick search online, what is the common name for this species? Show the name and the code you used.
+```
+
+```
+
+```{r}
+
+```
+
+3. Let's say that any species with max_life_yrs greater than or equal to 75 has high longevity. How many species does this include? Show the name and the code you used.
+```
+
+```
+
+```{r}
+
+```
+
+Given that we now have a list of the species which have high longevity, we can use `if_else` to make new column that categorizes species as high or normal longevity. We can then use filter to see how this matches our original list.
+```{r include=FALSE}
 mammals <- mammals %>% 
-  mutate(max_life_yrs=max_life/12)
+  mutate(max_life_yrs = max_life / 12)
 ```
 
-```{r}
-summary(mammals$max_life_yrs)
-```
-
-2. Which species has a `max_life_yrs` of 114? Do a quick search online, what is the common name for this species?
-```
-Fin Whale
-```
-
-```{r}
-mammals %>% 
-  filter(max_life_yrs==114) %>% 
-  select(genus, species)
-```
-
-3. Let's say that any species with max_life_yrs greater than or equal to 75 has high longevity. How many species does this include?
-```
-8 species
-```
-
-```{r}
-mammals %>% 
-  filter(max_life_yrs>=75)
-```
-
-Given that we now have a list of the species which have high longevity, we will use `if_else` to make new column that categorizes species as high or normal longevity. We can then use filter to see how this matches our original list.
 ```{r}
 mammals %>% 
   mutate(longevity=if_else(max_life_yrs>=75, "high", "normal")) %>%

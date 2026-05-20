@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Mutate</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Mutate</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -442,55 +442,17 @@ the longest gestation period?</p>
 <div id="practice" class="section level2">
 <h2>Practice</h2>
 <ol style="list-style-type: decimal">
-<li>Create a new column that converts <code>mass</code> from grams to
+<li><p>Create a new column that converts <code>mass</code> from grams to
 kilograms. We are only interested in the columns <code>genus</code>,
 <code>species</code>, and <code>mass_kg</code>. Arrange the output in
-descending order.</li>
-</ol>
-<pre class="r"><code>mammals %&gt;% 
-  mutate(mass_kg = mass/1000) %&gt;%
-  select(genus, species, mass_kg) %&gt;% 
-  arrange(desc(mass_kg))</code></pre>
-<pre><code>## # A tibble: 1,440 × 3
-##    genus        species       mass_kg
-##    &lt;chr&gt;        &lt;chr&gt;           &lt;dbl&gt;
-##  1 Balaenoptera musculus      149000 
-##  2 Balaena      mysticetus     80000 
-##  3 Balaenoptera physalus       66800 
-##  4 Megaptera    novaeangliae   30000 
-##  5 Eschrichtius robustus       25067.
-##  6 Eubalaena    australis      23000 
-##  7 Eubalaena    glacialis      23000 
-##  8 Balaenoptera edeni          20000 
-##  9 Balaenoptera acutorostrata  16267.
-## 10 Physeter     catodon        15400 
-## # ℹ 1,430 more rows</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Create a new column that calculates the ratio of
+descending order.</p></li>
+<li><p>Create a new column that calculates the ratio of
 <code>wean_mass</code> to <code>gestation</code>. Because the
 <code>wean_gestation_ratio</code> is so small, scale the output by
 log10. We are only interested in the columns <code>genus</code>,
 <code>species</code>, and <code>wean_gestation_ratio</code>. Arrange the
-output in descending order.</li>
+output in descending order.</p></li>
 </ol>
-<pre class="r"><code>mammals %&gt;% 
-  mutate(wean_gestation_ratio = log10(wean_mass/gestation)) %&gt;% 
-  select(genus, species, wean_gestation_ratio) %&gt;% 
-  arrange(-wean_gestation_ratio)</code></pre>
-<pre><code>## # A tibble: 1,440 × 3
-##    genus        species        wean_gestation_ratio
-##    &lt;chr&gt;        &lt;chr&gt;                         &lt;dbl&gt;
-##  1 Balaenoptera musculus                       6.25
-##  2 Rhinoceros   unicornis                      4.73
-##  3 Hippopotamus amphibius                      4.49
-##  4 Loxodonta    africana                       4.45
-##  5 Camelus      dromedarius                    4.30
-##  6 Bison        bison                          4.25
-##  7 Odobenus     rosmarus                       4.24
-##  8 Mirounga     leonina                        4.23
-##  9 Mirounga     angustirostris                 4.21
-## 10 Syncerus     caffer                         4.18
-## # ℹ 1,430 more rows</code></pre>
 </div>
 <div id="mutate-and-across" class="section level2">
 <h2><code>mutate</code> and <code>across</code></h2>
@@ -554,50 +516,23 @@ more informative in years.</p>
 <div id="practice-1" class="section level2">
 <h2>Practice</h2>
 <ol style="list-style-type: decimal">
-<li>Make a new column that converts <code>max_life</code> into years.
+<li><p>Make a new column that converts <code>max_life</code> into years.
 The new column should be called <code>max_life_yrs</code>. Re-run the
 summary above to get an idea of the distribution for
-<code>max_life_yrs</code>.</li>
+<code>max_life_yrs</code>.</p></li>
+<li><p>Which species has a <code>max_life_yrs</code> of 114? Do a quick
+search online, what is the common name for this species? Show the name
+and the code you used.</p></li>
 </ol>
-<pre class="r"><code>mammals &lt;- mammals %&gt;% 
-  mutate(max_life_yrs=max_life/12)</code></pre>
-<pre class="r"><code>summary(mammals$max_life_yrs)</code></pre>
-<pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA&#39;s 
-##    1.00    7.00   16.00   18.67   24.00  114.00     841</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Which species has a <code>max_life_yrs</code> of 114? Do a quick
-search online, what is the common name for this species?</li>
-</ol>
-<pre><code>Fin Whale</code></pre>
-<pre class="r"><code>mammals %&gt;% 
-  filter(max_life_yrs==114) %&gt;% 
-  select(genus, species)</code></pre>
-<pre><code>## # A tibble: 1 × 2
-##   genus        species 
-##   &lt;chr&gt;        &lt;chr&gt;   
-## 1 Balaenoptera physalus</code></pre>
+<pre><code></code></pre>
 <ol start="3" style="list-style-type: decimal">
 <li>Let’s say that any species with max_life_yrs greater than or equal
-to 75 has high longevity. How many species does this include?</li>
+to 75 has high longevity. How many species does this include? Show the
+name and the code you used.</li>
 </ol>
-<pre><code>8 species</code></pre>
-<pre class="r"><code>mammals %&gt;% 
-  filter(max_life_yrs&gt;=75)</code></pre>
-<pre><code>## # A tibble: 8 × 14
-##   order    family genus species   mass gestation newborn weaning wean_mass   afr
-##   &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;
-## 1 Cetacea  Balae… Bala… mystic… 8   e7      12.4 NA        11.2         NA 210  
-## 2 Cetacea  Balae… Bala… physal… 6.68e7      10.9  1.85e6    6.5         NA  89.7
-## 3 Cetacea  Balae… Bala… muscul… 1.49e8      10.7  2.25e6    7.08  19075000  72.3
-## 4 Cetacea  Balae… Mega… novaea… 3   e7      11.4  1.32e6    9.08        NA  64.3
-## 5 Cetacea  Delph… Orci… orca    4.30e6      14.9  1.59e5   15.5         NA 138. 
-## 6 Cetacea  Physe… Phys… catodon 1.54e7      15.8  9.43e5   18.4         NA 103. 
-## 7 Cetacea  Ziphi… Bera… bairdii 8.2 e6      14.7 NA        NA           NA 124. 
-## 8 Probosc… Eleph… Elep… maximus 3.18e6      21.1  1.00e5   18           NA 127. 
-## # ℹ 4 more variables: max_life &lt;dbl&gt;, litter_size &lt;dbl&gt;, litters_year &lt;dbl&gt;,
-## #   max_life_yrs &lt;dbl&gt;</code></pre>
+<pre><code></code></pre>
 <p>Given that we now have a list of the species which have high
-longevity, we will use <code>if_else</code> to make new column that
+longevity, we can use <code>if_else</code> to make new column that
 categorizes species as high or normal longevity. We can then use filter
 to see how this matches our original list.</p>
 <pre class="r"><code>mammals %&gt;% 

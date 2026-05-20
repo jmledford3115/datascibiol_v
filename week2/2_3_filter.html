@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Filter</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Filter</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -520,8 +520,7 @@ result.</p>
 <li>In your own words, explain the difference between <code>&amp;</code>
 and <code>|</code> using the example above.</li>
 </ol>
-<pre><code>In the first case, we have extracted all the fish that are from AL and also have a length greater than 350. But, in the second case we have extracted fish from AL or fish with a length greater than 350.
-</code></pre>
+<pre><code></code></pre>
 </div>
 <div id="using-filter-within-the-same-variable" class="section level2">
 <h2>Using <code>filter()</code> within the same variable</h2>
@@ -607,68 +606,18 @@ placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
 <div id="practice-1" class="section level2">
 <h2>Practice</h2>
 <ol style="list-style-type: decimal">
-<li>Import the data and store them as a new data frame called
-<code>mammals</code>.</li>
-</ol>
-<pre class="r"><code>mammals &lt;- read_csv(&quot;data/mammal_lifehistories_v2.csv&quot;)</code></pre>
-<pre><code>## Rows: 1440 Columns: 13
-## ── Column specification ────────────────────────────────────────────────────────
-## Delimiter: &quot;,&quot;
-## chr (4): order, family, Genus, species
-## dbl (9): mass, gestation, newborn, weaning, wean mass, AFR, max. life, litte...
-## 
-## ℹ Use `spec()` to retrieve the full column specification for this data.
-## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>From the <code>mammals</code> data, filter all members of the family
-Bovidae with a mass greater than 450000.</li>
-</ol>
-<pre class="r"><code>bovidae &lt;- filter(mammals, family == &quot;Bovidae&quot;, mass &gt; 450000)
-bovidae</code></pre>
-<pre><code>## # A tibble: 7 × 13
-##   order  family Genus species   mass gestation newborn weaning `wean mass`   AFR
-##   &lt;chr&gt;  &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;
-## 1 Artio… Bovid… Bison bison   4.98e5      8.93  20000    10.7       157500  29.4
-## 2 Artio… Bovid… Bison bonasus 5   e5      9.14  23000.    6.6         -999  30.0
-## 3 Artio… Bovid… Bos   fronta… 8   e5      9.02  23033.    4.5         -999  24.2
-## 4 Artio… Bovid… Bos   javani… 6.67e5      9.83   -999     9.5         -999  25.5
-## 5 Artio… Bovid… Buba… bubalis 9.5 e5     10.5   37500     7.5         -999  19.9
-## 6 Artio… Bovid… Sync… caffer  5.05e5     11.0   42862.    9.18      166000  47.9
-## 7 Artio… Bovid… Taur… derbia… 6.80e5      8.67   -999  -999           -999  36.4
-## # ℹ 3 more variables: `max. life` &lt;dbl&gt;, `litter size` &lt;dbl&gt;,
-## #   `litters/year` &lt;dbl&gt;</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>From the <code>mammals</code> data, build a data frame that compares
-<code>mass</code>, <code>gestation</code>, and <code>newborn</code>
-among the primate genera <code>Lophocebus</code>,
+<li><p>Import the data and store them as a new data frame called
+<code>mammals</code>.</p></li>
+<li><p>From the <code>mammals</code> data, filter all members of the
+family Bovidae with a mass greater than 450000.</p></li>
+<li><p>From the <code>mammals</code> data, build a data frame that
+compares <code>mass</code>, <code>gestation</code>, and
+<code>newborn</code> among the primate genera <code>Lophocebus</code>,
 <code>Erythrocebus</code>, and <code>Macaca</code>. Among these genera,
-which species has the smallest <code>newborn</code> mass?</li>
+which species has the smallest <code>newborn</code> mass? Provide the
+name of the mammal and show the code you used.</p></li>
 </ol>
-<pre class="r"><code>mammals4 &lt;- mammals %&gt;%
-  select(order, genus = Genus, species, mass, gestation, newborn) %&gt;%
-  filter(order == &quot;Primates&quot;, genus %in% c(&quot;Lophocebus&quot;, &quot;Erythrocebus&quot;, &quot;Macaca&quot;)) %&gt;%
-  arrange(newborn)
-mammals4</code></pre>
-<pre><code>## # A tibble: 15 × 6
-##    order    genus        species        mass gestation newborn
-##    &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;         &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
-##  1 Primates Macaca       maura         5575       5.43    390.
-##  2 Primates Macaca       radiata       3735       5.43    391.
-##  3 Primates Macaca       cyclopis      6317.      5.4     401 
-##  4 Primates Macaca       fascicularis  3456.      5.49    408.
-##  5 Primates Macaca       silenus       4875       5.94    418 
-##  6 Primates Macaca       sinica        3495    -999       446 
-##  7 Primates Macaca       sylvanus      9753.      5.49    450 
-##  8 Primates Macaca       nigra         6212.      5.78    458.
-##  9 Primates Lophocebus   albigena      6726.      5.97    462.
-## 10 Primates Macaca       mulatta       5413.      5.47    476.
-## 11 Primates Macaca       nemestrina    6133.      5.71    476.
-## 12 Primates Macaca       arctoides     7308.      6       486.
-## 13 Primates Macaca       fuscata       8858.      5.72    505.
-## 14 Primates Macaca       thibetana    10037.      5.67    533.
-## 15 Primates Erythrocebus patas         5883.      5.56    546.</code></pre>
-<p><code>Macaca maura</code> has the smallest <code>newborn</code> mass
-among these genera.</p>
+<pre><code></code></pre>
 <p>💡 By now you should realize that we need an efficient way to link
 commands together! This is where the pipe <code>%&gt;%</code> comes
 in!</p>

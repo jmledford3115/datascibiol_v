@@ -11,7 +11,7 @@
 
 <meta name="author" content="Your Student ID Here" />
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Homework 2</title>
 
@@ -376,7 +376,7 @@ display: none;
 
 <h1 class="title toc-ignore">Homework 2</h1>
 <h4 class="author">Your Student ID Here</h4>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -411,13 +411,13 @@ library(&quot;janitor&quot;)</code></pre>
 <p><strong>1. (3 points) In your own words, what is the difference
 between <code>select</code>, <code>filter</code>, and
 <code>mutate</code>?</strong></p>
-<pre><code>`select` extracts columns, `filter` extracts observations, and `mutate` produces new columns from existing ones.</code></pre>
+<pre><code></code></pre>
 <p><strong>2. (3 points) Change the hypothetical variable names below so
 they follow best practices in R programming.</strong></p>
-<pre><code>Sample 1-2=sample_1_2
-# species=n_species
-Length (mm)=length_mm
-velocity_m/s=velocity_ms</code></pre>
+<pre><code>Sample 1-2
+# species
+Length (mm)
+velocity_m/s</code></pre>
 </div>
 <div id="about-the-data" class="section level2">
 <h2>About the Data</h2>
@@ -437,97 +437,9 @@ distance from village) reduces vertebrate diversity.</p>
 <p><strong>3. (4 points) Import the data and store them as a new object
 called <code>gabon</code>. As part of the import, use
 <code>janitor</code> to clean the variable names.</strong></p>
-<pre class="r"><code>gabon &lt;- read_csv(&quot;data/IvindoData_DryadVersion.csv&quot;) %&gt;% clean_names()</code></pre>
-<pre><code>## Rows: 24 Columns: 26
-## ── Column specification ────────────────────────────────────────────────────────
-## Delimiter: &quot;,&quot;
-## chr  (2): HuntCat, LandUse
-## dbl (24): TransectID, Distance, NumHouseholds, Veg_Rich, Veg_Stems, Veg_lian...
-## 
-## ℹ Use `spec()` to retrieve the full column specification for this data.
-## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
 <p><strong>4. (4 points) Use <code>glimpse</code> and
 <code>summary</code> to get an idea of the structure and distribution of
 variables in the data.</strong></p>
-<pre class="r"><code>glimpse(gabon)</code></pre>
-<pre><code>## Rows: 24
-## Columns: 26
-## $ transect_id              &lt;dbl&gt; 1, 2, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14, 15, 16,…
-## $ distance                 &lt;dbl&gt; 7.14, 17.31, 18.32, 20.85, 15.95, 17.47, 24.0…
-## $ hunt_cat                 &lt;chr&gt; &quot;Moderate&quot;, &quot;None&quot;, &quot;None&quot;, &quot;None&quot;, &quot;None&quot;, &quot;…
-## $ num_households           &lt;dbl&gt; 54, 54, 29, 29, 29, 29, 29, 54, 25, 73, 46, 5…
-## $ land_use                 &lt;chr&gt; &quot;Park&quot;, &quot;Park&quot;, &quot;Park&quot;, &quot;Logging&quot;, &quot;Park&quot;, &quot;P…
-## $ veg_rich                 &lt;dbl&gt; 16.67, 15.75, 16.88, 12.44, 17.13, 16.50, 14.…
-## $ veg_stems                &lt;dbl&gt; 31.20, 37.44, 32.33, 29.39, 36.00, 29.22, 31.…
-## $ veg_liana                &lt;dbl&gt; 5.78, 13.25, 4.75, 9.78, 13.25, 12.88, 8.38, …
-## $ veg_dbh                  &lt;dbl&gt; 49.57, 34.59, 42.82, 36.62, 41.52, 44.07, 51.…
-## $ veg_canopy               &lt;dbl&gt; 3.78, 3.75, 3.43, 3.75, 3.88, 2.50, 4.00, 4.0…
-## $ veg_understory           &lt;dbl&gt; 2.89, 3.88, 3.00, 2.75, 3.25, 3.00, 2.38, 2.7…
-## $ ra_apes                  &lt;dbl&gt; 1.87, 0.00, 4.49, 12.93, 0.00, 2.48, 3.78, 6.…
-## $ ra_birds                 &lt;dbl&gt; 52.66, 52.17, 37.44, 59.29, 52.62, 38.64, 42.…
-## $ ra_elephant              &lt;dbl&gt; 0.00, 0.86, 1.33, 0.56, 1.00, 0.00, 1.11, 0.4…
-## $ ra_monkeys               &lt;dbl&gt; 38.59, 28.53, 41.82, 19.85, 41.34, 43.29, 46.…
-## $ ra_rodent                &lt;dbl&gt; 4.22, 6.04, 1.06, 3.66, 2.52, 1.83, 3.10, 1.2…
-## $ ra_ungulate              &lt;dbl&gt; 2.66, 12.41, 13.86, 3.71, 2.53, 13.75, 3.10, …
-## $ rich_all_species         &lt;dbl&gt; 22, 20, 22, 19, 20, 22, 23, 19, 19, 19, 21, 2…
-## $ evenness_all_species     &lt;dbl&gt; 0.793, 0.773, 0.740, 0.681, 0.811, 0.786, 0.8…
-## $ diversity_all_species    &lt;dbl&gt; 2.452, 2.314, 2.288, 2.006, 2.431, 2.429, 2.5…
-## $ rich_bird_species        &lt;dbl&gt; 11, 10, 11, 8, 8, 10, 11, 11, 11, 9, 11, 11, …
-## $ evenness_bird_species    &lt;dbl&gt; 0.732, 0.704, 0.688, 0.559, 0.799, 0.771, 0.8…
-## $ diversity_bird_species   &lt;dbl&gt; 1.756, 1.620, 1.649, 1.162, 1.660, 1.775, 1.9…
-## $ rich_mammal_species      &lt;dbl&gt; 11, 10, 11, 11, 12, 12, 12, 8, 8, 10, 10, 11,…
-## $ evenness_mammal_species  &lt;dbl&gt; 0.736, 0.705, 0.650, 0.619, 0.736, 0.694, 0.7…
-## $ diversity_mammal_species &lt;dbl&gt; 1.764, 1.624, 1.558, 1.484, 1.829, 1.725, 1.9…</code></pre>
-<pre class="r"><code>summary(gabon)</code></pre>
-<pre><code>##   transect_id       distance        hunt_cat         num_households 
-##  Min.   : 1.00   Min.   : 2.700   Length:24          Min.   :13.00  
-##  1st Qu.: 5.75   1st Qu.: 5.668   Class :character   1st Qu.:24.75  
-##  Median :14.50   Median : 9.720   Mode  :character   Median :29.00  
-##  Mean   :13.50   Mean   :11.879                      Mean   :37.88  
-##  3rd Qu.:20.25   3rd Qu.:17.683                      3rd Qu.:54.00  
-##  Max.   :27.00   Max.   :26.760                      Max.   :73.00  
-##    land_use            veg_rich       veg_stems       veg_liana     
-##  Length:24          Min.   :10.88   Min.   :23.44   Min.   : 4.750  
-##  Class :character   1st Qu.:13.10   1st Qu.:28.69   1st Qu.: 9.033  
-##  Mode  :character   Median :14.94   Median :32.45   Median :11.940  
-##                     Mean   :14.83   Mean   :32.80   Mean   :11.040  
-##                     3rd Qu.:16.54   3rd Qu.:37.08   3rd Qu.:13.250  
-##                     Max.   :18.75   Max.   :47.56   Max.   :16.380  
-##     veg_dbh        veg_canopy    veg_understory     ra_apes      
-##  Min.   :28.45   Min.   :2.500   Min.   :2.380   Min.   : 0.000  
-##  1st Qu.:40.65   1st Qu.:3.250   1st Qu.:2.875   1st Qu.: 0.000  
-##  Median :43.90   Median :3.430   Median :3.000   Median : 0.485  
-##  Mean   :46.09   Mean   :3.469   Mean   :3.020   Mean   : 2.045  
-##  3rd Qu.:50.58   3rd Qu.:3.750   3rd Qu.:3.167   3rd Qu.: 3.815  
-##  Max.   :76.48   Max.   :4.000   Max.   :3.880   Max.   :12.930  
-##     ra_birds      ra_elephant       ra_monkeys      ra_rodent    
-##  Min.   :31.56   Min.   :0.0000   Min.   : 5.84   Min.   :1.060  
-##  1st Qu.:52.51   1st Qu.:0.0000   1st Qu.:22.70   1st Qu.:2.047  
-##  Median :57.90   Median :0.3600   Median :31.74   Median :3.230  
-##  Mean   :58.64   Mean   :0.5450   Mean   :31.30   Mean   :3.278  
-##  3rd Qu.:68.17   3rd Qu.:0.8925   3rd Qu.:39.88   3rd Qu.:4.093  
-##  Max.   :85.03   Max.   :2.3000   Max.   :54.12   Max.   :6.310  
-##   ra_ungulate     rich_all_species evenness_all_species diversity_all_species
-##  Min.   : 0.000   Min.   :15.00    Min.   :0.6680       Min.   :1.966        
-##  1st Qu.: 1.232   1st Qu.:19.00    1st Qu.:0.7542       1st Qu.:2.248        
-##  Median : 2.545   Median :20.00    Median :0.7760       Median :2.317        
-##  Mean   : 4.166   Mean   :20.21    Mean   :0.7699       Mean   :2.310        
-##  3rd Qu.: 5.157   3rd Qu.:22.00    3rd Qu.:0.8083       3rd Qu.:2.429        
-##  Max.   :13.860   Max.   :24.00    Max.   :0.8330       Max.   :2.566        
-##  rich_bird_species evenness_bird_species diversity_bird_species
-##  Min.   : 8.00     Min.   :0.5590        Min.   :1.162         
-##  1st Qu.:10.00     1st Qu.:0.6825        1st Qu.:1.603         
-##  Median :11.00     Median :0.7220        Median :1.680         
-##  Mean   :10.33     Mean   :0.7137        Mean   :1.661         
-##  3rd Qu.:11.00     3rd Qu.:0.7722        3rd Qu.:1.784         
-##  Max.   :13.00     Max.   :0.8240        Max.   :2.008         
-##  rich_mammal_species evenness_mammal_species diversity_mammal_species
-##  Min.   : 6.000      Min.   :0.6190          Min.   :1.378           
-##  1st Qu.: 9.000      1st Qu.:0.7073          1st Qu.:1.567           
-##  Median :10.000      Median :0.7390          Median :1.699           
-##  Mean   : 9.875      Mean   :0.7477          Mean   :1.698           
-##  3rd Qu.:11.000      3rd Qu.:0.7847          3rd Qu.:1.815           
-##  Max.   :12.000      Max.   :0.8610          Max.   :2.065</code></pre>
 <p><strong>5. (5 points) An important part of any analysis is to do some
 checks on the evenness of sampling across variables. Since the study is
 done by transect, we would like to know whether or not the number of
@@ -535,27 +447,15 @@ transects is similar within key variables. Is the number of transects
 similar for each <code>hunt_cat</code> and <code>land_use</code> type?
 Provide your interpretation as well as the code. (hint: use
 <code>table</code> or <code>tabyl</code>).</strong></p>
-<pre class="r"><code>table(gabon$hunt_cat)</code></pre>
-<pre><code>## 
-##     High Moderate     None 
-##        7        8        9</code></pre>
-<pre class="r"><code>table(gabon$land_use)</code></pre>
-<pre><code>## 
-## Logging Neither    Park 
-##      13       4       7</code></pre>
-<pre><code>The number of transects is similar by hunting category, but not by land use type.</code></pre>
+<pre><code></code></pre>
 <p><strong>6. (4 points) The authors state that as distance from a
 village increases, species diversity increases. Why?</strong></p>
-<pre><code>As distance from a village increases, hunting pressure decreases. The paper treats distance from village as a proxy for hunting pressure because hunting activity is concentrated near villages. Large mammals are especially sensitive to hunting, so vertebrate diversity tends to be higher farther from villages.</code></pre>
+<pre><code></code></pre>
 <p><strong>7. (5 points) What is the minimum and maximum distance from a
 village in this dataset? How does this compare to the range described in
 the paper (2–30 km)? Show your code and provide a written
 response.</strong></p>
-<pre><code>The distances are close to those reported in the paper.</code></pre>
-<pre class="r"><code>min(gabon$distance, na.rm=T)</code></pre>
-<pre><code>## [1] 2.7</code></pre>
-<pre class="r"><code>max(gabon$distance, na.rm=T)</code></pre>
-<pre><code>## [1] 26.76</code></pre>
+<pre><code></code></pre>
 <p><strong>8. (7 points) The authors describe a “hunting halo” around
 villages (~10 km). Use <code>mutate</code> to create a new variable
 called hunting_zone where:</strong></p>
@@ -563,16 +463,9 @@ called hunting_zone where:</strong></p>
 <li><code>&quot;Near&quot;</code> = less than 10 km</li>
 <li><code>&quot;Far&quot;</code> = 10 km or more</li>
 </ul>
-<p>Then compare mean <code>rich_mammal_species</code>.</p>
-<pre class="r"><code>gabon &lt;- gabon %&gt;% 
-  mutate(hunting_zone = if_else(distance &lt; 10, &quot;Near&quot;, &quot;Far&quot;))</code></pre>
-<pre class="r"><code>near &lt;- gabon %&gt;% filter(hunting_zone==&quot;Near&quot;)
-far  &lt;- gabon %&gt;% filter(hunting_zone==&quot;Far&quot;)</code></pre>
-<pre class="r"><code>mean(near$rich_mammal_species, na.rm = TRUE)</code></pre>
-<pre><code>## [1] 9.416667</code></pre>
-<pre class="r"><code>mean(far$rich_mammal_species, na.rm = TRUE)</code></pre>
-<pre><code>## [1] 10.33333</code></pre>
-<pre><code>Yes, it appears that mammal species diversity is higher further from the villages.</code></pre>
+<p><strong>Then compare mean
+<code>rich_mammal_species</code>.</strong></p>
+<pre><code></code></pre>
 </div>
 
 

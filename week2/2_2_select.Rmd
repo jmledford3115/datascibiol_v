@@ -16,9 +16,8 @@ library("tidyverse")
 ## Import the data
 Inside the `data` folder there is a `.csv` file titled `Gaeta_etal_CLC_data.csv`. Import the data and store them as a new object called `fish`.
 
-The data are from:  
+The [data](https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-ntl&identifier=267) are from:  
 Gaeta J., G. Sass, S. Carpenter. 2012. *Biocomplexity at North Temperate Lakes LTER: Coordinated Field Studies: Large Mouth Bass Growth 2006*. Environmental Data Initiative.  
-[link](https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-ntl&identifier=267)
 ```{r}
 fish <- read_csv("data/Gaeta_etal_CLC_data.csv")
 ```
@@ -33,7 +32,7 @@ glimpse(fish)
 summary(fish)
 ```
 
-💡 When looking at data that are new to you, it's important to ask some fundamental questions. What are the names of the variables, which are categorical/continuous, how are NA's represented, etc. Jumping straight to analyses before these key steps can lead to problems.  
+💡 When looking at data that are new to you, it's important to ask some questions. What are the names of the variables, which are categorical/continuous, how are NA's represented, etc. This is what I mean when I ask you to evaluate the "structure" of the data. Jumping straight to analyses before these steps can lead to problems.  
 
 ## `select`
 Select allows you to extract columns of interest from a data frame. To do this, just add the names of the columns to the `select` command. The order in which you add them will determine the order in which they appear in the output.  
@@ -75,7 +74,7 @@ select(fish, -fish_id, -annnumber, -length, -radii_length_mm)
 ## Practice
 1. Write the code that performs the same operation as above, but use the `c` command so that the `-` doesn't need to be written next to each variable.
 ```{r}
-select(fish, -c(fish_id, annnumber, length, radii_length_mm))
+
 ```
 
 For data frames with lots of variables, `select` utilizes different operators to make things easier. Let's say we are only interested in the variables that deal with length.
@@ -113,7 +112,7 @@ select(fish, where(is.numeric))
 ## Practice
 1. How would you modify the code above to select the columns that are not of class numeric?
 ```{r}
-select(fish, -where(is.numeric))
+
 ```
 
 ## Using `select` to rename variables
@@ -130,30 +129,30 @@ The [data](https://esapubs.org/archive/ecol/E084/093/) are from:
 
 1. Import the data and store them as a new data frame called `mammals`.  
 ```{r}
-mammals <- read_csv("data/mammal_lifehistories_v2.csv")
+
 ```
 
 2. What are the names of the columns in the `mammals` data?
 ```{r}
-names(mammals)
+
 ```
 
 3. We are only interested in the variables `Genus`, `species`, and `mass`. Use `select()` to focus only on these variables. As part of this, rename `Genus` to `genus`.
 ```{r}
-select(mammals, genus=Genus, species, mass)
+
 ```
 
 4. What if we wanted all of the variables in the `mammals` data, except `order` and `family`?
 ```{r}
-select(mammals, -c(order, family))
+
 ```
 
 5. Select the columns that include "mass" as part of the name.  
 ```{r}
-select(mammals, contains("mass"))
+
 ```
 
 6. Select all of the columns that are of class `character`.  
 ```{r}
-select(mammals, where(is.character))
+
 ```

@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Naming Conventions and Janitor</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Naming Conventions and Janitor</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -397,66 +397,19 @@ placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
 <div id="practice" class="section level2">
 <h2>Practice</h2>
 <ol style="list-style-type: decimal">
-<li>Import the data and store them as a new object called
-<code>mammals</code>.</li>
+<li><p>Import the data and store them as a new object called
+<code>mammals</code>.</p></li>
+<li><p>List the names of the variables in the mammals data.</p></li>
+<li><p>Look closely. Can you see any issues that might lead to problems
+during analysis? List the issues below.</p></li>
 </ol>
-<pre class="r"><code>mammals &lt;- read_csv(&quot;data/mammal_lifehistories_v2.csv&quot;)</code></pre>
-<pre><code>## Rows: 1440 Columns: 13
-## ── Column specification ────────────────────────────────────────────────────────
-## Delimiter: &quot;,&quot;
-## chr (4): order, family, Genus, species
-## dbl (9): mass, gestation, newborn, weaning, wean mass, AFR, max. life, litte...
-## 
-## ℹ Use `spec()` to retrieve the full column specification for this data.
-## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>List the names of the variables in the mammals data.</li>
-</ol>
-<pre class="r"><code>names(mammals)</code></pre>
-<pre><code>##  [1] &quot;order&quot;        &quot;family&quot;       &quot;Genus&quot;        &quot;species&quot;      &quot;mass&quot;        
-##  [6] &quot;gestation&quot;    &quot;newborn&quot;      &quot;weaning&quot;      &quot;wean mass&quot;    &quot;AFR&quot;         
-## [11] &quot;max. life&quot;    &quot;litter size&quot;  &quot;litters/year&quot;</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>Look closely. Can you see any issues that might lead to problems
-during analysis? List the issues below.</li>
-</ol>
-<pre><code>Variables are inconsistently named; some are lowercase, upper case, or all caps. There is a space in max life and litters per year has a / which R may interpret as an operation.
-</code></pre>
+<pre><code></code></pre>
 <ol start="4" style="list-style-type: decimal">
 <li>Use <code>summary</code> to get a rough statistical analysis of the
 variables. Think like a biologist, not a programmer, does this math make
 sense? Why not? Show your code and written response below.</li>
 </ol>
-<pre class="r"><code>summary(mammals)</code></pre>
-<pre><code>##     order              family             Genus             species         
-##  Length:1440        Length:1440        Length:1440        Length:1440       
-##  Class :character   Class :character   Class :character   Class :character  
-##  Mode  :character   Mode  :character   Mode  :character   Mode  :character  
-##                                                                             
-##                                                                             
-##                                                                             
-##       mass             gestation          newborn              weaning       
-##  Min.   :     -999   Min.   :-999.00   Min.   :   -999.00   Min.   :-999.00  
-##  1st Qu.:       50   1st Qu.:-999.00   1st Qu.:   -999.00   1st Qu.:-999.00  
-##  Median :      403   Median :   1.05   Median :      2.65   Median :   0.73  
-##  Mean   :   383577   Mean   :-287.25   Mean   :   6703.15   Mean   :-427.17  
-##  3rd Qu.:     7009   3rd Qu.:   4.50   3rd Qu.:     98.00   3rd Qu.:   2.00  
-##  Max.   :149000000   Max.   :  21.46   Max.   :2250000.00   Max.   :  48.00  
-##    wean mass             AFR            max. life       litter size      
-##  Min.   :    -999   Min.   :-999.00   Min.   :-999.0   Min.   :-999.000  
-##  1st Qu.:    -999   1st Qu.:-999.00   1st Qu.:-999.0   1st Qu.:   1.000  
-##  Median :    -999   Median :   2.50   Median :-999.0   Median :   2.270  
-##  Mean   :   16049   Mean   :-408.12   Mean   :-490.3   Mean   : -55.634  
-##  3rd Qu.:      10   3rd Qu.:  15.61   3rd Qu.: 147.2   3rd Qu.:   3.835  
-##  Max.   :19075000   Max.   : 210.00   Max.   :1368.0   Max.   :  14.180  
-##   litters/year     
-##  Min.   :-999.000  
-##  1st Qu.:-999.000  
-##  Median :   0.375  
-##  Mean   :-477.141  
-##  3rd Qu.:   1.155  
-##  Max.   :   7.500</code></pre>
-<pre><code>No, several of the variables have values that don&#39;t make sense. There seem to be several values of -999.</code></pre>
+<pre><code></code></pre>
 </div>
 <div id="naming-conventions" class="section level2">
 <h2>Naming conventions</h2>
@@ -509,17 +462,6 @@ This is because R interprets “/” as an operation.</p>
 data. Replace the existing mammals data with a new data frame
 <code>mammals_rename</code>.</li>
 </ol>
-<pre class="r"><code>mammals_rename &lt;- mammals %&gt;% 
-  rename(genus=Genus,
-         wean_mass=`wean mass`,
-         afr=`AFR`,
-         max_life=`max. life`,
-         litter_size=`litter size`,
-         litters_year=`litters/year`)</code></pre>
-<pre class="r"><code>names(mammals_rename)</code></pre>
-<pre><code>##  [1] &quot;order&quot;        &quot;family&quot;       &quot;genus&quot;        &quot;species&quot;      &quot;mass&quot;        
-##  [6] &quot;gestation&quot;    &quot;newborn&quot;      &quot;weaning&quot;      &quot;wean_mass&quot;    &quot;afr&quot;         
-## [11] &quot;max_life&quot;     &quot;litter_size&quot;  &quot;litters_year&quot;</code></pre>
 </div>
 <div id="janitor" class="section level2">
 <h2><code>janitor</code></h2>

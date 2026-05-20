@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Pipes and Arrange</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Pipes and Arrange</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -500,24 +500,6 @@ single command, keep each command on a separate line.</p>
 radii length between 2 and 4. Extract this information from the
 <code>fish</code> data. Use pipes!</li>
 </ol>
-<pre class="r"><code>fish %&gt;%
-  select(lakeid, radii_length_mm) %&gt;%
-  filter(lakeid==&quot;AL&quot; | lakeid==&quot;AR&quot;) %&gt;%
-  filter(between(radii_length_mm, 2, 4))</code></pre>
-<pre><code>## # A tibble: 253 × 2
-##    lakeid radii_length_mm
-##    &lt;chr&gt;            &lt;dbl&gt;
-##  1 AL                2.70
-##  2 AL                2.04
-##  3 AL                3.02
-##  4 AL                2.67
-##  5 AL                2.14
-##  6 AL                3.34
-##  7 AL                2.97
-##  8 AL                2.29
-##  9 AL                3.72
-## 10 AL                3.23
-## # ℹ 243 more rows</code></pre>
 </div>
 <div id="arrange" class="section level2">
 <h2><code>arrange</code></h2>
@@ -554,17 +536,6 @@ to sort by <code>radii_length_mm</code>.</p>
 <code>300</code>. Extract this information from the <code>fish</code>
 data. Sort the data by radii_length_mm in descending order.</li>
 </ol>
-<pre class="r"><code>fish %&gt;% 
-  select(fish_id, radii_length_mm, scalelength) %&gt;% 
-  filter(fish_id==300) %&gt;% 
-  arrange(-radii_length_mm)</code></pre>
-<pre><code>## # A tibble: 4 × 3
-##   fish_id radii_length_mm scalelength
-##     &lt;dbl&gt;           &lt;dbl&gt;       &lt;dbl&gt;
-## 1     300            3.02        3.02
-## 2     300            2.67        3.02
-## 3     300            2.14        3.02
-## 4     300            1.23        3.02</code></pre>
 </div>
 
 

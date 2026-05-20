@@ -20,27 +20,26 @@ Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.
 ## Practice
 1. Import the data and store them as a new object called `mammals`.
 ```{r}
-mammals <- read_csv("data/mammal_lifehistories_v2.csv")
+
 ```
 
 2. List the names of the variables in the mammals data.
 ```{r}
-names(mammals)
+
 ```
 
 3. Look closely. Can you see any issues that might lead to problems during analysis? List the issues below.
 ```
-Variables are inconsistently named; some are lowercase, upper case, or all caps. There is a space in max life and litters per year has a / which R may interpret as an operation.
 
 ```
 
 4. Use `summary` to get a rough statistical analysis of the variables. Think like a biologist, not a programmer, does this math make sense? Why not? Show your code and written response below.
 ```{r}
-summary(mammals)
+
 ```
 
 ```
-No, several of the variables have values that don't make sense. There seem to be several values of -999.
+
 ```
 
 ## Naming conventions
@@ -58,6 +57,10 @@ So, what are the rules? These are _opinionated_ rules, but they are followed by 
 ## Fixing variable names
 After you import data for the first time, it is important to get an idea of the variable names so you can fix them. There are functions for this in `dplyr`; you have already seen how you can rename within `select`.  
 
+```{r include=FALSE}
+mammals <- read_csv("data/mammal_lifehistories_v2.csv")
+```
+
 The function `rename` is designed to rename variables.
 ```{r}
 mammals %>% 
@@ -70,17 +73,11 @@ mammals %>%
 ## Practice
 1. Use `rename` to fix the variable names in the mammals data. Replace the existing mammals data with a new data frame `mammals_rename`.
 ```{r}
-mammals_rename <- mammals %>% 
-  rename(genus=Genus,
-         wean_mass=`wean mass`,
-         afr=`AFR`,
-         max_life=`max. life`,
-         litter_size=`litter size`,
-         litters_year=`litters/year`)
+
 ```
 
 ```{r}
-names(mammals_rename)
+
 ```
 
 ## `janitor`

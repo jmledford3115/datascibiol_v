@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Select</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Select</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -394,11 +394,11 @@ one of the most frequently used packages in the tidyverse.</p>
 <p>Inside the <code>data</code> folder there is a <code>.csv</code> file
 titled <code>Gaeta_etal_CLC_data.csv</code>. Import the data and store
 them as a new object called <code>fish</code>.</p>
-<p>The data are from:<br />
+<p>The <a href="https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-ntl&amp;identifier=267">data</a>
+are from:<br />
 Gaeta J., G. Sass, S. Carpenter. 2012. <em>Biocomplexity at North
 Temperate Lakes LTER: Coordinated Field Studies: Large Mouth Bass Growth
-2006</em>. Environmental Data Initiative.<br />
-<a href="https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-ntl&amp;identifier=267">link</a></p>
+2006</em>. Environmental Data Initiative.</p>
 <pre class="r"><code>fish &lt;- read_csv(&quot;data/Gaeta_etal_CLC_data.csv&quot;)</code></pre>
 <pre><code>## Rows: 4033 Columns: 6
 ## ── Column specification ────────────────────────────────────────────────────────
@@ -438,9 +438,10 @@ contents, and dimensions.</p>
 ##  3rd Qu.: 4.8229   3rd Qu.: 6.4145  
 ##  Max.   :11.0258   Max.   :11.0258</code></pre>
 <p>💡 When looking at data that are new to you, it’s important to ask
-some fundamental questions. What are the names of the variables, which
-are categorical/continuous, how are NA’s represented, etc. Jumping
-straight to analyses before these key steps can lead to problems.</p>
+some questions. What are the names of the variables, which are
+categorical/continuous, how are NA’s represented, etc. This is what I
+mean when I ask you to evaluate the “structure” of the data. Jumping
+straight to analyses before these steps can lead to problems.</p>
 </div>
 <div id="select" class="section level2">
 <h2><code>select</code></h2>
@@ -534,21 +535,6 @@ select everything except the specified variables.</p>
 the <code>c</code> command so that the <code>-</code> doesn’t need to be
 written next to each variable.</li>
 </ol>
-<pre class="r"><code>select(fish, -c(fish_id, annnumber, length, radii_length_mm))</code></pre>
-<pre><code>## # A tibble: 4,033 × 2
-##    lakeid scalelength
-##    &lt;chr&gt;        &lt;dbl&gt;
-##  1 AL            2.70
-##  2 AL            2.70
-##  3 AL            2.70
-##  4 AL            3.02
-##  5 AL            3.02
-##  6 AL            3.02
-##  7 AL            3.02
-##  8 AL            3.34
-##  9 AL            3.34
-## 10 AL            3.34
-## # ℹ 4,023 more rows</code></pre>
 <p>For data frames with lots of variables, <code>select</code> utilizes
 different operators to make things easier. Let’s say we are only
 interested in the variables that deal with length.</p>
@@ -647,21 +633,6 @@ ignore names that are not present.</p>
 <li>How would you modify the code above to select the columns that are
 not of class numeric?</li>
 </ol>
-<pre class="r"><code>select(fish, -where(is.numeric))</code></pre>
-<pre><code>## # A tibble: 4,033 × 2
-##    lakeid annnumber
-##    &lt;chr&gt;  &lt;chr&gt;    
-##  1 AL     EDGE     
-##  2 AL     2        
-##  3 AL     1        
-##  4 AL     EDGE     
-##  5 AL     3        
-##  6 AL     2        
-##  7 AL     1        
-##  8 AL     EDGE     
-##  9 AL     3        
-## 10 AL     2        
-## # ℹ 4,023 more rows</code></pre>
 </div>
 <div id="using-select-to-rename-variables" class="section level2">
 <h2>Using <code>select</code> to rename variables</h2>
@@ -693,104 +664,22 @@ from:<br />
 <strong>S. K. Morgan Ernest. 2003. Life history characteristics of
 placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
 <ol style="list-style-type: decimal">
-<li>Import the data and store them as a new data frame called
-<code>mammals</code>.</li>
-</ol>
-<pre class="r"><code>mammals &lt;- read_csv(&quot;data/mammal_lifehistories_v2.csv&quot;)</code></pre>
-<pre><code>## Rows: 1440 Columns: 13
-## ── Column specification ────────────────────────────────────────────────────────
-## Delimiter: &quot;,&quot;
-## chr (4): order, family, Genus, species
-## dbl (9): mass, gestation, newborn, weaning, wean mass, AFR, max. life, litte...
-## 
-## ℹ Use `spec()` to retrieve the full column specification for this data.
-## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>What are the names of the columns in the <code>mammals</code>
-data?</li>
-</ol>
-<pre class="r"><code>names(mammals)</code></pre>
-<pre><code>##  [1] &quot;order&quot;        &quot;family&quot;       &quot;Genus&quot;        &quot;species&quot;      &quot;mass&quot;        
-##  [6] &quot;gestation&quot;    &quot;newborn&quot;      &quot;weaning&quot;      &quot;wean mass&quot;    &quot;AFR&quot;         
-## [11] &quot;max. life&quot;    &quot;litter size&quot;  &quot;litters/year&quot;</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>We are only interested in the variables <code>Genus</code>,
+<li><p>Import the data and store them as a new data frame called
+<code>mammals</code>.</p></li>
+<li><p>What are the names of the columns in the <code>mammals</code>
+data?</p></li>
+<li><p>We are only interested in the variables <code>Genus</code>,
 <code>species</code>, and <code>mass</code>. Use <code>select()</code>
 to focus only on these variables. As part of this, rename
-<code>Genus</code> to <code>genus</code>.</li>
+<code>Genus</code> to <code>genus</code>.</p></li>
+<li><p>What if we wanted all of the variables in the
+<code>mammals</code> data, except <code>order</code> and
+<code>family</code>?</p></li>
+<li><p>Select the columns that include “mass” as part of the
+name.</p></li>
+<li><p>Select all of the columns that are of class
+<code>character</code>.</p></li>
 </ol>
-<pre class="r"><code>select(mammals, genus=Genus, species, mass)</code></pre>
-<pre><code>## # A tibble: 1,440 × 3
-##    genus       species          mass
-##    &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;
-##  1 Antilocapra americana      45375 
-##  2 Addax       nasomaculatus 182375 
-##  3 Aepyceros   melampus       41480 
-##  4 Alcelaphus  buselaphus    150000 
-##  5 Ammodorcas  clarkei        28500 
-##  6 Ammotragus  lervia         55500 
-##  7 Antidorcas  marsupialis    30000 
-##  8 Antilope    cervicapra     37500 
-##  9 Bison       bison         497667.
-## 10 Bison       bonasus       500000 
-## # ℹ 1,430 more rows</code></pre>
-<ol start="4" style="list-style-type: decimal">
-<li>What if we wanted all of the variables in the <code>mammals</code>
-data, except <code>order</code> and <code>family</code>?</li>
-</ol>
-<pre class="r"><code>select(mammals, -c(order, family))</code></pre>
-<pre><code>## # A tibble: 1,440 × 11
-##    Genus species   mass gestation newborn weaning `wean mass`    AFR `max. life`
-##    &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;       &lt;dbl&gt;
-##  1 Anti… americ… 4.54e4      8.13   3246.    3           8900   13.5         142
-##  2 Addax nasoma… 1.82e5      9.39   5480     6.5         -999   27.3         308
-##  3 Aepy… melamp… 4.15e4      6.35   5093     5.63       15900   16.7         213
-##  4 Alce… busela… 1.5 e5      7.9   10167.    6.5         -999   23.0         240
-##  5 Ammo… clarkei 2.85e4      6.8    -999  -999           -999 -999          -999
-##  6 Ammo… lervia  5.55e4      5.08   3810     4           -999   14.9         251
-##  7 Anti… marsup… 3   e4      5.72   3910     4.04        -999   10.2         228
-##  8 Anti… cervic… 3.75e4      5.5    3846     2.13        -999   20.1         255
-##  9 Bison bison   4.98e5      8.93  20000    10.7       157500   29.4         300
-## 10 Bison bonasus 5   e5      9.14  23000.    6.6         -999   30.0         324
-## # ℹ 1,430 more rows
-## # ℹ 2 more variables: `litter size` &lt;dbl&gt;, `litters/year` &lt;dbl&gt;</code></pre>
-<ol start="5" style="list-style-type: decimal">
-<li>Select the columns that include “mass” as part of the name.</li>
-</ol>
-<pre class="r"><code>select(mammals, contains(&quot;mass&quot;))</code></pre>
-<pre><code>## # A tibble: 1,440 × 2
-##       mass `wean mass`
-##      &lt;dbl&gt;       &lt;dbl&gt;
-##  1  45375         8900
-##  2 182375         -999
-##  3  41480        15900
-##  4 150000         -999
-##  5  28500         -999
-##  6  55500         -999
-##  7  30000         -999
-##  8  37500         -999
-##  9 497667.      157500
-## 10 500000         -999
-## # ℹ 1,430 more rows</code></pre>
-<ol start="6" style="list-style-type: decimal">
-<li>Select all of the columns that are of class
-<code>character</code>.</li>
-</ol>
-<pre class="r"><code>select(mammals, where(is.character))</code></pre>
-<pre><code>## # A tibble: 1,440 × 4
-##    order        family         Genus       species      
-##    &lt;chr&gt;        &lt;chr&gt;          &lt;chr&gt;       &lt;chr&gt;        
-##  1 Artiodactyla Antilocapridae Antilocapra americana    
-##  2 Artiodactyla Bovidae        Addax       nasomaculatus
-##  3 Artiodactyla Bovidae        Aepyceros   melampus     
-##  4 Artiodactyla Bovidae        Alcelaphus  buselaphus   
-##  5 Artiodactyla Bovidae        Ammodorcas  clarkei      
-##  6 Artiodactyla Bovidae        Ammotragus  lervia       
-##  7 Artiodactyla Bovidae        Antidorcas  marsupialis  
-##  8 Artiodactyla Bovidae        Antilope    cervicapra   
-##  9 Artiodactyla Bovidae        Bison       bison        
-## 10 Artiodactyla Bovidae        Bison       bonasus      
-## # ℹ 1,430 more rows</code></pre>
 </div>
 
 

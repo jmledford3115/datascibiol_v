@@ -57,7 +57,6 @@ filter(fish, lakeid == "AL" | length > 350)
 ## Practice
 1. In your own words, explain the difference between `&` and `|` using the example above.
 ```
-In the first case, we have extracted all the fish that are from AL and also have a length greater than 350. But, in the second case we have extracted fish from AL or fish with a length greater than 350.
 
 ```
 
@@ -92,24 +91,21 @@ The [data](https://esapubs.org/archive/ecol/E084/093/) are from:
 ## Practice
 1. Import the data and store them as a new data frame called `mammals`.  
 ```{r}
-mammals <- read_csv("data/mammal_lifehistories_v2.csv")
+
 ```
 
 2.  From the `mammals` data, filter all members of the family Bovidae with a mass greater than 450000.
 ```{r}
-bovidae <- filter(mammals, family == "Bovidae", mass > 450000)
-bovidae
+
 ```
 
-3. From the `mammals` data, build a data frame that compares `mass`, `gestation`, and `newborn` among the primate genera `Lophocebus`, `Erythrocebus`, and `Macaca`. Among these genera, which species has the smallest `newborn` mass?
+3. From the `mammals` data, build a data frame that compares `mass`, `gestation`, and `newborn` among the primate genera `Lophocebus`, `Erythrocebus`, and `Macaca`. Among these genera, which species has the smallest `newborn` mass? Provide the name of the mammal and show the code you used.
+```
+
+```
+
 ```{r}
-mammals4 <- mammals %>%
-  select(order, genus = Genus, species, mass, gestation, newborn) %>%
-  filter(order == "Primates", genus %in% c("Lophocebus", "Erythrocebus", "Macaca")) %>%
-  arrange(newborn)
-mammals4
-```
 
-`Macaca maura` has the smallest `newborn` mass among these genera.
+```
 
 💡 By now you should realize that we need an efficient way to link commands together! This is where the pipe `%>%` comes in!

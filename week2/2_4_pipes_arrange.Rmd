@@ -56,10 +56,7 @@ fish %>% select(lakeid, scalelength) %>% filter(lakeid == "AL")
 ## Practice
 1. We are interested in the fish from the lakes "AL" and "AR" with a radii length between 2 and 4. Extract this information from the `fish` data. Use pipes!  
 ```{r}
-fish %>%
-  select(lakeid, radii_length_mm) %>%
-  filter(lakeid=="AL" | lakeid=="AR") %>%
-  filter(between(radii_length_mm, 2, 4))
+
 ```
 
 ## `arrange`
@@ -77,8 +74,5 @@ fish %>%
 ## Practice
 1. We are interested in the radii length of fish with the id `300`. Extract this information from the `fish` data. Sort the data by radii_length_mm in descending order.
 ```{r}
-fish %>% 
-  select(fish_id, radii_length_mm, scalelength) %>% 
-  filter(fish_id==300) %>% 
-  arrange(-radii_length_mm)
+
 ```
