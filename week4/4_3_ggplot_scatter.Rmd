@@ -25,23 +25,22 @@ Since the data are part of the loaded library, they do not need to be imported.
 
 Dimensions
 ```{r}
-dim(penguins)
+
 ```
 
 Variable names
 ```{r}
-names(penguins)
+
 ```
 
 Summary
 ```{r}
-summary(penguins)
+
 ```
 
 NA's
 ```{r}
-penguins %>% 
-  miss_var_summary()
+
 ```
 
 ## Scatterplots: `geom_point()`
@@ -108,15 +107,11 @@ ggplot(data=penguins,
 ### Practice
 1. Is there a relationship between bill length and bill depth?
 ```
-There is a slightly negative relationship between bill length and depth.
+
 ```
 
 ```{r}
-ggplot(data=penguins,
-       mapping=aes(x=bill_length_mm, y=bill_depth_mm))+
-  geom_point(mapping=aes(color=species))+
-  geom_smooth(method = "lm", se = TRUE)+
-  labs(title="Bill length (mm) vs. Bill depth (mm)")
+
 ```
 
 ## References and Resources

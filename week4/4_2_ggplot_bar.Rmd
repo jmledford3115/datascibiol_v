@@ -72,18 +72,17 @@ penguins %>%
 ## Practice
 1. In the `penguins` data, which variable(s) is/are categorical?
 ```
-species, island, sex
 
 ```
 
 2. In the `penguins` data, which variable(s) is/are continuous?
 ```
-bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g
+
 ```
 
 3. In the `penguins` data, which variable(s) is/are discrete?
 ```
-year
+
 ```
 
 ## Basics
@@ -165,22 +164,16 @@ ggplot(mapping=aes(x=species))+
 ## Practice
 1. Make a bar plot showing the number of penguins on each island.
 ```{r}
-ggplot(data=penguins, 
-       mapping=aes(x=island))+
-  geom_bar(mapping=aes(fill=island), color="black", alpha=0.8)+
-  labs(title="# Penguins by Island")
+
 ```
 
 2. Make a bar plot showing the number of penguins for each species on each island. (Hint: use `fill` by `species`). Which island only has Adelie penguins?
 ```
-Torgeson
+
 ```
 
 ```{r}
-ggplot(data=penguins,
-       mapping=aes(x=island))+
-  geom_bar(mapping=aes(fill=species), position="dodge", color="black", alpha=0.8)+
-  labs(title="# Penguins for each Species by Island")
+
 ```
 
 ## References and Resources

@@ -25,23 +25,22 @@ Since the data are part of the loaded library, they do not need to be imported. 
 
 Dimensions
 ```{r}
-dim(penguins)
+
 ```
 
 Variable names
 ```{r}
-names(penguins)
+
 ```
 
 Summary
 ```{r}
-summary(penguins)
+
 ```
 
 NA's
 ```{r}
-penguins %>% 
-  miss_var_summary()
+
 ```
 
 ## Histograms: `geom_histogram()`
@@ -121,20 +120,15 @@ penguins %>%
 ## Practice
 1. On histograms and density plots, why don't we provide a y axis variable in `ggplot`?
 ```
-For histograms, the y axis is a count of the number of observations. In density, the area under the curve is equal to 1.
+
 ```
 
 2. What is the distribution of flipper length by sex? How would you characterize the shape of the distribution for each sex? Provide an explanation for the distribution that you see.
 ```
-Both sexes show a non-symmetric bimodal distribution. This is likely caused by one or more species of penguins that have long flippers.
+
 ```
 ```{r}
-penguins %>% 
-  filter(!is.na(sex)) %>% 
-  ggplot(aes(x=flipper_length_mm, fill=sex)) +
-  geom_histogram(alpha=0.7)+
-  labs(title="Distribution of Flipper Length by Sex",
-       x="Flipper Length (mm)")
+
 ```
 
 ## References and Resources

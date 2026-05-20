@@ -25,23 +25,22 @@ Since the data are part of the loaded library, they do not need to be imported. 
 
 Dimensions
 ```{r}
-dim(penguins)
+
 ```
 
 Variable names
 ```{r}
-names(penguins)
+
 ```
 
 Summary
 ```{r}
-summary(penguins)
+
 ```
 
 NA's
 ```{r}
-penguins %>% 
-  miss_var_summary()
+
 ```
 
 ## Boxplots: `geom_boxplot()`
@@ -102,22 +101,12 @@ penguins %>%
 ## Practice
 1. What is the range of body mass by sex? Remove individuals with missing values in `sex`.
 ```{r}
-penguins %>% 
-  filter(!is.na(sex)) %>% 
-  ggplot(aes(x=sex, y=body_mass_g))+
-  geom_boxplot(aes(color=sex), show.legend = FALSE)+
-  geom_jitter(aes(color=sex), alpha=0.5, show.legend = FALSE, position = position_jitter(width = 0.2))+
-  labs(title="Range of Body Mass by Sex")
+
 ```
 
 2. For Adelie penguins, what is the range of flipper length by island and sex? Remove individuals with missing values in `sex`.
 ```{r}
-penguins %>% 
-  filter(species=="Adelie", !is.na(sex)) %>% 
-  ggplot(aes(x=island, y=flipper_length_mm))+
-  geom_boxplot(aes(color=sex))+
-  geom_jitter(aes(color=sex), alpha=0.5, show.legend = FALSE, position = position_jitter(width = 0.2))+
-  labs(title="Range of Flipper Length by Island and Sex")
+
 ```
 
 ## References and Resources
