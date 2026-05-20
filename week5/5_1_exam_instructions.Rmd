@@ -11,11 +11,11 @@ library("tidyverse")
 ```
 
 ## Instructions
-**The exam will be released by 9:00a.** It can be downloaded from the `week5` folder. Be sure to place a copy of the folder in **your** GitHub repository, just as you do with the other labs.  
+**The exam will be released by 9:00 a.m.** It can be downloaded from the `week5` folder. Be sure to place a copy of the folder in **your** GitHub repository, just as you do with the other labs.  
 
-**The exam is due by 9:00p.** Late exams will _not_ be accepted. Please review the instructions below so you know how to submit the exam for grading. Failure to follow these instructions will result in a 10% deduction. Please ask questions if you need help- I will monitor Slack throughout the day.  
+**The exam is due by 9:00 p.m.** Late exams will _not_ be accepted. Please review the instructions below so you know how to submit the exam for grading. Failure to follow these instructions will result in a 20% deduction. Please ask questions if you need help - I will monitor Slack throughout the day.  
 
-This exam is worth **85 points** towards your final grade.  
+This exam is worth **80 points** towards your final grade.  
 
 In general, the expectations for the exams are similar to the homework but submission is different. Please carefully read the submission instructions below.    
 

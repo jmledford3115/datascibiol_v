@@ -8,7 +8,7 @@ output:
 ---
 
 ## Instructions
-**This exam is due by 9:00p.** Late exams will _not_ be accepted. Please review the exam instructions so you know how to correctly submit the exam for grading. Failure to follow these instructions will result in a 20% deduction. Please ask questions if you need help- I will monitor Slack throughout the day.  
+**This exam is due by 9:00 p.m.** Late exams will _not_ be accepted. Please review the exam instructions so you know how to correctly submit the exam for grading. Failure to follow these instructions will result in a 20% deduction. Please ask questions if you need help - I will monitor Slack throughout the day.  
 
 This exam is worth 80 points towards your final grade.  
 

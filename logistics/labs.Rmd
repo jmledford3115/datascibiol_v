@@ -10,8 +10,6 @@ output:
     number_sections: false
 ---
 
-# Labs and Homework
-
 Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00 a.m. You should work through each tutorial within a lab before completing the homework assignment. Links will be updated as we progress through the quarter.
 
 ---
