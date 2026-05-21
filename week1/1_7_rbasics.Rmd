@@ -69,20 +69,10 @@ z=10 #do not use
 
 ## Practice
 1. Make two new objects, `treatment` and `control`. The value of treatment is 36 and the value of control is 38.
-```{r}
-treatment <- 36
-control <- 38
-```
 
 2. What is the sum of treatment + control?
-```{r}
-treatment+control
-```
 
 3. `sum` is a function that will return the sum of all the values present within (). Try using the sum function to determine the sum of treatment and control.
-```{r}
-sum(treatment, control)
-```
 
 To learn more about the sum function, use the help command `?`.
 ```{r eval=FALSE}

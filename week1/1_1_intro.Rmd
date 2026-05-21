@@ -32,9 +32,6 @@ During week 1, I will introduce the fundamentals of using R, RStudio, and GitHub
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
 
-## Mac vs. PC
-R, RStudio, and GitHub Desktop function nearly the same on both platforms. But, there are a few subtle differences. Since I use a Mac, some things we do in class may seem foreign to PC users but rest assured it all works the same.  
-
 ## Computer Hygiene  
 Keeping your computer happy and healthy takes work. Before getting started this quarter, please perform the following steps to keep your computer running optimally.   
 

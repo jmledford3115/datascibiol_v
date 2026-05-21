@@ -34,7 +34,11 @@ library("shiny")
 Shiny apps can be designed to do almost anything you can imagine. They are very useful for making specialized tools for specific needs in business and research, or just for fun! Let's run a basic example. You should have the file `plot_iris.R` in your `week8` folder. Use the drop down menus to change the x and y axes on the plot.
 
 ```{r, eval=F, echo=T}
-runApp("week8/plot_iris.R")
+runApp("plot_iris.R")
+```
+
+```{r, echo=FALSE, fig.align="center", out.width="50%"}
+knitr::include_graphics("images/iris.png")
 ```
 
 ### Built-in Examples
@@ -134,6 +138,10 @@ server <- function(input, output) {
 shinyApp(ui, server)
 ```
 
+```{r, echo=FALSE, fig.align="center", out.width="50%"}
+knitr::include_graphics("images/homerange_dropdown.png")
+```
+
 ## Server Side
 Great, we now have our user inputs set up! Next we need to work with those inputs so R can make the plot. This can be the tricky part. The processing is done in the server function. The `ui` passes the names of our choices to the server through an object called `input`. We access our inputs by their names with the `$` symbol. To get the x input we type `input$x` and y is `input$y`.  
 
@@ -209,6 +217,10 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
+```{r, echo=FALSE, fig.align="center", out.width="50%"}
+knitr::include_graphics("images/homerange_app.png")
+```
+
 Now that the app is working, we can try adding some aesthetics. It's a good idea to get them to work in a static plot first.
 ```{r}
 penguins %>% 
@@ -256,6 +268,10 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui, server)
+```
+
+```{r, echo=FALSE, fig.align="center", out.width="50%"}
+knitr::include_graphics("images/homerange_app_aes.png")
 ```
 
 Congratulations, you made your first shiny app!  

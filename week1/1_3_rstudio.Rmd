@@ -15,7 +15,6 @@ library("tidyverse")
 knitr::include_graphics("images/rlogo.jpg")
 ```
 
-## R
 What is [R](https://www.r-project.org/)? R is a software environment and programming language used by data scientists worldwide. It is inspired by another programming language developed in the 1970's called S. An interesting point of reference is that UNIX was developed at the same time (both at Bell labs). If you use a mac computer, the operating system is based on UNIX.  
 
 R was developed much later in the 1990's at the University of Auckland. Unlike S, R is open-source which means that it is free to use and modify. R is best known for its statistical functions and the ability to produce high-quality, publication-ready graphs and charts.  
