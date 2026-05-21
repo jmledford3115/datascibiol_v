@@ -11,7 +11,7 @@ output:
 library("tidyverse")
 ```
 
-```{r, echo=FALSE, fig.align="center", fig.cap="Illustration used as a visual header for the Week 1 introduction page.", fig.alt="", out.width="50%"}
+```{r, echo=FALSE, fig.align="center", out.width="50%"}
 knitr::include_graphics("images/steps.jpg")
 ```
 
