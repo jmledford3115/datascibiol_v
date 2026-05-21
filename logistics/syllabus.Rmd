@@ -42,6 +42,8 @@ To complete the assignments, you must be able to run R and RStudio on your compu
 ## Course Structure
 As an online course, BIS 15LV has a structure that differs from most in-person courses. Each Monday by 9:00 AM, a new lab will be released. Each lab corresponds to one week and will contain multiple tutorials and a homework assignment that you work through at your own pace.  
 
+The first half of the class is focused on the basics. These are the foundational skills you need to work through the second half of the class which is more applied.  
+
 ## Grading
 The class is graded out of 495 points on a straight scale. There are no curves applied. Final grades are assigned using standard UC Davis cutoffs in Canvas.  
 

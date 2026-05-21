@@ -25,3 +25,6 @@ GitHub is the website where we will upload all of our work, including homework a
 
 ### 4. Create a free [GitHub Account](https://www.github.com)
 You need to make a personal account on GitHub. Navigate to GitHub and create a free account.  
+
+### 5. Create a free [Slack Account](https://ucdavis.slack.com)
+Follow the instructions in the class announcement to the join the group.  
