@@ -14,7 +14,7 @@ library("tidyverse")
 ## Week 4 Goals  
 During week 4, you will learn the basics of data visualization using the `ggplot2` package (part of the `tidyverse`). You'll practice making common plot types and building plots in layers by mapping variables to aesthetics (x, y, color, fill) and adding geoms.  
 
-**At the end of week 4, you will be able to:**    
+**At the end of Week 4, you will be able to:**    
 1. Explain the basic idea of the Grammar of Graphics (data + aesthetics + geoms).  
 2. Make bar plots using `geom_bar()` to visualize counts.  
 3. Make scatterplots using `geom_point()` and add a trend line with `geom_smooth()`.  

@@ -1,6 +1,7 @@
 ---
 title: "Exam 2 Instructions"
 date: "`r Sys.Date()`"
+lang: en
 output:
   html_document:
     theme: spacelab
@@ -45,7 +46,7 @@ Your code here.
 # Your code here.
 ```
 
-💡 If you get stuck, comment out your code using `#` so your file will knit.  
+>Tip: If you get stuck, comment out your code using `#` so your file will knit.
 
 **2. All other answers (including written responses) must be enclosed in markdown.**
 ```

@@ -14,7 +14,7 @@ library("tidyverse")
 ## Week 7 Goals  
 During week 7, we will learn to work with dates, joins, and spatial data. At this point in the course, you should be very comfortable working with the core tidyverse functions. If you are struggling, [please reach out!](mailto:jmledford@ucdavis.edu)  
 
-**At the end of week 7, you will be able to:**    
+**At the end of Week 7, you will be able to:**    
 1. Import dates recorded in different formats and convert them to proper `Date` objects using `lubridate`.  
 2. Combine data from multiple files using appropriate join types and key columns in the `tidyverse`.  
 3. Convert tabular data with latitude and longitude into `sf` spatial objects and inspect their coordinate reference systems.  

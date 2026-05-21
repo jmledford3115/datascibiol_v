@@ -2,7 +2,10 @@
 title: "Dummy Push"
 author: "SID"
 date: "`r Sys.Date()`"
-output: html_document
+lang: en
+output:
+  html_document:
+    theme: spacelab
 ---
 
 ```{r setup, include=FALSE}

@@ -35,7 +35,7 @@ We will practice UNIX commands in a [Bash](https://en.wikipedia.org/wiki/Bash_(U
 
 Windows is not a UNIX-based operating system, so the default command-line environment is different from the one used here. One way to access a Bash-like shell on Windows is to use [Git Bash](https://gitforwindows.org/).  
 
-> Tip: To keep things consistent for everyone, we will use the terminal in [sandbox.bio](https://sandbox.bio/playgrounds/terminal).
+>Tip: To keep things consistent for everyone, we will use the terminal in [sandbox.bio](https://sandbox.bio/playgrounds/terminal).
 
 ## sandbox.bio
 Navigate to [sandbox.bio](https://sandbox.bio/) and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials there that go beyond the class.
@@ -52,7 +52,7 @@ To get started, complete the short tutorial [terminal-basics](https://sandbox.bi
 
 4. In the terminal type `date`. Copy/paste the output below.
 
-> Tip: When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `Bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). It is listed under `Playgrounds` as `Command-line`. As you work through the rest of the tutorial, be sure to enter the commands and practice.
+>Tip: When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `Bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). It is listed under `Playgrounds` as `Command-line`. As you work through the rest of the tutorial, be sure to enter the commands and practice.
 
 ## Structure of a UNIX command
 
@@ -76,7 +76,7 @@ Give it a try! In Bash, use the up and down arrows to see your recent commands. 
 history
 ```
 
-> Tip: Use tab complete. Instead of typing out `history`, type `his` and then press `tab`.
+>Tip: Use tab complete. Instead of typing out `history`, type `his` and then press `tab`.
 
 ## Navigation
 
@@ -185,7 +185,7 @@ Let's add another quote. "The only certainty is that nothing is certain. -Pliny 
 cat test_file
 ```
 
-> Tip: As we move on to real data, it is important to keep in mind that sequence data can be very large. Even though your computer will do it, you would not want to open a genome using `nano` or show it using `cat`. This is where `head`, `tail` and other bioinformatics programs become helpful.
+>Tip: As we move on to real data, it is important to keep in mind that sequence data can be very large. Even though your computer will do it, you would not want to open a genome using `nano` or show it using `cat`. This is where `head`, `tail` and other bioinformatics programs become helpful.
 
 To keep things organized, remove the file.
 ```bash
@@ -223,7 +223,7 @@ cd input
 mv anolis.fas anolis_dna.fas
 ```
 
-> Tip: A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description.
+>Tip: A `fasta` file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. `fasta` files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with `>`, followed by an identifier or description.
 
 ## `grep`
 `grep` is a command-line tool used to search for patterns or text within files. It scans through a file and returns lines that contain a matching word or pattern. You used this when you searched the `orders.tsv` file in [terminal-basics](https://sandbox.bio/tutorials/terminal-basics).

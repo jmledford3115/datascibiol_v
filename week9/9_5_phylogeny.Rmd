@@ -83,7 +83,7 @@ There are many programs that help with tree visualization and manipulation. A go
 
 ![My Anolis Tree](images/anolis.png)   
 
-> Tip: What is a bootstrap value? A bootstrap is a statistical method used to evaluate support for a node. For the purposes of our class, any value less than 50% is suspicious and indicates weak support for that relationship (node).
+>Tip: What is a bootstrap value? A bootstrap is a statistical method used to evaluate support for a node. For the purposes of our class, any value less than 50% is suspicious and indicates weak support for that relationship (node).
 
 ### Tree Visualization in `ggtree`
 There are several R packages that help produce publication-quality phylogenies. The package `ggtree` uses similar syntax to `ggplot`, so it will be familiar.

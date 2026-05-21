@@ -2,6 +2,7 @@
 title: "Homework 3"
 author: "Your Student ID Here"
 date: "`r Sys.Date()`"
+lang: en
 output:
   html_document:
     theme: spacelab

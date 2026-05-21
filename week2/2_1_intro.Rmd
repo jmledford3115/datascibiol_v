@@ -20,7 +20,7 @@ During week 2, you will learn the fundamentals of data transformation. This incl
 
 The steps in data transformation may seem tedious, but they are the first steps towards building an understanding of the data and developing an analysis.  
 
-**At the end of week 2, you will be able to:**    
+**At the end of Week 2, you will be able to:**    
 1. Use `select` to extract variables from a data frame.  
 2. Use `filter` to extract observations from a data frame.  
 3. Use pipes to connect functions in dplyr.  

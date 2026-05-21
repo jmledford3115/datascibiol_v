@@ -13,7 +13,7 @@ library("tidyverse")
 library("janitor")
 ```
 
-## Load the Data
+## About the Data
 For this lab, we will use the built-in data on mammal sleep patterns. Since the data are part of the tidyverse, they do not need to be imported using `read_csv`. They can be called by typing `msleep`.  
 
 The data are from: _V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007_.  

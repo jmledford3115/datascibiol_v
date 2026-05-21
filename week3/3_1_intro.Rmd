@@ -14,7 +14,7 @@ library("tidyverse")
 ## Week 3 Goals  
 During week 3, you will learn to efficiently summarize data, make counts, and manage NA's. Although these tasks might seem mundane, producing basic statistical summaries and counts can lead to a lot of meaningful insights into data. Managing NA's is also a very important part of data cleaning.  
 
-**At the end of week 3, you will be able to:**    
+**At the end of Week 3, you will be able to:**    
 1. Use `summarize()` to calculate basic summary statistics for continuous variables.  
 2. Use `across()` inside `summarize()` to apply the same summary function to multiple variables.  
 3. Use `table()`, `tabyl()`, `count()`, and `slice()` to summarize and subset categorical data.   

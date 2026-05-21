@@ -14,7 +14,7 @@ library("tidyverse")
 ## Week 8 Goals  
 During week 8, we will learn to build apps using `shiny`. While simple `shiny` apps are relatively straightforward, making complex apps with nice aesthetics can be tricky. This is an excellent example of where AI can help. If you haven't already done so, work through the AI tutorials on Canvas.  
 
-**At the end of week 8, you will be able to:**    
+**At the end of Week 8, you will be able to:**    
 1. Explain the basic structure of a `shiny` app, including the roles of `ui`, `server`, and `shinyApp()`.  
 2. Build simple `shiny` inputs such as `selectInput()`, `radioButtons()`, `checkboxInput()`, and `sliderInput()`.  
 3. Use reactive inputs inside functions such as `renderPlot()`, `renderTable()`, and `renderLeaflet()` to update app outputs.  

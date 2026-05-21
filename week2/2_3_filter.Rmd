@@ -79,7 +79,7 @@ Rules:
 + `filter(condition1 | condition2)` will return rows where condition 1 or condition 2 is met.  
 + `filter(fish, xor(condition1, condition2))` will return all rows where only one of the conditions is met, and not when both conditions are met.  
 
-## Load the Data
+## About the Data
 Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.csv`. 
 
 The [data](https://esapubs.org/archive/ecol/E084/093/) are from:  

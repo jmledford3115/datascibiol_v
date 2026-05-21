@@ -13,7 +13,7 @@ library("tidyverse")
 library("janitor")
 ```
 
-## Load the Data
+## About the Data
 Recall that we use pipes to connect the output of code to a subsequent function. This makes our code cleaner and more efficient. One way we can use pipes is to attach the `clean_names()` function from janitor to the `read_csv()` output. We also need to tell R how to interpret the `-999` values in the data.
 
 The [data](https://esapubs.org/archive/ecol/E084/093/) are from:  
