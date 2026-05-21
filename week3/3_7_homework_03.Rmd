@@ -20,7 +20,7 @@ _Late work is not accepted, please budget your time accordingly._
 # Your code here.
 ```
 
-💡 If you get stuck, comment out your code using `#` so your file will knit.  
+>Tip: If you get stuck, comment out your code using `#` so your file will knit.
 
 **All other answers (including written responses) must be enclosed in markdown.**
 ```
