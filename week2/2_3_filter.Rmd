@@ -56,9 +56,6 @@ filter(fish, lakeid == "AL" | length > 350)
 
 ## Practice
 1. In your own words, explain the difference between `&` and `|` using the example above.
-```
-
-```
 
 ## Using `filter()` within the same variable
 Filtering multiple values within the same variable is often done using the `%in%` operator, which is a concise alternative to using multiple `|` (OR) conditions.
@@ -90,22 +87,9 @@ The [data](https://esapubs.org/archive/ecol/E084/093/) are from:
 
 ## Practice
 1. Import the data and store them as a new data frame called `mammals`.  
-```{r}
-
-```
 
 2.  From the `mammals` data, filter all members of the family Bovidae with a mass greater than 450000.
-```{r}
-
-```
 
 3. From the `mammals` data, build a data frame that compares `mass`, `gestation`, and `newborn` among the primate genera `Lophocebus`, `Erythrocebus`, and `Macaca`. Among these genera, which species has the smallest `newborn` mass? Provide the name of the mammal and show the code you used.
-```
-
-```
-
-```{r}
-
-```
 
 💡 By now you should realize that we need an efficient way to link commands together! This is where the pipe `%>%` comes in!

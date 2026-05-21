@@ -39,14 +39,8 @@ mammals %>%
 
 ## Practice
 1. Create a new column that converts `mass` from grams to kilograms. We are only interested in the columns `genus`, `species`, and `mass_kg`. Arrange the output in descending order.
-```{r}
-
-```
 
 2. Create a new column that calculates the ratio of `wean_mass` to `gestation`. Because the `wean_gestation_ratio` is so small, scale the output by log10. We are only interested in the columns `genus`, `species`, and `wean_gestation_ratio`. Arrange the output in descending order.
-```{r}
-
-```
 
 ## `mutate` and `across`
 `mutate` can be helpful when cleaning data. With "wild" data, there are often mixed entries (upper and lowercase), blank spaces, odd characters, etc. These need to be dealt with before analysis.  
@@ -73,27 +67,10 @@ summary(mammals$max_life)
 
 ## Practice
 1. Make a new column that converts `max_life` into years. The new column should be called `max_life_yrs`. Re-run the summary above to get an idea of the distribution for `max_life_yrs`.
-```{r}
-
-```
 
 2. Which species has a `max_life_yrs` of 114? Do a quick search online, what is the common name for this species? Show the name and the code you used.
-```
-
-```
-
-```{r}
-
-```
 
 3. Let's say that any species with max_life_yrs greater than or equal to 75 has high longevity. How many species does this include? Show the name and the code you used.
-```
-
-```
-
-```{r}
-
-```
 
 Given that we now have a list of the species which have high longevity, we can use `if_else` to make new column that categorizes species as high or normal longevity. We can then use filter to see how this matches our original list.
 ```{r include=FALSE}

@@ -73,9 +73,6 @@ select(fish, -fish_id, -annnumber, -length, -radii_length_mm)
 
 ## Practice
 1. Write the code that performs the same operation as above, but use the `c` command so that the `-` doesn't need to be written next to each variable.
-```{r}
-
-```
 
 For data frames with lots of variables, `select` utilizes different operators to make things easier. Let's say we are only interested in the variables that deal with length.
 ```{r}
@@ -111,9 +108,6 @@ select(fish, where(is.numeric))
 
 ## Practice
 1. How would you modify the code above to select the columns that are not of class numeric?
-```{r}
-
-```
 
 ## Using `select` to rename variables
 When using `select`, you can also change the names of the selected variables. The format is `new_name=old_name`. Once again, the order in the output is determined by the input.
@@ -128,31 +122,13 @@ The [data](https://esapubs.org/archive/ecol/E084/093/) are from:
 **S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. _Ecology_ 84:3402.**  
 
 1. Import the data and store them as a new data frame called `mammals`.  
-```{r}
-
-```
 
 2. What are the names of the columns in the `mammals` data?
-```{r}
-
-```
 
 3. We are only interested in the variables `Genus`, `species`, and `mass`. Use `select()` to focus only on these variables. As part of this, rename `Genus` to `genus`.
-```{r}
-
-```
 
 4. What if we wanted all of the variables in the `mammals` data, except `order` and `family`?
-```{r}
-
-```
 
 5. Select the columns that include "mass" as part of the name.  
-```{r}
-
-```
 
 6. Select all of the columns that are of class `character`.  
-```{r}
-
-```

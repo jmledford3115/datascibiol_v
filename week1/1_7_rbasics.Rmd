@@ -125,19 +125,10 @@ mean(2, 8, 2)
 
 ## Practice
 1. Create three new objects, `venom_GT`, `chiron`, and `veyron`. These are the fastest cars in the world. Assign each car to its top speed. The venom_GT can go 270, chiron is 261, and veyron is 268. 
-```{r}
-
-```
 
 2. Use arithmetic to calculate the mean top speed for the cars. Store the output as a new object `mean_speed`.
-```{r}
-
-```
 
 3. Use the function `mean()` to calculate the mean top speed for the cars.
-```{r}
-
-```
 
 ## Types of Data
 There are four frequently used `classes` of data: 1. numeric, 2. integer, 3. character, 4. logical. Let's make four new objects (example1, example2, example3, example4), each of which represents one of these classes.
@@ -194,28 +185,12 @@ new_vector <- c(7, 6.2, 5, 9, NA, 4, 9.8, 7, 3, 2)
 ```
 
 1. Try using `is.na` or `anyNA` on new_vector to compare their outputs.
-```{r}
-
-```
-
-```{r}
-
-```
 
 2. Calculate the mean of `new_vector`.
-```{r}
-
-```
 
 3. How do you interpret this result? What does this mean about NAs? 
-```
-
-```
 
 4. Recalculate the mean using the following code chunk. Why is the useful?  
-```{r}
-
-```
 
 💡 Before moving on to the next tutorial, make sure to clean your Environment panel by clicking the broom icon in the top right.  Or, you can run the following code chunk.
 ```{r}

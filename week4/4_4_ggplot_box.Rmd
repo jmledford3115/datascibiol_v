@@ -20,29 +20,6 @@ For this tutorial, we will use the `penguins` data from the package `palmerpengu
 
 Since the data are part of the loaded library, they do not need to be imported. They can be called by typing `penguins`.  
 
-## Practice
-1. Use your preferred commands to get an idea of the dimensions, structure, and variables. Be sure to also evaluate missingness in the data. It's OK to copy your work from previous tutorials if you already answered this question.  
-
-Dimensions
-```{r}
-
-```
-
-Variable names
-```{r}
-
-```
-
-Summary
-```{r}
-
-```
-
-NA's
-```{r}
-
-```
-
 ## Boxplots: `geom_boxplot()`
 Boxplots are used to visualize a range of values. So, on the x-axis we have a categorical variable and the y-axis is the range. Boxplots are often used to compare two or more groups. Before we make a boxplot, let's make sure we understand the [anatomy](https://www.labxchange.org/library/items/lb:LabXchange:d8863c77:html:1).  
 
@@ -53,14 +30,14 @@ knitr::include_graphics("images/boxplot.png")
 💡 When I look at a boxplot, I first focus on the box. The box shows where the middle half of the data falls—the typical values. The line inside the box is the median, or middle value. If the line is not centered in the box, that can suggest the data are skewed. The lines (whiskers) extending above and below the box show how far the rest of the data spread out. Any points beyond those lines are unusual values, called outliers.  
 
 Because the penguins belong to different species, we might expect that their masses are different. Let's see how they compare using a boxplot.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x=species, y=body_mass_g))+
   geom_boxplot()
 ```
 
 From the plot we can see that the Gentoo penguins are clearly larger in body mass than Adelie and Chinstrap. As with barplots, we can add a few aesthetics to make the plot more informative and visually interesting.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x=species, y=body_mass_g, fill=species))+
   geom_boxplot(alpha=0.8)+
@@ -68,7 +45,7 @@ penguins %>%
 ```
 
 Sometimes, people prefer having a boxplot flipped on its side. It is purely an aesthetic choice, but easy to do. We can also turn off the legend since the species are clearly shown.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x=species, y=body_mass_g, fill=species))+
   geom_boxplot(alpha=0.8, show.legend = FALSE)+
@@ -76,7 +53,7 @@ penguins %>%
   labs(title="Range of Body Mass by Species")
 ```
 Another visually appealing option is to show the underlying points associated with each box. To do this, we need to add `geom_jitter`. If we used `geom_point` it would work but the points would be in a straight line (try it for yourself). `geom_jitter` adds random noise to spread the points out horizontally. I can also adjust the width of the spread with `position_jitter`.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x=species, y=body_mass_g))+
   geom_boxplot(aes(color=species), show.legend = FALSE)+
@@ -88,7 +65,7 @@ penguins %>%
 If you want to see more detail about the *shape* of a distribution across groups, a violin plot can be helpful. Violin plots are essentially a smoothed distribution (density) mirrored on both sides.
 
 This is easiest to interpret when you already understand histograms and density plots.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x = species, y = body_mass_g, fill = species))+
   geom_violin(alpha = 0.7, show.legend = FALSE, trim = FALSE)+
@@ -100,14 +77,8 @@ penguins %>%
 
 ## Practice
 1. What is the range of body mass by sex? Remove individuals with missing values in `sex`.
-```{r}
-
-```
 
 2. For Adelie penguins, what is the range of flipper length by island and sex? Remove individuals with missing values in `sex`.
-```{r}
-
-```
 
 ## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 

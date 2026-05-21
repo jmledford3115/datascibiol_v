@@ -20,29 +20,6 @@ For this tutorial, we will use the `penguins` data from the package `palmerpengu
 
 Since the data are part of the loaded library, they do not need to be imported. They can be called by typing `penguins`.  
 
-## Practice
-1. Use your preferred commands to get an idea of the dimensions, structure, and variables. Be sure to also evaluate missingness in the data. It's OK to copy your work from previous tutorials if you already answered this question.  
-
-Dimensions
-```{r}
-
-```
-
-Variable names
-```{r}
-
-```
-
-Summary
-```{r}
-
-```
-
-NA's
-```{r}
-
-```
-
 ## Histograms: `geom_histogram()`
 Histograms help us visualize the distribution of a numeric variable by showing how values are grouped. The x-axis shows the measured values, and the y-axis shows how many observations fall into each group. The x-axis is divided into intervals called bins, and each bar represents the number of observations within that range.
 
@@ -61,21 +38,21 @@ knitr::include_graphics("images/histo_shape.png")
 ```
 
 Let's look at the distribution of `body_mass_g`.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x=body_mass_g))+
   geom_histogram()
 ```
 
 Notice the message that states "`stat_bin()` using `bins = 30`. Pick better value `binwidth`". R is telling you how many bins it used. This is easily adjustable, but I generally find that R does a good job. Play with the bin size below to see the effect.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x=body_mass_g))+
   geom_histogram(bins = 20)
 ```
 
 Instead of a gray blob, we might want to add some color. Just as before, `fill` sets the color for each bin and `color` is the outline.
-```{r}
+```{r message=FALSE, warning=FALSE}
 penguins %>% 
   ggplot(aes(x=body_mass_g))+
   geom_histogram(color = "black", fill = "turquoise4", alpha=0.8)+
@@ -119,17 +96,8 @@ penguins %>%
 
 ## Practice
 1. On histograms and density plots, why don't we provide a y axis variable in `ggplot`?
-```
-
-```
 
 2. What is the distribution of flipper length by sex? How would you characterize the shape of the distribution for each sex? Provide an explanation for the distribution that you see.
-```
-
-```
-```{r}
-
-```
 
 ## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 

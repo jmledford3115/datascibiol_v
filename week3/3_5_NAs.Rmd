@@ -158,24 +158,7 @@ Some key information:
 [country codes](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)  
 
 1. Import the data and do a little exploration. Be sure to clean the names if necessary.
-```{r message=FALSE, warning=FALSE}
-
-```
 
 2. Use `naniar` to summarize the NA's in each variable. Think like a conservation biologist- do you have any concerns about the missingness in some of the variables? (hint: you can ignore `unit`, but look the others up using the link above)
-```{r}
-
-```
-
-```
-
-```
 
 3. Try using `group_by()` with `naniar`. Look specifically at `class` and `exporter_reported_quantity`. Which 5 taxonomic classes have the highest percentage of missing export data? Look these animals up online and provide a common name. Show the animals and the code you used.
-```{r}
-
-```
-
-```
-
-```

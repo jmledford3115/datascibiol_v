@@ -19,28 +19,12 @@ Inside the `data` folder there is a `.csv` file titled `mammal_lifehistories_v2.
 
 ## Practice
 1. Import the data and store them as a new object called `mammals`.
-```{r}
-
-```
 
 2. List the names of the variables in the mammals data.
-```{r}
-
-```
 
 3. Look closely. Can you see any issues that might lead to problems during analysis? List the issues below.
-```
-
-```
 
 4. Use `summary` to get a rough statistical analysis of the variables. Think like a biologist, not a programmer, does this math make sense? Why not? Show your code and written response below.
-```{r}
-
-```
-
-```
-
-```
 
 ## Naming conventions
 The mammals data above are a good example of published data that are "wild" in that they aren't in the best shape for analysis. The first issue that you should notice is that the variable names are inconsistent. For example, most variable are all lowercase but "Genus" is not. There are also errant spaces and a "/" as part of one name.  
@@ -72,13 +56,6 @@ mammals %>%
 
 ## Practice
 1. Use `rename` to fix the variable names in the mammals data. Replace the existing mammals data with a new data frame `mammals_rename`.
-```{r}
-
-```
-
-```{r}
-
-```
 
 ## `janitor`
 If you were annoyed by typing all of that out, you aren't alone! Fortunately, the [janitor](https://sfirke.github.io/janitor/reference/index.html) package was written to help solve this issue.  

@@ -71,19 +71,10 @@ penguins %>%
 
 ## Practice
 1. In the `penguins` data, which variable(s) is/are categorical?
-```
-
-```
 
 2. In the `penguins` data, which variable(s) is/are continuous?
-```
-
-```
 
 3. In the `penguins` data, which variable(s) is/are discrete?
-```
-
-```
 
 ## Basics
 The syntax used by ggplot takes some practice to get used to, especially for customizing plots, but the basic elements are the same. It is helpful to think of plots as being built up in layers.  
@@ -163,18 +154,8 @@ ggplot(mapping=aes(x=species))+
 
 ## Practice
 1. Make a bar plot showing the number of penguins on each island.
-```{r}
-
-```
 
 2. Make a bar plot showing the number of penguins for each species on each island. (Hint: use `fill` by `species`). Which island only has Adelie penguins?
-```
-
-```
-
-```{r}
-
-```
 
 ## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 

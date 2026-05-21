@@ -55,9 +55,6 @@ fish %>% select(lakeid, scalelength) %>% filter(lakeid == "AL")
 
 ## Practice
 1. We are interested in the fish from the lakes "AL" and "AR" with a radii length between 2 and 4. Extract this information from the `fish` data. Use pipes!  
-```{r}
-
-```
 
 ## `arrange`
 Using `arrange` will allow you to sort results in ascending or descending order by a selected variable. If you are familiar with Microsoft Excel, this is like using the sort function. Let's add a sort to the practice problem we just did above. Use arrange to sort by `radii_length_mm`.
@@ -73,6 +70,3 @@ fish %>%
 
 ## Practice
 1. We are interested in the radii length of fish with the id `300`. Extract this information from the `fish` data. Sort the data by radii_length_mm in descending order.
-```{r}
-
-```

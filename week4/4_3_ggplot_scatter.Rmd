@@ -20,29 +20,6 @@ For this tutorial, we will use the `penguins` data from the package `palmerpengu
 
 Since the data are part of the loaded library, they do not need to be imported.  
 
-## Practice
-1. Use your preferred commands to get an idea of the dimensions, structure, and variables. Be sure to also evaluate missingness in the data. It's OK to copy your work from previous tutorials if you already answered this question.  
-
-Dimensions
-```{r}
-
-```
-
-Variable names
-```{r}
-
-```
-
-Summary
-```{r}
-
-```
-
-NA's
-```{r}
-
-```
-
 ## Scatterplots: `geom_point()`
 Scatter plots are good at revealing relationships that are not readily visible in the raw data. It's important to know that scatterplots plot two continuous variables against each other. Before we make the plot, recall that:
 
@@ -50,7 +27,7 @@ Scatter plots are good at revealing relationships that are not readily visible i
 - The dependent variable (response) is on the y-axis
 
 For example, is there a relationship between body mass and flipper length? Or, as body mass increases what is the response in flipper length?
-```{r}
+```{r message=FALSE, warning=FALSE}
 ggplot(data=penguins, #specify the data
        mapping=aes(x=body_mass_g, y=flipper_length_mm))+ #map the aesthetics
   geom_point() #add the geom type
@@ -64,7 +41,7 @@ ggplot(data=penguins, # specify the data
 ```
 
 To add a regression (best-fit) line, we add another layer. `method = "lm"` means use a linear model and `se = TRUE` adds standard error as a shaded area around the line.
-```{r}
+```{r message=FALSE, warning=FALSE}
 ggplot(data=penguins, # specify the data
        mapping=aes(x=body_mass_g, y=flipper_length_mm))+ # map the aesthetics
   geom_point()+ # add the plot type
@@ -72,7 +49,7 @@ ggplot(data=penguins, # specify the data
 ```
 
 This graph is fine, but it doesn't distinguish between species. It might be helpful to know if the same pattern holds for different species. We can do this by mapping the color aesthetic to `species`.
-```{r}
+```{r message=FALSE, warning=FALSE}
 ggplot(data=penguins,
        mapping=aes(x=body_mass_g, y=flipper_length_mm, color=species))+ 
   geom_point()+
@@ -80,7 +57,7 @@ ggplot(data=penguins,
 ```
 
 The plot above looks good, but I think it's a bit messy having the regression line presented for each species. When we add the `color` aesthetic, it is passed down to all layers. To fix this, we can move the `color` aesthetic to the `geom_point` layer.
-```{r}
+```{r message=FALSE, warning=FALSE}
 ggplot(data=penguins,
        mapping=aes(x=body_mass_g, y=flipper_length_mm))+
   geom_point(aes(color = species))+
@@ -88,7 +65,7 @@ ggplot(data=penguins,
 ```
 
 Another helpful aesthetic is `shape` which can be used to distinguish points by shape instead of or in addition to color. A common approach is to map both color and shape to the same variable.
-```{r}
+```{r message=FALSE, warning=FALSE}
 ggplot(data=penguins,
        mapping=aes(x=body_mass_g, y=flipper_length_mm))+
   geom_point(mapping = aes(color = species, shape=species))+
@@ -96,7 +73,7 @@ ggplot(data=penguins,
 ```
 
 But don't we want a title? We do this using the `labs()` function.
-```{r}
+```{r message=FALSE, warning=FALSE}
 ggplot(data=penguins,
        mapping=aes(x=body_mass_g, y=flipper_length_mm))+
   geom_point(mapping = aes(color = species, shape=species))+
@@ -106,13 +83,6 @@ ggplot(data=penguins,
 
 ### Practice
 1. Is there a relationship between bill length and bill depth?
-```
-
-```
-
-```{r}
-
-```
 
 ## References and Resources
 - [R for Data Science 2e](https://r4ds.hadley.nz/data-visualize.html) 

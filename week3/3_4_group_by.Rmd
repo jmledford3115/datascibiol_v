@@ -47,14 +47,8 @@ msleep %>%
 
 ## Practice
 1. Use `group_by()` and `summarize()` to produce a statistical summary of `sleep_total` by taxonomic `order`.
-```{r}
-
-```
 
 2. Notice that for some orders, the standard deviation is NA. Why is this the case?
-```
-
-```
 
 ## More than one grouping variable
 We can also use `group_by` on more than one grouping variable. In this case, I am grouping by `order` and `vore`. I am focusing on only one continuous variable (brainwt) as the output can get a bit overwhelming. Notice that there is a new type of NA- `NaN`. What do you think these mean?
@@ -82,9 +76,6 @@ msleep %>% # pass the msleep dataset into summarize
 
 ## Practice
 1. Use `across()` to calculate the mean for all sleep variables.
-```{r}
-
-```
 
 💡 It's also possible to use the same approach for multiple functions. This is similar to the code we used at the beginning, but much shorter. Have a look.
 ```{r}

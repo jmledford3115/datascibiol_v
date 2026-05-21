@@ -42,19 +42,8 @@ summary(msleep)
 
 ## Practice
 1. What are the units for each of the continuous variables?
-```
-sleep_total
-sleep_rem
-sleep_cycle
-awake
-brainwt
-bodywt
-```
 
 2. Which variable has the highest number of NA's?
-```
-
-```
 
 ## `summarize`
 `summarize` will produce summary statistics for a given continuous variable in a data frame. For example, if you are asked to calculate the mean of `sleep_total` for large and small mammals you could do this using a combination of commands, but it isn't very efficient or clean. We can do better!  
@@ -107,9 +96,6 @@ msleep %>%
 
 ## Practice
 1. Adjust the code above to provide the same summary for the variable `sleep_cycle`.
-```{r}
-
-```
 
 Unless you dealt with the NA's as part of your code chunk, you should notice that the output shows the values for the new variables as NA. Even if one NA is present, you must tell R to remove the NA values from the calculation.
 

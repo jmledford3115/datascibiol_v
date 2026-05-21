@@ -45,19 +45,10 @@ my_vector_sequence
 
 ## Practice
 1. What is the class of `my_vector_sequence`?
-```{r}
-
-```
 
 2. Change `my_vector_sequence` to class numeric.
-```{r}
-
-```
 
 3. What happens when you try to change `days_of_the_week` to a numeric?
-```{r}
-
-```
 
 ## Identifying vector elements
 We can use `[]` to pull out elements in a vector. We just need to specify their position in the vector. In `days_of_the_week` the third element is Wednesday.

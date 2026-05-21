@@ -34,9 +34,6 @@ library("janitor")
 ```
 
 **1. (3 points) In your own words, what is the difference between `select`, `filter`, and `mutate`?**
-```
-
-```
 
 **2. (3 points) Change the hypothetical variable names below so they follow best practices in R programming.**
 ```
@@ -54,44 +51,14 @@ Reference: Koerner SE, Poulsen JR, Blanchard EJ, Okouyi J, Clark CJ. Vertebrate 
 In this assignment, you will test whether patterns in the data support the authors’ main conclusion that hunting pressure (measured by distance from village) reduces vertebrate diversity.
 
 **3. (4 points) Import the data and store them as a new object called `gabon`. As part of the import, use `janitor` to clean the variable names.**
-```{r}
-
-```
 
 **4. (4 points) Use `glimpse` and `summary` to get an idea of the structure and distribution of variables in the data.**  
-```{r}
-
-```
 
 **5. (5 points) An important part of any analysis is to do some checks on the evenness of sampling across variables. Since the study is done by transect, we would like to know whether or not the number of transects is similar within key variables. Is the number of transects similar for each `hunt_cat` and `land_use` type? Provide your interpretation as well as the code. (hint: use `table` or `tabyl`).**
-```{r}
-
-```
-
-```{r}
-
-```
-
-```
-
-```
 
 **6. (4 points) The authors state that as distance from a village increases, species diversity increases. Why?**
-```
-
-```
 
 **7. (5 points) What is the minimum and maximum distance from a village in this dataset? How does this compare to the range described in the paper (2–30 km)? Show your code and provide a written response.**
-```
-
-```
-```{r}
-
-```
-
-```{r}
-
-```
 
 **8. (7 points) The authors describe a “hunting halo” around villages (~10 km). Use `mutate` to create a new variable called hunting_zone where:**
 
@@ -99,18 +66,3 @@ In this assignment, you will test whether patterns in the data support the autho
 - `"Far"` = 10 km or more
 
 **Then compare mean `rich_mammal_species`.**
-```{r}
-
-```
-
-```{r}
-
-```
-
-```{r}
-
-```
-
-```
-
-```

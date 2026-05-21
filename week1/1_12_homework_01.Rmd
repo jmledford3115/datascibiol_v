@@ -50,63 +50,29 @@ RStudio:
 ```
 
 **2. (2 points) Provide a link to your BIS 15 GitHub repository. Double check your knitted .html document to make sure the link works. No credit for broken links!**
-```
-Your answer here.
-```
 
 **3. (2 points) Provide a link to the knitted `1_10_dummy_push.Rmd` file in your repository. No credit for broken links!**
 
 💡 In order to answer questions 4-14, you will need to do a little online research.  
 
 **4. (3 points) Make three new vectors that show the names, height in feet, and height in meters of the five tallest mountains in the world.**
-```{r}
-
-```
 
 **5. (3 points) Make a markdown table that summarizes the information in question 4. In order for this to knit, do not include it as a code chunk.**
 
-
 **6. (2 points) Combine these vectors into a data frame called `mountains`.**
-```{r}
-
-```
 
 **7. (2 points) What is the mean height of the mountains in feet?**
-```{r}
-
-```
 
 **8. (3 points) When were each of these mountains first climbed (i.e. in what year)? Make a new vector `first_climbed` and add it to the `mountains` data frame.**
-```{r}
-
-```
 
 **9. (3 points) How many times have each of these mountains been climbed? Make a new vector `summits` and add it to the `mountains` data frame.**
-```{r}
-
-```
 
 **10. (3 points) Which mountain has the highest number of fatalities? Make a new vector `fatalities` and add it to the `mountains` data frame.**
-```{r}
-
-```
 
 **11. (3 points) What is the fatality rate (i.e., fatalities divided by summits) for each mountain? Create a new vector `fatality_rate` and add it to the `mountains` data frame.**
-```{r}
-
-```
 
 **12. (2 points) Write your data frame to a .csv file called `mountains_data`.**
-```{r}
-
-```
 
 **13. (2 points) Clear your environment panel by clicking on the broom icon. Then read in your `mountains_data.csv` file to a new object called `mountains`.**
-```{r}
-
-```
 
 **14. (2 points) Use a summary function of your choice to show the structure of your `mountains` data frame.**
-```{r}
-
-```
