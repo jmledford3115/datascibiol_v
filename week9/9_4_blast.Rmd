@@ -203,28 +203,12 @@ We are going to start by using the web interface for BLAST. There are a lot of o
    
 ### Practice
 1. What was your top hit? What is the `Max Score`, `E-value`, `% Identity`, `Query Cover`, and `Accession Number`?
-```text
-Anolis valencienni
-`Max Score`: 2590
-`E-value`: 0
-`% Identity`: 100%
-`Query Cover`: 100%
-`Accession Number`: AF294312.1
-```
 
 2. Provide the `Definition` and a reference to the original article that included this sequence (hint: click on the Accession number to see the details).
-```text
->AF294312.1 Anolis valencienni isolate FC NADH dehydrogenase subunit 2 (ND2) gene, complete cds; mitochondrial gene for mitochondrial product
-
-Jackman,T.R., Irschick,D.J., De Queiroz,K., Losos,J.B. and Larson,A. Molecular phylogenetic perspective on evolution of lizards of the Anolis grahami series, J. Exp. Zool. 294 (1), 1-16 (2002)
-```
 
 3. Even though we already have the sequence, let's download it from NCBI. Clear `Select all`, then select only your top hit. Click `Download` and choose the FASTA download option for the complete sequence. Rename the file `a_valencienni_AF294312.1.fas`.
 
 4. We need to add `a_valencienni_AF294312.1.fas` to the `input` directory in [sandbox.bio](https://sandbox.bio/playgrounds/terminal). In the top right of [sandbox.bio](https://sandbox.bio/playgrounds/terminal), click the sprocket, then click `Import files`. Choose `a_valencienni_AF294312.1.fas`. If the file is not already in `input`, move it there with:
-```bash
-mv a_valencienni_AF294312.1.fas input/
-```
 
 ## Running BLAST from the Command Line
 
@@ -310,22 +294,7 @@ We can easily customize the output, depending on what we need.
 ### Practice
 1. In the `data` folder, there is a file called `mystery_anolis_seq.fasta`. Upload this file to your `input` folder of your [sandbox.bio](https://sandbox.bio/playgrounds/terminal) terminal. Run a blast search in the terminal using the `anolis_nd2` database.
 
-```bash
-echo -e "qseqid\tsseqid\tpident\tlength\tevalue\tstitle" > blast_results2.tsv
-
-blastn \
-  -query mystery_anolis_seq.fasta \
-  -db anolis_nd2 \
-  -outfmt "6 qseqid sseqid pident length evalue stitle" \
-  -max_target_seqs 10 \
-  >> blast_results2.tsv
-```
-
 2. What is the accession number and species identity for this sequence?
-```text
-KT376313.1
-Anolis isolepis
-```
 
 ## References and Resources
 - [Sandbox Bio](https://sandbox.bio)

@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Introduction to UNIX</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Introduction to UNIX</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -457,28 +457,15 @@ problems!</p>
 <div id="practice" class="section level3">
 <h3>Practice</h3>
 <ol style="list-style-type: decimal">
-<li>What does the command <code>pwd</code> stand for? List the files
-that are in the <code>sandbox.bio</code> working directory.</li>
+<li><p>What does the command <code>pwd</code> stand for? List the files
+that are in the <code>sandbox.bio</code> working directory.</p></li>
+<li><p>What is the last line (only) in the file <code>orders.tsv</code>?
+Show the line and the code that you used.</p></li>
+<li><p>How many orders contained “Chicken”? Show the count and the code
+that you used.</p></li>
+<li><p>In the terminal type <code>date</code>. Copy/paste the output
+below.</p></li>
 </ol>
-<pre class="text"><code>print working directory
-orders.tsv, ref.fa, ref.fa.bak</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>What is the last line (only) in the file <code>orders.tsv</code>?
-Show the line and the code that you used.</li>
-</ol>
-<pre class="text"><code>tail -n 1 orders.tsv
-1834    1       Chicken Salad Bowl</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>How many orders contained “Chicken”? Show the count and the code
-that you used.</li>
-</ol>
-<pre class="text"><code>grep &quot;Chicken&quot; orders.tsv | wc -l
-1560</code></pre>
-<ol start="4" style="list-style-type: decimal">
-<li>In the terminal type <code>date</code>. Copy/paste the output
-below.</li>
-</ol>
-<pre class="text"><code>Wed May 13 22:50:11 UTC 2026</code></pre>
 <blockquote>
 <p>Tip: When you are done, close <a href="https://sandbox.bio/tutorials/terminal-basics">terminal-basics</a>
 and open the <code>Bash</code> shell on <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. It is
@@ -560,16 +547,11 @@ ls ..</code></pre>
 <div id="practice-1" class="section level3">
 <h3>Practice</h3>
 <ol style="list-style-type: decimal">
-<li>What is the difference between <code>ls -l</code> and
-<code>ls -l -h</code>?</li>
+<li><p>What is the difference between <code>ls -l</code> and
+<code>ls -l -h</code>?</p></li>
+<li><p>What is the command to show a long format, human readable list of
+files in the <code>terminal-basics</code> directory?</p></li>
 </ol>
-<pre class="text"><code>ls -l is long format
-ls -lh makes the long format human readable; i.e. the file sizes are in easy to read units</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>What is the command to show a long format, human readable list of
-files in the <code>terminal-basics</code> directory?</li>
-</ol>
-<pre class="bash"><code>ls -lh terminal-basics/</code></pre>
 </div>
 <div id="paths-and-changing-directories" class="section level3">
 <h3>Paths and changing directories</h3>
@@ -694,40 +676,15 @@ Here we count how many sequences are present in the file
 <div id="practice-2" class="section level3">
 <h3>Practice</h3>
 <ol style="list-style-type: decimal">
-<li>In your <code>/home/sandbox</code> directory, make a new directory
-called <code>output</code>. Copy/paste the code you used to do this
-below.</li>
+<li><p>In your <code>/home/sandbox</code> directory, make a new
+directory called <code>output</code>. Copy/paste the code you used to do
+this below.</p></li>
+<li><p>Use <code>grep</code> to show a list of all the species included
+in <code>anolis_dna.fas</code>. Show the list of species and the code
+you used below.</p></li>
+<li><p>Show the first line of the sequence for
+‘&gt;Anolis_lineatopus’.</p></li>
 </ol>
-<pre class="bash"><code>mkdir output</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Use <code>grep</code> to show a list of all the species included in
-<code>anolis_dna.fas</code>. Show the list of species and the code you
-used below.</li>
-</ol>
-<pre class="bash"><code>grep &#39;^&gt;&#39; anolis_dna.fas
-
-&gt;Leiocephalus_barahonensis
-&gt;Anolis_alutaceus
-&gt;Anolis_angusticeps
-&gt;Anolis_chlorocyanus
-&gt;Anolis_cristatellus
-&gt;Anolis_cybotes
-&gt;Anolis_evermanni
-&gt;Anolis_grahami
-&gt;Anolis_lineatopus
-&gt;Anolis_occultus
-&gt;Anolis_olssoni
-&gt;Anolis_ophiolepis
-&gt;Anolis_porcatus
-&gt;Anolis_pulchellus
-&gt;Anolis_sagrei
-&gt;Anolis_sheplani
-&gt;Anolis_valencienni</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>Show the first line of the sequence for
-‘&gt;Anolis_lineatopus’.</li>
-</ol>
-<pre class="bash"><code>grep -A 1 &#39;^&gt;Anolis_lineatopus&#39; anolis_dna.fas</code></pre>
 </div>
 </div>
 <div id="references-and-resources" class="section level2">

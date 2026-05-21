@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Introduction to SeqKit</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Introduction to SeqKit</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -537,30 +537,17 @@ should get the same three sequences.</p>
 <div id="practice" class="section level3">
 <h3>Practice</h3>
 <ol style="list-style-type: decimal">
-<li>Use <code>seqkit fx2tab</code> to make a table showing the name and
-length of each sequence in <code>anolis_dna.fas</code>.</li>
+<li><p>Use <code>seqkit fx2tab</code> to make a table showing the name
+and length of each sequence in <code>anolis_dna.fas</code>.</p></li>
+<li><p>Use <code>seqkit sort</code> and a pipe to list the sequences
+from shortest to longest.</p></li>
+<li><p>Use <code>seqkit grep</code> to show only the <code>Anolis</code>
+sequences, not the <code>Leiocephalus</code> outgroup.</p></li>
+<li><p>Use <code>seqkit subseq</code> to print the first 30 nucleotides
+of each sequence.</p></li>
+<li><p>Use <code>seqkit sample</code> to randomly select 2 sequences
+from the file. Set a seed so your result is reproducible.</p></li>
 </ol>
-<pre class="bash"><code>seqkit fx2tab -n -l anolis_dna.fas</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Use <code>seqkit sort</code> and a pipe to list the sequences from
-shortest to longest.</li>
-</ol>
-<pre class="bash"><code>seqkit sort -l anolis_dna.fas | seqkit fx2tab -n -l</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>Use <code>seqkit grep</code> to show only the <code>Anolis</code>
-sequences, not the <code>Leiocephalus</code> outgroup.</li>
-</ol>
-<pre class="bash"><code>seqkit grep -r -p &#39;^Anolis_&#39; anolis_dna.fas</code></pre>
-<ol start="4" style="list-style-type: decimal">
-<li>Use <code>seqkit subseq</code> to print the first 30 nucleotides of
-each sequence.</li>
-</ol>
-<pre class="bash"><code>seqkit subseq -r 1:30 anolis_dna.fas</code></pre>
-<ol start="5" style="list-style-type: decimal">
-<li>Use <code>seqkit sample</code> to randomly select 2 sequences from
-the file. Set a seed so your result is reproducible.</li>
-</ol>
-<pre class="bash"><code>seqkit sample -n 2 -s 42 anolis_dna.fas</code></pre>
 </div>
 </div>
 <div id="references-and-resources" class="section level2">

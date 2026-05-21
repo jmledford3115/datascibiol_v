@@ -46,30 +46,11 @@ To get started, complete the short tutorial [terminal-basics](https://sandbox.bi
 ### Practice
 1. What does the command `pwd` stand for? List the files that are in the `sandbox.bio` working directory.
 
-```text
-print working directory
-orders.tsv, ref.fa, ref.fa.bak
-```
-
 2. What is the last line (only) in the file `orders.tsv`? Show the line and the code that you used.
-
-```text
-tail -n 1 orders.tsv
-1834    1       Chicken Salad Bowl
-```
 
 3. How many orders contained "Chicken"? Show the count and the code that you used.
 
-```text
-grep "Chicken" orders.tsv | wc -l
-1560
-```
-
 4. In the terminal type `date`. Copy/paste the output below.
-
-```text
-Wed May 13 22:50:11 UTC 2026
-```
 
 > Tip: When you are done, close [terminal-basics](https://sandbox.bio/tutorials/terminal-basics) and open the `Bash` shell on [sandbox.bio](https://sandbox.bio/playgrounds/terminal). It is listed under `Playgrounds` as `Command-line`. As you work through the rest of the tutorial, be sure to enter the commands and practice.
 
@@ -145,15 +126,8 @@ ls ..
 
 ### Practice
 1. What is the difference between `ls -l` and `ls -l -h`?
-```text
-ls -l is long format
-ls -lh makes the long format human readable; i.e. the file sizes are in easy to read units
-```
 
 2. What is the command to show a long format, human readable list of files in the `terminal-basics` directory?
-```bash
-ls -lh terminal-basics/
-```
 
 ### Paths and changing directories
 There are two ways to specify a directory: **relative** path and
@@ -276,37 +250,11 @@ grep '^>' anolis_dna.fas | wc -l
 
 ### Practice
 1. In your `/home/sandbox` directory, make a new directory called `output`. Copy/paste the code you used to do this below.
-```bash
-mkdir output
-```
 
 2. Use `grep` to show a list of all the species included in `anolis_dna.fas`. Show the list of species and the code you used below.
-```bash
-grep '^>' anolis_dna.fas
-
->Leiocephalus_barahonensis
->Anolis_alutaceus
->Anolis_angusticeps
->Anolis_chlorocyanus
->Anolis_cristatellus
->Anolis_cybotes
->Anolis_evermanni
->Anolis_grahami
->Anolis_lineatopus
->Anolis_occultus
->Anolis_olssoni
->Anolis_ophiolepis
->Anolis_porcatus
->Anolis_pulchellus
->Anolis_sagrei
->Anolis_sheplani
->Anolis_valencienni
-```
 
 3. Show the first line of the sequence for '>Anolis_lineatopus'.
-```bash
-grep -A 1 '^>Anolis_lineatopus' anolis_dna.fas
-```
+
 ## References and Resources
 - [Sandbox Bio](https://sandbox.bio)
 - [Just Enough UNIX](https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/)

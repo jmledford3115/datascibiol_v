@@ -76,244 +76,37 @@ polar_bears <-
 ```
 
 **1. (2 points) List the variable names and get an idea of the data structure.**
-```{r}
-names(polar_bears)
-```
 
-```{r}
-glimpse(polar_bears)
-```
 
 **2. (3 points) How are NA's represented in the data? (hint: it is not `NA`).**
-```
-NA values are represented as "unknown".
-```
 
 **3. (5 points) Use `naniar` or `tidyverse` functions to replace all alternative representations of NA with actual NA's. Use `naniar` to summarize the distribution of NA's in the data.**
-```{r}
-polar_bears <- polar_bears %>% 
-  replace_with_na(replace = list(mating = "unknown",
-                                 denning = "unknown"))
-```
-
-```{r}
-polar_bears %>% 
-  miss_var_summary()
-```
 
 **4. (6 points) Is sampling even for both sexes? How about for each population? Make a count that shows the number of males and females sampled by population and make a barplot to visualize the counts.**
-```
-Sampling is close to even within each population, but there is a large difference between populations.
-```
-
-```{r}
-polar_bears %>% 
-  count(sex, popn)
-```
-
-```{r}
-polar_bears %>% 
-  ggplot(aes(x=popn, fill=sex))+
-  geom_bar(position="dodge", color="black", alpha=0.75)+
-  labs(
-    x = "Population by Sex",
-    y = "# Bears",
-    title = "Sampling of Bears by Sex")+
-  theme_minimal(base_size = 12)+
-  theme(legend.position = "top",
-        plot.title = element_text(face = "bold"))
-```
 
 **5. (7 points) How many bears were sampled in each year for both populations? Make a line plot(s) to visualize sampling by year for both populations. (hint: you will need to extract the year from `capture_date`)**
 
-`separate`
-```{r}
-polar_bears %>% 
-  separate(capture_date, into=c("year", "month", "day"), sep="-")
-```
-
-`lubridate`
-```{r}
-polar_bears <- polar_bears %>%
-  mutate(capture_date = ymd(capture_date),
-    year = year(capture_date))
-```
-
-Non-faceted version
-```{r}
-polar_bears %>%
-  count(year, popn) %>%
-  ggplot(aes(year, n, color=popn)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 2) +
-  labs(
-    x = "Year",
-    y = "# Bears",
-    title = "Sampling of Bears by Population (1983-2017)",
-    color = "Population")+
-  scale_x_continuous(breaks=seq(1980, 2020, by=5))+
-  theme_minimal(base_size = 12)+
-  theme(legend.position = "top",
-        plot.title = element_text(face = "bold"))
-```
-
-Faceted version
-```{r}
-polar_bears %>%
-  count(year, popn) %>%
-  ggplot(aes(year, n, color=popn)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 2) +
-  scale_x_continuous(breaks=seq(1980, 2020, by=5))+
-  labs(
-    x = "Year",
-    y = "# Bears",
-    title = "Sampling of Bears by Population (1983-2017)")+
-  facet_wrap(~popn)+
-  theme_minimal(base_size = 12)+
-  theme(legend.position = "top",
-        plot.title = element_text(face = "bold"))
-```
-
 **6. (4 points) The ratio of `urea_nitrogen` to `creatinine` is used as an index of fasting. To calculate the ratio, we need to multiply `urea_nitrogen` by 0.466, then divide by `creatinine`. Create a new variable called `un_creat_ratio` that contains this calculation.**
-```{r}
-polar_bears <- polar_bears %>%
-  mutate(un_creat_ratio = (urea_nitrogen*.466) / creatinine)
-```
 
 **7. (5 points) The authors of the study categorized bears as fasting if their `un_creat_ratio` was less than or equal to 10. Use `case_when()` to create a new variable called `fasting` that categorizes bears as fasting or not.**
-```{r}
-polar_bears <- polar_bears %>%
-  mutate(fasting = case_when(
-      un_creat_ratio <= 10 ~ "yes",
-      un_creat_ratio > 10 ~ "no"))
-```
 
 **8. (7 points) The authors define two time periods in the study: 1) 1983-1999 and 2) 2000-2016. They found that the number of fasting bears increased between these two time periods in the SB population but decreased in the CS population. Make two tables (one for each time period) that show the percentage of fasting and non-fasting bears by population. Does your analysis support their conclusions?**
-```
-Yes, the analysis supports their conclusions. For the SB population in 1983-1999 there were 66.6% fasting bears which increased to 79.8% in 2000-2016. Between 1983-1999 the CS population had 69.7% fasting bears but this decreased to 62.5% in 2000-2016.
-```
-
-```{r}
-polar_bears %>% 
-  filter(between(year, 1983, 1999)) %>% 
-  tabyl(popn, fasting) %>% 
-  adorn_percentages()
-```
-
-```{r}
-polar_bears %>% 
-  filter(between(year, 2000, 2016)) %>% 
-  tabyl(popn, fasting) %>% 
-  adorn_percentages()
-```
 
 **9. (8 points) Where are the polar bears used in this study located? Make a static (i.e. not interactive) distribution map that shows the locations of bears by population. Use different colors (`color=popn`) and/or shapes (`shape=popn`) to distinguish the SB and CS populations. Use the Alaska Albers projection.**
 
-Convert to `sf` object.
-```{r message=FALSE, warning=FALSE}
-polar_bears_sf <- polar_bears %>%
-  st_as_sf(
-    coords = c("long", "lat"),
-    crs = 4326,
-    remove = FALSE
-  )
-```
-
-Download Alaska projection then transform to Alaska Albers.
-```{r message=FALSE, warning=FALSE}
-alaska_ak <- states(class = "sf") %>%
-  filter(NAME == "Alaska") %>%
-  st_transform(3338)
-```
-
-Check coordinate systems.
-```{r message=FALSE, warning=FALSE}
-st_crs(polar_bears_sf)
-```
-
-```{r message=FALSE, warning=FALSE}
-st_crs(alaska_ak)
-```
-
-Transform `polar_bears_sf` to `3338`
-```{r message=FALSE, warning=FALSE}
-polar_bears_sf <- st_transform(polar_bears_sf, 3338)
-```
-
-```{r}
-ggplot() +
-  geom_sf(data = alaska_ak, fill = "grey95", color = "grey40") +
-  geom_sf(
-    data = polar_bears_sf,
-    aes(color = popn, shape = popn),
-    size = 1
-  ) +
-  labs(
-    title = "Spring Fasting Behavior in Polar Bears",
-    subtitle = "Rode et al. (2017)",
-    x = "Easting",
-    y = "Northing",
-    color = "Population"
-  ) +
-  guides(shape = "none") +
-  theme_bw()
-```
-
 **10. (3 points) Consider the map you produced and the general biology of polar bears. Why do you think most of the sampling locations look like they are in the water?**
-```
-They were sampled when the sea was frozen; the polar bears are hunting on sea ice.
-```
 
 ## About the data
 For the last part of the exam, we are going to use DNA nucleotide data to figure out the closest relative of polar bears. We are going to use data from the cytochrome _b_ gene. The [data](doi: 10.1016/j.ympev.2004.02.015) are from: Yu L, Li QW, Ryder OA, Zhang YP. Phylogeny of the bears (Ursidae) based on nuclear and mitochondrial genes. Mol. Phylogenet. Evol. 2004 Aug;32(2):480-94.
 
 **11. (4 points) In the data folder, there is a file `cytochrome_b.fasta`. Upload this file to your terminal at [sandbox.bio](https://sandbox.bio/playgrounds/terminal). How many DNA sequences are in `cytochrome_b.fasta` and what is the GC ratio? Provide the number and the code you used.**
-```bash
-There are 8 sequences.
-G-C ration 43.94%
-seqkit stats cytochrome_b.fasta --all
-```
 
 **12. (4 points) What are the names of the sequences in `cytochrome_b.fasta`? List them below along with the `bash` code you used.**
-```bash
-seqkit seq --name cytochrome_b.fasta 
-
-AB020910.1 Ursus thibetanus mitochondrial gene for cytochrome b, complete cds
-U18899.1 Helarctos malayanus mitochondrion cytochrome b (cyt b) gene, complete cds
-U23552.1 Ailuropoda melanoleuca cytochrome b gene, mitochondrial gene encoding mitochondrial protein, complete cds
-U23554.1 Tremarctos ornatus cytochrome b gene, mitochondrial gene encoding mitochondrial protein, complete cds
-U23562.1 Melursus ursinus cytochrome b gene, mitochondrial gene encoding mitochondrial protein, isolate URUR2, complete cds
-AF303109.1 Ursus americanus mitochondrion, complete genome [cytochrome b extracted from complete genome]
-AF303110.1 Ursus arctos mitochondrion, complete genome [cytochrome b extracted from complete genome]
-AF303111.1 Ursus maritimus mitochondrion, complete genome [cytochrome b extracted from complete genome]
-```
 
 **13. (4 points) In the data folder there is a file `unknown_bear.txt`. Use [NCBI Blast](https://blast.ncbi.nlm.nih.gov/Blast.cgi) to search for this sequence. List the `ACCESSION NUMBER` and `SOURCE` from Genbank.**
-
-```bash
-OQ318965.1
-mitochondrion Ursus arctos (brown bear)
-```
 
 **14. (4 points) Use [MAFFT](https://mafft.cbrc.jp/alignment/server/index.html) to align `cytochrome_b.fasta` using default parameters. Once aligned, download the aligned data in `fasta` format and save it as `cytochrome_b_aligned.fasta`. Be sure to check your alignment in [wasabi](http://was.bi/).**
 
 **15. (10 points) Open the aligned FASTA file in RAxML. Select `Ailuropoda melanoleuca` (aka. Giant Panda) as the outgroup. Run `modeltest` and build the phylogeny. Once finished, load the best tree using `read.tree` and show your results using `ggtree`.**
-```{r}
-tree <- read.tree("data/cytochrome_b_aligned.raxml.bestTree.tre")
-```
-
-```{r}
-ggtree(tree, linewidth = 0.5) +
-  geom_tiplab(
-    size = 2.5,
-    offset = 0.02) +
-  geom_treescale(x = 0, y = 0) +
-  xlim(0, 2)
-```
 
 **16. (4 points) Based on your phylogeny, what is the closest relative of polar bears (_Ursus maritimus_)? Provide the species name and common name.**
-```
-Ursus arctos
-Brown Bear
-```

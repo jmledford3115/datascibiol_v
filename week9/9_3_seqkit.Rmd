@@ -146,29 +146,14 @@ The seed is important because it makes the random sample reproducible. If you ru
 ### Practice
 
 1. Use `seqkit fx2tab` to make a table showing the name and length of each sequence in `anolis_dna.fas`.
-```bash
-seqkit fx2tab -n -l anolis_dna.fas
-```
 
 2. Use `seqkit sort` and a pipe to list the sequences from shortest to longest.
-```bash
-seqkit sort -l anolis_dna.fas | seqkit fx2tab -n -l
-```
 
 3. Use `seqkit grep` to show only the `Anolis` sequences, not the `Leiocephalus` outgroup.
-```bash
-seqkit grep -r -p '^Anolis_' anolis_dna.fas
-```
 
 4. Use `seqkit subseq` to print the first 30 nucleotides of each sequence.
-```bash
-seqkit subseq -r 1:30 anolis_dna.fas
-```
 
 5. Use `seqkit sample` to randomly select 2 sequences from the file. Set a seed so your result is reproducible.
-```bash
-seqkit sample -n 2 -s 42 anolis_dna.fas
-```
 
 ## References and Resources
 - [Sandbox Bio](https://sandbox.bio)

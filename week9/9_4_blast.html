@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Introduction to BLAST</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Introduction to BLAST</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -680,25 +680,12 @@ sequence.</li>
 <div id="practice" class="section level3">
 <h3>Practice</h3>
 <ol style="list-style-type: decimal">
-<li>What was your top hit? What is the <code>Max Score</code>,
+<li><p>What was your top hit? What is the <code>Max Score</code>,
 <code>E-value</code>, <code>% Identity</code>, <code>Query Cover</code>,
-and <code>Accession Number</code>?</li>
-</ol>
-<pre class="text"><code>Anolis valencienni
-`Max Score`: 2590
-`E-value`: 0
-`% Identity`: 100%
-`Query Cover`: 100%
-`Accession Number`: AF294312.1</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Provide the <code>Definition</code> and a reference to the original
-article that included this sequence (hint: click on the Accession number
-to see the details).</li>
-</ol>
-<pre class="text"><code>&gt;AF294312.1 Anolis valencienni isolate FC NADH dehydrogenase subunit 2 (ND2) gene, complete cds; mitochondrial gene for mitochondrial product
-
-Jackman,T.R., Irschick,D.J., De Queiroz,K., Losos,J.B. and Larson,A. Molecular phylogenetic perspective on evolution of lizards of the Anolis grahami series, J. Exp. Zool. 294 (1), 1-16 (2002)</code></pre>
-<ol start="3" style="list-style-type: decimal">
+and <code>Accession Number</code>?</p></li>
+<li><p>Provide the <code>Definition</code> and a reference to the
+original article that included this sequence (hint: click on the
+Accession number to see the details).</p></li>
 <li><p>Even though we already have the sequence, let’s download it from
 NCBI. Clear <code>Select all</code>, then select only your top hit.
 Click <code>Download</code> and choose the FASTA download option for the
@@ -711,7 +698,6 @@ the sprocket, then click <code>Import files</code>. Choose
 <code>a_valencienni_AF294312.1.fas</code>. If the file is not already in
 <code>input</code>, move it there with:</p></li>
 </ol>
-<pre class="bash"><code>mv a_valencienni_AF294312.1.fas input/</code></pre>
 </div>
 </div>
 <div id="running-blast-from-the-command-line" class="section level2">
@@ -844,26 +830,14 @@ matching sequences.</li>
 <div id="practice-1" class="section level3">
 <h3>Practice</h3>
 <ol style="list-style-type: decimal">
-<li>In the <code>data</code> folder, there is a file called
+<li><p>In the <code>data</code> folder, there is a file called
 <code>mystery_anolis_seq.fasta</code>. Upload this file to your
 <code>input</code> folder of your <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>
 terminal. Run a blast search in the terminal using the
-<code>anolis_nd2</code> database.</li>
+<code>anolis_nd2</code> database.</p></li>
+<li><p>What is the accession number and species identity for this
+sequence?</p></li>
 </ol>
-<pre class="bash"><code>echo -e &quot;qseqid\tsseqid\tpident\tlength\tevalue\tstitle&quot; &gt; blast_results2.tsv
-
-blastn \
-  -query mystery_anolis_seq.fasta \
-  -db anolis_nd2 \
-  -outfmt &quot;6 qseqid sseqid pident length evalue stitle&quot; \
-  -max_target_seqs 10 \
-  &gt;&gt; blast_results2.tsv</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>What is the accession number and species identity for this
-sequence?</li>
-</ol>
-<pre class="text"><code>KT376313.1
-Anolis isolepis</code></pre>
 </div>
 </div>
 <div id="references-and-resources" class="section level2">
