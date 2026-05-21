@@ -263,30 +263,16 @@ Congratulations, you made your first shiny app!
 ## Practice
 For this practice, we will use: [Homerange](https://datadryad.org/dataset/doi%3A10.5061/dryad.q5j65). The data are a database of mean species masses and corresponding home range sizes for 569 vertebrate species. The data are from: Tamburello N, Cote IM, Dulvy NK (2015) Energy and the scaling of animal space use. The American Naturalist 186(2):196-211. https://doi.org/10.1086/682070.  
 
-1. Import the data. There are a few NA issues that need correction.
+Load the data. There are a few NA issues that need correction that I am doing for you.
 ```{r message=FALSE, warning=FALSE}
 homerange <- read_csv("data/homerange_data/Tamburelloetal_HomeRangeDatabase.csv", na = c("", "NA", "\\")) %>% clean_names()
 ```
 
-2. Use one or more summary function(s) to get an idea of the dimensions, names, and structure of the data.
-```{r, eval=FALSE}
-dim(homerange)
-```
+1. Use one or more summary function(s) to get an idea of the dimensions, names, and structure of the data.
 
-```{r, eval=FALSE}
-names(homerange)
-```
+2. Use `naniar` to evaluate missingness in the data.
 
-```{r, eval=FALSE}
-glimpse(homerange)
-```
-
-3. Use `naniar` to evaluate missingness in the data.
-```{r}
-miss_var_summary(homerange)
-```
-
-4. Build a shiny app that produces a bar plot of `locomotion`, with fill mapped to either `trophic_guild` or `thermoregulation`. I am providing the static plots below. Users should be able to select the `fill` variable.
+3. Build a shiny app that produces a bar plot of `locomotion`, with fill mapped to either `trophic_guild` or `thermoregulation`. I am providing the static plots below. Users should be able to select the `fill` variable.
 
 `trophic_guild`
 ```{r}
@@ -300,34 +286,6 @@ homerange %>%
 homerange %>% 
   ggplot(aes(x=locomotion, fill=thermoregulation))+
   geom_bar(position="dodge")
-```
-
-```{r, eval=F, echo=T}
-ui <- fluidPage(
-  
-  radioButtons("x", 
-               "Select Fill Variable", 
-               choices=c("trophic_guild", 
-                         "thermoregulation"),
-               selected="trophic_guild"),
-  
-  plotOutput("plot")
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
-    
-    ggplot(data=homerange, 
-           aes(x=locomotion, 
-               fill=.data[[input$x]]))+
-      geom_bar(position="dodge", alpha=0.8, color="black")+
-      labs(x=NULL, y=NULL, fill="Fill Variable")+
-      theme_light(base_size=14)
-})
-}
-
-shinyApp(ui, server)
 ```
 
 ## References and Resources

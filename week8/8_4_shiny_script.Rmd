@@ -44,58 +44,6 @@ This plot looks nice, but to make it interactive, we could allow users to select
 ## Practice
 1. Build a shiny app that allows users to choose the sleep variable of interest and plot it as a boxplot that compares the range of the variable by `vore` type. Follow the boxplot above as an example.
 
-```{r, eval=F, echo=T}
-ui <- fluidPage(
-  
-  theme = shinythemes::shinytheme("cosmo"),
-  
-  titlePanel("Sleep Variables by Vore Type"),
-  
-  sidebarLayout(
-
-    sidebarPanel(
-      
-    selectInput("y", 
-                "Select Sleep Variable", 
-                choices = c("sleep_total", 
-                            "sleep_rem", 
-                            "sleep_cycle", 
-                            "awake"), 
-                selected = "sleep_total"
-                
-    )
-    ),
-    
-    mainPanel(
-      plotOutput("plot", 
-                 width = "500px", 
-                 height = "450px"),
-      
-      helpText("V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007.")
-    )
-  )
-)
-
-server <- function(input, output, session) {
-  
-  output$plot <- renderPlot({
-    
-    msleep %>% 
-      filter(!is.na(vore)) %>%
-      ggplot(aes(x = vore,
-               y = .data[[input$y]],
-               fill = vore))+
-      geom_boxplot(na.rm=T, alpha=0.75)+
-  labs(x="Vore", 
-       fill="Vore Type")+
-      theme_minimal()
-    
-  })
-}
-
-shinyApp(ui, server)
-```
-
 ## Running a Shiny App from an R Script
 
 Now that we have built a Shiny app, how can it be shared? One option is to host the app online using a service such as shinyapps.io or Posit Connect Cloud. A hosted app can be accessed through a web browser, so users do not need to install R, RStudio, or any required packages on their own computers.
@@ -143,9 +91,6 @@ rsconnect::deployApp()
 
 ## Practice
 1. Deploy the app that you saved as a script in the previous practice. Provide the URL below.
-```
-https://bis15.shinyapps.io/test/
-```
 
 ## References and Resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)

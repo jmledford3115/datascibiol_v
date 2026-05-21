@@ -445,16 +445,12 @@ shinyApp(ui, server)
 ## Practice
 Use `shinydashboard` to build an app that allows users to explore sex composition of wolf packs. The data are from: Brandell, Ellen E (2021), Serological dataset and R code for: Patterns and processes of pathogen exposure in gray wolves across North America, Dryad, [Dataset](https://doi.org/10.5061/dryad.5hqbzkh51)  
 
-1. Start by loading and exploring the data.
+Load the data.
 ```{r message=FALSE, warning=FALSE}
 wolves <- read_csv("data/wolves_data/wolves_dataset.csv") %>% clean_names()
 ```
 
-```{r}
-names(wolves)
-```
-
-2. For the app, here is a faceted version of what we are looking for. We want the reactive part to be `pop`. Try and use boxes!
+1. For the app, here is a faceted version of what we are looking for. We want the reactive part to be `pop`. Try and use boxes!
 ```{r}
 wolves %>% 
   filter(!is.na(sex)) %>% 
@@ -535,4 +531,3 @@ shinyApp(ui, server)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
 -   [shinydashboard](https://rstudio.github.io/shinydashboard/)
 -   [shinythemes](https://rstudio.github.io/shinythemes/)
-

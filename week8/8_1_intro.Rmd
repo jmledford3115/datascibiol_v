@@ -23,13 +23,13 @@ During week 8, we will learn to build apps using `shiny`. While simple `shiny` a
 6. Save a `shiny` app as an R script, run it locally, and deploy it online with `shinyapps.io`.  
 
 ## Shiny Examples
-In the lab 8 folder, there are several example shiny apps that I have written as examples. You should draw on these examples when working on the practice problems and the homework. They include:  
+In the lab 8 folder, there are several example shiny apps that I have written as examples. They do not have practice questions that you need to complete. You should draw on these examples when working on the practice problems and the homework. They include:  
 
-- `8_5_shiny_example_01`: scatterplot example with `filter` reactivity.
-- `8_6_shiny_example_02`: density plot example with `filter` reactivity.
-- `8_7_shiny_example_03`: boxplot example with `radioButtons`.
-- `8_8_shiny_example_04`: tabular data example.
-- `8_9_shiny_example_05`: mapping example.
+- `8_5_shiny_example_01`: scatterplot
+- `8_6_shiny_example_02`: density plot
+- `8_7_shiny_example_03`: boxplot
+- `8_8_shiny_example_04`: tabular data
+- `8_9_shiny_example_05`: mapping
 
 ## Due Dates
 Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
