@@ -92,6 +92,10 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
+```{r, echo=FALSE, fig.align="center", out.width="85%"}
+knitr::include_graphics("images/example1.png")
+```
+
 Line of best fit as a `checkboxInput`
 ```{r, eval=FALSE}
 ui <- fluidPage(
@@ -164,6 +168,10 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui, server)
+```
+
+```{r, echo=FALSE, fig.align="center", out.width="85%"}
+knitr::include_graphics("images/example1_2.png")
 ```
 
 ## References and Resources

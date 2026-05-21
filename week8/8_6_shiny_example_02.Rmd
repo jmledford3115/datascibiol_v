@@ -84,6 +84,10 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
+```{r, echo=FALSE, fig.align="center", out.width="85%"}
+knitr::include_graphics("images/example2.png")
+```
+
 ## References and Resources
 -   [Shiny Main Page](https://shiny.posit.co/r/gallery/)
 -   [Mastering Shiny](https://mastering-shiny.org/index.html)
