@@ -30,7 +30,7 @@ polar_bears <-
 The [data](https://sandbox.data.ca.gov/dataset/shark-incident-database-california) are from the State of California Shark Incident Database.
 ```{r message=FALSE, warning=FALSE}
 sharks <- 
-  read_csv("data/SharkIncidents_1950_2022_220302.csv",
+  read_csv("data/ca_shark_incidents/SharkIncidents_1950_2022_220302.csv",
            na = c("NA", "N/A", "Unknown", "NOT COUNTED", "", " ")) %>% 
   clean_names()
 ```
@@ -38,7 +38,7 @@ sharks <-
 ### Sydney Beaches
 These data are from the Office of Environment and Heritage in New South Wales, Australia. They contain _Enterococci_ counts in water samples obtained from Sydney beaches as part of the Beachwatch Water Quality Program. [R-Ladies Sydney](https://rladiessydney.org/).
 ```{r message=FALSE, warning=FALSE}
-sydneybeaches <- read_csv("data/sydneybeaches.csv") %>% 
+sydneybeaches <- read_csv("data/sydneybeaches/sydneybeaches.csv") %>% 
   clean_names()
 ```
 
@@ -140,30 +140,8 @@ Notice that the first three examples return objects of class `Date`, while the d
 
 ## Practice
 1. Look back at the `polar_bears` data. Why did R correctly assign `capture_date` as class `Date`?
-```
-Because `capture_date` is recorded in ISO format (`YYYY-MM-DD`), which `read_csv()` can recognize automatically as a date.
-```
-
-```{r}
-glimpse(polar_bears)
-class(polar_bears$capture_date)
-```
 
 2. Re-import `sydneybeaches` and convert `date` to class `Date`.
-```{r message=FALSE, warning=FALSE}
-sydneybeaches_fixed <- read_csv("data/sydneybeaches.csv") %>% 
-  clean_names() %>% 
-  mutate(date = dmy(date))
-```
-
-```{r}
-glimpse(sydneybeaches_fixed)
-```
-
-```{r}
-class(sydneybeaches_fixed$date)
-inherits(sydneybeaches_fixed$date, "Date")
-```
 
 ## `unite()`
 You are already familiar with `separate()`. `unite()` does the opposite and can be used to combine date parts into a single character column before conversion.

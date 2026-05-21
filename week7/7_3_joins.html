@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Joins</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Joins</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -401,8 +401,8 @@ Emblem</a>.</p>
 available later. In those cases, we often need to join one table to
 another before we can analyze the data.</p>
 <p>Let’s assume we have a database of customers and their purchases.</p>
-<pre class="r"><code>table_A &lt;- read_csv(&quot;data/table_A.csv&quot;)
-table_B &lt;- read_csv(&quot;data/table_B.csv&quot;)</code></pre>
+<pre class="r"><code>table_A &lt;- read_csv(&quot;data/joins/table_A.csv&quot;)
+table_B &lt;- read_csv(&quot;data/joins/table_B.csv&quot;)</code></pre>
 <pre class="r"><code>table_A</code></pre>
 <pre><code>## # A tibble: 3 × 4
 ##   customer_ID n_orders total_value_orders last_order_date
@@ -446,7 +446,7 @@ matches the number of rows in the first table.</p>
 <p>But what happens if the two tables do not have the same
 <code>customer_ID</code> values? In this case, customer 4 is not
 represented in <code>table_A</code>.</p>
-<pre class="r"><code>table_C &lt;- read_csv(&quot;data/table_C.csv&quot;)
+<pre class="r"><code>table_C &lt;- read_csv(&quot;data/joins/table_C.csv&quot;)
 table_C</code></pre>
 <pre><code>## # A tibble: 4 × 3
 ##   customer_ID   age favorite
@@ -466,7 +466,7 @@ data is not added.</p>
 ## 3           3        4                 40 3/6/20             30 jumpers</code></pre>
 <p>What happens when there is data in the first table, but no matching
 data in the second table?</p>
-<pre class="r"><code>table_D &lt;- read_csv(&quot;data/table_D.csv&quot;)
+<pre class="r"><code>table_D &lt;- read_csv(&quot;data/joins/table_D.csv&quot;)
 table_D</code></pre>
 <pre><code>## # A tibble: 3 × 3
 ##   customer_ID   age favorite
@@ -547,56 +547,15 @@ contains latitude and longitude for each record</p>
 <p>An <code>accession number</code> is a unique identifier for each
 specimen.</p>
 <ol style="list-style-type: decimal">
-<li>Load the two files as separate data frames. Make sure to clean the
-column names.</li>
+<li><p>Load the two files as separate data frames. Make sure to clean
+the column names.</p></li>
+<li><p>Check that the key column exists in both files.</p></li>
+<li><p>Use <code>anti_join()</code> to check whether either file has
+accession numbers that are missing from the other.</p></li>
+<li><p>Join the files using an appropriate key and join type.</p></li>
+<li><p>Save your final data to a <code>.csv</code> using
+<code>write_csv()</code>. We will use this file later.</p></li>
 </ol>
-<pre class="r"><code>spider_records &lt;- read_csv(&quot;data/spiders/spider_records.csv&quot;) %&gt;% 
-  clean_names()</code></pre>
-<pre class="r"><code>spiders_locs &lt;- read_csv(&quot;data/spiders/spiders_locations.csv&quot;) %&gt;% 
-  clean_names()</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Check that the key column exists in both files.</li>
-</ol>
-<pre class="r"><code>names(spider_records)</code></pre>
-<pre><code>## [1] &quot;accession&quot; &quot;family&quot;    &quot;genus&quot;     &quot;country&quot;   &quot;state&quot;     &quot;county&quot;   
-## [7] &quot;locality&quot;  &quot;date&quot;      &quot;collector&quot;</code></pre>
-<pre class="r"><code>names(spiders_locs)</code></pre>
-<pre><code>## [1] &quot;accession&quot; &quot;latitude&quot;  &quot;longitude&quot;</code></pre>
-<ol start="3" style="list-style-type: decimal">
-<li>Use <code>anti_join()</code> to check whether either file has
-accession numbers that are missing from the other.</li>
-</ol>
-<pre class="r"><code>anti_join(spider_records, spiders_locs, by = &quot;accession&quot;)</code></pre>
-<pre><code>## # A tibble: 0 × 9
-## # ℹ 9 variables: accession &lt;dbl&gt;, family &lt;chr&gt;, genus &lt;chr&gt;, country &lt;chr&gt;,
-## #   state &lt;chr&gt;, county &lt;chr&gt;, locality &lt;chr&gt;, date &lt;chr&gt;, collector &lt;chr&gt;</code></pre>
-<pre class="r"><code>anti_join(spiders_locs, spider_records, by = &quot;accession&quot;)</code></pre>
-<pre><code>## # A tibble: 0 × 3
-## # ℹ 3 variables: accession &lt;dbl&gt;, latitude &lt;dbl&gt;, longitude &lt;dbl&gt;</code></pre>
-<ol start="4" style="list-style-type: decimal">
-<li>Join the files using an appropriate key and join type.</li>
-</ol>
-<pre class="r"><code>spiders_with_locs &lt;- 
-  left_join(spider_records, spiders_locs, by = &quot;accession&quot;)</code></pre>
-<pre class="r"><code>glimpse(spiders_with_locs)</code></pre>
-<pre><code>## Rows: 270
-## Columns: 11
-## $ accession &lt;dbl&gt; 9038521, 9038522, 9038523, 9038524, 9038525, 9038526, 903852…
-## $ family    &lt;chr&gt; &quot;Telemidae&quot;, &quot;Telemidae&quot;, &quot;Telemidae&quot;, &quot;Telemidae&quot;, &quot;Telemid…
-## $ genus     &lt;chr&gt; &quot;Usofila&quot;, &quot;Usofila&quot;, &quot;Usofila&quot;, &quot;Usofila&quot;, &quot;Usofila&quot;, &quot;Usof…
-## $ country   &lt;chr&gt; &quot;USA&quot;, &quot;USA&quot;, &quot;USA&quot;, &quot;USA&quot;, &quot;USA&quot;, &quot;USA&quot;, &quot;USA&quot;, &quot;USA&quot;, &quot;USA…
-## $ state     &lt;chr&gt; &quot;California&quot;, &quot;California&quot;, &quot;California&quot;, &quot;California&quot;, &quot;Cal…
-## $ county    &lt;chr&gt; &quot;Alameda&quot;, &quot;Alameda&quot;, &quot;Alameda&quot;, &quot;Alameda&quot;, &quot;Alameda&quot;, &quot;Alam…
-## $ locality  &lt;chr&gt; &quot;Berkeley&quot;, &quot;Castro Valley&quot;, &quot;Niles, off Niles Cyn. on Palom…
-## $ date      &lt;chr&gt; &quot;2/3/1958&quot;, &quot;24/3/1941&quot;, &quot;2/1/1964&quot;, &quot;18/2/1953&quot;, &quot;25/1/1953…
-## $ collector &lt;chr&gt; &quot;LM Smith&quot;, &quot;WM Pearce&quot;, &quot;V Roth&quot;, &quot;WG Bentinck&quot;, &quot;R Schuste…
-## $ latitude  &lt;dbl&gt; 37.87, 37.73, 37.60, 37.80, 37.80, 37.80, 37.80, 37.82, 37.8…
-## $ longitude &lt;dbl&gt; -122.24, -122.07, -121.95, -122.16, -122.16, -122.16, -122.1…</code></pre>
-<ol start="5" style="list-style-type: decimal">
-<li>Save your final data to a <code>.csv</code> using
-<code>write_csv()</code>. We will use this file later.</li>
-</ol>
-<pre class="r"><code>write_csv(spiders_with_locs, file = &quot;data/spiders/spiders_with_locs.csv&quot;)</code></pre>
 </div>
 <div id="references-and-resources" class="section level2">
 <h2>References and Resources</h2>

@@ -28,8 +28,8 @@ sf_use_s2(FALSE)
 ## About the Data
 For this tutorial, we will use data on the distribution of grizzly bears in Alaska. The example is adapted from a [Dartmouth spatial workshop](https://rcweb.dartmouth.edu/~f002d69/workshops/index_rspatial.html) and represents sightings of grizzly bears (*Ursus arctos*) in Alaska.
 
-- `bear-sightings.csv` contains point locations for bear sightings
-- `nationalparks_ak.shp` contains park polygons
+- `alaska_bears/grizzly_bears/bear-sightings.csv` contains point locations for bear sightings
+- `alaska_bears/nationalparks_ak/nationalparks_ak.shp` contains park polygons
 
 This gives us a useful example with:
 
@@ -51,19 +51,15 @@ This gives us a useful example with:
 - land cover
 - counts or densities across space
 
-In this lesson, we will combine multiple vector layers to build a map that compares bear sightings with national park boundaries in Alaska.
+In this tutorial, we will combine multiple vector layers to build a map that compares bear sightings with national park boundaries in Alaska.
 
 ## Load the `bears` data
 ```{r message=FALSE, warning=FALSE}
-bears <- read_csv("data/bear-sightings.csv") %>%
+bears <- read_csv("data/alaska_bears/grizzly_bears/bear-sightings.csv") %>%
   clean_names()
 ```
 
-```{r}
-glimpse(bears)
-```
-
-## Convert `bears` coordinates to a spatial object
+## Convert `bears` coordinates to a spatial object using `st_as_sf`
 ```{r}
 bears_sf <- bears %>%
   st_as_sf(
@@ -77,11 +73,7 @@ bears_sf <- bears %>%
 
 ## Load the `parks` data
 ```{r message=FALSE, warning=FALSE}
-parks <- st_read("data/nationalparks_ak/nationalparks_ak.shp", quiet = TRUE)
-```
-
-```{r, eval=FALSE}
-View(parks)
+parks <- st_read("data/alaska_bears/nationalparks_ak/nationalparks_ak.shp", quiet = TRUE)
 ```
 
 ## Load the `alaska_outline` data
@@ -90,7 +82,7 @@ alaska_outline <- states(class = "sf") %>%
   filter(NAME == "Alaska")
 ```
 
-The Alaska outline looks unusually wide because the Aleutian Islands extend far to the west.
+The Alaska outline map looks unusually wide because the Aleutian Islands extend far to the west.
 ```{r}
 ggplot(alaska_outline) +
   geom_sf()
@@ -103,7 +95,7 @@ A bounding box is the smallest rectangle that contains all points in a spatial o
 st_bbox(bears_sf)
 ```
 
-You can sometimes improve a quick plot by adjusting `xlim` and `ylim`, but for Alaska it is usually better to change projection.
+You can sometimes improve a plot by adjusting `xlim` and `ylim`, but for Alaska it is usually better to change the projection.
 ```{r}
 ggplot(alaska_outline) +
   geom_sf() +
@@ -114,7 +106,7 @@ ggplot(alaska_outline) +
 ```
 
 ## Coordinate reference systems
-We should always confirm that our layers use compatible coordinate reference systems.
+We should always confirm that our layers use the same coordinate reference systems. If they don't, then the maps and shapefiles won't line up correctly.
 
 ```{r}
 st_crs(parks)
@@ -129,16 +121,10 @@ st_crs(alaska_outline)
 ```
 
 ## Adjust the projection
-For Alaska, a useful projected CRS is Alaska Albers (`EPSG:3338`). It reduces distortion at high latitude and produces a more readable statewide map.
+For Alaska, a useful projected CRS is Alaska Albers (`EPSG:3338`). It reduces distortion at high latitude and produces a more readable statewide map. This will fix the issue with the Aleutian Islands that we discovered above. To do this, we convert our original `alaska_outline` to projection `3338`.
 
 ```{r}
-ggplot(alaska_outline) +
-  geom_sf() +
-  labs(title = "Original CRS")
-```
-
-```{r}
-ggplot(st_transform(alaska_outline, 3338)) +
+ggplot(st_transform(alaska_outline, 3338)) + # converts the projection within ggplot
   geom_sf() +
   labs(title = "Alaska Albers (EPSG:3338)")
 ```
@@ -154,7 +140,7 @@ Here are a few common projections for reference.
 | UTM Zones            | varies | Good locally, poor statewide             |
 
 ## Transform all layers to Alaska Albers
-We want every layer to use the same projected CRS before combining them.
+We need to make sure that every layer is using `3338` before combining them.
 
 ```{r}
 parks_ak <- parks %>%
@@ -192,20 +178,6 @@ ggplot() +
 ## Practice
 1. Adjust the aesthetics of the map to make the park boundaries stand out more clearly than the points.
 
-```{r}
-ggplot() +
-  geom_sf(data = alaska_outline_ak, fill = "grey97", color = "grey35", linewidth = 0.4) +
-  geom_sf(data = parks_ak, fill = "grey90", color = "forestgreen", linewidth = 0.8) +
-  geom_sf(data = bears_ak, color = "firebrick", size = 0.8, alpha = 0.6) +
-  labs(
-    title = "Grizzly Bear Sightings in Alaska",
-    subtitle = "Bear sightings over Alaska state and national park boundaries",
-    x = "Easting",
-    y = "Northing"
-  ) +
-  theme_minimal()
-```
-
 ## Spatial overlay with `sf`
 One goal of the original study was to determine how many bear sightings occurred inside park boundaries.
 
@@ -230,28 +202,7 @@ bears_parks <- bears_parks %>%
 ```
 
 ## Practice
-1. What fraction of bear sightings were inside versus outside a national park?
-
-`tabyl()`
-```{r}
-bears_parks %>% 
-  st_drop_geometry() %>% # this removes the geometry so the summary is cleaner
-  tabyl(in_park)
-```
-
-```{r}
-bears_parks %>%
-  st_drop_geometry() %>%
-  count(in_park) %>%
-  mutate(prop = n / sum(n))
-```
-
-```{r}
-bears_parks %>%
-  st_drop_geometry() %>%
-  count(in_park) %>%
-  mutate(prop = scales::percent(n / sum(n), accuracy = 0.1))
-```
+1. What fraction of bear sightings were inside versus outside a national park? (hint: use `tabyl` or `count`)
 
 ## Using the joined data to make a map
 We can also use `bears_parks` to map bears inside and outside park boundaries.
@@ -272,10 +223,10 @@ ggplot() +
 We will reuse these layers in `7_6_spatial_raster.Rmd`, so save the transformed objects to GeoPackage files.
 
 ```{r message=FALSE, warning=FALSE, results='hide'}
-st_write(parks_ak, "data/parks_ak.gpkg", delete_dsn = TRUE)
-st_write(bears_ak, "data/bears_ak.gpkg", delete_dsn = TRUE)
-st_write(alaska_outline_ak, "data/alaska_outline_ak.gpkg", delete_dsn = TRUE)
-st_write(bears_parks, "data/bears_parks.gpkg", delete_dsn = TRUE)
+st_write(parks_ak, "data/alaska_bears/parks_ak.gpkg", delete_dsn = TRUE)
+st_write(bears_ak, "data/alaska_bears/bears_ak.gpkg", delete_dsn = TRUE)
+st_write(alaska_outline_ak, "data/alaska_bears/alaska_outline_ak.gpkg", delete_dsn = TRUE)
+st_write(bears_parks, "data/alaska_bears/bears_parks.gpkg", delete_dsn = TRUE)
 ```
 
 ## References and Resources

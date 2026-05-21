@@ -185,41 +185,16 @@ mapview(spiders_sf)
 
 ## Practice
 For this practice, we will use shark incident data to visualize where attacks occurred. The [dataset](https://sandbox.data.ca.gov/dataset/shark-incident-database-california) is from the California Open Data portal.
-
 ```{r message=FALSE, warning=FALSE}
-sharks <- read_csv("data/SharkIncidents_1950_2022_220302.csv") %>%
+sharks <- read_csv("data/ca_shark_incidents/SharkIncidents_1950_2022_220302.csv") %>%
   clean_names() %>%
   mutate(across(c(longitude, latitude), as.numeric)) %>%
   drop_na(longitude, latitude)
 ```
 
 1. Using the steps from the tutorial, plot the locations for all shark incidents that were fatal.
-```{r}
-fatalities <- sharks %>%
-  filter(injury == "fatal") %>%
-  st_as_sf(
-    coords = c("longitude", "latitude"),
-    crs = 4326,
-    remove = FALSE
-  )
-```
-
-```{r}
-ggplot() +
-  geom_sf(data = ca_counties, fill = "grey95", color = "black", linewidth = 0.2) +
-  geom_sf(data = fatalities, color = "firebrick", size = 1.2, alpha = 0.8) +
-  labs(
-    title = "California Shark Fatalities",
-    x = "Longitude",
-    y = "Latitude"
-  ) +
-  theme_minimal()
-```
 
 2. Use `mapview` to produce an interactive map of `fatalities`.
-```{r}
-mapview(fatalities)
-```
 
 ## References and Resources
 - [sf](https://r-spatial.github.io/sf/)

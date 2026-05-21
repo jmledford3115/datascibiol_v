@@ -7,8 +7,6 @@ output:
     theme: spacelab
 ---
 
-<!-- Suggested revision created 2026-05-07. Original file left unchanged. -->
-
 💡 Raster workflows are much easier when every layer uses the same projected coordinate reference system before you start.
 
 ## Load the Libraries
@@ -26,7 +24,7 @@ library("terra")
 ```
 
 ## About the Data
-We will use four GeoPackage files from the `data` folder:
+We will use four GeoPackage files from the `data/alaska_bears` folder:
 
 - `parks_ak.gpkg`
 - `bears_ak.gpkg`
@@ -60,10 +58,10 @@ In this lesson, our starting data are `vector` points, but the goal is to conver
 
 ## Load the Data
 ```{r}
-parks_ak <- st_read("data/parks_ak.gpkg", quiet = TRUE)
-bears_ak <- st_read("data/bears_ak.gpkg", quiet = TRUE)
-alaska_outline_ak <- st_read("data/alaska_outline_ak.gpkg", quiet = TRUE)
-bears_parks <- st_read("data/bears_parks.gpkg", quiet = TRUE)
+parks_ak <- st_read("data/alaska_bears/parks_ak.gpkg", quiet = TRUE)
+bears_ak <- st_read("data/alaska_bears/bears_ak.gpkg", quiet = TRUE)
+alaska_outline_ak <- st_read("data/alaska_bears/alaska_outline_ak.gpkg", quiet = TRUE)
+bears_parks <- st_read("data/alaska_bears/bears_parks.gpkg", quiet = TRUE)
 ```
 
 ## Plot the original vector points
@@ -157,10 +155,6 @@ ggplot() +
 
 ## Practice
 1. Look up a map of Alaska online. Based on this raster map, what is the name of the most obvious hotspot for bear sightings?
-
-```
-Kodiak Island.
-```
 
 ## References and Resources
 - [UCSB Arctic spatial lesson](https://learning.nceas.ucsb.edu/2024-02-arctic/session_19.html)

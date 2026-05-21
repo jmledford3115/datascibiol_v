@@ -45,202 +45,38 @@ sf_use_s2(FALSE) # this deals with issues that can arise because of spherical pr
 ## About the Data
 We will use the `spocc` (SPecies OCCurrence) package to download observations of a salamander _Ensatina eschscholtzii_ in California. _Ensatina_ occurs along the Western US and there are [several subspecies](https://en.wikipedia.org/wiki/Ensatina), many of which have bright coloration.
 
-We will pull records from [iNaturalist](https://www.inaturalist.org/) where people upload observations of a species.
+I pulled these records from [iNaturalist](https://www.inaturalist.org/) where people upload observations of a species. I then cleaned the data using the script `salamanders_parse.Rmd` in the `salamanders` folder.
 
-I am doing some cleaning for you, but the rest will be up to you!
-
-Download the observations from [iNaturalist](https://www.inaturalist.org/)
+## Load the observations from [iNaturalist](https://www.inaturalist.org/)
 ```{r message=FALSE, warning=FALSE}
-normalize_occ_coords <- function(df) {
-  lon_candidates <- c("longitude", "decimal_longitude", "decimallongitude", "long", "lng")
-  lat_candidates <- c("latitude", "decimal_latitude", "decimallatitude", "lat")
-
-  lon_col <- intersect(lon_candidates, names(df))[1]
-  lat_col <- intersect(lat_candidates, names(df))[1]
-
-  if (is.na(lon_col) || is.na(lat_col)) {
-    stop("Could not find latitude/longitude columns in the downloaded occurrence data.")
-  }
-
-  df %>%
-    rename(
-      longitude = all_of(lon_col),
-      latitude = all_of(lat_col)
-    )
-}
-
-salamander_no_nas <- tryCatch(
-  {
-    occ(
-      query = "Ensatina eschscholtzii", # the species we are interested in
-      from = "inat", # the database we will search
-      has_coords = TRUE, # specifying observations with lat/long
-      limit = 1000 # the number of records
-    ) %>%
-      occ2df() %>%
-      clean_names() %>%
-      normalize_occ_coords() %>%
-      mutate(across(c(latitude, longitude), as.numeric)) %>%
-      drop_na(latitude, longitude)
-  },
-  error = function(e) {
-    message("iNaturalist download unavailable during knitting: ", e$message)
-    tibble(latitude = numeric(), longitude = numeric())
-  }
-)
+salamander_no_nas <- read_csv("data/salamanders/salamander_no_nas.csv")
 ```
 
 **1. (2 points) Do some online research and find the latitude and longitude limits for California. Use `filter` to restrict the data only to observations within California. Store this new dataframe as `salamander_ca`.**
-```{r}
-salamander_ca <- salamander_no_nas %>% 
-  filter(
-    longitude >= -124.4,
-    longitude <= -114.1,
-    latitude >= 32.5,
-    latitude <= 42.1)
-```
 
 **2. (3 points) Use `sf` to convert `salamander_ca` to a spatial object. Store this new object as `salamander_aa`. We will use coordinate reference system, `crs=4326`. Check to see that `salamander_aa` is stored under the correct coordinate reference system.**
-```{r}
-salamander_aa <- salamander_ca %>%
-  st_as_sf(coords = c("longitude", "latitude"), # tells R which columns have the lat/long
-           crs = 4326, # specifies the coordinate reference system
-           remove = FALSE) # keeps the original longitude and latitude columns in the dataframe
-```
-
-```{r}
-st_crs(salamander_aa) #EPSG:4326 
-```
 
 **3. (2 points) Download the base map of California. Store this as a new object `california`. In this case, it will be best to not have county outlines.**
-```{r message=FALSE, warning=FALSE}
-california <- states(class = "sf") %>% 
-  filter(NAME == "California")
-```
 
 **4. (1 point) Check the coordinate reference system for `california`. You should notice that it is `NAD83`.**
-```{r}
-st_crs(california) #NAD83
-```
 
 **5. (2 points) Convert the `california` california coordinate reference system from `NAD83` to `4326`. Store this as a new object `california_aa`. Double check to see that you made the change.**
-```{r}
-california_aa <- california %>%
-  st_transform(4326)
-```
-
-```{r}
-st_crs(california_aa) #EPSG:4326 
-```
 
 **6. (1 point) Show a preliminary map of California.**
-```{r}
-ggplot(california_aa) +
-  geom_sf()
-```
-**7. (3 points) Make a simple map that shows the distribution of _Ensatina_ in California. Make sure to include a title, appropriate labels, and aesthetics.**
-```{r}
-ggplot() +
-  geom_sf(data=california_aa)+
-  geom_sf(data = salamander_aa, size = 1, alpha = 0.7)+
-  labs(
-    title = "California Ensatina Records",
-    x = "Longitude",
-    y = "Latitude")+
-  theme_minimal()
-```
 
-**8. (2 points) Load the shapefile (just like in 7_6_spatial_raster.Rmd) for California's ecoregions and store it as a new object `ecoregions`. The file name is `USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg`. These data were downloaded from the [California Open Data Portal.](https://data.ca.gov/dataset/30x30-ecoregions)**
-```{r}
-ecoregions <- st_read("data/USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg")
-```
+**7. (3 points) Make a simple map that shows the distribution of _Ensatina_ in California. Make sure to include a title, appropriate labels, and aesthetics.**
+
+**8. (2 points) Load the shapefile (just like in 7_6_spatial_raster.Rmd) for California's ecoregions and store it as a new object `ecoregions`. The file is in `data/california_ecoregions/` and is named `USDA_Ecoregion_Sections_07_3__California_1878793764798589877.gpkg`. These data were downloaded from the [California Open Data Portal.](https://data.ca.gov/dataset/30x30-ecoregions)**
 
 **9. (1 point) Check the coordinate reference system for `ecoregions`.**
-```{r}
-st_crs(ecoregions) #NAD83
-```
 
 **10. (2 points) Transform the coordinate reference system for `ecoregions` to `4326`. Store this as a new object `ecoregions_aa`.**
-```{r}
-ecoregions_aa <- ecoregions %>%
-  st_transform(4326)
-```
-
-```{r}
-st_crs(ecoregions_aa)
-```
 
 **11. (9 points) Build a map that overlays each of these layers; i.e. the outline of California with defined ecoregions and the salamander locations. Make sure the map has clear labels and aesthetics. You should fill the ecoregions by `ECOREGION_SECTION`.**
 
-With a legend.
-```{r}
-ggplot() +
-  geom_sf(data = california_aa, fill = NA, color = "grey80") +
-  geom_sf(
-    data = ecoregions_aa,
-    aes(fill = ECOREGION_SECTION),
-    color = "black",
-    alpha = 0.75
-  ) +
-  geom_sf(data = salamander_aa,
-          color = "black",
-          size = 1,
-          alpha = 0.6) +
-  labs(
-    title = "Ensatina eschscholtzii Records",
-    subtitle = "by CA Ecoregion",
-    x = "Longitude",
-    y = "Latitude",
-    fill = "Ecoregion"
-  ) +
-  theme_bw() +
-  guides(fill = guide_legend(ncol = 2)) +
-  theme(
-    legend.text = element_text(size = 8),
-    legend.title = element_text(size = 10),
-    legend.key.height = unit(0.4, "cm")
-  )
-```
-
-Without a legend.
-```{r}
-ggplot() +
-  geom_sf(data = california_aa, fill = NA, color = "grey80") +
-  geom_sf(
-    data = ecoregions_aa,
-    aes(fill = ECOREGION_SECTION),
-    color = "black",
-    linewidth = 0.2,
-    alpha = 0.75
-  ) +
-  geom_sf(data = salamander_aa,
-          color = "black",
-          size = 1,
-          alpha = 0.6) +
-  labs(
-    title = "Ensatina eschscholtzii Records",
-    subtitle = "by CA Ecoregion",
-    x = "Longitude",
-    y = "Latitude"
-  )+
-  theme_bw()+
-  theme(legend.position = "none")
-```
-
 **12. (3 points) Do some research online about _Ensatina eschscholtzii_ in California. Based on our maps, what do you notice about its distribution? Does it support or refute the hypothesis of a "ring species"?**
 
-```
-_Ensatina eschscholtzii_ is absent from the Central Valley. This supports the hypothesis that it is a ring species (although we aren't genetically testing zones in where they meet in the North and South ).
-```
-
 **13. (4 points) Use the `salamander_aa` data to make an interactive map using `mapview`.**
-```{r}
-if (nrow(salamander_aa) == 0) {
-  "No salamander records were available during knitting, so the interactive map could not be generated."
-} else {
-  mapview(salamander_aa)
-}
-```
 
 ## References and Resources
 - [SPOCC](https://docs.ropensci.org/spocc/articles/spocc.html)

@@ -24,8 +24,8 @@ Sometimes the data we need are stored in a separate file or become available lat
 
 Let's assume we have a database of customers and their purchases.
 ```{r message=FALSE, warning=FALSE}
-table_A <- read_csv("data/table_A.csv")
-table_B <- read_csv("data/table_B.csv")
+table_A <- read_csv("data/joins/table_A.csv")
+table_B <- read_csv("data/joins/table_B.csv")
 ```
 
 ```{r}
@@ -58,7 +58,7 @@ nrow(left_join(table_A, table_B, by = "customer_ID"))
 
 But what happens if the two tables do not have the same `customer_ID` values? In this case, customer 4 is not represented in `table_A`.
 ```{r message=FALSE, warning=FALSE}
-table_C <- read_csv("data/table_C.csv")
+table_C <- read_csv("data/joins/table_C.csv")
 table_C
 ```
 
@@ -69,7 +69,7 @@ left_join(table_A, table_C, by = "customer_ID")
 
 What happens when there is data in the first table, but no matching data in the second table?
 ```{r message=FALSE, warning=FALSE}
-table_D <- read_csv("data/table_D.csv")
+table_D <- read_csv("data/joins/table_D.csv")
 table_D
 ```
 
@@ -123,45 +123,14 @@ There are two files:
 An `accession number` is a unique identifier for each specimen.
 
 1. Load the two files as separate data frames. Make sure to clean the column names.
-```{r message=FALSE, warning=FALSE}
-spider_records <- read_csv("data/spiders/spider_records.csv") %>% 
-  clean_names()
-```
-
-```{r message=FALSE, warning=FALSE}
-spiders_locs <- read_csv("data/spiders/spiders_locations.csv") %>% 
-  clean_names()
-```
 
 2. Check that the key column exists in both files.
-```{r}
-names(spider_records)
-names(spiders_locs)
-```
 
 3. Use `anti_join()` to check whether either file has accession numbers that are missing from the other.
-```{r}
-anti_join(spider_records, spiders_locs, by = "accession")
-```
-
-```{r}
-anti_join(spiders_locs, spider_records, by = "accession")
-```
 
 4. Join the files using an appropriate key and join type.
-```{r}
-spiders_with_locs <- 
-  left_join(spider_records, spiders_locs, by = "accession")
-```
-
-```{r}
-glimpse(spiders_with_locs)
-```
 
 5. Save your final data to a `.csv` using `write_csv()`. We will use this file later.
-```{r}
-write_csv(spiders_with_locs, file = "data/spiders/spiders_with_locs.csv")
-```
 
 ## References and Resources
 - [R for Data Science 2e: Joins](https://r4ds.hadley.nz/joins.html)

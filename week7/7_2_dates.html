@@ -10,7 +10,7 @@
 
 
 
-<meta name="date" content="2026-05-18" />
+<meta name="date" content="2026-05-20" />
 
 <title>Dates</title>
 
@@ -374,7 +374,7 @@ display: none;
 
 
 <h1 class="title toc-ignore">Dates</h1>
-<h4 class="date">2026-05-18</h4>
+<h4 class="date">2026-05-20</h4>
 
 </div>
 
@@ -408,7 +408,7 @@ Biology</em>, v. 24, no. 1, p. 410-423.</p>
 <p>The <a href="https://sandbox.data.ca.gov/dataset/shark-incident-database-california">data</a>
 are from the State of California Shark Incident Database.</p>
 <pre class="r"><code>sharks &lt;- 
-  read_csv(&quot;data/SharkIncidents_1950_2022_220302.csv&quot;,
+  read_csv(&quot;data/ca_shark_incidents/SharkIncidents_1950_2022_220302.csv&quot;,
            na = c(&quot;NA&quot;, &quot;N/A&quot;, &quot;Unknown&quot;, &quot;NOT COUNTED&quot;, &quot;&quot;, &quot; &quot;)) %&gt;% 
   clean_names()</code></pre>
 </div>
@@ -419,7 +419,7 @@ South Wales, Australia. They contain <em>Enterococci</em> counts in
 water samples obtained from Sydney beaches as part of the Beachwatch
 Water Quality Program. <a href="https://rladiessydney.org/">R-Ladies
 Sydney</a>.</p>
-<pre class="r"><code>sydneybeaches &lt;- read_csv(&quot;data/sydneybeaches.csv&quot;) %&gt;% 
+<pre class="r"><code>sydneybeaches &lt;- read_csv(&quot;data/sydneybeaches/sydneybeaches.csv&quot;) %&gt;% 
   clean_names()</code></pre>
 </div>
 </div>
@@ -512,9 +512,9 @@ store dates as proper <code>Date</code> values whenever possible. The
 date-times of many types. For example, you can easily get the current
 date and time with <code>today()</code> and <code>now()</code>.</p>
 <pre class="r"><code>today() #date</code></pre>
-<pre><code>## [1] &quot;2026-05-18&quot;</code></pre>
+<pre><code>## [1] &quot;2026-05-20&quot;</code></pre>
 <pre class="r"><code>now() #date-time</code></pre>
-<pre><code>## [1] &quot;2026-05-18 15:44:19 PDT&quot;</code></pre>
+<pre><code>## [1] &quot;2026-05-20 16:52:05 PDT&quot;</code></pre>
 <p>Notice that R prints dates in the standard
 <code>year-month-day</code> format.</p>
 <p>There are many useful parsing functions in <code>lubridate</code>,
@@ -570,51 +570,12 @@ use <code>ymd()</code>.</p>
 <div id="practice" class="section level2">
 <h2>Practice</h2>
 <ol style="list-style-type: decimal">
-<li>Look back at the <code>polar_bears</code> data. Why did R correctly
-assign <code>capture_date</code> as class <code>Date</code>?</li>
+<li><p>Look back at the <code>polar_bears</code> data. Why did R
+correctly assign <code>capture_date</code> as class
+<code>Date</code>?</p></li>
+<li><p>Re-import <code>sydneybeaches</code> and convert
+<code>date</code> to class <code>Date</code>.</p></li>
 </ol>
-<pre><code>Because `capture_date` is recorded in ISO format (`YYYY-MM-DD`), which `read_csv()` can recognize automatically as a date.</code></pre>
-<pre class="r"><code>glimpse(polar_bears)</code></pre>
-<pre><code>## Rows: 1,048
-## Columns: 14
-## $ bear_id       &lt;dbl&gt; 21706, 21730, 6398, 6280, 6384, 6606, 6520, 20459, 6559,…
-## $ capture_date  &lt;date&gt; 2017-03-24, 2017-04-02, 1985-04-28, 1989-04-11, 1991-04…
-## $ popn          &lt;chr&gt; &quot;CS&quot;, &quot;CS&quot;, &quot;SB&quot;, &quot;SB&quot;, &quot;SB&quot;, &quot;SB&quot;, &quot;SB&quot;, &quot;SB&quot;, &quot;SB&quot;, &quot;S…
-## $ sex           &lt;chr&gt; &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;F&quot;, &quot;…
-## $ age_class     &lt;chr&gt; &quot;25&quot;, &quot;18&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;,…
-## $ mating        &lt;chr&gt; &quot;unknown&quot;, &quot;unknown&quot;, &quot;no&quot;, &quot;no&quot;, &quot;no&quot;, &quot;no&quot;, &quot;no&quot;, &quot;no&quot;…
-## $ denning       &lt;chr&gt; &quot;unknown&quot;, &quot;unknown&quot;, &quot;yes&quot;, &quot;yes&quot;, &quot;yes&quot;, &quot;yes&quot;, &quot;yes&quot;,…
-## $ den_method    &lt;chr&gt; NA, NA, &quot;coy&quot;, &quot;coy&quot;, &quot;coy&quot;, &quot;coy&quot;, &quot;coy&quot;, &quot;coy&quot;, &quot;coy&quot;,…
-## $ lat           &lt;dbl&gt; 66.9270, 66.9965, 70.3833, 70.3333, 70.0167, 70.1833, 70…
-## $ long          &lt;dbl&gt; -165.5213, -166.5012, -147.6333, -146.1833, -149.5000, -…
-## $ no_cubs       &lt;dbl&gt; NA, NA, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
-## $ cub_age       &lt;chr&gt; NA, NA, &quot;C0&quot;, &quot;C0&quot;, &quot;C0&quot;, &quot;C0&quot;, &quot;C0&quot;, &quot;C0&quot;, &quot;C0&quot;, &quot;C0&quot;, …
-## $ urea_nitrogen &lt;dbl&gt; 33.50, 40.50, 12.33, 39.50, 3.00, 4.50, 30.00, 4.00, 18.…
-## $ creatinine    &lt;dbl&gt; 1.35, 1.15, 0.57, 0.90, 1.45, 1.60, 0.85, 0.95, 1.10, 0.…</code></pre>
-<pre class="r"><code>class(polar_bears$capture_date)</code></pre>
-<pre><code>## [1] &quot;Date&quot;</code></pre>
-<ol start="2" style="list-style-type: decimal">
-<li>Re-import <code>sydneybeaches</code> and convert <code>date</code>
-to class <code>Date</code>.</li>
-</ol>
-<pre class="r"><code>sydneybeaches_fixed &lt;- read_csv(&quot;data/sydneybeaches.csv&quot;) %&gt;% 
-  clean_names() %&gt;% 
-  mutate(date = dmy(date))</code></pre>
-<pre class="r"><code>glimpse(sydneybeaches_fixed)</code></pre>
-<pre><code>## Rows: 3,690
-## Columns: 8
-## $ beach_id              &lt;dbl&gt; 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, …
-## $ region                &lt;chr&gt; &quot;Sydney City Ocean Beaches&quot;, &quot;Sydney City Ocean …
-## $ council               &lt;chr&gt; &quot;Randwick Council&quot;, &quot;Randwick Council&quot;, &quot;Randwic…
-## $ site                  &lt;chr&gt; &quot;Clovelly Beach&quot;, &quot;Clovelly Beach&quot;, &quot;Clovelly Be…
-## $ longitude             &lt;dbl&gt; 151.2675, 151.2675, 151.2675, 151.2675, 151.2675…
-## $ latitude              &lt;dbl&gt; -33.91449, -33.91449, -33.91449, -33.91449, -33.…
-## $ date                  &lt;date&gt; 2013-01-02, 2013-01-06, 2013-01-12, 2013-01-18,…
-## $ enterococci_cfu_100ml &lt;dbl&gt; 19, 3, 2, 13, 8, 7, 11, 97, 3, 0, 6, 0, 1, 8, 3,…</code></pre>
-<pre class="r"><code>class(sydneybeaches_fixed$date)</code></pre>
-<pre><code>## [1] &quot;Date&quot;</code></pre>
-<pre class="r"><code>inherits(sydneybeaches_fixed$date, &quot;Date&quot;)</code></pre>
-<pre><code>## [1] TRUE</code></pre>
 </div>
 <div id="unite" class="section level2">
 <h2><code>unite()</code></h2>
