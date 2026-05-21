@@ -54,7 +54,7 @@ There are innumerable ways to adjust the aesthetics of your plots using `ggplot`
 `ggplot` has several themes that make your plots look nice and consistent. Have a look [here]https://ggplot2.tidyverse.org/reference/ggtheme.html) for a list of themes.  
 
 Here is a plot from tutorial `6_2_ggplot_bubble.Rmd`. I am storing it as a new object `p`.
-```{r}
+```{r message=FALSE, warning=FALSE}
 p <- gap %>% 
   filter(year == 2000) %>% 
   ggplot(aes(x = gdp, y = lex, size = pop, color = continent)) +
@@ -72,11 +72,11 @@ p
 Because we stored the plot as an object, it makes it easy to experiment with different themes.  
 
 `theme_classic`
-```{r}
+```{r message=FALSE, warning=FALSE}
 p+theme_classic()
 ```
 `theme_bw`
-```{r}
+```{r message=FALSE, warning=FALSE}
 p+theme_bw()
 ```
 
@@ -89,13 +89,13 @@ p+theme_bw()
 There are lots of options to manipulate legends. Have a look [here](http://www.sthda.com/english/wiki/ggplot2-legend-easy-steps-to-change-the-position-and-the-appearance-of-a-graph-legend-in-r-software).  
 
 Here is a plot with the legend on the bottom.
-```{r}
+```{r message=FALSE, warning=FALSE}
 p+theme_linedraw()+
   theme(legend.position = "bottom")
 ```
 
 Here is a plot with the legend on the top.
-```{r}
+```{r message=FALSE, warning=FALSE}
 p+theme_linedraw()+
   theme(legend.position = "top")
 ```
@@ -113,7 +113,7 @@ ls("package:ggthemes")[grepl("theme_", ls("package:ggthemes"))]
 ```
 
 Here is plot `q` from above with `theme_clean`.
-```{r}
+```{r message=FALSE, warning=FALSE}
 p + theme_clean()
 ```
 
@@ -153,9 +153,8 @@ display.brewer.pal(5,"Dark2") #qualitative palette
 ```
 
 Add the palette name within `scale_colour_brewer`.
-```{r}
-p+
-  scale_colour_brewer(palette = "Dark2")+
+```{r message=FALSE, warning=FALSE}
+p+ scale_colour_brewer(palette = "Dark2")+
   theme_clean()
 ```
 
@@ -195,7 +194,7 @@ barplot(rep(1,7), axes=FALSE, col=my_palette)
 ```
 
 To use the palette, we use `my_palette` as part of `scale_color_manual()`. Remember, `scale_color_manual()` is for scatterplots and `scale_fill_manual()` would be for boxplots, barplots, etc.
-```{r}
+```{r message=FALSE, warning=FALSE}
 p+scale_color_manual(values=my_palette)
 ```
 
@@ -210,7 +209,7 @@ Now, we can use:
 - `scale_color_startrek()` for fills.
 - `scale_fill_startrek()` for points.
 
-```{r}
+```{r message=FALSE, warning=FALSE}
 p+scale_color_startrek()
 ```
 
@@ -232,7 +231,7 @@ show_col(my_cols)
 ```
 
 Then use `scale_color_manual` as before.
-```{r}
+```{r message=FALSE, warning=FALSE}
 p+scale_color_manual(values=my_cols)
 ```
 
