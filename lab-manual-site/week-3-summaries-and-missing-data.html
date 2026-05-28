@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>3 Week 3: Summaries and Missing Data | Data Science for Biologists</title>
+<meta name="author" content="Adapted from the BIS 015LV course repository">
+<meta name="description" content="Week 3 builds from data transformation into descriptive analysis. Students summarize numeric variables, count categorical outcomes, work with grouped summaries, and learn practical strategies for...">
+<meta name="generator" content="bookdown 0.46 with bs4_book()">
+<meta property="og:title" content="3 Week 3: Summaries and Missing Data | Data Science for Biologists">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Week 3 builds from data transformation into descriptive analysis. Students summarize numeric variables, count categorical outcomes, work with grouped summaries, and learn practical strategies for...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3 Week 3: Summaries and Missing Data | Data Science for Biologists">
+<meta name="twitter:description" content="Week 3 builds from data transformation into descriptive analysis. Students summarize numeric variables, count categorical outcomes, work with grouped summaries, and learn practical strategies for...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="libs/leaflet-1.3.1/leaflet.js"></script><link href="libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="libs/proj4-2.6.2/proj4.min.js"></script><script src="libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script><link href="libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="libs/leaflet-binding-2.2.3/leaflet.js"></script><script src="libs/leaflet-providers-3.0.0/leaflet-providers.js"></script><script src="libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script><script src="libs/HomeButton-0.0.1/home-button.js"></script><script src="libs/HomeButton-0.0.1/easy-button-src.min.js"></script><link href="libs/spiders_sf-CSS-0.0.1/spiders_sf_home-button.css" rel="stylesheet">
+<script src="libs/clipboard-0.0.1/setClipboardText.js"></script><link href="libs/mapviewCSS-0.0.1/mapview-popup.css" rel="stylesheet">
+<link href="libs/mapviewCSS-0.0.1/mapview.css" rel="stylesheet">
+<link href="libs/ynp_wolves_sf-CSS-0.0.1/ynp_wolves_sf_home-button.css" rel="stylesheet">
+<meta name="description" content="Student-facing lab manual for the Data Science for Biologists course materials.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Student Lab Manual">Data Science for Biologists</a>:
+        <small class="text-muted">Student Lab Manual</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="getting-started.html">Getting Started</a></li>
+<li><a class="" href="week-1-foundations.html"><span class="header-section-number">1</span> Week 1: Foundations</a></li>
+<li><a class="" href="week-2-data-transformation.html"><span class="header-section-number">2</span> Week 2: Data Transformation</a></li>
+<li><a class="active" href="week-3-summaries-and-missing-data.html"><span class="header-section-number">3</span> Week 3: Summaries and Missing Data</a></li>
+<li><a class="" href="week-4-visualization-basics.html"><span class="header-section-number">4</span> Week 4: Visualization Basics</a></li>
+<li><a class="" href="week-5-exam-1.html"><span class="header-section-number">5</span> Week 5: Exam 1</a></li>
+<li><a class="" href="week-6-advanced-visualization.html"><span class="header-section-number">6</span> Week 6: Advanced Visualization</a></li>
+<li><a class="" href="week-7-dates-joins-and-spatial-data.html"><span class="header-section-number">7</span> Week 7: Dates, Joins, and Spatial Data</a></li>
+<li><a class="" href="week-8-shiny-apps.html"><span class="header-section-number">8</span> Week 8: Shiny Apps</a></li>
+<li><a class="" href="week-9-bioinformatics-and-phylogeny.html"><span class="header-section-number">9</span> Week 9: Bioinformatics and Phylogeny</a></li>
+<li><a class="" href="week-10-exam-2.html"><span class="header-section-number">10</span> Week 10: Exam 2</a></li>
+<li><a class="" href="course-map.html"><span class="header-section-number">11</span> Course Map</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="week-3-summaries-and-missing-data" class="section level1" number="3">
+<h1>
+<span class="header-section-number">3</span> Week 3: Summaries and Missing Data<a class="anchor" aria-label="anchor" href="#week-3-summaries-and-missing-data"><i class="fas fa-link"></i></a>
+</h1>
+<p>Week 3 builds from data transformation into descriptive analysis. Students summarize numeric variables, count categorical outcomes, work with grouped summaries, and learn practical strategies for dealing with missing values.</p>
+<div id="learning-outcomes-2" class="section level2" number="3.1">
+<h2>
+<span class="header-section-number">3.1</span> Learning outcomes<a class="anchor" aria-label="anchor" href="#learning-outcomes-2"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Use <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/across.html">across()</a></code> for descriptive statistics.</li>
+<li>Count categories with tools such as <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code> and <code><a href="https://sfirke.github.io/janitor/reference/tabyl.html">tabyl()</a></code>.</li>
+<li>Combine <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> with summaries.</li>
+<li>Recognize and inspect missing data.</li>
+<li>Use <code><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html">case_when()</a></code> to create derived categories.</li>
+</ul>
+</div>
+<div id="lesson-path-2" class="section level2" number="3.2">
+<h2>
+<span class="header-section-number">3.2</span> Lesson path<a class="anchor" aria-label="anchor" href="#lesson-path-2"><i class="fas fa-link"></i></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li><a href="../week3/3_1_intro.html">Intro</a></li>
+<li><a href="../week3/3_2_summarize.html"><code>summarize()</code></a></li>
+<li><a href="../week3/3_3_counts.html">Counts</a></li>
+<li><a href="../week3/3_4_group_by.html"><code>group_by()</code></a></li>
+<li><a href="../week3/3_5_NAs.html">Missing Data (<code>NA</code>)</a></li>
+<li><a href="../week3/3_6_case_when.html"><code>case_when()</code></a></li>
+<li><a href="../week3/3_7_homework_03.html">Homework</a></li>
+</ol>
+</div>
+<div id="key-files-2" class="section level2" number="3.3">
+<h2>
+<span class="header-section-number">3.3</span> Key files<a class="anchor" aria-label="anchor" href="#key-files-2"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Source intro: <a href="/Users/switters/Desktop/datascibiol_v/week3/3_1_intro.Rmd">week3/3_1_intro.Rmd</a>
+</li>
+<li>Homework source: <a href="/Users/switters/Desktop/datascibiol_v/week3/3_7_homework_03.Rmd">week3/3_7_homework_03.Rmd</a>
+</li>
+<li>Mammal dataset: <a href="/Users/switters/Desktop/datascibiol_v/week3/data/mammal_lifehistories_v2.csv">week3/data/mammal_lifehistories_v2.csv</a>
+</li>
+<li>Fisheries dataset: <a href="/Users/switters/Desktop/datascibiol_v/week3/data/fisheries_clean.csv">week3/data/fisheries_clean.csv</a>
+</li>
+</ul>
+</div>
+<div id="intro-2" class="section level2" number="3.4">
+<h2>
+<span class="header-section-number">3.4</span> Intro<a class="anchor" aria-label="anchor" href="#intro-2"><i class="fas fa-link"></i></a>
+</h2>
+<div id="week-3-goals" class="section level3" number="3.4.1">
+<h3>
+<span class="header-section-number">3.4.1</span> Week 3 Goals<a class="anchor" aria-label="anchor" href="#week-3-goals"><i class="fas fa-link"></i></a>
+</h3>
+<p>During week 3, you will learn to efficiently summarize data, make counts, and manage NA’s. Although these tasks might seem mundane, producing basic statistical summaries and counts can lead to a lot of meaningful insights into data. Managing NA’s is also a very important part of data cleaning.</p>
+<p><strong>At the end of Week 3, you will be able to:</strong><br>
+1. Use <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> to calculate basic summary statistics for continuous variables.<br>
+2. Use <code><a href="https://dplyr.tidyverse.org/reference/across.html">across()</a></code> inside <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> to apply the same summary function to multiple variables.<br>
+3. Use <code><a href="https://rdrr.io/r/base/table.html">table()</a></code>, <code><a href="https://sfirke.github.io/janitor/reference/tabyl.html">tabyl()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code>, and <code><a href="https://dplyr.tidyverse.org/reference/slice.html">slice()</a></code> to summarize and subset categorical data.<br>
+4. Use <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> with <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> to calculate grouped summary statistics.<br>
+5. Identify missing data and evaluate how NA’s are distributed across variables.<br>
+6. Use <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code> and <code>naniar</code> tools to detect and manage missing values in real data sets.<br>
+7. Use <code><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html">case_when()</a></code> to create new categorical variables from continuous data.</p>
+</div>
+<div id="due-dates-2" class="section level3" number="3.4.2">
+<h3>
+<span class="header-section-number">3.4.2</span> Due Dates<a class="anchor" aria-label="anchor" href="#due-dates-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.</p>
+</div>
+</div>
+<div id="summarize" class="section level2" number="3.5">
+<h2>
+<span class="header-section-number">3.5</span> summarize()<a class="anchor" aria-label="anchor" href="#summarize"><i class="fas fa-link"></i></a>
+</h2>
+<div id="load-the-libraries-9" class="section level3" number="3.5.1">
+<h3>
+<span class="header-section-number">3.5.1</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-9"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb215"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/sfirke/janitor">"janitor"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="about-the-data-5" class="section level3" number="3.5.2">
+<h3>
+<span class="header-section-number">3.5.2</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data-5"><i class="fas fa-link"></i></a>
+</h3>
+<p>For this lab, we will use the built-in data on mammal sleep patterns. Since the data are part of the tidyverse, they do not need to be imported using <code>read_csv</code>. They can be called by typing <code>msleep</code>.</p>
+<p>The data are from: <em>V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007</em>.</p>
+<p>If you want to have a look at the data in a spreadsheet format, use <code><a href="https://rdrr.io/r/utils/View.html">View()</a></code>.</p>
+<div class="sourceCode" id="cb216"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/View.html">View</a></span><span class="op">(</span><span class="va">msleep</span><span class="op">)</span></span></code></pre></div>
+<p>If you want to know more about the data, use the help function.</p>
+<div class="sourceCode" id="cb217"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="op">?</span><span class="va">msleep</span></span></code></pre></div>
+</div>
+<div id="data-structure-1" class="section level3" number="3.5.3">
+<h3>
+<span class="header-section-number">3.5.3</span> Data Structure<a class="anchor" aria-label="anchor" href="#data-structure-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>Let’s get an idea of its structure, contents, and dimensions.</p>
+<div class="sourceCode" id="cb218"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">msleep</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 83
+## Columns: 11
+## $ name         &lt;chr&gt; "Cheetah", "Owl monkey", "Mountain beaver", "Greater shor…
+## $ genus        &lt;chr&gt; "Acinonyx", "Aotus", "Aplodontia", "Blarina", "Bos", "Bra…
+## $ vore         &lt;chr&gt; "carni", "omni", "herbi", "omni", "herbi", "herbi", "carn…
+## $ order        &lt;chr&gt; "Carnivora", "Primates", "Rodentia", "Soricomorpha", "Art…
+## $ conservation &lt;chr&gt; "lc", NA, "nt", "lc", "domesticated", NA, "vu", NA, "dome…
+## $ sleep_total  &lt;dbl&gt; 12.1, 17.0, 14.4, 14.9, 4.0, 14.4, 8.7, 7.0, 10.1, 3.0, 5…
+## $ sleep_rem    &lt;dbl&gt; NA, 1.8, 2.4, 2.3, 0.7, 2.2, 1.4, NA, 2.9, NA, 0.6, 0.8, …
+## $ sleep_cycle  &lt;dbl&gt; NA, NA, NA, 0.1333333, 0.6666667, 0.7666667, 0.3833333, N…
+## $ awake        &lt;dbl&gt; 11.9, 7.0, 9.6, 9.1, 20.0, 9.6, 15.3, 17.0, 13.9, 21.0, 1…
+## $ brainwt      &lt;dbl&gt; NA, 0.01550, NA, 0.00029, 0.42300, NA, NA, NA, 0.07000, 0…
+## $ bodywt       &lt;dbl&gt; 50.000, 0.480, 1.350, 0.019, 600.000, 3.850, 20.490, 0.04…</code></pre>
+<div class="sourceCode" id="cb220"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">msleep</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##      name              genus               vore              order          
+##  Length:83          Length:83          Length:83          Length:83         
+##  Class :character   Class :character   Class :character   Class :character  
+##  Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+##                                                                             
+##                                                                             
+##                                                                             
+##                                                                             
+##  conservation        sleep_total      sleep_rem      sleep_cycle    
+##  Length:83          Min.   : 1.90   Min.   :0.100   Min.   :0.1167  
+##  Class :character   1st Qu.: 7.85   1st Qu.:0.900   1st Qu.:0.1833  
+##  Mode  :character   Median :10.10   Median :1.500   Median :0.3333  
+##                     Mean   :10.43   Mean   :1.875   Mean   :0.4396  
+##                     3rd Qu.:13.75   3rd Qu.:2.400   3rd Qu.:0.5792  
+##                     Max.   :19.90   Max.   :6.600   Max.   :1.5000  
+##                                     NA's   :22      NA's   :51      
+##      awake          brainwt            bodywt        
+##  Min.   : 4.10   Min.   :0.00014   Min.   :   0.005  
+##  1st Qu.:10.25   1st Qu.:0.00290   1st Qu.:   0.174  
+##  Median :13.90   Median :0.01240   Median :   1.670  
+##  Mean   :13.57   Mean   :0.28158   Mean   : 166.136  
+##  3rd Qu.:16.15   3rd Qu.:0.12550   3rd Qu.:  41.750  
+##  Max.   :22.10   Max.   :5.71200   Max.   :6654.000  
+##                  NA's   :27</code></pre>
+<p>💡 Notice that the <code>msleep</code> data have a mix of <em>categorical</em> variables (name, genus, vore, order, conservation) and <em>continuous</em> variables (sleep_total, sleep_rem, sleep_cycle, awake, brainwt, bodywt).</p>
+</div>
+<div id="practice-18" class="section level3" number="3.5.4">
+<h3>
+<span class="header-section-number">3.5.4</span> Practice<a class="anchor" aria-label="anchor" href="#practice-18"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>What are the units for each of the continuous variables?</p></li>
+<li><p>Which variable has the highest number of NA’s?</p></li>
+</ol>
+</div>
+<div id="summarize-1" class="section level3" number="3.5.5">
+<h3>
+<span class="header-section-number">3.5.5</span> <code>summarize</code><a class="anchor" aria-label="anchor" href="#summarize-1"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>summarize</code> will produce summary statistics for a given continuous variable in a data frame. For example, if you are asked to calculate the mean of <code>sleep_total</code> for large and small mammals you could do this using a combination of commands, but it isn’t very efficient or clean. We can do better!</p>
+<p>For example, if we define “large” as having a <code>bodywt</code> greater than 200 and small as having a bodywt less than 10 then we get the following:</p>
+<div class="sourceCode" id="cb222"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">large</span> <span class="op">&lt;-</span> <span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">bodywt</span> <span class="op">&gt;</span> <span class="fl">200</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">large</span><span class="op">$</span><span class="va">sleep_total</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 3.3</code></pre>
+<div class="sourceCode" id="cb224"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">small</span> <span class="op">&lt;-</span> <span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">bodywt</span> <span class="op">&lt;</span> <span class="fl">10</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">small</span><span class="op">$</span><span class="va">sleep_total</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 11.98929</code></pre>
+<p>We can accomplish the same task more efficiently using the <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> function.</p>
+<p>Large mammals</p>
+<div class="sourceCode" id="cb226"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">bodywt</span><span class="op">&gt;</span><span class="fl">200</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_sleep_lg<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">sleep_total</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 1
+##   mean_sleep_lg
+##           &lt;dbl&gt;
+## 1           3.3</code></pre>
+<p>Small mammals</p>
+<div class="sourceCode" id="cb228"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">bodywt</span><span class="op">&lt;</span><span class="fl">10</span><span class="op">)</span><span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_sleep_sm<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">sleep_total</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 1
+##   mean_sleep_sm
+##           &lt;dbl&gt;
+## 1          12.0</code></pre>
+<p>💡 Notice that when using <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code>, you must specify the name of the new variable. The output is always a tibble.</p>
+<p>You can also combine functions to make summaries for multiple variables.</p>
+<div class="sourceCode" id="cb230"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">bodywt</span><span class="op">&gt;</span><span class="fl">200</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_sleep_lg<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">sleep_total</span><span class="op">)</span>, <span class="co"># mean</span></span>
+<span>            min_sleep_lg<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">sleep_total</span><span class="op">)</span>, <span class="co"># lowest value</span></span>
+<span>            max_sleep_lg<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">sleep_total</span><span class="op">)</span>, <span class="co"># max value</span></span>
+<span>            sd_sleep_lg<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">sleep_total</span><span class="op">)</span>, <span class="co"># standard deviation</span></span>
+<span>            total<span class="op">=</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co"># total number</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 5
+##   mean_sleep_lg min_sleep_lg max_sleep_lg sd_sleep_lg total
+##           &lt;dbl&gt;        &lt;dbl&gt;        &lt;dbl&gt;       &lt;dbl&gt; &lt;int&gt;
+## 1           3.3          1.9          4.4       0.870     7</code></pre>
+<p>💡 When producing summaries like this, it is important to pay attention the <code>,</code> and parentheses. Most of the errors I see result from these two issues.</p>
+</div>
+<div id="practice-19" class="section level3" number="3.5.6">
+<h3>
+<span class="header-section-number">3.5.6</span> Practice<a class="anchor" aria-label="anchor" href="#practice-19"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li>Adjust the code above to provide the same summary for the variable <code>sleep_cycle</code>.</li>
+</ol>
+<p>Unless you dealt with the NA’s as part of your code chunk, you should notice that the output shows the values for the new variables as NA. Even if one NA is present, you must tell R to remove the NA values from the calculation.</p>
+<p>Here is an example.</p>
+<div class="sourceCode" id="cb232"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">bodywt</span><span class="op">&gt;</span><span class="fl">200</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_sleep_rem_lg<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">sleep_rem</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            total<span class="op">=</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 2
+##   mean_sleep_rem_lg total
+##               &lt;dbl&gt; &lt;int&gt;
+## 1              0.56     7</code></pre>
+<p>Now, use the example to correct your practice above (if you haven’t already done so).</p>
+<p>Maybe you want to summarize all of the numeric variables in the data frame? This is a good use case for <code><a href="https://dplyr.tidyverse.org/reference/across.html">across()</a></code> inside <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code>.</p>
+<div class="sourceCode" id="cb234"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/where.html">where</a></span><span class="op">(</span><span class="va">is.numeric</span><span class="op">)</span>, <span class="op">~</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">.x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 6
+##   sleep_total sleep_rem sleep_cycle awake brainwt bodywt
+##         &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+## 1        10.4      1.88       0.440  13.6   0.282   166.</code></pre>
+<p>💡 The above code chunk needs some description. The <code><a href="https://dplyr.tidyverse.org/reference/across.html">across()</a></code> function tells R to apply the same operation to multiple selected columns. Here, <code>where(is.numeric)</code> selects all numeric variables. The <code>~</code> is shorthand for an anonymous function, and <code>.x</code> refers to the current column being processed. In this example, R calculates the mean of each numeric column after removing <code>NA</code> values.</p>
+<p>There are many other useful summary statistics, depending on your needs: <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html">min()</a></code>, <code><a href="https://rdrr.io/r/base/Extremes.html">max()</a></code>, <code><a href="https://rdrr.io/r/stats/median.html">median()</a></code>, <code><a href="https://rdrr.io/r/base/sum.html">sum()</a></code>, <code><a href="https://dplyr.tidyverse.org/reference/context.html">n()</a></code> (returns the number of rows in the current data frame or group), <code><a href="https://dplyr.tidyverse.org/reference/nth.html">first()</a></code> (returns the first value in a column), and <code><a href="https://dplyr.tidyverse.org/reference/nth.html">last()</a></code> (returns the last value in a column).</p>
+</div>
+</div>
+<div id="counts" class="section level2" number="3.6">
+<h2>
+<span class="header-section-number">3.6</span> Counts<a class="anchor" aria-label="anchor" href="#counts"><i class="fas fa-link"></i></a>
+</h2>
+<div id="load-the-libraries-10" class="section level3" number="3.6.1">
+<h3>
+<span class="header-section-number">3.6.1</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-10"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb236"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/sfirke/janitor">"janitor"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="about-the-data-6" class="section level3" number="3.6.2">
+<h3>
+<span class="header-section-number">3.6.2</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data-6"><i class="fas fa-link"></i></a>
+</h3>
+<p>For this lab, we will continue to use the built-in data on mammal sleep patterns. Since the data are part of the tidyverse, they do not need to be imported using <code>read_csv</code>. They can be called by typing <code>msleep</code>.</p>
+<p>The data are from: <em>V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007</em>.</p>
+</div>
+<div id="counts-1" class="section level3" number="3.6.3">
+<h3>
+<span class="header-section-number">3.6.3</span> Counts<a class="anchor" aria-label="anchor" href="#counts-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>There are several ways to do counts in R. We have seen a few examples already, including <code>table</code> and <code>tabyl</code>. Remember that counts apply to categorical data- we are counting the number of observations in a given variable. For example, have a quick look at the <code>vore</code> variable in <code>msleep</code>.</p>
+<div class="sourceCode" id="cb237"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/View.html">View</a></span><span class="op">(</span><span class="va">msleep</span><span class="op">)</span></span></code></pre></div>
+<p>You should notice that there are four kinds of <code>vore</code> listed (<code>carni</code>, <code>herbi</code>, <code>insecti</code>, <code>omni</code>) but also <code>NA</code>. What we want to know is how many mammals belong to each vore type. Let’s look at several ways of doing this calculation.</p>
+<p><code>table</code> Notice that this doesn’t show NA’s.</p>
+<div class="sourceCode" id="cb238"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">msleep</span><span class="op">$</span><span class="va">vore</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+##   carni   herbi insecti    omni 
+##      19      32       5      20</code></pre>
+<p>If you want <code><a href="https://rdrr.io/r/base/table.html">table()</a></code> to include missing values, use <code>useNA = "ifany"</code>.</p>
+<div class="sourceCode" id="cb240"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">msleep</span><span class="op">$</span><span class="va">vore</span>, useNA <span class="op">=</span> <span class="st">"ifany"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## 
+##   carni   herbi insecti    omni    &lt;NA&gt; 
+##      19      32       5      20       7</code></pre>
+<p><code>tabyl</code> This is part of the <code>janitor</code> package, not <code>tidyverse</code>. It includes percentages.</p>
+<div class="sourceCode" id="cb242"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://sfirke.github.io/janitor/reference/tabyl.html">tabyl</a></span><span class="op">(</span><span class="va">msleep</span><span class="op">$</span><span class="va">vore</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  msleep$vore  n    percent valid_percent
+##        carni 19 0.22891566    0.25000000
+##        herbi 32 0.38554217    0.42105263
+##      insecti  5 0.06024096    0.06578947
+##         omni 20 0.24096386    0.26315789
+##         &lt;NA&gt;  7 0.08433735            NA</code></pre>
+<p>Same thing here, I just used pipes. Notice the use of <code>adorn_*</code>.</p>
+<div class="sourceCode" id="cb244"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://sfirke.github.io/janitor/reference/tabyl.html">tabyl</a></span><span class="op">(</span><span class="va">vore</span><span class="op">)</span><span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://sfirke.github.io/janitor/reference/adorn_pct_formatting.html">adorn_pct_formatting</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://sfirke.github.io/janitor/reference/adorn_totals.html">adorn_totals</a></span><span class="op">(</span><span class="st">"row"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##     vore  n percent valid_percent
+##    carni 19  22.89%        25.00%
+##    herbi 32  38.55%        42.11%
+##  insecti  5   6.02%         6.58%
+##     omni 20  24.10%        26.32%
+##     &lt;NA&gt;  7   8.43%             -
+##    Total 83       -             -</code></pre>
+<p>The tidyverse also has a <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code> function. I like the aesthetics of the tibble output. This can be especially helpful when making plots. Adding <code>sort = TRUE</code> shows the largest groups at the top.</p>
+<div class="sourceCode" id="cb246"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">vore</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+##   vore        n
+##   &lt;chr&gt;   &lt;int&gt;
+## 1 herbi      32
+## 2 omni       20
+## 3 carni      19
+## 4 &lt;NA&gt;        7
+## 5 insecti     5</code></pre>
+<p>You can add percentages too, just like in <code>tabyl</code>.</p>
+<div class="sourceCode" id="cb248"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">vore</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>percent <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">*</span><span class="fl">100</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 3
+##   vore        n percent
+##   &lt;chr&gt;   &lt;int&gt;   &lt;dbl&gt;
+## 1 herbi      32   38.6 
+## 2 omni       20   24.1 
+## 3 carni      19   22.9 
+## 4 &lt;NA&gt;        7    8.43
+## 5 insecti     5    6.02</code></pre>
+</div>
+<div id="slice" class="section level3" number="3.6.4">
+<h3>
+<span class="header-section-number">3.6.4</span> <code>slice</code><a class="anchor" aria-label="anchor" href="#slice"><i class="fas fa-link"></i></a>
+</h3>
+<p>Sometimes, after counting or arranging results, you only want to keep a few rows. The <code><a href="https://dplyr.tidyverse.org/reference/slice.html">slice()</a></code> family of functions is useful for this. These functions work on row positions, so they are especially helpful after you have sorted the output.</p>
+<p>Here, we count taxonomic <code>order</code> and keep only the five most represented groups.</p>
+<div class="sourceCode" id="cb250"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">order</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+##   order            n
+##   &lt;chr&gt;        &lt;int&gt;
+## 1 Rodentia        22
+## 2 Carnivora       12
+## 3 Primates        12
+## 4 Artiodactyla     6
+## 5 Soricomorpha     5</code></pre>
+<p>You can also keep the last rows in the table.</p>
+<div class="sourceCode" id="cb252"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">order</span>, sort <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_tail</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+##   order            n
+##   &lt;chr&gt;        &lt;int&gt;
+## 1 Afrosoricida     1
+## 2 Lagomorpha       1
+## 3 Monotremata      1
+## 4 Pilosa           1
+## 5 Scandentia       1</code></pre>
+<p>If you want the rows with the highest values in a variable, <code><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max()</a></code> is convenient.</p>
+<div class="sourceCode" id="cb254"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">order</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max</a></span><span class="op">(</span><span class="va">n</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+##   order            n
+##   &lt;chr&gt;        &lt;int&gt;
+## 1 Rodentia        22
+## 2 Carnivora       12
+## 3 Primates        12
+## 4 Artiodactyla     6
+## 5 Soricomorpha     5</code></pre>
+<p>💡 <code><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_head()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_tail()</a></code> depend on the current row order. <code><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_max()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/slice.html">slice_min()</a></code> are often safer when you want the largest or smallest values in a specific column.</p>
+</div>
+<div id="practice-20" class="section level3" number="3.6.5">
+<h3>
+<span class="header-section-number">3.6.5</span> Practice<a class="anchor" aria-label="anchor" href="#practice-20"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Which taxonomic <code>order</code> is most represented in the data?</p></li>
+<li><p>Modify the code above so that it returns only the top three most represented orders.</p></li>
+<li><p>Consider the following code chunk. In your own words, explain why it doesn’t produce results similar to those above? What is missing?</p></li>
+</ol>
+</div>
+<div id="two-way-tables" class="section level3" number="3.6.6">
+<h3>
+<span class="header-section-number">3.6.6</span> Two-way tables<a class="anchor" aria-label="anchor" href="#two-way-tables"><i class="fas fa-link"></i></a>
+</h3>
+<p>Counts can also work on multiple variables at the same time. For example, what if we wanted to know how <code>vore</code> types are distributed by taxonomic <code>order</code>?</p>
+<div class="sourceCode" id="cb256"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://sfirke.github.io/janitor/reference/tabyl.html">tabyl</a></span><span class="op">(</span><span class="va">order</span>, <span class="va">vore</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://sfirke.github.io/janitor/reference/adorn_totals.html">adorn_totals</a></span><span class="op">(</span><span class="st">"row"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##            order carni herbi insecti omni NA_
+##     Afrosoricida     0     0       0    1   0
+##     Artiodactyla     0     5       0    1   0
+##        Carnivora    12     0       0    0   0
+##          Cetacea     3     0       0    0   0
+##       Chiroptera     0     0       2    0   0
+##        Cingulata     1     0       1    0   0
+##  Didelphimorphia     1     0       0    1   0
+##    Diprotodontia     0     1       0    0   1
+##   Erinaceomorpha     0     0       0    1   1
+##       Hyracoidea     0     2       0    0   1
+##       Lagomorpha     0     1       0    0   0
+##      Monotremata     0     0       1    0   0
+##   Perissodactyla     0     3       0    0   0
+##           Pilosa     0     1       0    0   0
+##         Primates     1     1       0   10   0
+##      Proboscidea     0     2       0    0   0
+##         Rodentia     1    16       0    2   3
+##       Scandentia     0     0       0    1   0
+##     Soricomorpha     0     0       1    3   1
+##            Total    19    32       5   20   7</code></pre>
+<p>This also works with <code>count</code>. But, notice the difference in output! The table is much longer, this is called “long format” and we will come back to it. The output from <code>tabyl</code> above is “wide format”.</p>
+<div class="sourceCode" id="cb258"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">order</span>, <span class="va">vore</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 32 × 3
+##    order           vore        n
+##    &lt;chr&gt;           &lt;chr&gt;   &lt;int&gt;
+##  1 Afrosoricida    omni        1
+##  2 Artiodactyla    herbi       5
+##  3 Artiodactyla    omni        1
+##  4 Carnivora       carni      12
+##  5 Cetacea         carni       3
+##  6 Chiroptera      insecti     2
+##  7 Cingulata       carni       1
+##  8 Cingulata       insecti     1
+##  9 Didelphimorphia carni       1
+## 10 Didelphimorphia omni        1
+## # ℹ 22 more rows</code></pre>
+</div>
+<div id="practice-21" class="section level3" number="3.6.7">
+<h3>
+<span class="header-section-number">3.6.7</span> Practice<a class="anchor" aria-label="anchor" href="#practice-21"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li>How many mammals are in each <code>conservation</code> status by taxonomic <code>order</code>?</li>
+</ol>
+</div>
+<div id="distinct-and-n_distinct" class="section level3" number="3.6.8">
+<h3>
+<span class="header-section-number">3.6.8</span> <code>distinct</code> and <code>n_distinct</code><a class="anchor" aria-label="anchor" href="#distinct-and-n_distinct"><i class="fas fa-link"></i></a>
+</h3>
+<p>While these two commands are not strict counts, they are useful in a similar context. If you look at the variable genus, you might notice that some genera are represented by multiple species. A reasonable question might be, what are the genera represented in the data? Notice that the output is a list of the distinct genera; i.e. no repeats.</p>
+<div class="sourceCode" id="cb260"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html">distinct</a></span><span class="op">(</span><span class="va">genus</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 77 × 1
+##    genus      
+##    &lt;chr&gt;      
+##  1 Acinonyx   
+##  2 Aotus      
+##  3 Aplodontia 
+##  4 Blarina    
+##  5 Bos        
+##  6 Bradypus   
+##  7 Callorhinus
+##  8 Calomys    
+##  9 Canis      
+## 10 Capreolus  
+## # ℹ 67 more rows</code></pre>
+<p>We might also ask how many genera are represented in the data? Because this is like a count, it must be wrapped in <code>summarize</code>.</p>
+<div class="sourceCode" id="cb262"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>n_genera<span class="op">=</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/n_distinct.html">n_distinct</a></span><span class="op">(</span><span class="va">genus</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 1
+##   n_genera
+##      &lt;int&gt;
+## 1       77</code></pre>
+</div>
+</div>
+<div id="group_by" class="section level2" number="3.7">
+<h2>
+<span class="header-section-number">3.7</span> group_by()<a class="anchor" aria-label="anchor" href="#group_by"><i class="fas fa-link"></i></a>
+</h2>
+<div id="load-the-libraries-11" class="section level3" number="3.7.1">
+<h3>
+<span class="header-section-number">3.7.1</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-11"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb264"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/sfirke/janitor">"janitor"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="about-the-data-7" class="section level3" number="3.7.2">
+<h3>
+<span class="header-section-number">3.7.2</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data-7"><i class="fas fa-link"></i></a>
+</h3>
+<p>For this lab, we will continue to use the built-in data on mammal sleep patterns. Since the data are part of the tidyverse, they do not need to be imported using <code>read_csv</code>. They can be called by typing <code>msleep</code>.</p>
+<p>The data are from: <em>V. M. Savage and G. B. West. A quantitative, theoretical framework for understanding mammalian sleep. Proceedings of the National Academy of Sciences, 104 (3):1051-1056, 2007</em>.</p>
+</div>
+<div id="group_by-1" class="section level3" number="3.7.3">
+<h3>
+<span class="header-section-number">3.7.3</span> <code>group_by()</code><a class="anchor" aria-label="anchor" href="#group_by-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>Recall that <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> is a function in <code>dplyr</code> that allows us to produce statistical summaries of data. Its output is a new data frame. Let’s produce a quick summary for the <code>bodywt</code> of herbivores.</p>
+<div class="sourceCode" id="cb265"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">vore</span><span class="op">==</span><span class="st">"herbi"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>min_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            max_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            mean_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            median_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            sd_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            n<span class="op">=</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 6
+##   min_bodywt max_bodywt mean_bodywt median_bodywt sd_bodywt     n
+##        &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;     &lt;dbl&gt; &lt;int&gt;
+## 1      0.022       6654        367.          1.23     1244.    32</code></pre>
+<p>This is very helpful, but what if we wanted to produce the same summary for each <code>vore</code> type? We could do this using <code><a href="https://dplyr.tidyverse.org/reference/filter.html">filter()</a></code> as above, but <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> makes this more convenient. We group by a categorical variable (in this case <code>vore</code>) and R does the rest.</p>
+<div class="sourceCode" id="cb267"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">vore</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>min_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            max_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            mean_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            median_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/median.html">median</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            sd_bodywt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">bodywt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>            n<span class="op">=</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 7
+##   vore    min_bodywt max_bodywt mean_bodywt median_bodywt sd_bodywt     n
+##   &lt;chr&gt;        &lt;dbl&gt;      &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;     &lt;dbl&gt; &lt;int&gt;
+## 1 carni        0.028      800        90.8          20.5      182.      19
+## 2 herbi        0.022     6654       367.            1.23    1244.      32
+## 3 insecti      0.01        60        12.9           0.075     26.4      5
+## 4 omni         0.005       86.2      12.7           0.95      24.7     20
+## 5 &lt;NA&gt;         0.021        3.6       0.858         0.122      1.34     7</code></pre>
+<p>💡 <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> almost always go together, just be sure to put them in the correct order.</p>
+</div>
+<div id="practice-22" class="section level3" number="3.7.4">
+<h3>
+<span class="header-section-number">3.7.4</span> Practice<a class="anchor" aria-label="anchor" href="#practice-22"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Use <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> to produce a statistical summary of <code>sleep_total</code> by taxonomic <code>order</code>.</p></li>
+<li><p>Notice that for some orders, the standard deviation is NA. Why is this the case?</p></li>
+</ol>
+</div>
+<div id="more-than-one-grouping-variable" class="section level3" number="3.7.5">
+<h3>
+<span class="header-section-number">3.7.5</span> More than one grouping variable<a class="anchor" aria-label="anchor" href="#more-than-one-grouping-variable"><i class="fas fa-link"></i></a>
+</h3>
+<p>We can also use <code>group_by</code> on more than one grouping variable. In this case, I am grouping by <code>order</code> and <code>vore</code>. I am focusing on only one continuous variable (brainwt) as the output can get a bit overwhelming. Notice that there is a new type of NA- <code>NaN</code>. What do you think these mean?</p>
+<div class="sourceCode" id="cb269"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">order</span>, <span class="va">vore</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span>mean_brainwt<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">brainwt</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span>, </span>
+<span>            .groups <span class="op">=</span> <span class="st">"drop"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 32 × 3
+##    order           vore    mean_brainwt
+##    &lt;chr&gt;           &lt;chr&gt;          &lt;dbl&gt;
+##  1 Afrosoricida    omni        0.0026  
+##  2 Artiodactyla    herbi       0.203   
+##  3 Artiodactyla    omni        0.18    
+##  4 Carnivora       carni       0.0986  
+##  5 Cetacea         carni     NaN       
+##  6 Chiroptera      insecti     0.000275
+##  7 Cingulata       carni       0.0108  
+##  8 Cingulata       insecti     0.081   
+##  9 Didelphimorphia carni     NaN       
+## 10 Didelphimorphia omni        0.0063  
+## # ℹ 22 more rows</code></pre>
+<pre><code>NaN stands for "not a number". We get this because some `order` and `vore` groups have no recorded `brainwt` values.</code></pre>
+</div>
+<div id="across" class="section level3" number="3.7.6">
+<h3>
+<span class="header-section-number">3.7.6</span> <code>across()</code><a class="anchor" aria-label="anchor" href="#across"><i class="fas fa-link"></i></a>
+</h3>
+<p>What if we wanted a mean for every continuous variable? We could use <code><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize()</a></code> for this, but it would be tedious. The <code><a href="https://dplyr.tidyverse.org/reference/across.html">across()</a></code> function allows us to do this efficiently, but it requires a little explanation. See the commented code below.</p>
+<div class="sourceCode" id="cb272"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> <span class="co"># pass the msleep dataset into summarize</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/where.html">where</a></span><span class="op">(</span><span class="va">is.numeric</span><span class="op">)</span>, <span class="co"># apply to all numeric columns</span></span>
+<span>                   <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="co"># compute the mean of each column, removing missing values</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 6
+##   sleep_total sleep_rem sleep_cycle awake brainwt bodywt
+##         &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+## 1        10.4      1.88       0.440  13.6   0.282   166.</code></pre>
+<p>💡 The trick here is understanding the line <code>function(x) mean(x, na.rm = TRUE)</code>. This means: apply the mean function to each selected column and remove the <code>NA</code> values.</p>
+</div>
+<div id="practice-23" class="section level3" number="3.7.7">
+<h3>
+<span class="header-section-number">3.7.7</span> Practice<a class="anchor" aria-label="anchor" href="#practice-23"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li>Use <code><a href="https://dplyr.tidyverse.org/reference/across.html">across()</a></code> to calculate the mean for all sleep variables.</li>
+</ol>
+<p>💡 It’s also possible to use the same approach for multiple functions. This is similar to the code we used at the beginning, but much shorter. Have a look.</p>
+<div class="sourceCode" id="cb274"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">vore</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html">contains</a></span><span class="op">(</span><span class="st">"sleep"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mean <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, </span>
+<span>                                        sd <span class="op">=</span> \<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>            n<span class="op">=</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 8
+##   vore    sleep_total_mean sleep_total_sd sleep_rem_mean sleep_rem_sd
+##   &lt;chr&gt;              &lt;dbl&gt;          &lt;dbl&gt;          &lt;dbl&gt;        &lt;dbl&gt;
+## 1 carni              10.4            4.67           2.29        1.86 
+## 2 herbi               9.51           4.88           1.37        0.922
+## 3 insecti            14.9            5.92           3.52        1.93 
+## 4 omni               10.9            2.95           1.96        1.01 
+## 5 &lt;NA&gt;               10.2            3.00           1.88        0.847
+## # ℹ 3 more variables: sleep_cycle_mean &lt;dbl&gt;, sleep_cycle_sd &lt;dbl&gt;, n &lt;int&gt;</code></pre>
+</div>
+</div>
+<div id="missing-data-na" class="section level2" number="3.8">
+<h2>
+<span class="header-section-number">3.8</span> Missing Data (NA)<a class="anchor" aria-label="anchor" href="#missing-data-na"><i class="fas fa-link"></i></a>
+</h2>
+<div id="load-the-libraries-12" class="section level3" number="3.8.1">
+<h3>
+<span class="header-section-number">3.8.1</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-12"><i class="fas fa-link"></i></a>
+</h3>
+<p>In addition to the tidyverse and janitor, we will be using naniar. This package is designed to help manage NA’s.</p>
+<div class="sourceCode" id="cb276"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/njtierney/naniar">"naniar"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/sfirke/janitor">"janitor"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="why-nas-are-important" class="section level3" number="3.8.2">
+<h3>
+<span class="header-section-number">3.8.2</span> Why NA’s are important<a class="anchor" aria-label="anchor" href="#why-nas-are-important"><i class="fas fa-link"></i></a>
+</h3>
+<p>When working with “wild” data, dealing with NA’s is a fundamental part of the data cleaning process. Data scientists spend much of their time cleaning and transforming data, including managing NA’s. There isn’t a single approach that will always work, so you need to be careful about using replacement strategies across an entire data set. As data sets become larger, NA’s can become trickier to deal with. It is also important to know that some fields in biology have conventions for representing NA’s which can impact analyses.</p>
+<p>One of the first things we do as data scientists is determine how NA’s are represented and get an idea of their spread in a data set. We need to know how NA’s are concentrated (or not) among our variables of interest.</p>
+</div>
+<div id="about-the-data-8" class="section level3" number="3.8.3">
+<h3>
+<span class="header-section-number">3.8.3</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data-8"><i class="fas fa-link"></i></a>
+</h3>
+<p>Inside the <code>data</code> folder there is a <code>.csv</code> file titled <code>mammal_lifehistories_v2.csv</code>. The paper analyzes the life history characteristics of non-flying mammals. The <a href="https://esapubs.org/archive/ecol/E084/093/">data</a> are from: <strong>S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
+</div>
+<div id="import-the-data-and-clean-the-names" class="section level3" number="3.8.4">
+<h3>
+<span class="header-section-number">3.8.4</span> Import the data and clean the names<a class="anchor" aria-label="anchor" href="#import-the-data-and-clean-the-names"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb277"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/mammal_lifehistories_v2.csv"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> <span class="fu"><a href="https://sfirke.github.io/janitor/reference/clean_names.html">clean_names</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="are-there-any-nas" class="section level3" number="3.8.5">
+<h3>
+<span class="header-section-number">3.8.5</span> Are there any NA’s?<a class="anchor" aria-label="anchor" href="#are-there-any-nas"><i class="fas fa-link"></i></a>
+</h3>
+<p>Sometimes using one or more of the summary functions can give us clues to how the authors have represented missing data. This doesn’t always work, but it is a good place to start.</p>
+<div class="sourceCode" id="cb278"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 1,440
+## Columns: 13
+## $ order        &lt;chr&gt; "Artiodactyla", "Artiodactyla", "Artiodactyla", "Artiodac…
+## $ family       &lt;chr&gt; "Antilocapridae", "Bovidae", "Bovidae", "Bovidae", "Bovid…
+## $ genus        &lt;chr&gt; "Antilocapra", "Addax", "Aepyceros", "Alcelaphus", "Ammod…
+## $ species      &lt;chr&gt; "americana", "nasomaculatus", "melampus", "buselaphus", "…
+## $ mass         &lt;dbl&gt; 45375.0, 182375.0, 41480.0, 150000.0, 28500.0, 55500.0, 3…
+## $ gestation    &lt;dbl&gt; 8.13, 9.39, 6.35, 7.90, 6.80, 5.08, 5.72, 5.50, 8.93, 9.1…
+## $ newborn      &lt;dbl&gt; 3246.36, 5480.00, 5093.00, 10166.67, -999.00, 3810.00, 39…
+## $ weaning      &lt;dbl&gt; 3.00, 6.50, 5.63, 6.50, -999.00, 4.00, 4.04, 2.13, 10.71,…
+## $ wean_mass    &lt;dbl&gt; 8900, -999, 15900, -999, -999, -999, -999, -999, 157500, …
+## $ afr          &lt;dbl&gt; 13.53, 27.27, 16.66, 23.02, -999.00, 14.89, 10.23, 20.13,…
+## $ max_life     &lt;dbl&gt; 142, 308, 213, 240, -999, 251, 228, 255, 300, 324, 300, 3…
+## $ litter_size  &lt;dbl&gt; 1.85, 1.00, 1.00, 1.00, 1.00, 1.37, 1.00, 1.00, 1.00, 1.0…
+## $ litters_year &lt;dbl&gt; 1.00, 0.99, 0.95, -999.00, -999.00, 2.00, -999.00, 1.89, …</code></pre>
+<div class="sourceCode" id="cb280"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##     order              family             genus             species         
+##  Length:1440        Length:1440        Length:1440        Length:1440       
+##  Class :character   Class :character   Class :character   Class :character  
+##  Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+##                                                                             
+##                                                                             
+##                                                                             
+##       mass             gestation          newborn              weaning       
+##  Min.   :     -999   Min.   :-999.00   Min.   :   -999.00   Min.   :-999.00  
+##  1st Qu.:       50   1st Qu.:-999.00   1st Qu.:   -999.00   1st Qu.:-999.00  
+##  Median :      403   Median :   1.05   Median :      2.65   Median :   0.73  
+##  Mean   :   383577   Mean   :-287.25   Mean   :   6703.15   Mean   :-427.17  
+##  3rd Qu.:     7009   3rd Qu.:   4.50   3rd Qu.:     98.00   3rd Qu.:   2.00  
+##  Max.   :149000000   Max.   :  21.46   Max.   :2250000.00   Max.   :  48.00  
+##    wean_mass             afr             max_life       litter_size      
+##  Min.   :    -999   Min.   :-999.00   Min.   :-999.0   Min.   :-999.000  
+##  1st Qu.:    -999   1st Qu.:-999.00   1st Qu.:-999.0   1st Qu.:   1.000  
+##  Median :    -999   Median :   2.50   Median :-999.0   Median :   2.270  
+##  Mean   :   16049   Mean   :-408.12   Mean   :-490.3   Mean   : -55.634  
+##  3rd Qu.:      10   3rd Qu.:  15.61   3rd Qu.: 147.2   3rd Qu.:   3.835  
+##  Max.   :19075000   Max.   : 210.00   Max.   :1368.0   Max.   :  14.180  
+##   litters_year     
+##  Min.   :-999.000  
+##  1st Qu.:-999.000  
+##  Median :   0.375  
+##  Mean   :-477.141  
+##  3rd Qu.:   1.155  
+##  Max.   :   7.500</code></pre>
+</div>
+<div id="where-are-the-nas" class="section level3" number="3.8.6">
+<h3>
+<span class="header-section-number">3.8.6</span> Where are the NA’s?<a class="anchor" aria-label="anchor" href="#where-are-the-nas"><i class="fas fa-link"></i></a>
+</h3>
+<p>If you look at the output above, it should be a little suspicious. First, the number <code>-999</code> is widely represented and second the basic statistics for many variables don’t make biological sense. How could the mean <code>max_life</code> be <code>-490.3</code>? At the least, the data need some investigation.</p>
+<p>If we look at the <a href="https://esapubs.org/archive/ecol/E084/093/metadata.htm">metadata</a> for the paper, you see that the units of <code>max_life</code> are in months so that rules out a strange unit issue. At the bottom of the chart, there is a note.</p>
+<blockquote>
+<p>Notes: “Missing values are indicated by the number -999. There are no text fields with missing data. N/a indicates a category which is not applicable for that variable.”</p>
+</blockquote>
+<p>It is important to note that you won’t always be presented with this information. But, at least for these data, we know that <code>-999</code> represents <code>NA</code>. Notice that the author states <code>N/a</code> represents not applicable. Regardless of the authors’ intent, we will treat both of these the same way.</p>
+<p>💡 Despite a thorough search, I found no entries of <code>N/a</code>.</p>
+</div>
+<div id="numbers-of-nas" class="section level3" number="3.8.7">
+<h3>
+<span class="header-section-number">3.8.7</span> Numbers of NA’s<a class="anchor" aria-label="anchor" href="#numbers-of-nas"><i class="fas fa-link"></i></a>
+</h3>
+<p>The code below will give you a quick summary of the number of NA’s in each variable. Notice that, at least for now, it doesn’t look like there are any NA’s because they are still represented by <code>-999</code>.</p>
+<div class="sourceCode" id="cb282"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">.</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 13
+##   order family genus species  mass gestation newborn weaning wean_mass   afr
+##   &lt;int&gt;  &lt;int&gt; &lt;int&gt;   &lt;int&gt; &lt;int&gt;     &lt;int&gt;   &lt;int&gt;   &lt;int&gt;     &lt;int&gt; &lt;int&gt;
+## 1     0      0     0       0     0         0       0       0         0     0
+## # ℹ 3 more variables: max_life &lt;int&gt;, litter_size &lt;int&gt;, litters_year &lt;int&gt;</code></pre>
+<p>What if we look for the <code>-999</code>’s? This tells a different story!</p>
+<div class="sourceCode" id="cb284"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">.</span><span class="op">==</span><span class="op">-</span><span class="fl">999</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 13
+##   order family genus species  mass gestation newborn weaning wean_mass   afr
+##   &lt;int&gt;  &lt;int&gt; &lt;int&gt;   &lt;int&gt; &lt;int&gt;     &lt;int&gt;   &lt;int&gt;   &lt;int&gt;     &lt;int&gt; &lt;int&gt;
+## 1     0      0     0       0    85       418     595     619      1039   607
+## # ℹ 3 more variables: max_life &lt;int&gt;, litter_size &lt;int&gt;, litters_year &lt;int&gt;</code></pre>
+</div>
+<div id="dealing-with-nas-using-read_csv" class="section level3" number="3.8.8">
+<h3>
+<span class="header-section-number">3.8.8</span> Dealing with NA’s using <code>read_csv()</code><a class="anchor" aria-label="anchor" href="#dealing-with-nas-using-read_csv"><i class="fas fa-link"></i></a>
+</h3>
+<p>In the case of <code>-999</code> as NA, we can use <code>read_csv</code> to replace these values when we import the data. <em>But, I only do this once I understand how NA’s are represented in the data.</em> Remember, -999 could be a real value in some data. I added the <code>N/a</code>, just in case.</p>
+<div class="sourceCode" id="cb286"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history_no_nas</span> <span class="op">&lt;-</span> </span>
+<span>  <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/mammal_lifehistories_v2.csv"</span>, na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"-999"</span>, <span class="st">"N/a"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://sfirke.github.io/janitor/reference/clean_names.html">clean_names</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>Let’s recheck for NA’s. Now we see that there are NA’s in many of the variables.</p>
+<div class="sourceCode" id="cb287"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history_no_nas</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">.</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 13
+##   order family genus species  mass gestation newborn weaning wean_mass   afr
+##   &lt;int&gt;  &lt;int&gt; &lt;int&gt;   &lt;int&gt; &lt;int&gt;     &lt;int&gt;   &lt;int&gt;   &lt;int&gt;     &lt;int&gt; &lt;int&gt;
+## 1     0      0     0       0    85       418     595     619      1039   607
+## # ℹ 3 more variables: max_life &lt;int&gt;, litter_size &lt;int&gt;, litters_year &lt;int&gt;</code></pre>
+<p>If you want to remove rows that contain <code>NA</code> values in one or more variables, <code><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na()</a></code> is a convenient function.</p>
+<div class="sourceCode" id="cb289"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history_no_nas</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/drop_na.html">drop_na</a></span><span class="op">(</span><span class="va">max_life</span>, <span class="va">gestation</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 548 × 13
+##    order   family genus species   mass gestation newborn weaning wean_mass   afr
+##    &lt;chr&gt;   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;
+##  1 Artiod… Antil… Anti… americ… 4.54e4      8.13   3246.    3         8900  13.5
+##  2 Artiod… Bovid… Addax nasoma… 1.82e5      9.39   5480     6.5         NA  27.3
+##  3 Artiod… Bovid… Aepy… melamp… 4.15e4      6.35   5093     5.63     15900  16.7
+##  4 Artiod… Bovid… Alce… busela… 1.5 e5      7.9   10167.    6.5         NA  23.0
+##  5 Artiod… Bovid… Ammo… lervia  5.55e4      5.08   3810     4           NA  14.9
+##  6 Artiod… Bovid… Anti… marsup… 3   e4      5.72   3910     4.04        NA  10.2
+##  7 Artiod… Bovid… Anti… cervic… 3.75e4      5.5    3846     2.13        NA  20.1
+##  8 Artiod… Bovid… Bison bison   4.98e5      8.93  20000    10.7     157500  29.4
+##  9 Artiod… Bovid… Bison bonasus 5   e5      9.14  23000.    6.6         NA  30.0
+## 10 Artiod… Bovid… Bos   grunni… 3.33e5      8.88  18000     7.33        NA  24.3
+## # ℹ 538 more rows
+## # ℹ 3 more variables: max_life &lt;dbl&gt;, litter_size &lt;dbl&gt;, litters_year &lt;dbl&gt;</code></pre>
+<p>💡 The example above keeps only rows where both <code>max_life</code> and <code>gestation</code> are present. You can also use <code>drop_na</code> with no column names to remove any row containing at least one <code>NA</code>.</p>
+</div>
+<div id="did-we-catch-them-all" class="section level3" number="3.8.9">
+<h3>
+<span class="header-section-number">3.8.9</span> Did we catch them all?<a class="anchor" aria-label="anchor" href="#did-we-catch-them-all"><i class="fas fa-link"></i></a>
+</h3>
+<p>Sometimes it can be helpful to do a quick scan using view() or glimpse() to see if there are any other odd values that might represent NA’s. We can also make a quick histogram to check the distribution of continuous variables.</p>
+<div class="sourceCode" id="cb291"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">life_history_no_nas</span><span class="op">$</span><span class="va">max_life</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="datascibiol-lab-manual_files/figure-html/unnamed-chunk-363-1.png" alt="" width="672"></div>
+</div>
+<div id="naniar" class="section level3" number="3.8.10">
+<h3>
+<span class="header-section-number">3.8.10</span> <code>naniar</code><a class="anchor" aria-label="anchor" href="#naniar"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="https://naniar.njtierney.com/">naniar</a> is a package that helps manage NA’s. Many of the functions it performs can also be performed using tidyverse, but it provides some nice alternatives.</p>
+<p><code>miss_var_summary</code> provides a summary of NA’s across the data frame.</p>
+<div class="sourceCode" id="cb292"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://naniar.njtierney.com/reference/miss_var_summary.html">miss_var_summary</a></span><span class="op">(</span><span class="va">life_history_no_nas</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 13 × 3
+##    variable     n_miss pct_miss
+##    &lt;chr&gt;         &lt;int&gt;    &lt;num&gt;
+##  1 wean_mass      1039    72.2 
+##  2 max_life        841    58.4 
+##  3 litters_year    689    47.8 
+##  4 weaning         619    43.0 
+##  5 afr             607    42.2 
+##  6 newborn         595    41.3 
+##  7 gestation       418    29.0 
+##  8 mass             85     5.90
+##  9 litter_size      84     5.83
+## 10 order             0     0   
+## 11 family            0     0   
+## 12 genus             0     0   
+## 13 species           0     0</code></pre>
+<p>A unique feature of <code>naniar</code> is that it can produce visuals to help evaluate NA’s. Here we use <code>gg_miss_var</code> to visualize the number of NA’s in each variable.</p>
+<div class="sourceCode" id="cb294"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history_no_nas</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://naniar.njtierney.com/reference/gg_miss_var.html">gg_miss_var</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="datascibiol-lab-manual_files/figure-html/unnamed-chunk-365-1.png" alt="" width="672"></div>
+<p>We can also use <code>miss_var_summary</code> with <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code>. This helps us better evaluate where NA’s are in the data.</p>
+<div class="sourceCode" id="cb295"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history_no_nas</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by</a></span><span class="op">(</span><span class="va">order</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://naniar.njtierney.com/reference/miss_var_summary.html">miss_var_summary</a></span><span class="op">(</span>order <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 204 × 4
+## # Groups:   order [17]
+##    order        variable     n_miss pct_miss
+##    &lt;chr&gt;        &lt;chr&gt;         &lt;int&gt;    &lt;num&gt;
+##  1 Artiodactyla wean_mass       134    83.2 
+##  2 Artiodactyla litters_year     77    47.8 
+##  3 Artiodactyla weaning          68    42.2 
+##  4 Artiodactyla max_life         62    38.5 
+##  5 Artiodactyla newborn          39    24.2 
+##  6 Artiodactyla afr              32    19.9 
+##  7 Artiodactyla gestation        11     6.83
+##  8 Artiodactyla litter_size       5     3.11
+##  9 Artiodactyla mass              4     2.48
+## 10 Artiodactyla family            0     0   
+## # ℹ 194 more rows</code></pre>
+</div>
+<div id="replacement-options" class="section level3" number="3.8.11">
+<h3>
+<span class="header-section-number">3.8.11</span> Replacement options<a class="anchor" aria-label="anchor" href="#replacement-options"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>naniar</code> also has replace functions which will allow you to control which values you want replaced with NA’s in each variable. If NA was represented in another way depending on the variable, this is one good approach.</p>
+<div class="sourceCode" id="cb297"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> <span class="co">#going back to the original data</span></span>
+<span>  <span class="fu"><a href="https://naniar.njtierney.com/reference/replace_with_na.html">replace_with_na</a></span><span class="op">(</span>replace <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>newborn <span class="op">=</span> <span class="op">-</span><span class="fl">999</span>, </span>
+<span>                                 weaning<span class="op">=</span> <span class="op">-</span><span class="fl">999</span>, </span>
+<span>                                 wean_mass<span class="op">=</span> <span class="op">-</span><span class="fl">999</span>, </span>
+<span>                                 afr<span class="op">=</span> <span class="op">-</span><span class="fl">999</span>, </span>
+<span>                                 max_life<span class="op">=</span> <span class="op">-</span><span class="fl">999</span>, </span>
+<span>                                 litter_size<span class="op">=</span> <span class="op">-</span><span class="fl">999</span>, </span>
+<span>                                 gestation<span class="op">=</span> <span class="op">-</span><span class="fl">999</span>, </span>
+<span>                                 mass<span class="op">=</span> <span class="op">-</span><span class="fl">999</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span><span class="fu"><a href="https://naniar.njtierney.com/reference/miss_var_summary.html">miss_var_summary</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 13 × 3
+##    variable     n_miss pct_miss
+##    &lt;chr&gt;         &lt;int&gt;    &lt;num&gt;
+##  1 wean_mass      1039    72.2 
+##  2 max_life        841    58.4 
+##  3 weaning         619    43.0 
+##  4 afr             607    42.2 
+##  5 newborn         595    41.3 
+##  6 gestation       418    29.0 
+##  7 mass             85     5.90
+##  8 litter_size      84     5.83
+##  9 order             0     0   
+## 10 family            0     0   
+## 11 genus             0     0   
+## 12 species           0     0   
+## 13 litters_year      0     0</code></pre>
+<p>You can also use <code><a href="https://tidyr.tidyverse.org/reference/replace_na.html">replace_na()</a></code> on numeric variables. For example, here we replace missing <code>sleep_cycle</code> values with <code>0</code> in the <code>msleep</code> data.</p>
+<div class="sourceCode" id="cb299"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">msleep</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/replace_na.html">replace_na</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>sleep_cycle <span class="op">=</span> <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 83 × 11
+##    name   genus vore  order conservation sleep_total sleep_rem sleep_cycle awake
+##    &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;              &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt; &lt;dbl&gt;
+##  1 Cheet… Acin… carni Carn… lc                  12.1      NA         0      11.9
+##  2 Owl m… Aotus omni  Prim… &lt;NA&gt;                17         1.8       0       7  
+##  3 Mount… Aplo… herbi Rode… nt                  14.4       2.4       0       9.6
+##  4 Great… Blar… omni  Sori… lc                  14.9       2.3       0.133   9.1
+##  5 Cow    Bos   herbi Arti… domesticated         4         0.7       0.667  20  
+##  6 Three… Brad… herbi Pilo… &lt;NA&gt;                14.4       2.2       0.767   9.6
+##  7 North… Call… carni Carn… vu                   8.7       1.4       0.383  15.3
+##  8 Vespe… Calo… &lt;NA&gt;  Rode… &lt;NA&gt;                 7        NA         0      17  
+##  9 Dog    Canis carni Carn… domesticated        10.1       2.9       0.333  13.9
+## 10 Roe d… Capr… herbi Arti… lc                   3        NA         0      21  
+## # ℹ 73 more rows
+## # ℹ 2 more variables: brainwt &lt;dbl&gt;, bodywt &lt;dbl&gt;</code></pre>
+<p>Finally, naniar has some built-in examples of common values or character strings used to represent NA’s. You could use these strings to search a dataset if you were unsure.</p>
+<div class="sourceCode" id="cb301"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">common_na_strings</span></span></code></pre></div>
+<pre><code>##  [1] "missing" "NA"      "N A"     "N/A"     "#N/A"    "NA "     " NA"    
+##  [8] "N /A"    "N / A"   " N / A"  "N / A "  "na"      "n a"     "n/a"    
+## [15] "na "     " na"     "n /a"    "n / a"   " a / a"  "n / a "  "NULL"   
+## [22] "null"    ""        "\\?"     "\\*"     "\\."</code></pre>
+<div class="sourceCode" id="cb303"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">common_na_numbers</span></span></code></pre></div>
+<pre><code>## [1]    -9   -99  -999 -9999  9999    66    77    88</code></pre>
+<p>Notice that the following code doesn’t tell you how many of each code are present. Instead, it counts values that match any of the numbers commonly used to represent NA.</p>
+<div class="sourceCode" id="cb305"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html">summarize</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/across.html">across</a></span><span class="op">(</span><span class="fu"><a href="https://tidyselect.r-lib.org/reference/everything.html">everything</a></span><span class="op">(</span><span class="op">)</span>, <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">.</span> <span class="op"><a href="https://rdrr.io/r/base/match.html">%in%</a></span> <span class="va">common_na_numbers</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 13
+##   order family genus species  mass gestation newborn weaning wean_mass   afr
+##   &lt;int&gt;  &lt;int&gt; &lt;int&gt;   &lt;int&gt; &lt;int&gt;     &lt;int&gt;   &lt;int&gt;   &lt;int&gt;     &lt;int&gt; &lt;int&gt;
+## 1     0      0     0       0    89       418     596     619      1039   607
+## # ℹ 3 more variables: max_life &lt;int&gt;, litter_size &lt;int&gt;, litters_year &lt;int&gt;</code></pre>
+<p>💡 Why would anyone represent missing data as a number like <code>-999</code>? It is mostly historical and is related to how older software interpreted missing data. In some systems, blanks were not allowed, so sentinel values such as <code>-999</code> were used instead. Other reasons include compatibility with older data sets. Either way, the practice is strongly discouraged now. By default, R interprets blank entries as <code>NA</code>.</p>
+</div>
+<div id="practice-24" class="section level3" number="3.8.12">
+<h3>
+<span class="header-section-number">3.8.12</span> Practice<a class="anchor" aria-label="anchor" href="#practice-24"><i class="fas fa-link"></i></a>
+</h3>
+<p>Let’s practice evaluating NA’s in a large data set. The data are compiled from <a href="https://cites.org/eng">CITES</a>. This is the international organization that tracks trade in endangered wildlife. You can find information about the data <a href="https://www.kaggle.com/datasets/cites/cites-wildlife-trade-database">here</a>.</p>
+<p>For the questions below, keep in mind that these are the data collected by CITES to track trade in endangered species. It is important for management of endangered wildlife.</p>
+<p>Some key information:<br><a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2">country codes</a></p>
+<ol style="list-style-type: decimal">
+<li><p>Import the data and do a little exploration. Be sure to clean the names if necessary.</p></li>
+<li><p>Use <code>naniar</code> to summarize the NA’s in each variable. Think like a conservation biologist- do you have any concerns about the missingness in some of the variables? (hint: you can ignore <code>unit</code>, but look the others up using the link above)</p></li>
+<li><p>Try using <code><a href="https://dplyr.tidyverse.org/reference/group_by.html">group_by()</a></code> with <code>naniar</code>. Look specifically at <code>class</code> and <code>exporter_reported_quantity</code>. Which 5 taxonomic classes have the highest percentage of missing export data? Look these animals up online and provide a common name. Show the animals and the code you used.</p></li>
+</ol>
+</div>
+</div>
+<div id="case_when" class="section level2" number="3.9">
+<h2>
+<span class="header-section-number">3.9</span> case_when()<a class="anchor" aria-label="anchor" href="#case_when"><i class="fas fa-link"></i></a>
+</h2>
+<div id="load-the-libraries-13" class="section level3" number="3.9.1">
+<h3>
+<span class="header-section-number">3.9.1</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-13"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb307"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/sfirke/janitor">"janitor"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/njtierney/naniar">"naniar"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/r-gregmisc/gtools">"gtools"</a></span><span class="op">)</span></span></code></pre></div>
+<p>💡 This turns off scientific notation for the session. I am doing this because I want you to see some of the large numbers in the data without exponentiation.</p>
+<div class="sourceCode" id="cb308"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op">(</span>scipen<span class="op">=</span><span class="fl">999</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="about-the-data-9" class="section level3" number="3.9.2">
+<h3>
+<span class="header-section-number">3.9.2</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data-9"><i class="fas fa-link"></i></a>
+</h3>
+<p>Inside the <code>data</code> folder there is a <code>.csv</code> file titled <code>mammal_lifehistories_v2.csv</code>. The paper analyzes the life history characteristics of non-flying mammals. The <a href="https://esapubs.org/archive/ecol/E084/093/">data</a> are from: <strong>S. K. Morgan Ernest. 2003. Life history characteristics of placental non-volant mammals. <em>Ecology</em> 84:3402.</strong></p>
+<p>Note that I am correcting the NA issue from <code>3_5_NAs.Rmd</code>.</p>
+<div class="sourceCode" id="cb309"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op">&lt;-</span> </span>
+<span>  <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/mammal_lifehistories_v2.csv"</span>, na <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"-999"</span>, <span class="st">"N/a"</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://sfirke.github.io/janitor/reference/clean_names.html">clean_names</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>Let’s have a quick look at the data before we get started. As part of this, we should evaluate missingness using <code>naniar</code>.</p>
+<div class="sourceCode" id="cb310"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 1440   13</code></pre>
+<div class="sourceCode" id="cb312"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  [1] "order"        "family"       "genus"        "species"      "mass"        
+##  [6] "gestation"    "newborn"      "weaning"      "wean_mass"    "afr"         
+## [11] "max_life"     "litter_size"  "litters_year"</code></pre>
+<div class="sourceCode" id="cb314"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 1,440
+## Columns: 13
+## $ order        &lt;chr&gt; "Artiodactyla", "Artiodactyla", "Artiodactyla", "Artiodac…
+## $ family       &lt;chr&gt; "Antilocapridae", "Bovidae", "Bovidae", "Bovidae", "Bovid…
+## $ genus        &lt;chr&gt; "Antilocapra", "Addax", "Aepyceros", "Alcelaphus", "Ammod…
+## $ species      &lt;chr&gt; "americana", "nasomaculatus", "melampus", "buselaphus", "…
+## $ mass         &lt;dbl&gt; 45375.0, 182375.0, 41480.0, 150000.0, 28500.0, 55500.0, 3…
+## $ gestation    &lt;dbl&gt; 8.13, 9.39, 6.35, 7.90, 6.80, 5.08, 5.72, 5.50, 8.93, 9.1…
+## $ newborn      &lt;dbl&gt; 3246.36, 5480.00, 5093.00, 10166.67, NA, 3810.00, 3910.00…
+## $ weaning      &lt;dbl&gt; 3.00, 6.50, 5.63, 6.50, NA, 4.00, 4.04, 2.13, 10.71, 6.60…
+## $ wean_mass    &lt;dbl&gt; 8900, NA, 15900, NA, NA, NA, NA, NA, 157500, NA, NA, NA, …
+## $ afr          &lt;dbl&gt; 13.53, 27.27, 16.66, 23.02, NA, 14.89, 10.23, 20.13, 29.4…
+## $ max_life     &lt;dbl&gt; 142, 308, 213, 240, NA, 251, 228, 255, 300, 324, 300, 314…
+## $ litter_size  &lt;dbl&gt; 1.85, 1.00, 1.00, 1.00, 1.00, 1.37, 1.00, 1.00, 1.00, 1.0…
+## $ litters_year &lt;dbl&gt; 1.00, 0.99, 0.95, NA, NA, 2.00, NA, 1.89, 1.00, 1.00, 0.7…</code></pre>
+<div class="sourceCode" id="cb316"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##     order              family             genus             species         
+##  Length:1440        Length:1440        Length:1440        Length:1440       
+##  Class :character   Class :character   Class :character   Class :character  
+##  Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+##                                                                             
+##                                                                             
+##                                                                             
+##                                                                             
+##       mass             gestation          newborn              weaning      
+##  Min.   :        2   Min.   : 0.4900   Min.   :      0.21   Min.   : 0.300  
+##  1st Qu.:       61   1st Qu.: 0.9925   1st Qu.:      4.40   1st Qu.: 0.920  
+##  Median :      606   Median : 2.1100   Median :     43.70   Median : 1.690  
+##  Mean   :   407701   Mean   : 3.8630   Mean   :  12126.55   Mean   : 3.967  
+##  3rd Qu.:     8554   3rd Qu.: 6.0000   3rd Qu.:    542.50   3rd Qu.: 4.840  
+##  Max.   :149000000   Max.   :21.4600   Max.   :2250000.00   Max.   :48.000  
+##  NA's   :85          NA's   :418       NA's   :595          NA's   :619     
+##    wean_mass               afr            max_life     litter_size    
+##  Min.   :       2.1   Min.   :  0.70   Min.   :  12   Min.   : 1.000  
+##  1st Qu.:      20.1   1st Qu.:  4.50   1st Qu.:  84   1st Qu.: 1.018  
+##  Median :     102.6   Median : 12.00   Median : 192   Median : 2.500  
+##  Mean   :   60220.5   Mean   : 22.44   Mean   : 224   Mean   : 2.805  
+##  3rd Qu.:    2000.0   3rd Qu.: 28.24   3rd Qu.: 288   3rd Qu.: 4.000  
+##  Max.   :19075000.0   Max.   :210.00   Max.   :1368   Max.   :14.180  
+##  NA's   :1039         NA's   :607      NA's   :841    NA's   :84      
+##   litters_year  
+##  Min.   :0.140  
+##  1st Qu.:1.000  
+##  Median :1.000  
+##  Mean   :1.636  
+##  3rd Qu.:2.000  
+##  Max.   :7.500  
+##  NA's   :689</code></pre>
+<div class="sourceCode" id="cb318"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://naniar.njtierney.com/reference/miss_var_summary.html">miss_var_summary</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 13 × 3
+##    variable     n_miss pct_miss
+##    &lt;chr&gt;         &lt;int&gt;    &lt;num&gt;
+##  1 wean_mass      1039    72.2 
+##  2 max_life        841    58.4 
+##  3 litters_year    689    47.8 
+##  4 weaning         619    43.0 
+##  5 afr             607    42.2 
+##  6 newborn         595    41.3 
+##  7 gestation       418    29.0 
+##  8 mass             85     5.90
+##  9 litter_size      84     5.83
+## 10 order             0     0   
+## 11 family            0     0   
+## 12 genus             0     0   
+## 13 species           0     0</code></pre>
+<div class="sourceCode" id="cb320"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://naniar.njtierney.com/reference/gg_miss_var.html">gg_miss_var</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="datascibiol-lab-manual_files/figure-html/unnamed-chunk-399-1.png" alt="" width="672"></div>
+</div>
+<div id="create-categories-with-mutate-and-case_when" class="section level3" number="3.9.3">
+<h3>
+<span class="header-section-number">3.9.3</span> Create Categories with mutate and case_when()<a class="anchor" aria-label="anchor" href="#create-categories-with-mutate-and-case_when"><i class="fas fa-link"></i></a>
+</h3>
+<p><code><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html">case_when()</a></code> is a function from dplyr that allows us to create new variables based on multiple conditions. It is typically used inside <code><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate()</a></code>. Unlike <code><a href="https://dplyr.tidyverse.org/reference/if_else.html">if_else()</a></code>, which handles only two conditions, <code><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html">case_when()</a></code> allows for multiple logical tests.</p>
+<p>To create a categorical variable <code>mass_cat</code> from the continuous variable <code>mass</code>, we can define categories based on quartiles. Quartiles divide the data into four equal parts and can be calculated using <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code>.</p>
+<p>By default, <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code> returns:</p>
+<ul>
+<li>0% (minimum)</li>
+<li>25% (Q1)</li>
+<li>50% (median)</li>
+<li>75% (Q3)</li>
+<li>100% (maximum)</li>
+</ul>
+<p>We will start by assigning quartiles to a new object <code>q</code></p>
+<div class="sourceCode" id="cb321"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="va">life_history</span><span class="op">$</span><span class="va">mass</span>, na.rm<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">q</span></span></code></pre></div>
+<pre><code>##           0%          25%          50%          75%         100% 
+##         2.10        61.15       606.00      8554.00 149000000.00</code></pre>
+<p>Then we use <code>case_when</code> to create the categories.</p>
+<div class="sourceCode" id="cb323"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op">&lt;-</span> <span class="va">life_history</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html">mutate</a></span><span class="op">(</span>mass_cat <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html">case_when</a></span><span class="op">(</span></span>
+<span>    <span class="va">mass</span> <span class="op">&lt;=</span> <span class="va">q</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">~</span> <span class="st">"small"</span>,</span>
+<span>    <span class="va">mass</span> <span class="op">&lt;=</span> <span class="va">q</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">~</span> <span class="st">"medium"</span>,</span>
+<span>    <span class="va">mass</span> <span class="op">&lt;=</span> <span class="va">q</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span> <span class="op">~</span> <span class="st">"large"</span>,</span>
+<span>    <span class="va">mass</span> <span class="op">&gt;</span>  <span class="va">q</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span> <span class="op">~</span> <span class="st">"very_large"</span></span>
+<span>  <span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Once we have the new variable, we can use it!</p>
+<div class="sourceCode" id="cb324"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">life_history</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html">count</a></span><span class="op">(</span><span class="va">mass_cat</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## # A tibble: 5 × 2
+##   mass_cat       n
+##   &lt;chr&gt;      &lt;int&gt;
+## 1 large        338
+## 2 medium       339
+## 3 small        339
+## 4 very_large   339
+## 5 &lt;NA&gt;          85</code></pre>
+</div>
+<div id="practice-25" class="section level3" number="3.9.4">
+<h3>
+<span class="header-section-number">3.9.4</span> Practice<a class="anchor" aria-label="anchor" href="#practice-25"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Use <code>quantile</code> to calculate the quartiles for <code>gestation</code>. Store this as a new object <code>r</code>.</p></li>
+<li><p>Use <code>mutate</code> and <code>case_when</code> to create a new variable <code>gestation_cat</code> with the categories “very_long”, “long”, “medium”, “short”.</p></li>
+<li><p>Which <code>order</code> has the highest number of mammals in the <code>very_large</code> category? Show the <code>order</code> and the code you used.</p></li>
+</ol>
+</div>
+<div id="references-and-resources-2" class="section level3" number="3.9.5">
+<h3>
+<span class="header-section-number">3.9.5</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources-2"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="https://r4ds.hadley.nz/data-visualize.html">R for Data Science 2e</a></li>
+<li>
+<a href="https://posit.co/resources/cheatsheets/">ggplot2 cheatsheet</a><br>
+</li>
+<li><a href="https://www.gapminder.org/data/">Gapminder</a></li>
+</ul>
+</div>
+</div>
+<div id="homework-2" class="section level2" number="3.10">
+<h2>
+<span class="header-section-number">3.10</span> Homework<a class="anchor" aria-label="anchor" href="#homework-2"><i class="fas fa-link"></i></a>
+</h2>
+<div id="instructions-2" class="section level3" number="3.10.1">
+<h3>
+<span class="header-section-number">3.10.1</span> Instructions<a class="anchor" aria-label="anchor" href="#instructions-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to <code>.html</code> and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.</p>
+<p>Make sure to save, commit, and push often. Your repository will be checked as part of this assignment and should be organized and complete by 5:00p on Sunday.</p>
+<p><em>Late work is not accepted, please budget your time accordingly.</em></p>
+</div>
+<div id="examples-2" class="section level3" number="3.10.2">
+<h3>
+<span class="header-section-number">3.10.2</span> Examples<a class="anchor" aria-label="anchor" href="#examples-2"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>All executable code must be placed in R code chunks.</strong></p>
+<div class="sourceCode" id="cb326"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Your code here.</span></span></code></pre></div>
+<blockquote>
+<p>Tip: If you get stuck, comment out your code using <code>#</code> so your file will knit.</p>
+</blockquote>
+<p><strong>All other answers (including written responses) must be enclosed in markdown.</strong></p>
+<pre><code>Your answer here.</code></pre>
+</div>
+<div id="load-the-libraries-14" class="section level3" number="3.10.3">
+<h3>
+<span class="header-section-number">3.10.3</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-14"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb328"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/sfirke/janitor">"janitor"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/njtierney/naniar">"naniar"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="about-the-data-10" class="section level3" number="3.10.4">
+<h3>
+<span class="header-section-number">3.10.4</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data-10"><i class="fas fa-link"></i></a>
+</h3>
+<p>For this assignment, we are going to work with a data set from the <a href="https://www.fao.org/fishery/en/collection/capture">United Nations Food and Agriculture Organization</a> on world fisheries. These data were downloaded and cleaned using the <code>fisheries_clean.Rmd</code> script. Raw data are in the folder titled <code>Capture_2025.1.0</code>.</p>
+<p>Note that the data span a range of years from 1950-2023. Before starting, you should have a quick look at the data using <code>view</code>. It is important to notice that because the data report countries and catches over many years, there is a lot of repetition. <code>distinct</code> and <code>n_distinct</code> will be important!</p>
+<p>Run the code below to load the data <code>fisheries_clean.csv</code>. In this code, I am extracting the data collected between 1998-2023 to make analysis more contemporary.</p>
+<div class="sourceCode" id="cb329"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fisheries_clean</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/fisheries_clean.csv"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/between.html">between</a></span><span class="op">(</span><span class="va">period</span>, <span class="fl">1998</span>, <span class="fl">2023</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><strong>1. (2 points) Explore the data. Provide the dimensions, names of the variables, and a brief summary.</strong></p>
+<p><strong>2. (2 points) Are there any missing values in the data? If so, which variables contain missing values and how many are missing for each variable?</strong></p>
+<p><strong>3. (2 points) How many countries are represented in the data?</strong></p>
+<p><strong>4. (4 points) The variable <code>taxonomic_code</code> is a unique code assigned to a species. How many species are represented in the data?</strong></p>
+<p><strong>5. (5 points) What were the top five countries that had the highest overall catch?</strong></p>
+<p><strong>6. (5 points) In 2023, what were the top 10 most caught species? To keep things simple, assume <code>common_name</code> is sufficient to identify species. What does <code>NEI</code> stand for in some of the common names (use an online search)? How might this be concerning from a fisheries management perspective?</strong></p>
+<p><strong>7. (3 points) For the species that was caught the most above (not NEI), which country had the highest catch in 2023?</strong></p>
+<p><strong>8. (5 points) How has the catch of Alaska pollock changed over time? Provide a total catch amount by year, from 1998-2023.</strong></p>
+<p><strong>9. (3 points) Use <code><a href="https://dplyr.tidyverse.org/reference/count.html">count()</a></code> to determine which <code>status</code> category is most common in the fisheries data. Compare this to the meaning of the <code>status</code> codes below. What do you think this means for interpreting the data?</strong></p>
+<p>A — Official data: Data reported directly by national authorities (generally considered the most authoritative).<br>
+I — Imputed data: Values estimated by FAO based on available information when official data are missing or incomplete.<br>
+N — Not available: No data available for that country/species/year.<br>
+E — Estimated data: Approximate values provided (often by countries or FAO) when exact measurements are not available.<br>
+Q — FAO estimate (questionable/adjusted): Values adjusted or derived by FAO that may involve additional assumptions or corrections beyond simple estimation.</p>
+<p><strong>10. (4 points) Use <code>table</code> or <code>tabyl</code> to make a two-way table comparing <code>continent</code> and <code>status</code>. Between 2000-2023, which continent has the highest number of <code>Q</code> status catches?</strong></p>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="week-2-data-transformation.html"><span class="header-section-number">2</span> Week 2: Data Transformation</a></div>
+<div class="next"><a href="week-4-visualization-basics.html"><span class="header-section-number">4</span> Week 4: Visualization Basics</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#week-3-summaries-and-missing-data"><span class="header-section-number">3</span> Week 3: Summaries and Missing Data</a></li>
+<li><a class="nav-link" href="#learning-outcomes-2"><span class="header-section-number">3.1</span> Learning outcomes</a></li>
+<li><a class="nav-link" href="#lesson-path-2"><span class="header-section-number">3.2</span> Lesson path</a></li>
+<li><a class="nav-link" href="#key-files-2"><span class="header-section-number">3.3</span> Key files</a></li>
+<li>
+<a class="nav-link" href="#intro-2"><span class="header-section-number">3.4</span> Intro</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#week-3-goals"><span class="header-section-number">3.4.1</span> Week 3 Goals</a></li>
+<li><a class="nav-link" href="#due-dates-2"><span class="header-section-number">3.4.2</span> Due Dates</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#summarize"><span class="header-section-number">3.5</span> summarize()</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-libraries-9"><span class="header-section-number">3.5.1</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#about-the-data-5"><span class="header-section-number">3.5.2</span> About the Data</a></li>
+<li><a class="nav-link" href="#data-structure-1"><span class="header-section-number">3.5.3</span> Data Structure</a></li>
+<li><a class="nav-link" href="#practice-18"><span class="header-section-number">3.5.4</span> Practice</a></li>
+<li><a class="nav-link" href="#summarize-1"><span class="header-section-number">3.5.5</span> summarize</a></li>
+<li><a class="nav-link" href="#practice-19"><span class="header-section-number">3.5.6</span> Practice</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#counts"><span class="header-section-number">3.6</span> Counts</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-libraries-10"><span class="header-section-number">3.6.1</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#about-the-data-6"><span class="header-section-number">3.6.2</span> About the Data</a></li>
+<li><a class="nav-link" href="#counts-1"><span class="header-section-number">3.6.3</span> Counts</a></li>
+<li><a class="nav-link" href="#slice"><span class="header-section-number">3.6.4</span> slice</a></li>
+<li><a class="nav-link" href="#practice-20"><span class="header-section-number">3.6.5</span> Practice</a></li>
+<li><a class="nav-link" href="#two-way-tables"><span class="header-section-number">3.6.6</span> Two-way tables</a></li>
+<li><a class="nav-link" href="#practice-21"><span class="header-section-number">3.6.7</span> Practice</a></li>
+<li><a class="nav-link" href="#distinct-and-n_distinct"><span class="header-section-number">3.6.8</span> distinct and n_distinct</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#group_by"><span class="header-section-number">3.7</span> group_by()</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-libraries-11"><span class="header-section-number">3.7.1</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#about-the-data-7"><span class="header-section-number">3.7.2</span> About the Data</a></li>
+<li><a class="nav-link" href="#group_by-1"><span class="header-section-number">3.7.3</span> group_by()</a></li>
+<li><a class="nav-link" href="#practice-22"><span class="header-section-number">3.7.4</span> Practice</a></li>
+<li><a class="nav-link" href="#more-than-one-grouping-variable"><span class="header-section-number">3.7.5</span> More than one grouping variable</a></li>
+<li><a class="nav-link" href="#across"><span class="header-section-number">3.7.6</span> across()</a></li>
+<li><a class="nav-link" href="#practice-23"><span class="header-section-number">3.7.7</span> Practice</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#missing-data-na"><span class="header-section-number">3.8</span> Missing Data (NA)</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-libraries-12"><span class="header-section-number">3.8.1</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#why-nas-are-important"><span class="header-section-number">3.8.2</span> Why NA’s are important</a></li>
+<li><a class="nav-link" href="#about-the-data-8"><span class="header-section-number">3.8.3</span> About the Data</a></li>
+<li><a class="nav-link" href="#import-the-data-and-clean-the-names"><span class="header-section-number">3.8.4</span> Import the data and clean the names</a></li>
+<li><a class="nav-link" href="#are-there-any-nas"><span class="header-section-number">3.8.5</span> Are there any NA’s?</a></li>
+<li><a class="nav-link" href="#where-are-the-nas"><span class="header-section-number">3.8.6</span> Where are the NA’s?</a></li>
+<li><a class="nav-link" href="#numbers-of-nas"><span class="header-section-number">3.8.7</span> Numbers of NA’s</a></li>
+<li><a class="nav-link" href="#dealing-with-nas-using-read_csv"><span class="header-section-number">3.8.8</span> Dealing with NA’s using read_csv()</a></li>
+<li><a class="nav-link" href="#did-we-catch-them-all"><span class="header-section-number">3.8.9</span> Did we catch them all?</a></li>
+<li><a class="nav-link" href="#naniar"><span class="header-section-number">3.8.10</span> naniar</a></li>
+<li><a class="nav-link" href="#replacement-options"><span class="header-section-number">3.8.11</span> Replacement options</a></li>
+<li><a class="nav-link" href="#practice-24"><span class="header-section-number">3.8.12</span> Practice</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#case_when"><span class="header-section-number">3.9</span> case_when()</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-libraries-13"><span class="header-section-number">3.9.1</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#about-the-data-9"><span class="header-section-number">3.9.2</span> About the Data</a></li>
+<li><a class="nav-link" href="#create-categories-with-mutate-and-case_when"><span class="header-section-number">3.9.3</span> Create Categories with mutate and case_when()</a></li>
+<li><a class="nav-link" href="#practice-25"><span class="header-section-number">3.9.4</span> Practice</a></li>
+<li><a class="nav-link" href="#references-and-resources-2"><span class="header-section-number">3.9.5</span> References and Resources</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#homework-2"><span class="header-section-number">3.10</span> Homework</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#instructions-2"><span class="header-section-number">3.10.1</span> Instructions</a></li>
+<li><a class="nav-link" href="#examples-2"><span class="header-section-number">3.10.2</span> Examples</a></li>
+<li><a class="nav-link" href="#load-the-libraries-14"><span class="header-section-number">3.10.3</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#about-the-data-10"><span class="header-section-number">3.10.4</span> About the Data</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Science for Biologists</strong>: Student Lab Manual" was written by Adapted from the BIS 015LV course repository. It was last built on 2026-05-22.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

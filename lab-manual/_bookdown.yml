@@ -1,0 +1,21 @@
+book_filename: "datascibiol-lab-manual"
+output_dir: "../lab-manual-site"
+delete_merged_file: true
+language:
+  ui:
+    chapter_name: ""
+split_by: section
+rmd_files:
+  - index.Rmd
+  - 01-getting-started.Rmd
+  - 02-week-1-foundations.Rmd
+  - 03-week-2-transformation.Rmd
+  - 04-week-3-summaries.Rmd
+  - 05-week-4-visualization-basics.Rmd
+  - 06-week-5-exam-1.Rmd
+  - 07-week-6-visualization-advanced.Rmd
+  - 08-week-7-dates-joins-spatial.Rmd
+  - 09-week-8-shiny.Rmd
+  - 10-week-9-bioinformatics.Rmd
+  - 11-week-10-exam-2.Rmd
+  - 12-course-map.Rmd

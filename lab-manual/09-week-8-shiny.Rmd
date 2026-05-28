@@ -1,0 +1,48 @@
+# Week 8: Shiny Apps
+
+Week 8 shifts from static analysis into interactive app building. Students learn the structure of a `shiny` app, reactive programming patterns, and ways to present biological data interactively.
+
+## Learning outcomes
+
+- Explain the `ui`, `server`, and `shinyApp()` structure.
+- Add inputs such as dropdowns, sliders, checkboxes, and radio buttons.
+- Connect user inputs to reactive plots, tables, and maps.
+- Improve app layout and appearance.
+- Save, run, and deploy a simple Shiny app.
+
+## Lesson path
+
+1. [Intro](../week8/8_1_intro.html)
+2. [Shiny Basics](../week8/8_2_shiny_basics.html)
+3. [Shiny Aesthetics](../week8/8_3_shiny_aesthetics.html)
+4. [Shiny R Script](../week8/8_4_shiny_script.html)
+5. [Shiny Example 01](../week8/8_5_shiny_example_01.html)
+6. [Shiny Example 02](../week8/8_6_shiny_example_02.html)
+7. [Shiny Example 03](../week8/8_7_shiny_example_03.html)
+8. [Shiny Example 04](../week8/8_8_shiny_example_04.html)
+9. [Shiny Example 05](../week8/8_9_shiny_example_05.html)
+10. [Homework](../week8/8_10_homework_07.html)
+
+## Key files
+
+- Source intro: [week8/8_1_intro.Rmd](/Users/switters/Desktop/datascibiol_v/week8/8_1_intro.Rmd)
+- Homework source: [week8/8_10_homework_07.Rmd](/Users/switters/Desktop/datascibiol_v/week8/8_10_homework_07.Rmd)
+- Example script: [week8/plot_iris.R](/Users/switters/Desktop/datascibiol_v/week8/plot_iris.R)
+- Home-range data: [week8/data/homerange_data/Tamburelloetal_HomeRangeDatabase.csv](/Users/switters/Desktop/datascibiol_v/week8/data/homerange_data/Tamburelloetal_HomeRangeDatabase.csv)
+- Wolf data: [week8/data/wolves_data/wolves_dataset.csv](/Users/switters/Desktop/datascibiol_v/week8/data/wolves_data/wolves_dataset.csv)
+
+```{r lab-8-sections, echo=FALSE, results='asis'}
+source("render_sections.R")
+render_lab_sections(c(
+  "Intro" = "../week8/8_1_intro.Rmd",
+  "Shiny Basics" = "../week8/8_2_shiny_basics.Rmd",
+  "Shiny Aesthetics" = "../week8/8_3_shiny_aesthetics.Rmd",
+  "Shiny R Script" = "../week8/8_4_shiny_script.Rmd",
+  "Shiny Example 01" = "../week8/8_5_shiny_example_01.Rmd",
+  "Shiny Example 02" = "../week8/8_6_shiny_example_02.Rmd",
+  "Shiny Example 03" = "../week8/8_7_shiny_example_03.Rmd",
+  "Shiny Example 04" = "../week8/8_8_shiny_example_04.Rmd",
+  "Shiny Example 05" = "../week8/8_9_shiny_example_05.Rmd",
+  "Homework" = "../week8/8_10_homework_07.Rmd"
+))
+```

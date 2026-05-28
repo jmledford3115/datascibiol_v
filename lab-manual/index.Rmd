@@ -1,0 +1,37 @@
+---
+title: "Data Science for Biologists"
+subtitle: "Student Lab Manual"
+author: "Adapted from the BIS 015LV course repository"
+date: "2026-05-22"
+site: bookdown::bookdown_site
+documentclass: book
+link-citations: no
+description: "A bookdown lab manual built around the existing weekly BIS 015LV tutorials, homework, data files, and exams."
+---
+
+```{r setup, include=FALSE}
+options(knitr.duplicate.label = "allow")
+```
+
+# Welcome {-}
+
+This manual turns the existing repository into a student-facing lab book without rewriting or replacing the original course files. It gives you a single place to follow the weekly sequence, understand what each lab is trying to teach, and work through the tutorials, homework, datasets, and exam instructions inside one book interface.
+
+The structure is inspired by [R for Data Science](https://r4ds.hadley.nz/): short navigable chapters, a stable left-hand table of contents, and a clear progression from setup through analysis, visualization, apps, and bioinformatics.
+
+## How to use this manual
+
+Start with Week 1 and move in order unless your instructor tells you otherwise. Inside each chapter you will find:
+
+1. A short overview of the week.
+2. The main learning outcomes.
+3. The full tutorial pages rendered inside the manual.
+4. Pointers to important data and resource files already stored in the repository.
+
+## Original course materials
+
+The original course homepage and supporting logistics are still available:
+
+- [Course README](../README.html)
+- [Syllabus](../logistics/syllabus.html)
+- [Original lab index](../logistics/labs.html)

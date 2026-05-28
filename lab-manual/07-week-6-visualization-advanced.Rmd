@@ -1,0 +1,40 @@
+# Week 6: Advanced Visualization
+
+Week 6 extends `ggplot2` from basic plot types into multivariable graphics, faceting, theming, and reshaping data to make plotting easier.
+
+## Learning outcomes
+
+- Build bubble plots and line plots.
+- Improve plot readability through themes, labels, and color palettes.
+- Compare groups using faceting.
+- Convert between wide and long formats using pivots.
+
+## Lesson path
+
+1. [Intro](../week6/6_1_intro.html)
+2. [Bubble Plots](../week6/6_2_ggplot_bubble.html)
+3. [Line Plots](../week6/6_3_ggplot_line.html)
+4. [Aesthetics](../week6/6_4_ggplot_aesthetics.html)
+5. [`facet_wrap()`](../week6/6_5_ggplot_faceting.html)
+6. [Pivots](../week6/6_6_pivots.html)
+7. [Homework](../week6/6_7_homework_05.html)
+
+## Key files
+
+- Source intro: [week6/6_1_intro.Rmd](/Users/switters/Desktop/datascibiol_v/week6/6_1_intro.Rmd)
+- Homework source: [week6/6_7_homework_05.Rmd](/Users/switters/Desktop/datascibiol_v/week6/6_7_homework_05.Rmd)
+- `gapminder` data bundle: [week6/data/gapminder/gapminder.csv](/Users/switters/Desktop/datascibiol_v/week6/data/gapminder/gapminder.csv)
+- Time series example: [week6/data/sydneybeaches.csv](/Users/switters/Desktop/datascibiol_v/week6/data/sydneybeaches.csv)
+
+```{r lab-6-sections, echo=FALSE, results='asis'}
+source("render_sections.R")
+render_lab_sections(c(
+  "Intro" = "../week6/6_1_intro.Rmd",
+  "Bubble Plots" = "../week6/6_2_ggplot_bubble.Rmd",
+  "Line Plots" = "../week6/6_3_ggplot_line.Rmd",
+  "Aesthetics" = "../week6/6_4_ggplot_aesthetics.Rmd",
+  "facet_wrap()" = "../week6/6_5_ggplot_faceting.Rmd",
+  "Pivots" = "../week6/6_6_pivots.Rmd",
+  "Homework" = "../week6/6_7_homework_05.Rmd"
+))
+```

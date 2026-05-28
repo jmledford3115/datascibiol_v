@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>1 Week 1: Foundations | Data Science for Biologists</title>
+<meta name="author" content="Adapted from the BIS 015LV course repository">
+<meta name="description" content="Week 1 establishes the working environment for the rest of the course. Students get set up with R, RStudio, GitHub, and GitHub Desktop, then begin learning how R Markdown and basic R objects fit...">
+<meta name="generator" content="bookdown 0.46 with bs4_book()">
+<meta property="og:title" content="1 Week 1: Foundations | Data Science for Biologists">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Week 1 establishes the working environment for the rest of the course. Students get set up with R, RStudio, GitHub, and GitHub Desktop, then begin learning how R Markdown and basic R objects fit...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1 Week 1: Foundations | Data Science for Biologists">
+<meta name="twitter:description" content="Week 1 establishes the working environment for the rest of the course. Students get set up with R, RStudio, GitHub, and GitHub Desktop, then begin learning how R Markdown and basic R objects fit...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="libs/leaflet-1.3.1/leaflet.js"></script><link href="libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="libs/proj4-2.6.2/proj4.min.js"></script><script src="libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script><link href="libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="libs/leaflet-binding-2.2.3/leaflet.js"></script><script src="libs/leaflet-providers-3.0.0/leaflet-providers.js"></script><script src="libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script><script src="libs/HomeButton-0.0.1/home-button.js"></script><script src="libs/HomeButton-0.0.1/easy-button-src.min.js"></script><link href="libs/spiders_sf-CSS-0.0.1/spiders_sf_home-button.css" rel="stylesheet">
+<script src="libs/clipboard-0.0.1/setClipboardText.js"></script><link href="libs/mapviewCSS-0.0.1/mapview-popup.css" rel="stylesheet">
+<link href="libs/mapviewCSS-0.0.1/mapview.css" rel="stylesheet">
+<link href="libs/ynp_wolves_sf-CSS-0.0.1/ynp_wolves_sf_home-button.css" rel="stylesheet">
+<meta name="description" content="Student-facing lab manual for the Data Science for Biologists course materials.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Student Lab Manual">Data Science for Biologists</a>:
+        <small class="text-muted">Student Lab Manual</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="getting-started.html">Getting Started</a></li>
+<li><a class="active" href="week-1-foundations.html"><span class="header-section-number">1</span> Week 1: Foundations</a></li>
+<li><a class="" href="week-2-data-transformation.html"><span class="header-section-number">2</span> Week 2: Data Transformation</a></li>
+<li><a class="" href="week-3-summaries-and-missing-data.html"><span class="header-section-number">3</span> Week 3: Summaries and Missing Data</a></li>
+<li><a class="" href="week-4-visualization-basics.html"><span class="header-section-number">4</span> Week 4: Visualization Basics</a></li>
+<li><a class="" href="week-5-exam-1.html"><span class="header-section-number">5</span> Week 5: Exam 1</a></li>
+<li><a class="" href="week-6-advanced-visualization.html"><span class="header-section-number">6</span> Week 6: Advanced Visualization</a></li>
+<li><a class="" href="week-7-dates-joins-and-spatial-data.html"><span class="header-section-number">7</span> Week 7: Dates, Joins, and Spatial Data</a></li>
+<li><a class="" href="week-8-shiny-apps.html"><span class="header-section-number">8</span> Week 8: Shiny Apps</a></li>
+<li><a class="" href="week-9-bioinformatics-and-phylogeny.html"><span class="header-section-number">9</span> Week 9: Bioinformatics and Phylogeny</a></li>
+<li><a class="" href="week-10-exam-2.html"><span class="header-section-number">10</span> Week 10: Exam 2</a></li>
+<li><a class="" href="course-map.html"><span class="header-section-number">11</span> Course Map</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="week-1-foundations" class="section level1" number="1">
+<h1>
+<span class="header-section-number">1</span> Week 1: Foundations<a class="anchor" aria-label="anchor" href="#week-1-foundations"><i class="fas fa-link"></i></a>
+</h1>
+<p>Week 1 establishes the working environment for the rest of the course. Students get set up with R, RStudio, GitHub, and GitHub Desktop, then begin learning how R Markdown and basic R objects fit into a reproducible workflow.</p>
+<div id="learning-outcomes" class="section level2" number="1.1">
+<h2>
+<span class="header-section-number">1.1</span> Learning outcomes<a class="anchor" aria-label="anchor" href="#learning-outcomes"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Install the core software used in the course.</li>
+<li>Explain how R, RStudio, Git, GitHub, and GitHub Desktop work together.</li>
+<li>Knit <code>.Rmd</code> files to <code>.html</code>.</li>
+<li>Perform basic calculations and assignments in R.</li>
+<li>Distinguish between data classes, vectors, and data frames.</li>
+<li>Import <code>.csv</code> files and inspect their structure.</li>
+</ul>
+</div>
+<div id="lesson-path" class="section level2" number="1.2">
+<h2>
+<span class="header-section-number">1.2</span> Lesson path<a class="anchor" aria-label="anchor" href="#lesson-path"><i class="fas fa-link"></i></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li><a href="../week1/1_1_intro.html">Intro</a></li>
+<li><a href="../week1/1_2_setup.html">Setup</a></li>
+<li><a href="../week1/1_3_rstudio.html">R &amp; RStudio</a></li>
+<li><a href="../week1/1_4_github.html">Git &amp; GitHub</a></li>
+<li><a href="../week1/1_5_githubdesktop.html">GitHub Desktop</a></li>
+<li><a href="../week1/1_6_rmarkdown.html">R Markdown</a></li>
+<li><a href="../week1/1_7_rbasics.html">R Basics</a></li>
+<li><a href="../week1/1_8_libraries.html">Libraries</a></li>
+<li><a href="../week1/1_9_datastructures.html">Data Structures</a></li>
+<li><a href="../week1/1_11_importing_data.html">Importing Data</a></li>
+<li><a href="../week1/1_12_homework_01.html">Homework</a></li>
+</ol>
+</div>
+<div id="key-files" class="section level2" number="1.3">
+<h2>
+<span class="header-section-number">1.3</span> Key files<a class="anchor" aria-label="anchor" href="#key-files"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Source intro: <a href="/Users/switters/Desktop/datascibiol_v/week1/1_1_intro.Rmd">week1/1_1_intro.Rmd</a>
+</li>
+<li>Homework source: <a href="/Users/switters/Desktop/datascibiol_v/week1/1_12_homework_01.Rmd">week1/1_12_homework_01.Rmd</a>
+</li>
+<li>Main practice data: <a href="/Users/switters/Desktop/datascibiol_v/week1/data/mammal_lifehistories_v2.csv">week1/data/mammal_lifehistories_v2.csv</a>
+</li>
+</ul>
+<blockquote>
+<p>Week 1 is the most setup-heavy part of the course. A careful start will make every later lab easier.</p>
+</blockquote>
+</div>
+<div id="intro" class="section level2" number="1.4">
+<h2>
+<span class="header-section-number">1.4</span> Intro<a class="anchor" aria-label="anchor" href="#intro"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-figure"><img src="../week1/images/steps.jpg" alt="" width="50%" style="display: block; margin: auto;"></div>
+<div id="week-1-goals" class="section level3" number="1.4.1">
+<h3>
+<span class="header-section-number">1.4.1</span> Week 1 Goals<a class="anchor" aria-label="anchor" href="#week-1-goals"><i class="fas fa-link"></i></a>
+</h3>
+<p>During week 1, I will introduce the fundamentals of using R, RStudio, and GitHub. The setup during this week is important and a bit tricky, so please make sure that you <em>follow the instructions carefully</em>. When you experience problems, it is important that you ask for help. Each week builds on the previous week, so if you get behind it becomes hard to catch up.</p>
+<p><strong>At the end of Week 1, you will be able to:</strong><br>
+1. Download and install R, RStudio, GitHub Desktop, and any required supporting tools for your computer.<br>
+2. Explain the roles of R, RStudio, Git, GitHub, and GitHub Desktop in a data science workflow.<br>
+3. Create, clone, and manage a GitHub repository.<br>
+4. Save, commit, and push changes using GitHub Desktop.<br>
+5. Distinguish between Markdown, R Markdown, and R scripts, and knit an <code>.Rmd</code> file to <code>.html</code>.<br>
+6. Perform basic calculations in R and assign values to objects.<br>
+7. Explain the difference between data classes and data structures in R, including vectors and data frames.<br>
+8. Install and load R packages used in the course.<br>
+9. Import <code>.csv</code> files into R and inspect their structure.</p>
+</div>
+<div id="due-dates" class="section level3" number="1.4.2">
+<h3>
+<span class="header-section-number">1.4.2</span> Due Dates<a class="anchor" aria-label="anchor" href="#due-dates"><i class="fas fa-link"></i></a>
+</h3>
+<p>Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.</p>
+</div>
+<div id="computer-hygiene" class="section level3" number="1.4.3">
+<h3>
+<span class="header-section-number">1.4.3</span> Computer Hygiene<a class="anchor" aria-label="anchor" href="#computer-hygiene"><i class="fas fa-link"></i></a>
+</h3>
+<p>Keeping your computer happy and healthy takes work. Before getting started this quarter, please perform the following steps to keep your computer running optimally.</p>
+<ol style="list-style-type: decimal">
+<li>Make sure all of the latest updates are installed for your OS.<br>
+</li>
+<li>Organize (clean) your desktop. Data scientists are neat and tidy!<br>
+</li>
+<li>Close <em>all</em> open tabs on your browser.<br>
+</li>
+<li>Completely shut down and restart your computer.<br>
+</li>
+<li>Wipe down the keyboard and clean your screen.</li>
+</ol>
+</div>
+<div id="best-practices" class="section level3" number="1.4.4">
+<h3>
+<span class="header-section-number">1.4.4</span> Best Practices<a class="anchor" aria-label="anchor" href="#best-practices"><i class="fas fa-link"></i></a>
+</h3>
+<p>I work with many folks who, despite being amazing scientists and researchers, have computers which are a disaster! Here is a list of bad habits that I routinely see. If any of these apply to you, let’s try to unlearn them this quarter.</p>
+<ol style="list-style-type: decimal">
+<li>Food, stains, dust, and dirt on the keyboard, mousepad and screen. Not only is this gross, it can lead to issues with your computer.</li>
+<li>Out of date operating system and programs. This is a serious safety issue. Routinely update your OS and programs to prevent malicious attacks.<br>
+</li>
+<li>A desktop with multiple (sometimes dozens or even hundreds) of scattered files. Organize these into folders and keep them off your desktop to optimize performance.<br>
+</li>
+<li>Web browsers with multiple open tabs. This impacts performance and can lead to errors. Tabs are useful, but close your browser and all open tabs regularly to keep it working best.</li>
+</ol>
+</div>
+</div>
+<div id="setup" class="section level2" number="1.5">
+<h2>
+<span class="header-section-number">1.5</span> Setup<a class="anchor" aria-label="anchor" href="#setup"><i class="fas fa-link"></i></a>
+</h2>
+<div id="setup-your-computer" class="section level3" number="1.5.1">
+<h3>
+<span class="header-section-number">1.5.1</span> Setup Your Computer<a class="anchor" aria-label="anchor" href="#setup-your-computer"><i class="fas fa-link"></i></a>
+</h3>
+<p>Please follow the setup instructions carefully. If you have any questions, please ask for help. You need to have R, RStudio, and GitHub Desktop installed on your computer. You also need to have a GitHub account to complete the assignments in this course. All of these are available for free online. If you are a PC user, please follow the special instructions at the bottom of the page to have access to git and bash.</p>
+<div id="download-the-latest-version-of-r-from-cran-and-install-it." class="section level4" number="1.5.1.1">
+<h4>
+<span class="header-section-number">1.5.1.1</span> 1. Download the latest version of <a href="https://ftp.osuosl.org/pub/cran/">R from CRAN</a> and install it.<a class="anchor" aria-label="anchor" href="#download-the-latest-version-of-r-from-cran-and-install-it."><i class="fas fa-link"></i></a>
+</h4>
+<p>R is open source and constantly changing. Make regular version checks part of your routine. R will run on a variety of platforms, but there are slight differences between Mac and PC versions.</p>
+</div>
+<div id="download-the-latest-version-of-rstudio-from-posit-and-install-it." class="section level4" number="1.5.1.2">
+<h4>
+<span class="header-section-number">1.5.1.2</span> 2. Download the latest version of <a href="https://posit.co/products/open-source/rstudio/">RStudio from Posit</a> and install it.<a class="anchor" aria-label="anchor" href="#download-the-latest-version-of-rstudio-from-posit-and-install-it."><i class="fas fa-link"></i></a>
+</h4>
+<p>RStudio is an integrated development environment <a href="https://en.wikipedia.org/wiki/Integrated_development_environment">IDE</a> that allows for more intuitive operation of R and includes numerous additional features. Be sure to install the free version.</p>
+</div>
+<div id="download-the-most-recent-version-of-github-desktop-and-install-it." class="section level4" number="1.5.1.3">
+<h4>
+<span class="header-section-number">1.5.1.3</span> 3. Download the most recent version of <a href="https://desktop.github.com/">GitHub Desktop</a> and install it.<a class="anchor" aria-label="anchor" href="#download-the-most-recent-version-of-github-desktop-and-install-it."><i class="fas fa-link"></i></a>
+</h4>
+<p>GitHub is the website where we will upload all of our work, including homework and class files. GitHub Desktop is an interface that allows us to keep track of changes (Git version control) and upload files to the internet.</p>
+</div>
+<div id="create-a-free-github-account" class="section level4" number="1.5.1.4">
+<h4>
+<span class="header-section-number">1.5.1.4</span> 4. Create a free <a href="https://www.github.com">GitHub Account</a><a class="anchor" aria-label="anchor" href="#create-a-free-github-account"><i class="fas fa-link"></i></a>
+</h4>
+<p>You need to make a personal account on GitHub. Navigate to GitHub and create a free account.</p>
+</div>
+<div id="create-a-free-slack-account" class="section level4" number="1.5.1.5">
+<h4>
+<span class="header-section-number">1.5.1.5</span> 5. Create a free <a href="https://ucdavis.slack.com">Slack Account</a><a class="anchor" aria-label="anchor" href="#create-a-free-slack-account"><i class="fas fa-link"></i></a>
+</h4>
+<p>Follow the instructions in the class announcement to the join the group.</p>
+</div>
+</div>
+</div>
+<div id="r-rstudio" class="section level2" number="1.6">
+<h2>
+<span class="header-section-number">1.6</span> R &amp; RStudio<a class="anchor" aria-label="anchor" href="#r-rstudio"><i class="fas fa-link"></i></a>
+</h2>
+<div class="inline-figure"><img src="../week1/images/rlogo.jpg" alt="" width="75%" style="display: block; margin: auto;"></div>
+<p>What is <a href="https://www.r-project.org/">R</a>? R is a software environment and programming language used by data scientists worldwide. It is inspired by another programming language developed in the 1970’s called S. An interesting point of reference is that UNIX was developed at the same time (both at Bell labs). If you use a mac computer, the operating system is based on UNIX.</p>
+<p>R was developed much later in the 1990’s at the University of Auckland. Unlike S, R is open-source which means that it is free to use and modify. R is best known for its statistical functions and the ability to produce high-quality, publication-ready graphs and charts.</p>
+<p>One of R’s strengths is that users can develop packages for specific types of data and analyses. These packages greatly expand the capabilities of base R. In biology, it is common for scientists to develop packages that are broadly shared and used by the research community.</p>
+<div id="open-r" class="section level3" number="1.6.1">
+<h3>
+<span class="header-section-number">1.6.1</span> Open R<a class="anchor" aria-label="anchor" href="#open-r"><i class="fas fa-link"></i></a>
+</h3>
+<p>If you open R, you will see a console similar to the one shown below. There are a few functions visible in the console, but most of the work is done by typing commands after the <code>&gt;</code> symbol. You can test this out by entering some basic arithmetic. For example, try typing <code>2 + 2</code> and then hit enter. You should see the answer <code>4</code> appear in the console.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-11"></span>
+<img src="../week1/images/rconsole.jpg" alt="" width="50%"><p class="caption">
+Figure 1.1: The R Console.
+</p>
+</div>
+<p>As you can imagine, this is not a user-friendly way to interact with R. Most people who work in R use an interface called <a href="https://posit.co/products/open-source/rstudio/">RStudio</a>, which provides a more intuitive way to write and execute R code.</p>
+</div>
+<div id="rstudio" class="section level3" number="1.6.2">
+<h3>
+<span class="header-section-number">1.6.2</span> RStudio<a class="anchor" aria-label="anchor" href="#rstudio"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="https://posit.co/products/open-source/rstudio/">RStudio</a> is an integrated development environment (IDE) that provides a user-friendly interface for writing and executing R code. RStudio includes a console for running R commands, a script editor for writing and saving R code, and a workspace for managing objects and data. It also has features for creating and sharing reports, such as RMarkdown documents. In order to use RStudio, <em>you must have installed R.</em></p>
+</div>
+<div id="rstudio-layout" class="section level3" number="1.6.3">
+<h3>
+<span class="header-section-number">1.6.3</span> RStudio Layout<a class="anchor" aria-label="anchor" href="#rstudio-layout"><i class="fas fa-link"></i></a>
+</h3>
+<p>When you open RStudio, you will see that the window is divided into four sections. Each of these sections has specific functions that we will use throughout the course.</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Source (Top Left)</strong>: This is where you write and edit R scripts and RMarkdown files.<br>
+</li>
+<li>
+<strong>Console (Bottom Left)</strong>: This is where R executes your commands. Notice that this panel resembles the R Console.</li>
+<li>
+<strong>Environment (Top Right)</strong>: The Environment tab shows all the objects (like data frames, vectors, etc.) that you have created during your R session.<br>
+</li>
+<li>
+<strong>Files/Plots/Packages/Help/Viewer (Bottom Right)</strong>: This section has multiple tabs. The Files tab allows you to navigate your file system. The Plots tab displays any graphs you create. The Packages tab lets you manage R packages. The Help tab provides access to R documentation, and the Viewer tab is used for viewing local web content.</li>
+</ol>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-12"></span>
+<img src="../week1/images/rstudio.jpg" alt="" width="80%"><p class="caption">
+Figure 1.2: RStudio.
+</p>
+</div>
+</div>
+<div id="rstudio-options" class="section level3" number="1.6.4">
+<h3>
+<span class="header-section-number">1.6.4</span> RStudio Options<a class="anchor" aria-label="anchor" href="#rstudio-options"><i class="fas fa-link"></i></a>
+</h3>
+<p>There are many possible options in RStudio to customize the experience to your workflow. For BIS 15L, I make two adjustments.</p>
+<ol style="list-style-type: decimal">
+<li>Navigate to <strong>Tools&gt;Global Options</strong>. Under <strong>Workspace</strong>, uncheck <code>Restore .RData into workspace at startup:</code>
+</li>
+<li>Navigate to <strong>Tools&gt;Global Options</strong>. Under <strong>History</strong>, uncheck both options.</li>
+</ol>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-13"></span>
+<img src="../week1/images/rstudio_options.jpg" alt="" width="50%"><p class="caption">
+Figure 1.3: RStudio.
+</p>
+</div>
+</div>
+<div id="rstudio-tools-and-help" class="section level3" number="1.6.5">
+<h3>
+<span class="header-section-number">1.6.5</span> RStudio Tools and Help<a class="anchor" aria-label="anchor" href="#rstudio-tools-and-help"><i class="fas fa-link"></i></a>
+</h3>
+<p>The last two important functions of RStudio that we introduce here relate to updates. If you navigate to <strong>Tools&gt;Check for Package Updates</strong> a separate menu will appear that allows you to maintain installed packages.</p>
+<p>Unlike your computer’s operating system or a program like Microsoft Word, you won’t be automatically prompted when a package goes out of date. Instead, functions that you have used in the past may just stop working! It’s important to check for package updates regularly.</p>
+<p>Both R and RStudio are frequently updated. Usually, when there is a new release of R then RStudio follows. You can check for RStudio updates under <strong>Help&gt;Check for Updates</strong>. When a new release of R/ RStudio happens, it is best to remove old versions for both then install R first followed by RStudio.</p>
+<p>Keep in mind that when R and RStudio are updated, you must re-install any packages that you use.</p>
+</div>
+<div id="references-and-resources" class="section level3" number="1.6.6">
+<h3>
+<span class="header-section-number">1.6.6</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li>
+<a href="https://bookdown.org/rdpeng/rprogdatascience/history-and-overview-of-r.html">R Programming for Data Science,</a> R.D. Peng. 2022.</li>
+<li>
+<a href="https://www.tandfonline.com/doi/abs/10.1080/10618600.1996.10474713">Ross Ihaka and Robert Gentleman.</a> R: A language for data analysis and graphics. <em>Journal of Computational and Graphical Statistics</em>, 5(3):299–314, 1996.</li>
+</ul>
+</div>
+</div>
+<div id="git-github" class="section level2" number="1.7">
+<h2>
+<span class="header-section-number">1.7</span> Git &amp; GitHub<a class="anchor" aria-label="anchor" href="#git-github"><i class="fas fa-link"></i></a>
+</h2>
+<div id="data-science-ethics" class="section level3" number="1.7.1">
+<h3>
+<span class="header-section-number">1.7.1</span> Data Science Ethics<a class="anchor" aria-label="anchor" href="#data-science-ethics"><i class="fas fa-link"></i></a>
+</h3>
+<p>In data science, transparency and reproducibility are expected standards. Once data are loaded as part of a script, any wrangling or analyses are completed as part of that script. For example, even with very messy data, we don’t use Microsoft Excel or Google Sheets to make adjustments. Everything we do is fully transparent such that another user of the data can run our code and get exactly the same results; nothing is hidden. The source of data is always clearly cited- you will see me model this practice throughout the course.</p>
+<p>Data scientists are neat and tidy. Files are organized into a logical structure in repositories and there is always a concise <code>README</code>. The <code>README</code> file provides an overview of the repository including things like the creators, data sources, and structure. It’s OK to include an email address for public repositories, but avoid any personal or other identifying information.</p>
+</div>
+<div id="version-control" class="section level3" number="1.7.2">
+<h3>
+<span class="header-section-number">1.7.2</span> Version Control<a class="anchor" aria-label="anchor" href="#version-control"><i class="fas fa-link"></i></a>
+</h3>
+<p>As data scientists develop code, they make many changes over time. Some of these changes improve the code, while others introduce problems. Version control helps us track changes to our code as it evolves. Instead of saving multiple drafts of a file, version control records snapshots of the code at different points in time. This allows us to review earlier versions and return to a previous state if something stops working as expected. The version control system we will use is called <strong>Git</strong>, and it allows developers to record changes, collaborate with others, and manage different versions of a project.</p>
+</div>
+<div id="git" class="section level3" number="1.7.3">
+<h3>
+<span class="header-section-number">1.7.3</span> Git<a class="anchor" aria-label="anchor" href="#git"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="https://git-scm.com/">Git</a> is a version control system used to track changes as data scientists write code. It does this by taking snapshots of the code you are working on (these are called <code>commits</code>), which allows users to return to earlier versions if necessary. Git also allows multiple users to work on a coding project at the same time. This is done by creating branches or clones, where different changes can be developed independently and later merged together.</p>
+<p>As you work on a project, you will not only <code>save</code> your work but also <code>commit</code> your changes. Later, when you are ready to share your work, the commits will be pushed to a remote repository such as GitHub. A repository (repo) is the folder that Git uses to track the files and history of a project.</p>
+<p>Git is installed by default on most macOS systems, but it may need to be <a href="https://git-scm.com/">installed</a> separately on some Windows computers.</p>
+</div>
+<div id="github" class="section level3" number="1.7.4">
+<h3>
+<span class="header-section-number">1.7.4</span> GitHub<a class="anchor" aria-label="anchor" href="#github"><i class="fas fa-link"></i></a>
+</h3>
+<p><a href="https://github.com">GitHub</a> is a website that hosts Git repositories remotely. When you <code>commit</code> your code, changes are recorded by Git locally i.e., on your computer. When you <code>push</code> your code, those changes are uploaded to a repository on GitHub.</p>
+<p>Because your code is hosted online, you can share your repository with others and collaborate on the same project. If someone makes changes to a shared repository, you can <code>pull</code> those changes (i.e., download them) to your computer.</p>
+<p>GitHub also provides tools that support collaboration and project management, including the ability to report coding problems or feature requests through issues.</p>
+</div>
+<div id="github-desktop" class="section level3" number="1.7.5">
+<h3>
+<span class="header-section-number">1.7.5</span> GitHub Desktop<a class="anchor" aria-label="anchor" href="#github-desktop"><i class="fas fa-link"></i></a>
+</h3>
+<p>Associated with GitHub is the program GitHub Desktop. <a href="https://desktop.github.com/">GitHub Desktop</a> is a user-friendly application that provides a graphical interface for working with Git and GitHub. It allows you to manage repositories and perform common version control tasks such as <code>commit</code>, <code>push</code>, and <code>pull</code> without using the command line. GitHub Desktop also provides buttons and visual tools that make it easier to see what changes have been made and when they were committed.</p>
+<p>GitHub Desktop is not the only way to interact with Git and GitHub. The same tasks can also be performed using the command line or directly within RStudio. However, these approaches can be cumbersome and a little tricky to setup. For BIS 15, we will use GitHub Desktop to keep the workflow simple.</p>
+</div>
+<div id="your-first-repository" class="section level3" number="1.7.6">
+<h3>
+<span class="header-section-number">1.7.6</span> Your First Repository<a class="anchor" aria-label="anchor" href="#your-first-repository"><i class="fas fa-link"></i></a>
+</h3>
+<p>A repository (repo) is a remote place where code is hosted on GitHub. It’s common to have multiple repositories for a single user, each of which is associated with a different project. Since you will be writing a lot of code as you work through BIS 15, now is a good time to make your first repository. Please follow these directions carefully!</p>
+<ol style="list-style-type: decimal">
+<li>Make sure you have made a GitHub account as explained in <code>Setup</code>.<br>
+</li>
+<li>Navigate to <a href="https://github.com">GitHub</a> and login.<br>
+</li>
+<li>In the top left corner of the main page, you should see a small green button called <code>New</code>.</li>
+</ol>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-20"></span>
+<img src="../week1/images/new_repo.jpg" alt="" width="40%"><p class="caption">
+Figure 1.4: Create a new repository.
+</p>
+</div>
+<ol start="4" style="list-style-type: decimal">
+<li>Clicking on the <code>New</code> button takes you to the page that builds a new repository.</li>
+</ol>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-21"></span>
+<img src="../week1/images/repo_options.jpg" alt="" width="60%"><p class="caption">
+Figure 1.5: Repository options.
+</p>
+</div>
+<ol start="5" style="list-style-type: decimal">
+<li>For <strong>Repository name</strong> it is important to give a specific name (please do not deviate). Your repository should look like this: <code>firstinitial_lastname_bis15_quarteryear</code>. Mine would look like this: <code>jledford_bis15_s2027</code>. Notice there are no spaces, only underscores and everything is lowercase.</li>
+<li>Under description, I add a simple statement: “Repository for BIS15, Spring 2027.”</li>
+<li>Change visibility to <code>Private</code>.</li>
+<li>Click the button for <code>Add README</code>.</li>
+<li>No other adjustments are needed, go ahead and create the repository.</li>
+<li>On your repository page, find the small <code>Settings</code> icon at the top.</li>
+<li>In Settings, click on <code>Collaborators</code> at left.</li>
+<li>In the <code>Add people</code> box, please add me: <code>jmledford3115</code>.</li>
+</ol>
+</div>
+</div>
+<div id="github-desktop-1" class="section level2" number="1.8">
+<h2>
+<span class="header-section-number">1.8</span> GitHub Desktop<a class="anchor" aria-label="anchor" href="#github-desktop-1"><i class="fas fa-link"></i></a>
+</h2>
+<div id="github-vocabulary" class="section level3" number="1.8.1">
+<h3>
+<span class="header-section-number">1.8.1</span> GitHub Vocabulary<a class="anchor" aria-label="anchor" href="#github-vocabulary"><i class="fas fa-link"></i></a>
+</h3>
+<p>Let’s quickly review some essential GitHub verbs!</p>
+<ul>
+<li>Commit: take a local snapshot of your current work.</li>
+<li>Push: upload commits to your repository on GitHub.</li>
+<li>Pull: download changes from a repository on GitHub.</li>
+<li>Clone: make a copy of a repository on GitHub.</li>
+</ul>
+<p>💡 Remember that when I refer to <em>local</em>, this means <em>on your personal computer</em>. <em>Remote</em> means hosted on a website like GitHub.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-26"></span>
+<img src="../week1/images/github_desktop.jpg" alt="" width="25%"><p class="caption">
+Figure 1.6: GitHub Desktop Logo.
+</p>
+</div>
+</div>
+<div id="github-desktop-2" class="section level3" number="1.8.2">
+<h3>
+<span class="header-section-number">1.8.2</span> <a href="https://desktop.github.com/">GitHub Desktop</a><a class="anchor" aria-label="anchor" href="#github-desktop-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>Now that you have made your first repository, we need to learn how to manage it using GitHub Desktop. It’s important to know that GitHub Desktop is sensitive to paths; i.e. it mirrors a connection to a specific place on your computer. If you move it, then the connection will be broken and there will be errors. To keep things simple, I always <code>clone</code> my repository to the desktop of my computer. Once it’s there, <em>I do not move it</em>.</p>
+</div>
+<div id="clone-your-repository" class="section level3" number="1.8.3">
+<h3>
+<span class="header-section-number">1.8.3</span> Clone Your Repository<a class="anchor" aria-label="anchor" href="#clone-your-repository"><i class="fas fa-link"></i></a>
+</h3>
+<p>You need to make a clone of your GitHub repository on your desktop. This is where you will do all of your work in BIS 15. Remember, once we make a clone we are forming a connection between the folder on your desktop and GitHub. Don’t move the repository from your desktop. Follow the instructions below carefully.</p>
+<ol style="list-style-type: decimal">
+<li>Open GitHub Desktop.</li>
+<li>Login following the instructions.</li>
+<li>Under “Let’s Get Started” you should see a submenu which lists “Your Repositories”.</li>
+<li>Click your repository, then click the clone button at the bottom.</li>
+<li>Make sure that the <code>Local Path</code> points to your desktop. If it doesn’t, then click the “Choose…” button to select your desktop.</li>
+<li>When the path is correct, click <code>Clone</code>.</li>
+</ol>
+</div>
+<div id="clone-the-class-repository" class="section level3" number="1.8.4">
+<h3>
+<span class="header-section-number">1.8.4</span> Clone the Class Repository<a class="anchor" aria-label="anchor" href="#clone-the-class-repository"><i class="fas fa-link"></i></a>
+</h3>
+<p>It will be useful to have a copy of the class repository cloned to your desktop. This will allow you to copy files from the class repository into your own repository so you can take notes, use practice examples, etc. Keep in mind that I make frequent updates to the class repository so expect multiple pull requests. Follow the same instructions above, but you need to click “Clone a Repository from the Internet…”. The name of the class repository is <code>datascibiol_v</code>.</p>
+</div>
+<div id="practice" class="section level3" number="1.8.5">
+<h3>
+<span class="header-section-number">1.8.5</span> Practice<a class="anchor" aria-label="anchor" href="#practice"><i class="fas fa-link"></i></a>
+</h3>
+<p>To get an idea of how you will work with GitHub Desktop, let’s practice a <code>commit</code> and <code>push</code>.</p>
+<ol style="list-style-type: decimal">
+<li>In the <code>datascibiol_v</code> repository, find the file <code>1_10_dummy_push.Rmd</code>.</li>
+<li>Copy/paste <code>1_10_dummy_push.Rmd</code> into <em>your</em> repository.</li>
+<li>Open <code>1_10_dummy_push.Rmd</code> in RStudio by double clicking.</li>
+<li>At the top of <code>1_10_dummy_push.Rmd</code> you will see:</li>
+</ol>
+<pre><code>title: "Dummy Push"
+author: "SID"
+date: "2026-05-22"
+lang: en
+output:
+  html_document:
+    theme: spacelab</code></pre>
+<ol start="5" style="list-style-type: decimal">
+<li>Replace “Your Name” with your student ID in the author field.</li>
+<li>Save the file.</li>
+<li>At the top of RStudio, click the <code>Knit</code> button. It has a small, blue ball of yarn next to it. This will render the file into .html.</li>
+<li>Open GitHub Desktop.</li>
+</ol>
+<p>💡 Notice that because we made changes to the file, GitHub Desktop tracked the changes. We want the changes to be reflected online, so we need to <code>commit</code> then <code>push</code>.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-27"></span>
+<img src="../week1/images/commit.jpg" alt="" width="50%"><p class="caption">
+Figure 1.7: Your first commit.
+</p>
+</div>
+<ol start="9" style="list-style-type: decimal">
+<li>To make a <code>commit</code>, I need to add a description in the box that states “Summary (required)”. I wrote “dummy push” in mine, so this is what you should do. Once you add the summary, click the <code>commit</code> button.</li>
+</ol>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:unnamed-chunk-28"></span>
+<img src="../week1/images/push.jpg" alt="" width="50%"><p class="caption">
+Figure 1.8: Your first push.
+</p>
+</div>
+<ol start="10" style="list-style-type: decimal">
+<li>Once you have made your first <code>commit</code>, you are ready to <code>push</code>. Notice that the “Push origin” button is active- click on this button to upload your changes.</li>
+</ol>
+<p>As a last check, you can log in to <a href="https://github.com">GitHub</a> and look at your repository. You should see the changes you made reflected online. We will frequently <code>commit</code> and <code>push</code> our work this quarter, so it’s important that these steps are followed carefully and work for you. Please reach out if you experience problems.</p>
+<p>💡 It’s important to remember that <code>commit</code> and <code>push</code> are not the same as <code>save</code>. Make sure to always save your work in RStudio just like you would in any other program.</p>
+</div>
+</div>
+<div id="r-markdown" class="section level2" number="1.9">
+<h2>
+<span class="header-section-number">1.9</span> R Markdown<a class="anchor" aria-label="anchor" href="#r-markdown"><i class="fas fa-link"></i></a>
+</h2>
+<div id="r-script" class="section level3" number="1.9.1">
+<h3>
+<span class="header-section-number">1.9.1</span> R Script<a class="anchor" aria-label="anchor" href="#r-script"><i class="fas fa-link"></i></a>
+</h3>
+<p>The basic type of document that contains R code is called a <code>script</code>. In RStudio, a new R script is created by navigating to File &gt; New File &gt; R Script. An R script is a simple way to write and run code without additional formatting or document structure. Many programmers use R scripts because of this simplicity. R Scripts are denoted by <code>.R</code>.</p>
+<p>It is possible to add explanatory text to an R script using the <code>#</code> symbol. Text following <code>#</code> is called a comment, and R ignores these lines when running the code. Comments are often used to explain what the code is doing, and you will see many examples of them as we progress through the course. Comments are also a good way to take notes so you can go back and know how a particular code chunk functions.</p>
+<p>R scripts are frequently shared between programmers. But, especially for people with little or no programming knowledge, they can be hard to interpret. They also do not <strong>knit</strong> to other document formats. In order to add formatting and document structure, we use a different kind of document called <a href="https://rmarkdown.rstudio.com/">R Markdown</a>. R Markdown documents are denoted with <code>.Rmd</code>.</p>
+</div>
+<div id="r-markdown-1" class="section level3" number="1.9.2">
+<h3>
+<span class="header-section-number">1.9.2</span> R Markdown<a class="anchor" aria-label="anchor" href="#r-markdown-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>R Markdown documents have a different structure and layout when compared to R scripts. Unlike R scripts, they can include formatting (italics, bold, etc.) and structure (headers, footers, etc). Because of the package <code>knitr</code>, we can <strong>knit</strong> an R Markdown document into several file types including html, pdf, and Microsoft Word. Knitting is done by clicking the yarn ball at the top of an R Markdown document. When a document is knitted, all included code chunks are processed. If there is an error or problem with your code, <em>the document will not knit</em>. This makes knitting a great way to check for errors.</p>
+<p>💡 There is a difference between Markdown and R Markdown. When a static (non-executable) document is needed, then Markdown is fine. But, it won’t run code. R Markdown is capable of running code and so is dynamic. We use R Markdown in BIS 15 because it is an easy way to determine whether or not our code has errors.</p>
+</div>
+<div id="r-markdown-basics" class="section level3" number="1.9.3">
+<h3>
+<span class="header-section-number">1.9.3</span> R Markdown Basics<a class="anchor" aria-label="anchor" href="#r-markdown-basics"><i class="fas fa-link"></i></a>
+</h3>
+<p>R Markdown is a powerful way to produce publication-quality reports and documents, but the formatting follows specific conventions. In the references below, I cite two excellent sites that give examples of R Markdown from simple to complex. To get started, you should open the <code>.Rmd</code> file for this lab in RStudio. You can find it in the Week 1 folder of the class repository. Copy/paste the file into your repository.</p>
+<p>Notice that the file starts with a header. The header is indicated by opening/closing “—”. Between the dashes, there are instructions used by RStudio when the document is knitted. In our case, there is a title, date, and some formatting so the document looks nice online. The header is written in a language called <a href="https://en.wikipedia.org/wiki/YAML">YAML</a> which is intended to be an easy to read markup language for document formatting. There are lots of possible options to make the document fancy, but I keep things simple. I do always include the line <code>date: "2026-05-22"</code> so the date is embedded in the document each time I knit.</p>
+<div id="section-headers" class="section level4" number="1.9.3.1">
+<h4>
+<span class="header-section-number">1.9.3.1</span> Section Headers<a class="anchor" aria-label="anchor" href="#section-headers"><i class="fas fa-link"></i></a>
+</h4>
+<p>Each paragraph starts with its own header. These are denoted by “##”. The number of #’s determines the size of the header when knitted. For example:</p>
+<pre><code># Biggest
+## Big
+### Medium
+### Small</code></pre>
+</div>
+</div>
+</div>
+<div id="biggest" class="section level2" number="1.10">
+<h2>
+<span class="header-section-number">1.10</span> Biggest<a class="anchor" aria-label="anchor" href="#biggest"><i class="fas fa-link"></i></a>
+</h2>
+<div id="big" class="section level3" number="1.10.1">
+<h3>
+<span class="header-section-number">1.10.1</span> Big<a class="anchor" aria-label="anchor" href="#big"><i class="fas fa-link"></i></a>
+</h3>
+<div id="medium" class="section level4" number="1.10.1.1">
+<h4>
+<span class="header-section-number">1.10.1.1</span> Medium<a class="anchor" aria-label="anchor" href="#medium"><i class="fas fa-link"></i></a>
+</h4>
+</div>
+<div id="small" class="section level4" number="1.10.1.2">
+<h4>
+<span class="header-section-number">1.10.1.2</span> Small<a class="anchor" aria-label="anchor" href="#small"><i class="fas fa-link"></i></a>
+</h4>
+<p>💡 Notice that there is a space after the #. Without this space, RStudio will not recognize the text as a title.</p>
+</div>
+<div id="code-chunks" class="section level4" number="1.10.1.3">
+<h4>
+<span class="header-section-number">1.10.1.3</span> Code Chunks<a class="anchor" aria-label="anchor" href="#code-chunks"><i class="fas fa-link"></i></a>
+</h4>
+<p>Code chunks are places where we add code. If we used Markdown, the code is displayed but does not run. When the document is knitted the code appears in a rectangle. The chunk is started and ended by three backticks.</p>
+<pre><code>2+2</code></pre>
+<p>When we use RMarkdown, the code chunk has a few more elements. You can insert a new code chunk by clicking the green button near the top of RStudio and selecting <code>R</code>. If you are working on a Mac, the shortcut is <code>option+command+i</code>. On a PC it is <code>ctl+alt+i</code>. Notice that the “```” are still there but now there are squiggle brackets with the letter “r” inside. On the right of the code chunk are three icons. The first is a sprocket that controls various options for the chunk, the second will collapse the chunk, and the third is a play button which executes the chunk. You should give this a try below.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fl">2</span><span class="op">+</span><span class="fl">2</span></span></code></pre></div>
+<pre><code>## [1] 4</code></pre>
+</div>
+<div id="lists" class="section level4" number="1.10.1.4">
+<h4>
+<span class="header-section-number">1.10.1.4</span> Lists<a class="anchor" aria-label="anchor" href="#lists"><i class="fas fa-link"></i></a>
+</h4>
+<p>Numbered lists render without issues in RMarkdown, but you can also add sub bullet points, etc. For example:</p>
+<pre><code>1. Walk the dog. 
+2. Clean the kitchen. 
+3. Do my homework.
+    - Chemistry lab
+    - Bio readings
+    - BIS 15 coding</code></pre>
+<ol style="list-style-type: decimal">
+<li>Walk the dog.</li>
+<li>Clean the kitchen.</li>
+<li>Do my homework.
+<ul>
+<li>Chemistry lab</li>
+<li>Bio readings</li>
+<li>BIS 15 coding</li>
+</ul>
+</li>
+</ol>
+</div>
+<div id="breaks" class="section level4" number="1.10.1.5">
+<h4>
+<span class="header-section-number">1.10.1.5</span> Breaks<a class="anchor" aria-label="anchor" href="#breaks"><i class="fas fa-link"></i></a>
+</h4>
+<p>Sometimes, R Markdown does not recognize the end of a line, which can lead to formatting issues when the document is knitted. To force a line break, press the spacebar twice at the end of a line and then press Enter. This creates a line break in the output. You can also add html breaks to force the end of a line. <br></p>
+</div>
+<div id="tables" class="section level4" number="1.10.1.6">
+<h4>
+<span class="header-section-number">1.10.1.6</span> Tables<a class="anchor" aria-label="anchor" href="#tables"><i class="fas fa-link"></i></a>
+</h4>
+<p>You can make custom tables in R Markdown using the following formatting as an example.</p>
+<pre><code>| Organism |  Genome Size | Number of Chromosomes|
+|:---------|:----------:|:-------:|
+| _Arabidopsis_ | 135 million bp | 5      |
+|  _Homo sapiens_ | 3.2 billion bp  |  23  |</code></pre>
+<p><br>
+The code above produces:</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th align="left">Organism</th>
+<th align="center">Genome Size</th>
+<th align="center">Number of Chromosomes</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left"><em>Arabidopsis</em></td>
+<td align="center">135 million bp</td>
+<td align="center">5</td>
+</tr>
+<tr class="even">
+<td align="left"><em>Homo sapiens</em></td>
+<td align="center">3.2 billion bp</td>
+<td align="center">23</td>
+</tr>
+</tbody>
+</table></div>
+<p>💡 <a href="https://www.tablesgenerator.com/markdown_tables">Tables Generator</a> is an easy way to produce clean tables, all you need to do is adjust the formatting to suit your needs.</p>
+</div>
+</div>
+<div id="why-is-formatting-important" class="section level3" number="1.10.2">
+<h3>
+<span class="header-section-number">1.10.2</span> Why is formatting important?<a class="anchor" aria-label="anchor" href="#why-is-formatting-important"><i class="fas fa-link"></i></a>
+</h3>
+<p>When you leave BIS 15, I expect that you will be able to produce clear, reproducible RMarkdown documents that can be knitted and shared. The documents should be professional-level quality so the formatting matters. If your assignments have formatting issues, expect a deduction in your grade.</p>
+<p>If you want to adjust the formatting of your RMarkdown file beyond the simple examples here, have a look at <a href="https://yihui.org/rmarkdown/">R Markdown: The Definitive Guide</a>, sections 2.5 and 2.6 are especially helpful.</p>
+</div>
+<div id="references-and-resources-1" class="section level3" number="1.10.3">
+<h3>
+<span class="header-section-number">1.10.3</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources-1"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="https://rmarkdown.rstudio.com/">R Markdown</a></li>
+<li><a href="https://yihui.org/rmarkdown/">R Markdown: The Definitive Guide</a></li>
+<li><a href="https://www.tablesgenerator.com/markdown_tables">Tables Generator</a></li>
+</ul>
+</div>
+</div>
+<div id="r-basics" class="section level2" number="1.11">
+<h2>
+<span class="header-section-number">1.11</span> R Basics<a class="anchor" aria-label="anchor" href="#r-basics"><i class="fas fa-link"></i></a>
+</h2>
+<div id="preface" class="section level3" number="1.11.1">
+<h3>
+<span class="header-section-number">1.11.1</span> Preface<a class="anchor" aria-label="anchor" href="#preface"><i class="fas fa-link"></i></a>
+</h3>
+<p>Now that we are set-up and have some background knowledge of the programs used in BIS 15, we need to start coding. Here’s my advice- <em>go slow</em>. Learning to write code is like learning a new language and it takes time. You also need practice. Once you learn the basics, its a good idea to find some data of interest to you and play.</p>
+<p>For each lab, there are multiple tutorials to work through. Within each tutorial, you will learn a new set of skills. There are short practice problems within each lesson, which you need to complete as part of your grade.</p>
+<p>Be sure to watch the <strong>how to video posted on Canvas</strong> for information on working through the tutorials, completing practice problems, and completing the homework. If you get stuck, please reach out or post your questions to Canvas. Let’s get started!</p>
+</div>
+<div id="working-directory" class="section level3" number="1.11.2">
+<h3>
+<span class="header-section-number">1.11.2</span> Working directory<a class="anchor" aria-label="anchor" href="#working-directory"><i class="fas fa-link"></i></a>
+</h3>
+<p>A directory is an organizational structure on your computer most readily identified as a folder. We will learn more about directories and how to manage them later, but it is important to be aware of your working directory when working in R. If you open an .Rmd or .R file by double clicking, then by default you are in that working directory. If you look at the <code>Files</code> panel in the bottom right of RStudio you will see all of the files in your working directory. By default, output generated by RStudio (such as knitted .html files) is saved in the working directory.</p>
+<p>When starting to work in R, its a good idea determine your working directory as follows.</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># your working directory</span></span></code></pre></div>
+<pre><code>## [1] "/Users/switters/Desktop/datascibiol_v/week1"</code></pre>
+<p>The result of this command is an <em>absolute path</em>, meaning the full location of the directory on your computer (e.g., starting from the root of the file system). This contrasts with a <em>relative path</em>, which describes a location relative to the current working directory.</p>
+<p>Since each week is bundled as a separate project, adjusting the working directory won’t be necessary. But, it is possible to set the working directory to a desired location. The code below is presented for reference.</p>
+<pre><code>setwd("path/to/your/folder")</code></pre>
+</div>
+<div id="objects" class="section level3" number="1.11.3">
+<h3>
+<span class="header-section-number">1.11.3</span> Objects<a class="anchor" aria-label="anchor" href="#objects"><i class="fas fa-link"></i></a>
+</h3>
+<p>In order to access the potential of R we need to assign values or other types of data to <code>objects</code>. There is a specific format that I want you to follow, so please pay close attention.</p>
+<p>Assign a value to object ‘x’. The ‘&lt;-’ symbol is read as ‘gets’. In this case, x gets the numeric value 42. When you execute this code, it will appear in the Environment panel (top right).</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fl">42</span></span></code></pre></div>
+<p>💡 On a mac, you can push <code>option</code> + <code>-</code> to automatically generate the gets symbol. On a PC, it is <code>alt</code> + <code>-</code>.</p>
+<p>To print object x to the screen, just type x and execute the chunk.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span></span></code></pre></div>
+<pre><code>## [1] 42</code></pre>
+<p>Assign a value of 30 to a new object y.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fl">30</span></span></code></pre></div>
+<p>Once objects have been created, you can do things with them.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span><span class="op">+</span><span class="va">y</span></span></code></pre></div>
+<pre><code>## [1] 72</code></pre>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span><span class="op">/</span><span class="va">y</span></span></code></pre></div>
+<pre><code>## [1] 1.4</code></pre>
+<p>The <code>=</code> symbol works, but is not a convention followed by programmers in R.</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">z</span><span class="op">=</span><span class="fl">10</span> <span class="co">#do not use</span></span></code></pre></div>
+</div>
+<div id="practice-1" class="section level3" number="1.11.4">
+<h3>
+<span class="header-section-number">1.11.4</span> Practice<a class="anchor" aria-label="anchor" href="#practice-1"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Make two new objects, <code>treatment</code> and <code>control</code>. The value of treatment is 36 and the value of control is 38.</p></li>
+<li><p>What is the sum of treatment + control?</p></li>
+<li><p><code>sum</code> is a function that will return the sum of all the values present within (). Try using the sum function to determine the sum of treatment and control.</p></li>
+</ol>
+<p>To learn more about the sum function, use the help command <code>?</code>.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="op">?</span><span class="va">sum</span></span></code></pre></div>
+</div>
+<div id="nomenclature" class="section level3" number="1.11.5">
+<h3>
+<span class="header-section-number">1.11.5</span> Nomenclature<a class="anchor" aria-label="anchor" href="#nomenclature"><i class="fas fa-link"></i></a>
+</h3>
+<p>We need to be careful about nomenclature when we write code. R allows us to give almost any name we want to an object, but there are exceptions. For example, we don’t want to give a name to an object that is the same as a function in R.</p>
+<p>This code produces an error because <code>else</code> is a function in R.</p>
+<pre><code>else &lt;- 12</code></pre>
+<p>You also don’t want to give names to objects that might get confused with functions; i.e. you can assign a value to <code>mean</code> but this could become confusing because mean is also a function.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mean</span> <span class="op">&lt;-</span> <span class="fl">20</span></span></code></pre></div>
+</div>
+<div id="order-of-operations" class="section level3" number="1.11.6">
+<h3>
+<span class="header-section-number">1.11.6</span> Order of operations<a class="anchor" aria-label="anchor" href="#order-of-operations"><i class="fas fa-link"></i></a>
+</h3>
+<p>What is the mean of 2+8+2? (do the math in your head first). Does the following code match your prediction?</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fl">2</span><span class="op">+</span><span class="fl">8</span><span class="op">+</span><span class="fl">2</span><span class="op">/</span><span class="fl">3</span></span></code></pre></div>
+<pre><code>## [1] 10.66667</code></pre>
+<p>Order of operations applies, so we need to tell R exactly what we want.</p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="op">(</span><span class="fl">2</span><span class="op">+</span><span class="fl">8</span><span class="op">+</span><span class="fl">2</span><span class="op">)</span><span class="op">/</span><span class="fl">3</span></span></code></pre></div>
+<pre><code>## [1] 4</code></pre>
+<p>We can also use the <code>mean</code> function to calculate the mean, but R needs to know which values are included. To do this, we use <code>c</code> which stands for concatenate. This combines the three numbers into a single object that the mean function can use. This type of data structure is called a vector.</p>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">8</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 4</code></pre>
+<p>Why does this not work?</p>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">8</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 2</code></pre>
+</div>
+<div id="practice-2" class="section level3" number="1.11.7">
+<h3>
+<span class="header-section-number">1.11.7</span> Practice<a class="anchor" aria-label="anchor" href="#practice-2"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Create three new objects, <code>venom_GT</code>, <code>chiron</code>, and <code>veyron</code>. These are the fastest cars in the world. Assign each car to its top speed. The venom_GT can go 270, chiron is 261, and veyron is 268.</p></li>
+<li><p>Use arithmetic to calculate the mean top speed for the cars. Store the output as a new object <code>mean_speed</code>.</p></li>
+<li><p>Use the function <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code> to calculate the mean top speed for the cars.</p></li>
+</ol>
+</div>
+<div id="types-of-data" class="section level3" number="1.11.8">
+<h3>
+<span class="header-section-number">1.11.8</span> Types of Data<a class="anchor" aria-label="anchor" href="#types-of-data"><i class="fas fa-link"></i></a>
+</h3>
+<p>There are four frequently used <code>classes</code> of data: 1. numeric, 2. integer, 3. character, 4. logical. Let’s make four new objects (example1, example2, example3, example4), each of which represents one of these classes.</p>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">example1</span> <span class="op">&lt;-</span> <span class="fl">42</span></span>
+<span><span class="va">example2</span> <span class="op">&lt;-</span> <span class="fl">2L</span> <span class="co">#adding an L automatically denotes an integer</span></span>
+<span><span class="va">example3</span> <span class="op">&lt;-</span> <span class="st">"universe"</span></span>
+<span><span class="va">example4</span> <span class="op">&lt;-</span> <span class="cn">FALSE</span></span></code></pre></div>
+<p>To find out what type of data you are working with, use the <code><a href="https://rdrr.io/r/base/class.html">class()</a></code> function. This is important because sometimes we will need to change the class of data to perform certain analyses.</p>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">example1</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "numeric"</code></pre>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">example2</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "integer"</code></pre>
+<p>You can use the <code><a href="https://rdrr.io/r/methods/is.html">is()</a></code> and <code><a href="https://rdrr.io/r/methods/as.html">as()</a></code> functions to clarify or specify a class of data.</p>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/integer.html">is.integer</a></span><span class="op">(</span><span class="va">example1</span><span class="op">)</span> <span class="co">#is the object numeric an integer?</span></span></code></pre></div>
+<pre><code>## [1] FALSE</code></pre>
+<p>Let’s convert the object <code>example1</code> to an integer.</p>
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">example1_converted</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html">as.integer</a></span><span class="op">(</span><span class="va">example1</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/integer.html">is.integer</a></span><span class="op">(</span><span class="va">example1_converted</span><span class="op">)</span> <span class="co">#is example1_converted an integer?</span></span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+</div>
+<div id="missing-data" class="section level3" number="1.11.9">
+<h3>
+<span class="header-section-number">1.11.9</span> Missing Data<a class="anchor" aria-label="anchor" href="#missing-data"><i class="fas fa-link"></i></a>
+</h3>
+<p>R has a special way to designate missing data, the <code>NA</code>. NA values in R have specific properties. Later, we will learn how to manage NA’s in our data.</p>
+<p><code>NA</code> is used to designate missing data. <code>is.na</code> or <code>anyNA</code> are useful functions when dealing with NA’s in data.</p>
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">example5</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">example5</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">anyNA</a></span><span class="op">(</span><span class="va">example5</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] TRUE</code></pre>
+</div>
+<div id="practice-3" class="section level3" number="1.11.10">
+<h3>
+<span class="header-section-number">1.11.10</span> Practice<a class="anchor" aria-label="anchor" href="#practice-3"><i class="fas fa-link"></i></a>
+</h3>
+<p>Let’s create a vector that includes some missing data. For now, run the following code chunk.</p>
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">new_vector</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">6.2</span>, <span class="fl">5</span>, <span class="fl">9</span>, <span class="cn">NA</span>, <span class="fl">4</span>, <span class="fl">9.8</span>, <span class="fl">7</span>, <span class="fl">3</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<ol style="list-style-type: decimal">
+<li><p>Try using <code>is.na</code> or <code>anyNA</code> on new_vector to compare their outputs.</p></li>
+<li><p>Calculate the mean of <code>new_vector</code>.</p></li>
+<li><p>How do you interpret this result? What does this mean about NAs?</p></li>
+<li><p>Recalculate the mean using the following code chunk. Why is the useful?</p></li>
+</ol>
+<p>💡 Before moving on to the next tutorial, make sure to clean your Environment panel by clicking the broom icon in the top right. Or, you can run the following code chunk.</p>
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/rm.html">rm</a></span><span class="op">(</span>list <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ls.html">ls</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="co">#clears the environment panel</span></span></code></pre></div>
+</div>
+</div>
+<div id="libraries" class="section level2" number="1.12">
+<h2>
+<span class="header-section-number">1.12</span> Libraries<a class="anchor" aria-label="anchor" href="#libraries"><i class="fas fa-link"></i></a>
+</h2>
+<div id="base-r-tidyverse" class="section level3" number="1.12.1">
+<h3>
+<span class="header-section-number">1.12.1</span> Base R &amp; Tidyverse<a class="anchor" aria-label="anchor" href="#base-r-tidyverse"><i class="fas fa-link"></i></a>
+</h3>
+<p>Even without any extra installed packages, R is a powerful scripting language. But, as explained below, there are some packages that not only expand R’s capabilities but also make working in R easier.</p>
+<p>Perhaps the most commonly used package is called the <a href="https://tidyverse.org/">tidyverse</a> which is a collection of packages designed to work together. For most of BIS 15, we will use the tidyverse package. This doesn’t mean that base R coding is wrong; in fact, some things require us to use it. But, because the tidyverse shares much of the same syntax across its packages it is inherently more intuitive.</p>
+</div>
+<div id="packages" class="section level3" number="1.12.2">
+<h3>
+<span class="header-section-number">1.12.2</span> Packages<a class="anchor" aria-label="anchor" href="#packages"><i class="fas fa-link"></i></a>
+</h3>
+<p>As mentioned in the introduction to R and RStudio, packages are collections of code that extend the base functions of R. In biology, there are many packages that have been built to perform specific tasks and these are widely shared in the research community.</p>
+<p>But, there are also packages that make working in R easier for any discipline. For example, while you can make plots in R without any added packages most people use the package <code>ggplot2</code> to greatly extend the functionality of base R.</p>
+<p>To work with packages, we first need to install them. And, when we update R/ RStudio the packages we use must be re-installed. Below is a list of the packages that we use in BIS 15. I list them in non-executable Markdown, so you will need to copy and paste them into a new code chunk to be installed. You probably won’t know what these packages do just yet, but we will get to them later in the course.</p>
+<p>Copy and paste the following code into a new code chunk then execute. <em>Don’t knit the document</em>, it will cause problems. You only need to do this one time. Once installed, delete the executable code chunk. It is generally not a good idea to re-install packages over and over again- once is enough!</p>
+<pre><code>install.packages("tidyverse")
+install.packages("janitor")
+install.packages("shiny")
+install.packages("shinydashboard")
+install.packages("RColorBrewer")
+install.packages("palmerpenguins")
+install.packages("naniar")
+install.packages("ggthemes")
+install.packages("paletteer")
+install.packages("ggsci")
+install.packages("gtools")
+install.packages("leaflet")
+install.packages("sf")
+install.packages("tigris")
+install.packages("spocc")
+install.packages("mapview")
+install.packages("shinythemes")
+install.packages("rsconnect")
+install.packages("ape")
+install.packages("BiocManager")
+BiocManager::install("ggtree")</code></pre>
+</div>
+</div>
+<div id="data-structures" class="section level2" number="1.13">
+<h2>
+<span class="header-section-number">1.13</span> Data Structures<a class="anchor" aria-label="anchor" href="#data-structures"><i class="fas fa-link"></i></a>
+</h2>
+<div id="load-the-libraries" class="section level3" number="1.13.1">
+<h3>
+<span class="header-section-number">1.13.1</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries"><i class="fas fa-link"></i></a>
+</h3>
+<p>A <em>library</em> is a collection of functions and datasets that extend the capabilities of R. The tidyverse is a collection of R packages designed for data science, including tools for data manipulation, visualization, and analysis.</p>
+<p>In this course, we will use several packages from the tidyverse. You load the tidyverse with the following command:</p>
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span></code></pre></div>
+<p>💡 When you load the tidyverse, R displays the attached packages and their versions. It also lists any conflicts, which occur when functions in the tidyverse have the same names as functions in other packages. In these cases, the tidyverse version is used by default unless you specify a package explicitly.</p>
+</div>
+<div id="data-structures-1" class="section level3" number="1.13.2">
+<h3>
+<span class="header-section-number">1.13.2</span> Data Structures<a class="anchor" aria-label="anchor" href="#data-structures-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>In addition to classes of data, R also organizes data in different ways. These are called data structures and include <code>vectors</code>, <code>lists</code>, <code>matrices</code>, <code>data frames</code>, and <code>factors</code>. Here, we will introduce: 1. Vectors and 2. Data frames.</p>
+</div>
+<div id="vectors" class="section level3" number="1.13.3">
+<h3>
+<span class="header-section-number">1.13.3</span> 1. Vectors<a class="anchor" aria-label="anchor" href="#vectors"><i class="fas fa-link"></i></a>
+</h3>
+<p>Vectors are a common way of organizing data in R. We create vectors using the <code>c</code> command. The <code>c</code> stands for concatenate. We used this briefly in tutorial <code>1_7_rbasics</code>.</p>
+<p>A <em>numeric</em> vector. This is a collection of numeric values stored in a single object. The commas are important here- they tell R where one element ends and the next begins.</p>
+<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">my_vector</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">20</span>, <span class="fl">30</span><span class="op">)</span></span></code></pre></div>
+<p>A <em>character</em> vector. This is a a collection of text values stored in a single object. In R, character values must be enclosed in quotation marks so that they are interpreted as text rather than variable names.</p>
+<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">days_of_the_week</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Monday"</span>, <span class="st">"Tuesday"</span>, <span class="st">"Wednesday"</span>, <span class="st">"Thursday"</span>, <span class="st">"Friday"</span>, <span class="st">"Saturday"</span>, <span class="st">"Sunday"</span><span class="op">)</span></span></code></pre></div>
+<p>A convenient trick for creating a vector to play around with is to generate a sequence of numbers.</p>
+<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">my_vector_sequence</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">)</span></span></code></pre></div>
+<p>When you execute this command notice that it is added to the environment panel along with <code>my_vector</code> and <code>days_of_the_week</code>. To print the values stored in <code>my_vector_sequence</code> to the screen, you do this:</p>
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">my_vector_sequence</span></span></code></pre></div>
+<pre><code>##   [1]   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18
+##  [19]  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36
+##  [37]  37  38  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53  54
+##  [55]  55  56  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71  72
+##  [73]  73  74  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89  90
+##  [91]  91  92  93  94  95  96  97  98  99 100</code></pre>
+</div>
+<div id="practice-4" class="section level3" number="1.13.4">
+<h3>
+<span class="header-section-number">1.13.4</span> Practice<a class="anchor" aria-label="anchor" href="#practice-4"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>What is the class of <code>my_vector_sequence</code>?</p></li>
+<li><p>Change <code>my_vector_sequence</code> to class numeric.</p></li>
+<li><p>What happens when you try to change <code>days_of_the_week</code> to a numeric?</p></li>
+</ol>
+</div>
+<div id="identifying-vector-elements" class="section level3" number="1.13.5">
+<h3>
+<span class="header-section-number">1.13.5</span> Identifying vector elements<a class="anchor" aria-label="anchor" href="#identifying-vector-elements"><i class="fas fa-link"></i></a>
+</h3>
+<p>We can use <code>[]</code> to pull out elements in a vector. We just need to specify their position in the vector. In <code>days_of_the_week</code> the third element is Wednesday.</p>
+<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">days_of_the_week</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span></span></code></pre></div>
+<pre><code>## [1] "Wednesday"</code></pre>
+<p>We can use mathematical operators such as &lt;, &gt;, ==, &lt;==, etc. For example, show all values in <code>my_vector_sequence</code> that are less than or equal to 10.</p>
+<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">my_vector_sequence</span> <span class="op">&lt;=</span> <span class="fl">10</span></span></code></pre></div>
+<pre><code>##   [1]  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE FALSE FALSE
+##  [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+##  [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+##  [37] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+##  [49] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+##  [61] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+##  [73] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+##  [85] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+##  [97] FALSE FALSE FALSE FALSE</code></pre>
+<p>If you use <code>[]</code> then you only get the values, not the logical evaluation of the entire vector.</p>
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">my_vector_sequence</span><span class="op">[</span><span class="va">my_vector_sequence</span> <span class="op">&lt;=</span> <span class="fl">10</span><span class="op">]</span></span></code></pre></div>
+<pre><code>##  [1]  1  2  3  4  5  6  7  8  9 10</code></pre>
+</div>
+<div id="data-frames" class="section level3" number="1.13.6">
+<h3>
+<span class="header-section-number">1.13.6</span> 2. Data Frames<a class="anchor" aria-label="anchor" href="#data-frames"><i class="fas fa-link"></i></a>
+</h3>
+<p>The data frame is the most common way to organize data within R; it is essentially a spreadsheet. A data frame can store data of many different classes. We usually don’t build data frames in RStudio, but this example will show you how they are structured.</p>
+<p>Let’s build separate vectors that include length (in), weight (oz), and sex of three <a href="https://www.audubon.org/field-guide/bird/ruby-throated-hummingbird">ruby-throated hummingbirds</a>. Notice that the vector names (variables) contain the observations.</p>
+<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">Sex</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"male"</span>, <span class="st">"female"</span>, <span class="st">"male"</span><span class="op">)</span></span>
+<span><span class="va">Length</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">3.2</span>, <span class="fl">3.7</span>, <span class="fl">3.4</span><span class="op">)</span></span>
+<span><span class="va">Weight</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2.9</span>, <span class="fl">4.0</span>, <span class="fl">3.1</span><span class="op">)</span></span></code></pre></div>
+<p>Since we work in the tidyverse, we use the <code><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble()</a></code> function to create a data frame. This function is assembling the three vectors Sex, Length, and Weight into a data frame.</p>
+<div class="sourceCode" id="cb63"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hbirds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span><span class="va">Sex</span>, <span class="va">Length</span>, <span class="va">Weight</span><span class="op">)</span></span></code></pre></div>
+<p>Notice that not only are the data neat and clean looking, there is also information provided about the class of data. <code>dbl</code> means that the value is a type of numeric <a href="https://uc-r.github.io/integer_double/">double precision floating point</a>.</p>
+<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hbirds</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 3
+##   Sex    Length Weight
+##   &lt;chr&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+## 1 male      3.2    2.9
+## 2 female    3.7    4  
+## 3 male      3.4    3.1</code></pre>
+<p>What are the column names of our data frame? Notice that R defaulted to using the names of our vectors, but we could name them something else when creating the data frame, or rename them later.</p>
+<div class="sourceCode" id="cb66"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">hbirds</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "Sex"    "Length" "Weight"</code></pre>
+<p>What are the dimensions of the <code>hbirds</code> data frame? The <code><a href="https://rdrr.io/r/base/dim.html">dim()</a></code> and <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code> commands provide this information.</p>
+<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">hbirds</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 3 3</code></pre>
+<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">hbirds</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## tibble [3 × 3] (S3: tbl_df/tbl/data.frame)
+##  $ Sex   : chr [1:3] "male" "female" "male"
+##  $ Length: num [1:3] 3.2 3.7 3.4
+##  $ Weight: num [1:3] 2.9 4 3.1</code></pre>
+<p>Let’s use lowercase names when we create the data frame. We just changed to lowercase here, but we could use any names we wish. Notice that the syntax is <code>new_name</code>=<code>old_name</code>.</p>
+<div class="sourceCode" id="cb72"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hbirds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span>sex<span class="op">=</span><span class="va">Sex</span>, length<span class="op">=</span><span class="va">Length</span>, weight_g<span class="op">=</span><span class="va">Weight</span><span class="op">)</span></span>
+<span><span class="va">hbirds</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 3
+##   sex    length weight_g
+##   &lt;chr&gt;   &lt;dbl&gt;    &lt;dbl&gt;
+## 1 male      3.2      2.9
+## 2 female    3.7      4  
+## 3 male      3.4      3.1</code></pre>
+</div>
+<div id="accessing-data-frame-columns-and-rows" class="section level3" number="1.13.7">
+<h3>
+<span class="header-section-number">1.13.7</span> Accessing Data Frame Columns and Rows<a class="anchor" aria-label="anchor" href="#accessing-data-frame-columns-and-rows"><i class="fas fa-link"></i></a>
+</h3>
+<p>The same methods of selecting elements in vectors and data matrices apply to data frames. We use <code>[]</code>. We have two positions where the first applies to the rows, and the second to the columns.</p>
+<p>The first row.</p>
+<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hbirds</span><span class="op">[</span><span class="fl">1</span>,<span class="op">]</span></span></code></pre></div>
+<pre><code>## # A tibble: 1 × 3
+##   sex   length weight_g
+##   &lt;chr&gt;  &lt;dbl&gt;    &lt;dbl&gt;
+## 1 male     3.2      2.9</code></pre>
+<p>The third column.</p>
+<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hbirds</span><span class="op">[</span> ,<span class="fl">3</span><span class="op">]</span></span></code></pre></div>
+<pre><code>## # A tibble: 3 × 1
+##   weight_g
+##      &lt;dbl&gt;
+## 1      2.9
+## 2      4  
+## 3      3.1</code></pre>
+</div>
+<div id="calculations" class="section level3" number="1.13.8">
+<h3>
+<span class="header-section-number">1.13.8</span> Calculations<a class="anchor" aria-label="anchor" href="#calculations"><i class="fas fa-link"></i></a>
+</h3>
+<p>We can use the <code>$</code> to access a column (variable) in a data frame. Here we calculate the mean length of the hummingbirds.</p>
+<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">hbirds</span><span class="op">$</span><span class="va">length</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] 3.433333</code></pre>
+</div>
+<div id="writing-data-to-file" class="section level3" number="1.13.9">
+<h3>
+<span class="header-section-number">1.13.9</span> Writing Data to File<a class="anchor" aria-label="anchor" href="#writing-data-to-file"><i class="fas fa-link"></i></a>
+</h3>
+<p>We should save our hbirds data frame so we can use it again later! Here we write our data frame to a .csv file. We use <code>row.names = FALSE</code> to avoid row numbers from printing out.</p>
+<div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html">write.csv</a></span><span class="op">(</span><span class="va">hbirds</span>, <span class="st">"hbirds_data.csv"</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<p>💡 What is a .csv and why do we use them? A comma-separated values (.csv) file is one in which the observations are separated by commas. We use a .csv file because it is non-proprietary. This means that unlike a format such as a Word doc (.docx), anyone can open the data. This accessibility promotes transparency and reproducibility, which are important principles in data science.</p>
+</div>
+</div>
+<div id="importing-data" class="section level2" number="1.14">
+<h2>
+<span class="header-section-number">1.14</span> Importing Data<a class="anchor" aria-label="anchor" href="#importing-data"><i class="fas fa-link"></i></a>
+</h2>
+<div id="load-the-libraries-1" class="section level3" number="1.14.1">
+<h3>
+<span class="header-section-number">1.14.1</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-1"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="data-frames-1" class="section level3" number="1.14.2">
+<h3>
+<span class="header-section-number">1.14.2</span> Data Frames<a class="anchor" aria-label="anchor" href="#data-frames-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>Recall that data frames store multiple types (classes) of data, where each column represents a separate vector. Previously, you learned how to construct a data frame by combining individual vectors using <code><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble()</a></code>.</p>
+<p>In practice, however, it is uncommon to build data frames manually in this way. Instead, data frames are typically imported directly from external files, such as spreadsheets or delimited text files, since this is how most real-world data are stored.</p>
+<p>💡 I use the terms <em>variable</em> and <em>column</em> interchangeably. In contrast, an <em>observation</em> refers to a single row (i.e., all values associated with one case).</p>
+</div>
+<div id="importing-data-1" class="section level3" number="1.14.3">
+<h3>
+<span class="header-section-number">1.14.3</span> Importing Data<a class="anchor" aria-label="anchor" href="#importing-data-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>Scientists often share their data as supplementary material accompanying a publication. This is best practice, as it promotes reproducibility by allowing other scientists to verify and replicate analyses. As data scientists, we can take advantage of these resources by importing datasets directly into R for exploration and analysis.</p>
+<p>R supports the import of a wide variety of file formats. One of the most common formats is the <code>.csv</code> file (comma-separated values), in which data are stored as plain text with values separated by commas. Spreadsheets are frequently created in programs such as Excel and then exported as <code>.csv</code> files for use in R.</p>
+<p>Although additional packages allow you to import Excel files and other formats, <code>.csv</code> files are widely used due to their simplicity, portability, and compatibility across platforms. Additionally, because <code>.csv</code> is not a proprietary format, you do not need specialized software to open these files.</p>
+<p>To import a file, first make sure that you are in the correct working directory. If you are not, R will not be able to locate the file.</p>
+<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html">getwd</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "/Users/switters/Desktop/datascibiol_v/week1"</code></pre>
+</div>
+<div id="about-the-data" class="section level3" number="1.14.4">
+<h3>
+<span class="header-section-number">1.14.4</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data"><i class="fas fa-link"></i></a>
+</h3>
+<p>Here, we import a <code>.csv</code> file. Since we are using the tidyverse, we use the function <code><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv()</a></code>. The <code>readr</code> package provides this functionality and is included as part of the tidyverse.</p>
+<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hot_springs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"hsprings.csv"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 9 Columns: 4
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: ","
+## chr (2): scientist, spring
+## dbl (2): temp, depth_ft
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+<p>It is good practice to immediately inspect your data after importing to confirm that it loaded correctly.</p>
+<p>Notice that when the data are imported, R displays a message indicating how each column was interpreted (i.e., its class). This is also where warnings or errors will appear if there are issues with the file.</p>
+<p>Use the <code><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse()</a></code> function to examine the structure of <code>hot_springs</code>. You should see that the data include 9 rows and 4 columns.</p>
+<div class="sourceCode" id="cb86"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">hot_springs</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 9
+## Columns: 4
+## $ temp      &lt;dbl&gt; 36.25, 35.40, 35.30, 35.15, 35.35, 33.35, 30.70, 29.65, 29.20
+## $ scientist &lt;chr&gt; "Jill", "Susan", "Steve", "Jill", "Susan", "Steve", "Jill", …
+## $ spring    &lt;chr&gt; "Buckeye", "Buckeye", "Buckeye", "Benton", "Benton", "Benton…
+## $ depth_ft  &lt;dbl&gt; 4.15, 4.13, 4.12, 3.21, 3.23, 3.20, 5.67, 5.65, 5.66</code></pre>
+</div>
+<div id="change-column-classes" class="section level3" number="1.14.5">
+<h3>
+<span class="header-section-number">1.14.5</span> Change column classes<a class="anchor" aria-label="anchor" href="#change-column-classes"><i class="fas fa-link"></i></a>
+</h3>
+<p>When making plots or performing statistical modeling, it may be important to convert column classes. For example, if a column contains categorical data (e.g., scientist names or treatment groups), it may be best to convert that column to a factor so that R treats it appropriately in analyses and visualizations.</p>
+<p>Recall that factors are categorical variables with a fixed set of possible values called <em>levels</em>.</p>
+<p>First, what are the names of the variables (columns) in the data?</p>
+<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">hot_springs</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "temp"      "scientist" "spring"    "depth_ft"</code></pre>
+<p>💡 I use <code><a href="https://rdrr.io/r/base/names.html">names()</a></code> frequently to quickly view variable names. I often copy and paste from this output to avoid spelling errors in code.</p>
+<p>What is the class of the variable <code>scientist</code>?</p>
+<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">hot_springs</span><span class="op">$</span><span class="va">scientist</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "character"</code></pre>
+<p>To change the class of a variable, we must assign the result back to the original column:</p>
+<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">hot_springs</span><span class="op">$</span><span class="va">scientist</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">as.factor</a></span><span class="op">(</span><span class="va">hot_springs</span><span class="op">$</span><span class="va">scientist</span><span class="op">)</span></span></code></pre></div>
+<p>Did the change work?</p>
+<div class="sourceCode" id="cb93"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/class.html">class</a></span><span class="op">(</span><span class="va">hot_springs</span><span class="op">$</span><span class="va">scientist</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## [1] "factor"</code></pre>
+</div>
+<div id="practice-5" class="section level3" number="1.14.6">
+<h3>
+<span class="header-section-number">1.14.6</span> Practice<a class="anchor" aria-label="anchor" href="#practice-5"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Change the class of the <code>spring</code> column to a factor.</p></li>
+<li><p>What are the levels of the <code>spring</code> column?</p></li>
+</ol>
+</div>
+<div id="importing-data-from-a-published-study" class="section level3" number="1.14.7">
+<h3>
+<span class="header-section-number">1.14.7</span> Importing Data from a Published Study<a class="anchor" aria-label="anchor" href="#importing-data-from-a-published-study"><i class="fas fa-link"></i></a>
+</h3>
+<p>Inside the <code>data</code> folder there is a <code>.csv</code> file titled <code>Gaeta_etal_CLC_data.csv</code>. Import the data and store them as a new object called <code>fish</code>.</p>
+<p>The data are from:<br>
+Gaeta J., G. Sass, S. Carpenter. 2012. <em>Biocomplexity at North Temperate Lakes LTER: Coordinated Field Studies: Large Mouth Bass Growth 2006</em>. Environmental Data Initiative.<br><a href="https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-ntl&amp;identifier=267">link</a></p>
+<p>💡 In BIS 15, I always provide a citation for datasets along with the original paper. This is a practice I encourage you to adopt. The original paper often contains variable descriptions, and reading the abstract can provide helpful context before beginning analysis.</p>
+<div class="sourceCode" id="cb95"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fish</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/Gaeta_etal_CLC_data.csv"</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 4033 Columns: 6
+## ── Column specification ────────────────────────────────────────────────────────
+## Delimiter: ","
+## chr (2): lakeid, annnumber
+## dbl (4): fish_id, length, radii_length_mm, scalelength
+## 
+## ℹ Use `spec()` to retrieve the full column specification for this data.
+## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div id="additional-summary-functions" class="section level3" number="1.14.8">
+<h3>
+<span class="header-section-number">1.14.8</span> Additional summary functions<a class="anchor" aria-label="anchor" href="#additional-summary-functions"><i class="fas fa-link"></i></a>
+</h3>
+<p>Once data have been imported, you should explore their structure, contents, and dimensions. I routinely run one or more of the following commands after importing data. Compare their outputs and describe what each one provides.</p>
+<div class="sourceCode" id="cb97"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># structure: dimensions, number of observations, and variable classes</span></span></code></pre></div>
+<pre><code>## spc_tbl_ [4,033 × 6] (S3: spec_tbl_df/tbl_df/tbl/data.frame)
+##  $ lakeid         : chr [1:4033] "AL" "AL" "AL" "AL" ...
+##  $ fish_id        : num [1:4033] 299 299 299 300 300 300 300 301 301 301 ...
+##  $ annnumber      : chr [1:4033] "EDGE" "2" "1" "EDGE" ...
+##  $ length         : num [1:4033] 167 167 167 175 175 175 175 194 194 194 ...
+##  $ radii_length_mm: num [1:4033] 2.7 2.04 1.31 3.02 2.67 ...
+##  $ scalelength    : num [1:4033] 2.7 2.7 2.7 3.02 3.02 ...
+##  - attr(*, "spec")=
+##   .. cols(
+##   ..   lakeid = col_character(),
+##   ..   fish_id = col_double(),
+##   ..   annnumber = col_character(),
+##   ..   length = col_double(),
+##   ..   radii_length_mm = col_double(),
+##   ..   scalelength = col_double()
+##   .. )
+##  - attr(*, "problems")=&lt;externalptr&gt;</code></pre>
+<div class="sourceCode" id="cb99"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># statistical summary of each variable</span></span></code></pre></div>
+<pre><code>##     lakeid             fish_id       annnumber             length     
+##  Length:4033        Min.   :  1.0   Length:4033        Min.   : 58.0  
+##  Class :character   1st Qu.:156.0   Class :character   1st Qu.:253.0  
+##  Mode  :character   Median :267.0   Mode  :character   Median :299.0  
+##                     Mean   :258.3                      Mean   :293.3  
+##                     3rd Qu.:376.0                      3rd Qu.:342.0  
+##                     Max.   :478.0                      Max.   :420.0  
+##  radii_length_mm    scalelength     
+##  Min.   : 0.4569   Min.   : 0.6282  
+##  1st Qu.: 2.3252   1st Qu.: 4.2596  
+##  Median : 3.5380   Median : 5.4062  
+##  Mean   : 3.6589   Mean   : 5.3821  
+##  3rd Qu.: 4.8229   3rd Qu.: 6.4145  
+##  Max.   :11.0258   Max.   :11.0258</code></pre>
+<div class="sourceCode" id="cb101"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># quick overview of structure and variables</span></span></code></pre></div>
+<pre><code>## Rows: 4,033
+## Columns: 6
+## $ lakeid          &lt;chr&gt; "AL", "AL", "AL", "AL", "AL", "AL", "AL", "AL", "AL", …
+## $ fish_id         &lt;dbl&gt; 299, 299, 299, 300, 300, 300, 300, 301, 301, 301, 301,…
+## $ annnumber       &lt;chr&gt; "EDGE", "2", "1", "EDGE", "3", "2", "1", "EDGE", "3", …
+## $ length          &lt;dbl&gt; 167, 167, 167, 175, 175, 175, 175, 194, 194, 194, 194,…
+## $ radii_length_mm &lt;dbl&gt; 2.697443, 2.037518, 1.311795, 3.015477, 2.670733, 2.13…
+## $ scalelength     &lt;dbl&gt; 2.697443, 2.697443, 2.697443, 3.015477, 3.015477, 3.01…</code></pre>
+<div class="sourceCode" id="cb103"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># variable names</span></span></code></pre></div>
+<pre><code>## [1] "lakeid"          "fish_id"         "annnumber"       "length"         
+## [5] "radii_length_mm" "scalelength"</code></pre>
+<div class="sourceCode" id="cb105"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># number of rows</span></span></code></pre></div>
+<pre><code>## [1] 4033</code></pre>
+<div class="sourceCode" id="cb107"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">ncol</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># number of columns</span></span></code></pre></div>
+<pre><code>## [1] 6</code></pre>
+<div class="sourceCode" id="cb109"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html">dim</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># dimensions (rows and columns)</span></span></code></pre></div>
+<pre><code>## [1] 4033    6</code></pre>
+<div class="sourceCode" id="cb111"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># prints the first rows of the data frame</span></span></code></pre></div>
+<pre><code>## # A tibble: 6 × 6
+##   lakeid fish_id annnumber length radii_length_mm scalelength
+##   &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;           &lt;dbl&gt;       &lt;dbl&gt;
+## 1 AL         299 EDGE         167            2.70        2.70
+## 2 AL         299 2            167            2.04        2.70
+## 3 AL         299 1            167            1.31        2.70
+## 4 AL         300 EDGE         175            3.02        3.02
+## 5 AL         300 3            175            2.67        3.02
+## 6 AL         300 2            175            2.14        3.02</code></pre>
+<p><code><a href="https://rdrr.io/r/utils/head.html">tail()</a></code> prints the last rows of the data frame.</p>
+<div class="sourceCode" id="cb113"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">fish</span><span class="op">)</span> <span class="co"># prints the last rows of the data frame</span></span></code></pre></div>
+<pre><code>## # A tibble: 6 × 6
+##   lakeid fish_id annnumber length radii_length_mm scalelength
+##   &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;      &lt;dbl&gt;           &lt;dbl&gt;       &lt;dbl&gt;
+## 1 WS         180 6            403            5.41        11.0
+## 2 WS         180 5            403            4.98        11.0
+## 3 WS         180 4            403            4.22        11.0
+## 4 WS         180 3            403            3.04        11.0
+## 5 WS         180 2            403            2.03        11.0
+## 6 WS         180 1            403            1.19        11.0</code></pre>
+<div class="sourceCode" id="cb115"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span><span class="va">fish</span><span class="op">$</span><span class="va">lakeid</span><span class="op">)</span> <span class="co"># counts of observations within a variable</span></span></code></pre></div>
+<pre><code>## 
+##  AL  AR  BO  BR  CR  DY  FD  JN  LC  LJ  LR LSG  MN  RD  UB  WS 
+## 383 262 197 291 343 355 302 238 173 181 292 143 293 135 191 254</code></pre>
+</div>
+<div id="practice-6" class="section level3" number="1.14.9">
+<h3>
+<span class="header-section-number">1.14.9</span> Practice<a class="anchor" aria-label="anchor" href="#practice-6"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Import the data <code>mammal_lifehistories_v2.csv</code> and store it as <code>mammals</code>.<br>
+Data source: S. K. Morgan Ernest. 2003. <em>Life history characteristics of placental non-volant mammals</em>. Ecology 84:3402.<br><a href="https://esapubs.org/archive/ecol/E084/093/">link</a></p></li>
+<li><p>Provide the dimensions of the data frame.</p></li>
+<li><p>Check the column names.</p></li>
+<li><p>Use <code><a href="https://rdrr.io/r/utils/str.html">str()</a></code> to examine the structure.</p></li>
+<li><p>Provide a statistical summary.</p></li>
+<li><p>Use <code><a href="https://rdrr.io/r/base/table.html">table()</a></code> to count observations by mammal order.</p></li>
+</ol>
+</div>
+</div>
+<div id="homework" class="section level2" number="1.15">
+<h2>
+<span class="header-section-number">1.15</span> Homework<a class="anchor" aria-label="anchor" href="#homework"><i class="fas fa-link"></i></a>
+</h2>
+<div id="instructions" class="section level3" number="1.15.1">
+<h3>
+<span class="header-section-number">1.15.1</span> Instructions<a class="anchor" aria-label="anchor" href="#instructions"><i class="fas fa-link"></i></a>
+</h3>
+<p>Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to <code>.html</code> and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.</p>
+<p>Make sure to save, commit, and push often. Your repository will be checked as part of this assignment and should be organized and complete by 5:00p on Sunday.</p>
+<p><em>Late work is not accepted, please budget your time accordingly.</em></p>
+</div>
+<div id="examples" class="section level3" number="1.15.2">
+<h3>
+<span class="header-section-number">1.15.2</span> Examples<a class="anchor" aria-label="anchor" href="#examples"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>All executable code must be placed in R code chunks.</strong></p>
+<div class="sourceCode" id="cb117"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Your code here.</span></span></code></pre></div>
+<blockquote>
+<p>Tip: If you get stuck, comment out your code using <code>#</code> so your file will knit.</p>
+</blockquote>
+<p><strong>All other answers (including written responses) must be enclosed in markdown.</strong></p>
+<pre><code>Your answer here.</code></pre>
+</div>
+<div id="load-the-libraries-2" class="section level3" number="1.15.3">
+<h3>
+<span class="header-section-number">1.15.3</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>For most assignments, you will need to load the tidyverse. Additional libraries will be required later in the course.</p>
+<div class="sourceCode" id="cb119"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span></code></pre></div>
+<p><strong>1. (3 points) Please provide short definitions for the following: R, RStudio, Markdown, R Markdown, IDE, Git, GitHub, Commit, Push, Pull, Clone, Knit.</strong></p>
+<pre><code>Clone:
+Commit:
+Git:
+GitHub:
+IDE:
+Knit:
+Markdown:
+Pull:
+Push:
+R:
+R Markdown:
+RStudio:</code></pre>
+<p><strong>2. (2 points) Provide a link to your BIS 15 GitHub repository. Double check your knitted .html document to make sure the link works. No credit for broken links!</strong></p>
+<p><strong>3. (2 points) Provide a link to the knitted <code>1_10_dummy_push.Rmd</code> file in your repository. No credit for broken links!</strong></p>
+<p>💡 In order to answer questions 4-14, you will need to do a little online research.</p>
+<p><strong>4. (3 points) Make three new vectors that show the names, height in feet, and height in meters of the five tallest mountains in the world.</strong></p>
+<p><strong>5. (3 points) Make a markdown table that summarizes the information in question 4. In order for this to knit, do not include it as a code chunk.</strong></p>
+<p><strong>6. (2 points) Combine these vectors into a data frame called <code>mountains</code>.</strong></p>
+<p><strong>7. (2 points) What is the mean height of the mountains in feet?</strong></p>
+<p><strong>8. (3 points) When were each of these mountains first climbed (i.e. in what year)? Make a new vector <code>first_climbed</code> and add it to the <code>mountains</code> data frame.</strong></p>
+<p><strong>9. (3 points) How many times have each of these mountains been climbed? Make a new vector <code>summits</code> and add it to the <code>mountains</code> data frame.</strong></p>
+<p><strong>10. (3 points) Which mountain has the highest number of fatalities? Make a new vector <code>fatalities</code> and add it to the <code>mountains</code> data frame.</strong></p>
+<p><strong>11. (3 points) What is the fatality rate (i.e., fatalities divided by summits) for each mountain? Create a new vector <code>fatality_rate</code> and add it to the <code>mountains</code> data frame.</strong></p>
+<p><strong>12. (2 points) Write your data frame to a .csv file called <code>mountains_data</code>.</strong></p>
+<p><strong>13. (2 points) Clear your environment panel by clicking on the broom icon. Then read in your <code>mountains_data.csv</code> file to a new object called <code>mountains</code>.</strong></p>
+<p><strong>14. (2 points) Use a summary function of your choice to show the structure of your <code>mountains</code> data frame.</strong></p>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="getting-started.html">Getting Started</a></div>
+<div class="next"><a href="week-2-data-transformation.html"><span class="header-section-number">2</span> Week 2: Data Transformation</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#week-1-foundations"><span class="header-section-number">1</span> Week 1: Foundations</a></li>
+<li><a class="nav-link" href="#learning-outcomes"><span class="header-section-number">1.1</span> Learning outcomes</a></li>
+<li><a class="nav-link" href="#lesson-path"><span class="header-section-number">1.2</span> Lesson path</a></li>
+<li><a class="nav-link" href="#key-files"><span class="header-section-number">1.3</span> Key files</a></li>
+<li>
+<a class="nav-link" href="#intro"><span class="header-section-number">1.4</span> Intro</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#week-1-goals"><span class="header-section-number">1.4.1</span> Week 1 Goals</a></li>
+<li><a class="nav-link" href="#due-dates"><span class="header-section-number">1.4.2</span> Due Dates</a></li>
+<li><a class="nav-link" href="#computer-hygiene"><span class="header-section-number">1.4.3</span> Computer Hygiene</a></li>
+<li><a class="nav-link" href="#best-practices"><span class="header-section-number">1.4.4</span> Best Practices</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#setup"><span class="header-section-number">1.5</span> Setup</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#setup-your-computer"><span class="header-section-number">1.5.1</span> Setup Your Computer</a></li></ul>
+</li>
+<li>
+<a class="nav-link" href="#r-rstudio"><span class="header-section-number">1.6</span> R &amp; RStudio</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#open-r"><span class="header-section-number">1.6.1</span> Open R</a></li>
+<li><a class="nav-link" href="#rstudio"><span class="header-section-number">1.6.2</span> RStudio</a></li>
+<li><a class="nav-link" href="#rstudio-layout"><span class="header-section-number">1.6.3</span> RStudio Layout</a></li>
+<li><a class="nav-link" href="#rstudio-options"><span class="header-section-number">1.6.4</span> RStudio Options</a></li>
+<li><a class="nav-link" href="#rstudio-tools-and-help"><span class="header-section-number">1.6.5</span> RStudio Tools and Help</a></li>
+<li><a class="nav-link" href="#references-and-resources"><span class="header-section-number">1.6.6</span> References and Resources</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#git-github"><span class="header-section-number">1.7</span> Git &amp; GitHub</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#data-science-ethics"><span class="header-section-number">1.7.1</span> Data Science Ethics</a></li>
+<li><a class="nav-link" href="#version-control"><span class="header-section-number">1.7.2</span> Version Control</a></li>
+<li><a class="nav-link" href="#git"><span class="header-section-number">1.7.3</span> Git</a></li>
+<li><a class="nav-link" href="#github"><span class="header-section-number">1.7.4</span> GitHub</a></li>
+<li><a class="nav-link" href="#github-desktop"><span class="header-section-number">1.7.5</span> GitHub Desktop</a></li>
+<li><a class="nav-link" href="#your-first-repository"><span class="header-section-number">1.7.6</span> Your First Repository</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#github-desktop-1"><span class="header-section-number">1.8</span> GitHub Desktop</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#github-vocabulary"><span class="header-section-number">1.8.1</span> GitHub Vocabulary</a></li>
+<li><a class="nav-link" href="#github-desktop-2"><span class="header-section-number">1.8.2</span> GitHub Desktop</a></li>
+<li><a class="nav-link" href="#clone-your-repository"><span class="header-section-number">1.8.3</span> Clone Your Repository</a></li>
+<li><a class="nav-link" href="#clone-the-class-repository"><span class="header-section-number">1.8.4</span> Clone the Class Repository</a></li>
+<li><a class="nav-link" href="#practice"><span class="header-section-number">1.8.5</span> Practice</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#r-markdown"><span class="header-section-number">1.9</span> R Markdown</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#r-script"><span class="header-section-number">1.9.1</span> R Script</a></li>
+<li><a class="nav-link" href="#r-markdown-1"><span class="header-section-number">1.9.2</span> R Markdown</a></li>
+<li><a class="nav-link" href="#r-markdown-basics"><span class="header-section-number">1.9.3</span> R Markdown Basics</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#biggest"><span class="header-section-number">1.10</span> Biggest</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#big"><span class="header-section-number">1.10.1</span> Big</a></li>
+<li><a class="nav-link" href="#why-is-formatting-important"><span class="header-section-number">1.10.2</span> Why is formatting important?</a></li>
+<li><a class="nav-link" href="#references-and-resources-1"><span class="header-section-number">1.10.3</span> References and Resources</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#r-basics"><span class="header-section-number">1.11</span> R Basics</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#preface"><span class="header-section-number">1.11.1</span> Preface</a></li>
+<li><a class="nav-link" href="#working-directory"><span class="header-section-number">1.11.2</span> Working directory</a></li>
+<li><a class="nav-link" href="#objects"><span class="header-section-number">1.11.3</span> Objects</a></li>
+<li><a class="nav-link" href="#practice-1"><span class="header-section-number">1.11.4</span> Practice</a></li>
+<li><a class="nav-link" href="#nomenclature"><span class="header-section-number">1.11.5</span> Nomenclature</a></li>
+<li><a class="nav-link" href="#order-of-operations"><span class="header-section-number">1.11.6</span> Order of operations</a></li>
+<li><a class="nav-link" href="#practice-2"><span class="header-section-number">1.11.7</span> Practice</a></li>
+<li><a class="nav-link" href="#types-of-data"><span class="header-section-number">1.11.8</span> Types of Data</a></li>
+<li><a class="nav-link" href="#missing-data"><span class="header-section-number">1.11.9</span> Missing Data</a></li>
+<li><a class="nav-link" href="#practice-3"><span class="header-section-number">1.11.10</span> Practice</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#libraries"><span class="header-section-number">1.12</span> Libraries</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#base-r-tidyverse"><span class="header-section-number">1.12.1</span> Base R &amp; Tidyverse</a></li>
+<li><a class="nav-link" href="#packages"><span class="header-section-number">1.12.2</span> Packages</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#data-structures"><span class="header-section-number">1.13</span> Data Structures</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-libraries"><span class="header-section-number">1.13.1</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#data-structures-1"><span class="header-section-number">1.13.2</span> Data Structures</a></li>
+<li><a class="nav-link" href="#vectors"><span class="header-section-number">1.13.3</span> 1. Vectors</a></li>
+<li><a class="nav-link" href="#practice-4"><span class="header-section-number">1.13.4</span> Practice</a></li>
+<li><a class="nav-link" href="#identifying-vector-elements"><span class="header-section-number">1.13.5</span> Identifying vector elements</a></li>
+<li><a class="nav-link" href="#data-frames"><span class="header-section-number">1.13.6</span> 2. Data Frames</a></li>
+<li><a class="nav-link" href="#accessing-data-frame-columns-and-rows"><span class="header-section-number">1.13.7</span> Accessing Data Frame Columns and Rows</a></li>
+<li><a class="nav-link" href="#calculations"><span class="header-section-number">1.13.8</span> Calculations</a></li>
+<li><a class="nav-link" href="#writing-data-to-file"><span class="header-section-number">1.13.9</span> Writing Data to File</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#importing-data"><span class="header-section-number">1.14</span> Importing Data</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#load-the-libraries-1"><span class="header-section-number">1.14.1</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#data-frames-1"><span class="header-section-number">1.14.2</span> Data Frames</a></li>
+<li><a class="nav-link" href="#importing-data-1"><span class="header-section-number">1.14.3</span> Importing Data</a></li>
+<li><a class="nav-link" href="#about-the-data"><span class="header-section-number">1.14.4</span> About the Data</a></li>
+<li><a class="nav-link" href="#change-column-classes"><span class="header-section-number">1.14.5</span> Change column classes</a></li>
+<li><a class="nav-link" href="#practice-5"><span class="header-section-number">1.14.6</span> Practice</a></li>
+<li><a class="nav-link" href="#importing-data-from-a-published-study"><span class="header-section-number">1.14.7</span> Importing Data from a Published Study</a></li>
+<li><a class="nav-link" href="#additional-summary-functions"><span class="header-section-number">1.14.8</span> Additional summary functions</a></li>
+<li><a class="nav-link" href="#practice-6"><span class="header-section-number">1.14.9</span> Practice</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#homework"><span class="header-section-number">1.15</span> Homework</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#instructions"><span class="header-section-number">1.15.1</span> Instructions</a></li>
+<li><a class="nav-link" href="#examples"><span class="header-section-number">1.15.2</span> Examples</a></li>
+<li><a class="nav-link" href="#load-the-libraries-2"><span class="header-section-number">1.15.3</span> Load the Libraries</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Science for Biologists</strong>: Student Lab Manual" was written by Adapted from the BIS 015LV course repository. It was last built on 2026-05-22.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

@@ -1,12 +1,14 @@
 ## Welcome!
-This is the course page for BIS 015LV, **Data Science for Biologists** at UC Davis.
+This is the course GitHub page for BIS 15LV, **Data Science for Biologists** at UC Davis.
 
 ## Contact Information
 + Instructor [Joel Ledford](mailto:jmledford@ucdavis.edu)  
 + Office: 2220 Life Sciences, Department of Plant Biology  
 
 ## Course Summary  
-In BIS 015LV, you will be introduced to the fundamentals of data science with emphasis on data frequently used by biologists. We will use the R software environment to develop skills including data management, transformation, analysis, and visualization. There are a range of applied examples appropriate for many disciplines in biology, including ecology, evolution, epidemiology, molecular biology, and genetics. This is a virtual class designed for students with *no background in computer programming, R, or statistics*. My assumption is that you know how to turn a computer on and use a mouse - that's it!  
+In BIS 15, you will be introduced to the fundamentals of data science using the R software environment. As part of the class, we will develop and practice key skills including data management, cleaning, transformation, analysis, and visualization. Unlike other courses that teach R, BIS 15 uses examples of data that are frequently used by biologists. If you are a biologist interested in learning more about data science, want to expand your skill set, or are already working on your own research project then this class is for you!
+
+BIS 15 is organized into a series of labs that use a problem-solving approach to build and practice skills. The class is designed for students with _no background in computer programming, R, or statistics_. If you know how to turn a computer on and use a mouse then you are ready-to-go!
 
 ## Syllabus
 Please read the [course syllabus](logistics/syllabus.html) for information about class policies and grading. The class is divided into 10 labs that correspond to the 10 weeks of the quarter. Exams happen during weeks 5 and 10.

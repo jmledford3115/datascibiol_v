@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>9 Week 9: Bioinformatics and Phylogeny | Data Science for Biologists</title>
+<meta name="author" content="Adapted from the BIS 015LV course repository">
+<meta name="description" content="Week 9 broadens the course into command-line work and sequence analysis. Students move from tidyverse-heavy R workflows into UNIX navigation, FASTA processing, BLAST, and basic phylogenetic...">
+<meta name="generator" content="bookdown 0.46 with bs4_book()">
+<meta property="og:title" content="9 Week 9: Bioinformatics and Phylogeny | Data Science for Biologists">
+<meta property="og:type" content="book">
+<meta property="og:description" content="Week 9 broadens the course into command-line work and sequence analysis. Students move from tidyverse-heavy R workflows into UNIX navigation, FASTA processing, BLAST, and basic phylogenetic...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="9 Week 9: Bioinformatics and Phylogeny | Data Science for Biologists">
+<meta name="twitter:description" content="Week 9 broadens the course into command-line work and sequence analysis. Students move from tidyverse-heavy R workflows into UNIX navigation, FASTA processing, BLAST, and basic phylogenetic...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="libs/leaflet-1.3.1/leaflet.js"></script><link href="libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="libs/proj4-2.6.2/proj4.min.js"></script><script src="libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script><link href="libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="libs/leaflet-binding-2.2.3/leaflet.js"></script><script src="libs/leaflet-providers-3.0.0/leaflet-providers.js"></script><script src="libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script><script src="libs/HomeButton-0.0.1/home-button.js"></script><script src="libs/HomeButton-0.0.1/easy-button-src.min.js"></script><link href="libs/spiders_sf-CSS-0.0.1/spiders_sf_home-button.css" rel="stylesheet">
+<script src="libs/clipboard-0.0.1/setClipboardText.js"></script><link href="libs/mapviewCSS-0.0.1/mapview-popup.css" rel="stylesheet">
+<link href="libs/mapviewCSS-0.0.1/mapview.css" rel="stylesheet">
+<link href="libs/ynp_wolves_sf-CSS-0.0.1/ynp_wolves_sf_home-button.css" rel="stylesheet">
+<meta name="description" content="Student-facing lab manual for the Data Science for Biologists course materials.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Student Lab Manual">Data Science for Biologists</a>:
+        <small class="text-muted">Student Lab Manual</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome</a></li>
+<li><a class="" href="getting-started.html">Getting Started</a></li>
+<li><a class="" href="week-1-foundations.html"><span class="header-section-number">1</span> Week 1: Foundations</a></li>
+<li><a class="" href="week-2-data-transformation.html"><span class="header-section-number">2</span> Week 2: Data Transformation</a></li>
+<li><a class="" href="week-3-summaries-and-missing-data.html"><span class="header-section-number">3</span> Week 3: Summaries and Missing Data</a></li>
+<li><a class="" href="week-4-visualization-basics.html"><span class="header-section-number">4</span> Week 4: Visualization Basics</a></li>
+<li><a class="" href="week-5-exam-1.html"><span class="header-section-number">5</span> Week 5: Exam 1</a></li>
+<li><a class="" href="week-6-advanced-visualization.html"><span class="header-section-number">6</span> Week 6: Advanced Visualization</a></li>
+<li><a class="" href="week-7-dates-joins-and-spatial-data.html"><span class="header-section-number">7</span> Week 7: Dates, Joins, and Spatial Data</a></li>
+<li><a class="" href="week-8-shiny-apps.html"><span class="header-section-number">8</span> Week 8: Shiny Apps</a></li>
+<li><a class="active" href="week-9-bioinformatics-and-phylogeny.html"><span class="header-section-number">9</span> Week 9: Bioinformatics and Phylogeny</a></li>
+<li><a class="" href="week-10-exam-2.html"><span class="header-section-number">10</span> Week 10: Exam 2</a></li>
+<li><a class="" href="course-map.html"><span class="header-section-number">11</span> Course Map</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="week-9-bioinformatics-and-phylogeny" class="section level1" number="9">
+<h1>
+<span class="header-section-number">9</span> Week 9: Bioinformatics and Phylogeny<a class="anchor" aria-label="anchor" href="#week-9-bioinformatics-and-phylogeny"><i class="fas fa-link"></i></a>
+</h1>
+<p>Week 9 broadens the course into command-line work and sequence analysis. Students move from tidyverse-heavy R workflows into UNIX navigation, FASTA processing, BLAST, and basic phylogenetic interpretation.</p>
+<div id="learning-outcomes-7" class="section level2" number="9.1">
+<h2>
+<span class="header-section-number">9.1</span> Learning outcomes<a class="anchor" aria-label="anchor" href="#learning-outcomes-7"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Use the shell to navigate files and directories.</li>
+<li>Understand command structure, options, and paths.</li>
+<li>Inspect and manipulate FASTA data with <code>seqkit</code>.</li>
+<li>Choose and interpret BLAST workflows.</li>
+<li>Understand the major steps in a phylogenetic analysis.</li>
+</ul>
+</div>
+<div id="lesson-path-7" class="section level2" number="9.2">
+<h2>
+<span class="header-section-number">9.2</span> Lesson path<a class="anchor" aria-label="anchor" href="#lesson-path-7"><i class="fas fa-link"></i></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li><a href="../week9/9_1_intro.html">Intro</a></li>
+<li><a href="../week9/9_2_unix_intro.html">Introduction to UNIX</a></li>
+<li><a href="../week9/9_3_seqkit.html">Introduction to SeqKit</a></li>
+<li><a href="../week9/9_4_blast.html">Introduction to BLAST</a></li>
+<li><a href="../week9/9_5_phylogeny.html">Phylogeny</a></li>
+<li><a href="../week9/9_6_homework_08.html">Homework</a></li>
+</ol>
+</div>
+<div id="key-files-8" class="section level2" number="9.3">
+<h2>
+<span class="header-section-number">9.3</span> Key files<a class="anchor" aria-label="anchor" href="#key-files-8"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li>Source intro: <a href="/Users/switters/Desktop/datascibiol_v/week9/9_1_intro.Rmd">week9/9_1_intro.Rmd</a>
+</li>
+<li>Homework source: <a href="/Users/switters/Desktop/datascibiol_v/week9/9_6_homework_08.Rmd">week9/9_6_homework_08.Rmd</a>
+</li>
+<li>Sequence data: <a href="/Users/switters/Desktop/datascibiol_v/week9/data/anolis_nd2.fasta">week9/data/anolis_nd2.fasta</a>
+</li>
+<li>BLAST output: <a href="/Users/switters/Desktop/datascibiol_v/week9/data/blast_results.tsv">week9/data/blast_results.tsv</a>
+</li>
+<li>HIV example sequences: <a href="/Users/switters/Desktop/datascibiol_v/week9/data/proviral_genomes.fasta">week9/data/proviral_genomes.fasta</a>
+</li>
+</ul>
+</div>
+<div id="intro-7" class="section level2" number="9.4">
+<h2>
+<span class="header-section-number">9.4</span> Intro<a class="anchor" aria-label="anchor" href="#intro-7"><i class="fas fa-link"></i></a>
+</h2>
+<div id="week-9-goals" class="section level3" number="9.4.1">
+<h3>
+<span class="header-section-number">9.4.1</span> Week 9 Goals<a class="anchor" aria-label="anchor" href="#week-9-goals"><i class="fas fa-link"></i></a>
+</h3>
+<p>During week 9, we will learn to use the command-line and several bioinformatics resources. This is a shift from the syntax and graphical interface of R Studio but is key to most bioinformatics workflows. You will also learn how to use NCBI Blast and build phylogenies. Don’t be surprised if these tutorials take more time to work through. Be patient, go slow, and ask questions if you get stuck.</p>
+<p><strong>At the end of Week 9, you will be able to:</strong><br>
+1. Use the UNIX command-line to navigate directories, inspect files, and manage simple bioinformatics workflows.<br>
+2. Explain the structure of a command-line instruction, including the command, options, and file path.<br>
+3. Use <code>seqkit</code> to summarize, filter, sort, and extract information from <code>fasta</code> files.<br>
+4. Explain how BLAST works and choose an appropriate BLAST search type for a DNA or protein sequence.<br>
+5. Run BLAST searches using both the NCBI web interface and the command-line, and interpret key outputs such as percent identity, query cover, and E-value.<br>
+6. Describe the main steps in a phylogenetic analysis, including sequence alignment, tree estimation, visualization, and interpretation of evolutionary relationships.</p>
+</div>
+<div id="a-word-of-caution" class="section level3" number="9.4.2">
+<h3>
+<span class="header-section-number">9.4.2</span> A word of caution<a class="anchor" aria-label="anchor" href="#a-word-of-caution"><i class="fas fa-link"></i></a>
+</h3>
+<p>As you work through the tutorials, there will be opportunities for you to passively copy/paste and run code. In some cases, this is OK but I <em>strongly recommend</em> that you type out the code. This will help you remember the commands and experience the “joy” of making and correcting errors.</p>
+</div>
+<div id="basic-dna-biology" class="section level3" number="9.4.3">
+<h3>
+<span class="header-section-number">9.4.3</span> Basic DNA biology<a class="anchor" aria-label="anchor" href="#basic-dna-biology"><i class="fas fa-link"></i></a>
+</h3>
+<p>Since we will be working with DNA, RNA, and protein data it is important that you are very comfortable with basic DNA biology. I expect that you understand the general structure of DNA and the central dogma. If you need a refresher, have a look at this <a href="https://www.youtube.com/watch?v=K05Fy0np90A">YouTube video</a>.</p>
+</div>
+<div id="due-dates-7" class="section level3" number="9.4.4">
+<h3>
+<span class="header-section-number">9.4.4</span> Due Dates<a class="anchor" aria-label="anchor" href="#due-dates-7"><i class="fas fa-link"></i></a>
+</h3>
+<p>Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.</p>
+</div>
+</div>
+<div id="introduction-to-unix" class="section level2" number="9.5">
+<h2>
+<span class="header-section-number">9.5</span> Introduction to UNIX<a class="anchor" aria-label="anchor" href="#introduction-to-unix"><i class="fas fa-link"></i></a>
+</h2>
+<div id="introduction" class="section level3" number="9.5.1">
+<h3>
+<span class="header-section-number">9.5.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction"><i class="fas fa-link"></i></a>
+</h3>
+<p>The exercises in this tutorial are inspired by a combination of resources. They include examples from <code>sandbox.bio</code> and “Just Enough Unix for Bioinformatics”. The latter was developed by many excellent programmers (Profs. Korpf and Maloof), and is used in BIS 180L at UC Davis.</p>
+</div>
+<div id="definitions" class="section level3" number="9.5.2">
+<h3>
+<span class="header-section-number">9.5.2</span> Definitions<a class="anchor" aria-label="anchor" href="#definitions"><i class="fas fa-link"></i></a>
+</h3>
+<p>Before getting started, it’s important to understand some basic terms.</p>
+<ul>
+<li>
+<code>UNIX</code>: A family of operating systems originally developed in the 1970s. UNIX introduced many concepts still used in modern computing, including the file system structure and command-line tools.</li>
+<li>
+<code>LINUX</code>: An open-source Unix-like operating system widely used in science, programming, servers, and high-performance computing.</li>
+<li>
+<code>Command-line</code>: A text-based way of interacting with a computer by typing commands instead of clicking buttons in a graphical interface.</li>
+<li>
+<code>Shell</code>: A program that interprets commands entered in the command-line and communicates with the operating system.</li>
+<li>
+<code>Bash</code>: A popular Unix shell and command language. Bash allows users to navigate files, run programs, automate tasks, and write scripts.</li>
+</ul>
+</div>
+<div id="why-use-a-command-line" class="section level3" number="9.5.3">
+<h3>
+<span class="header-section-number">9.5.3</span> Why use a command-line?<a class="anchor" aria-label="anchor" href="#why-use-a-command-line"><i class="fas fa-link"></i></a>
+</h3>
+<p>A <strong>GUI</strong> (graphical user interface) like R Studio makes it easier to interact with programs because you can point and click to accomplish tasks. They also have a lot of visual flexibility which makes programming more intuitive. But, they often hide a lot from the user. A command-line interface is more precise because the user explicitly types commands to tell the computer what to do. Although this can feel less forgiving, it provides greater control and makes repetitive tasks easier to automate.</p>
+<p>There is also the issue that many programs written by biologists don’t have a GUI. They must be used from the command-line.</p>
+<p>Finally, command-line skills are essential for working on remote servers and high-performance computing clusters. Modern genomic datasets are often too large to analyze efficiently on a personal computer, so biologists use powerful remote systems that are accessed through the command-line.</p>
+</div>
+<div id="access-to-the-command-line" class="section level3" number="9.5.4">
+<h3>
+<span class="header-section-number">9.5.4</span> Access to the command-line<a class="anchor" aria-label="anchor" href="#access-to-the-command-line"><i class="fas fa-link"></i></a>
+</h3>
+<p>We will practice UNIX commands in a <a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)">Bash</a> shell on <code>sandbox.bio</code>. If you use a Mac computer, you can also open the <strong>Terminal</strong> application locally, although modern Macs usually start in the <code>zsh</code> shell by default.</p>
+<p>Windows is not a UNIX-based operating system, so the default command-line environment is different from the one used here. One way to access a Bash-like shell on Windows is to use <a href="https://gitforwindows.org/">Git Bash</a>.</p>
+<blockquote>
+<p>Tip: To keep things consistent for everyone, we will use the terminal in <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>.</p>
+</blockquote>
+</div>
+<div id="sandbox.bio" class="section level3" number="9.5.5">
+<h3>
+<span class="header-section-number">9.5.5</span> sandbox.bio<a class="anchor" aria-label="anchor" href="#sandbox.bio"><i class="fas fa-link"></i></a>
+</h3>
+<p>Navigate to <a href="https://sandbox.bio/">sandbox.bio</a> and sign up for a free account. You will need this to save your work and keep track of your progress. There are also many great tutorials there that go beyond the class.</p>
+</div>
+<div id="terminal-basics" class="section level3" number="9.5.6">
+<h3>
+<span class="header-section-number">9.5.6</span> Terminal Basics<a class="anchor" aria-label="anchor" href="#terminal-basics"><i class="fas fa-link"></i></a>
+</h3>
+<p>To get started, complete the short tutorial <a href="https://sandbox.bio/tutorials/terminal-basics">terminal-basics</a>. This tutorial will give you some practice running basic commands that we will build on below. As you work, be sure to answer the practice problems!</p>
+<div id="practice-51" class="section level4" number="9.5.6.1">
+<h4>
+<span class="header-section-number">9.5.6.1</span> Practice<a class="anchor" aria-label="anchor" href="#practice-51"><i class="fas fa-link"></i></a>
+</h4>
+<ol style="list-style-type: decimal">
+<li><p>What does the command <code>pwd</code> stand for? List the files that are in the <code>sandbox.bio</code> working directory.</p></li>
+<li><p>What is the last line (only) in the file <code>orders.tsv</code>? Show the line and the code that you used.</p></li>
+<li><p>How many orders contained “Chicken”? Show the count and the code that you used.</p></li>
+<li><p>In the terminal type <code>date</code>. Copy/paste the output below.</p></li>
+</ol>
+<blockquote>
+<p>Tip: When you are done, close <a href="https://sandbox.bio/tutorials/terminal-basics">terminal-basics</a> and open the <code>Bash</code> shell on <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. It is listed under <code>Playgrounds</code> as <code>Command-line</code>. As you work through the rest of the tutorial, be sure to enter the commands and practice.</p>
+</blockquote>
+</div>
+</div>
+<div id="structure-of-a-unix-command" class="section level3" number="9.5.7">
+<h3>
+<span class="header-section-number">9.5.7</span> Structure of a UNIX command<a class="anchor" aria-label="anchor" href="#structure-of-a-unix-command"><i class="fas fa-link"></i></a>
+</h3>
+<p>Most UNIX commands have a similar structure:</p>
+<pre class="text"><code>COMMAND OPTIONS FILEPATH</code></pre>
+<p>For example, in the <code>terminal-basics</code> tutorial, you used:</p>
+<div class="sourceCode" id="cb739"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb739-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb739-1" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 orders.tsv</span></code></pre></div>
+<p><code>head</code> is the command, <code>-n 5</code> are the options, and <code>orders.tsv</code> is the filepath. This last one is a little strange here because the file is in your current working directory, but it could be somewhere else! In that case, we would need to specify the path.</p>
+</div>
+<div id="essentials" class="section level3" number="9.5.8">
+<h3>
+<span class="header-section-number">9.5.8</span> Essentials<a class="anchor" aria-label="anchor" href="#essentials"><i class="fas fa-link"></i></a>
+</h3>
+<p>Working on the command line can mean a lot of typing. Fortunately, there are a few tricks to help. The up and down arrows will cycle through your most recent commands. So, it is easy to scroll back and edit commands to save typing. Just like in R, Bash also has tab complete. This will become super important as we progress.</p>
+<p>Give it a try! In Bash, use the up and down arrows to see your recent commands. You can also use:</p>
+<div class="sourceCode" id="cb740"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb740-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb740-1" tabindex="-1"></a><span class="bu">history</span></span></code></pre></div>
+<blockquote>
+<p>Tip: Use tab complete. Instead of typing out <code>history</code>, type <code>his</code> and then press <code>tab</code>.</p>
+</blockquote>
+</div>
+<div id="navigation" class="section level3" number="9.5.9">
+<h3>
+<span class="header-section-number">9.5.9</span> Navigation<a class="anchor" aria-label="anchor" href="#navigation"><i class="fas fa-link"></i></a>
+</h3>
+<div id="ls" class="section level4" number="9.5.9.1">
+<h4>
+<span class="header-section-number">9.5.9.1</span> <code>ls</code><a class="anchor" aria-label="anchor" href="#ls"><i class="fas fa-link"></i></a>
+</h4>
+<p>In a graphical environment (like your desktop), it is easy to open and close folders and files. It is also easy to keep track of where you are on your computer. Files and folders are organized in a specific way on the hard drive; this organization is called the <strong>file structure</strong> or <strong>file system</strong>. In this tutorial, folders will be referred to as <strong>directories</strong>.</p>
+<p>In the command-line, we use typed commands to navigate directories and to create, move, copy, and delete files. This may feel cumbersome at first, but these skills are essential for working efficiently.</p>
+<p>As you already know, the command <code>pwd</code> prints your <strong>current working directory</strong>. Before doing anything else, it is a good idea to know where you are starting from. Type the following command into Bash:</p>
+<div class="sourceCode" id="cb741"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb741-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb741-1" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div>
+<p>When I run this command, I see:</p>
+<div class="sourceCode" id="cb742"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb742-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb742-1" tabindex="-1"></a><span class="ex">/home/sandbox</span></span></code></pre></div>
+<p>This output tells me exactly where I am in the <code>sandbox.bio</code> computer.</p>
+<p>Next, we often want to know what files and directories are present in the current working directory. To do this, use the “list” command <code>ls</code>:</p>
+<div class="sourceCode" id="cb743"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb743-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb743-1" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div>
+<p>When I run this command, I see:</p>
+<div class="sourceCode" id="cb744"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb744-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb744-1" tabindex="-1"></a><span class="ex">genome.fa</span>       seqkit-intro     terminal-basics</span></code></pre></div>
+<p>This output is fine, but I prefer to see more information. If we just use <code>ls</code> it can be hard to tell whether or not something is a file or directory and how big the files are, etc. There are lots of options for <code>ls</code>. Type the following to see the manual for the <code>ls</code> command.</p>
+<div class="sourceCode" id="cb745"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb745-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb745-1" tabindex="-1"></a><span class="fu">man</span> ls <span class="co"># press q to quit the manual</span></span></code></pre></div>
+<p>Here are the options I most frequently use. Give them a try to see how they present information.</p>
+<div class="sourceCode" id="cb746"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb746-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb746-1" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-F</span></span>
+<span id="cb746-2"><a href="week-9-bioinformatics-and-phylogeny.html#cb746-2" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-l</span></span>
+<span id="cb746-3"><a href="week-9-bioinformatics-and-phylogeny.html#cb746-3" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span></span>
+<span id="cb746-4"><a href="week-9-bioinformatics-and-phylogeny.html#cb746-4" tabindex="-1"></a><span class="fu">ls</span> ..</span></code></pre></div>
+</div>
+<div id="practice-52" class="section level4" number="9.5.9.2">
+<h4>
+<span class="header-section-number">9.5.9.2</span> Practice<a class="anchor" aria-label="anchor" href="#practice-52"><i class="fas fa-link"></i></a>
+</h4>
+<ol style="list-style-type: decimal">
+<li><p>What is the difference between <code>ls -l</code> and <code>ls -l -h</code>?</p></li>
+<li><p>What is the command to show a long format, human readable list of files in the <code>terminal-basics</code> directory?</p></li>
+</ol>
+</div>
+<div id="paths-and-changing-directories" class="section level4" number="9.5.9.3">
+<h4>
+<span class="header-section-number">9.5.9.3</span> Paths and changing directories<a class="anchor" aria-label="anchor" href="#paths-and-changing-directories"><i class="fas fa-link"></i></a>
+</h4>
+<p>There are two ways to specify a directory: <strong>relative</strong> path and
+<strong>absolute</strong> path. Everything so far has been the relative path. The command <code>ls ..</code> listed the directory above your current directory.</p>
+<p>What if you want to list a directory somewhere else? To specify the absolute path, you precede the path with a forward slash. For example, to list the absolute root of the Unix file system, you would type the following:</p>
+<div class="sourceCode" id="cb747"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb747-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb747-1" tabindex="-1"></a><span class="fu">ls</span> /</span></code></pre></div>
+<p>To change your working directory, you use the <code>cd</code> (change directory) command. Try changing to the root directory.</p>
+<div class="sourceCode" id="cb748"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb748-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb748-1" tabindex="-1"></a><span class="bu">cd</span> /</span>
+<span id="cb748-2"><a href="week-9-bioinformatics-and-phylogeny.html#cb748-2" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb748-3"><a href="week-9-bioinformatics-and-phylogeny.html#cb748-3" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div>
+<p>Now return to your home directory by executing <code>cd</code> without any arguments.</p>
+<div class="sourceCode" id="cb749"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb749-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb749-1" tabindex="-1"></a><span class="bu">cd</span></span>
+<span id="cb749-2"><a href="week-9-bioinformatics-and-phylogeny.html#cb749-2" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb749-3"><a href="week-9-bioinformatics-and-phylogeny.html#cb749-3" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div>
+</div>
+<div id="making-files-and-directories" class="section level4" number="9.5.9.4">
+<h4>
+<span class="header-section-number">9.5.9.4</span> Making files and directories<a class="anchor" aria-label="anchor" href="#making-files-and-directories"><i class="fas fa-link"></i></a>
+</h4>
+<p>Make sure that you are in your <code>/home/sandbox</code> directory. The command to make a new file is <code>touch</code>. Here, I am making a new file “test_file”.</p>
+<div class="sourceCode" id="cb750"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb750-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb750-1" tabindex="-1"></a><span class="fu">touch</span> test_file</span></code></pre></div>
+<p>And to remove a file, we use <code>rm</code>.</p>
+<div class="sourceCode" id="cb751"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb751-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb751-1" tabindex="-1"></a><span class="fu">rm</span> test_file</span></code></pre></div>
+<p>Now let’s create a file with some content in it. Type the following:</p>
+<div class="sourceCode" id="cb752"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb752-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb752-1" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> test_file</span></code></pre></div>
+<p>After you hit return, you will notice that you do not return to a command-line prompt. Type in a historical quote: “Stop quoting laws at us. We carry swords. -Pompey”</p>
+<p>To end the file, you need to send the end-of-file character, which is <code>control-D</code>. To see the contents of the new file, type:</p>
+<div class="sourceCode" id="cb753"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb753-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb753-1" tabindex="-1"></a><span class="fu">cat</span> test_file</span></code></pre></div>
+<p>We can edit the file using <code>nano</code>. This is a built-in text editor.</p>
+<div class="sourceCode" id="cb754"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb754-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb754-1" tabindex="-1"></a><span class="fu">nano</span> test_file</span></code></pre></div>
+<p>Let’s add another quote. “The only certainty is that nothing is certain. -Pliny the Elder” Once the edit is made, check to make sure it worked!</p>
+<div class="sourceCode" id="cb755"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb755-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb755-1" tabindex="-1"></a><span class="fu">cat</span> test_file</span></code></pre></div>
+<blockquote>
+<p>Tip: As we move on to real data, it is important to keep in mind that sequence data can be very large. Even though your computer will do it, you would not want to open a genome using <code>nano</code> or show it using <code>cat</code>. This is where <code>head</code>, <code>tail</code> and other bioinformatics programs become helpful.</p>
+</blockquote>
+<p>To keep things organized, remove the file.</p>
+<div class="sourceCode" id="cb756"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb756-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb756-1" tabindex="-1"></a><span class="fu">rm</span> test_file</span></code></pre></div>
+<p>What about making a directory? In your <code>/home/sandbox</code> we will make a new directory called <code>input</code>.</p>
+<div class="sourceCode" id="cb757"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb757-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb757-1" tabindex="-1"></a><span class="fu">mkdir</span> input</span></code></pre></div>
+<p>Make sure it worked!</p>
+<div class="sourceCode" id="cb758"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb758-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb758-1" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div>
+</div>
+</div>
+<div id="load-the-data-1" class="section level3" number="9.5.10">
+<h3>
+<span class="header-section-number">9.5.10</span> Load the Data<a class="anchor" aria-label="anchor" href="#load-the-data-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>In the data folder for week 9, there is a file called <code>anolis.fas</code>. These data came from <a href="https://academic.oup.com/evolut/article/64/9/2731/6854302?login=true">D. Luke Mahler, Liam J. Revell, Richard E. Glor, Jonathan B. Losos, ECOLOGICAL OPPORTUNITY AND THE RATE OF MORPHOLOGICAL EVOLUTION IN THE DIVERSIFICATION OF GREATER ANTILLEAN ANOLES, Evolution, Volume 64, Issue 9, 1 September 2010, Pages 2731–2745</a>. The original research article is included in the <code>resources</code> folder.</p>
+<p>We need to add the <code>anolis.fas</code> data to the <code>input</code> directory we just created. Because we are using a virtual instance of Bash, the data need to be uploaded. In the top right of <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>, click the sprocket. Then click <code>Import files</code>. Choose the file <code>anolis.fas</code>.</p>
+<p>If you use <code>ls</code> you will see that <code>anolis.fas</code> is not in the <code>input</code> directory. How do we move it? The <code>mv</code> command stands for move.</p>
+<div class="sourceCode" id="cb759"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb759-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb759-1" tabindex="-1"></a><span class="fu">mv</span> anolis.fas input</span></code></pre></div>
+<p>Make sure it worked!</p>
+<div class="sourceCode" id="cb760"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb760-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb760-1" tabindex="-1"></a><span class="fu">ls</span> input/</span></code></pre></div>
+<p>Change your working directory to <code>input</code>. Then use <code>mv</code> to rename <code>anolis.fas</code> to <code>anolis_dna.fas</code>. It is strange, but <code>mv</code> is also used to rename files.</p>
+<div class="sourceCode" id="cb761"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb761-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb761-1" tabindex="-1"></a><span class="bu">cd</span> input</span>
+<span id="cb761-2"><a href="week-9-bioinformatics-and-phylogeny.html#cb761-2" tabindex="-1"></a><span class="fu">mv</span> anolis.fas anolis_dna.fas</span></code></pre></div>
+<blockquote>
+<p>Tip: A <code>fasta</code> file is a simple text format used to store sequence data such as DNA, RNA, or protein sequences. <code>fasta</code> files are one of the most common file formats in bioinformatics. Each sequence record begins with a header line starting with <code>&gt;</code>, followed by an identifier or description.</p>
+</blockquote>
+</div>
+<div id="grep" class="section level3" number="9.5.11">
+<h3>
+<span class="header-section-number">9.5.11</span> <code>grep</code><a class="anchor" aria-label="anchor" href="#grep"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>grep</code> is a command-line tool used to search for patterns or text within files. It scans through a file and returns lines that contain a matching word or pattern. You used this when you searched the <code>orders.tsv</code> file in <a href="https://sandbox.bio/tutorials/terminal-basics">terminal-basics</a>.</p>
+<p><code>grep</code> is very useful in bioinformatics. Let’s say we are looking for a specific species in our <code>anolis_dna.fas</code> file.</p>
+<p>Is the species <code>&gt;Anolis_valencienni</code> present in the <code>anolis_dna.fas</code> file?</p>
+<div class="sourceCode" id="cb762"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb762-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb762-1" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'^&gt;Anolis_valencienni'</span> anolis_dna.fas</span></code></pre></div>
+<p>My output looks like:</p>
+<div class="sourceCode" id="cb763"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb763-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb763-1" tabindex="-1"></a><span class="op">&gt;</span>Anolis_valencienni</span></code></pre></div>
+<p>So, we know the species is there, but we don’t see the nucleotides. The following will show the first line of nucleotides for the <code>&gt;Anolis_valencienni</code> sequence.</p>
+<div class="sourceCode" id="cb764"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb764-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb764-1" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-A</span> 1 <span class="st">'^&gt;Anolis_valencienni'</span> anolis_dna.fas <span class="co"># show 1 line after the matching line</span></span></code></pre></div>
+<p>Don’t forget we can also use <code>grep</code> and any other UNIX command with pipes. These are represented by <code>|</code> in UNIX. Here we count how many sequences are present in the file <code>anolis_dna.fas</code>. I get 17.</p>
+<div class="sourceCode" id="cb765"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb765-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb765-1" tabindex="-1"></a><span class="fu">grep</span> <span class="st">'^&gt;'</span> anolis_dna.fas <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div>
+<div id="practice-53" class="section level4" number="9.5.11.1">
+<h4>
+<span class="header-section-number">9.5.11.1</span> Practice<a class="anchor" aria-label="anchor" href="#practice-53"><i class="fas fa-link"></i></a>
+</h4>
+<ol style="list-style-type: decimal">
+<li><p>In your <code>/home/sandbox</code> directory, make a new directory called <code>output</code>. Copy/paste the code you used to do this below.</p></li>
+<li><p>Use <code>grep</code> to show a list of all the species included in <code>anolis_dna.fas</code>. Show the list of species and the code you used below.</p></li>
+<li><p>Show the first line of the sequence for ‘&gt;Anolis_lineatopus’.</p></li>
+</ol>
+</div>
+</div>
+<div id="references-and-resources-26" class="section level3" number="9.5.12">
+<h3>
+<span class="header-section-number">9.5.12</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources-26"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="https://sandbox.bio">Sandbox Bio</a></li>
+<li><a href="https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/">Just Enough UNIX</a></li>
+</ul>
+</div>
+</div>
+<div id="introduction-to-seqkit" class="section level2" number="9.6">
+<h2>
+<span class="header-section-number">9.6</span> Introduction to SeqKit<a class="anchor" aria-label="anchor" href="#introduction-to-seqkit"><i class="fas fa-link"></i></a>
+</h2>
+<div id="introduction-1" class="section level3" number="9.6.1">
+<h3>
+<span class="header-section-number">9.6.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>The program <a href="https://bioinf.shenwei.me/seqkit/">SeqKit</a> is a handy tool for manipulating <code>fasta</code> files. It is filled with options, but we will only work through some simple examples here. It is already installed in the <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a> Bash terminal. This tutorial is based on the <a href="https://sandbox.bio/tutorials/seqkit-intro">seqkit</a> tutorial on <code>sandbox.bio</code>, but is slightly expanded.</p>
+<div id="stats" class="section level4" number="9.6.1.1">
+<h4>
+<span class="header-section-number">9.6.1.1</span> <code>stats</code><a class="anchor" aria-label="anchor" href="#stats"><i class="fas fa-link"></i></a>
+</h4>
+<p>The <code>stats</code> command summarizes a <code>fasta</code> file. It reports information such as file format, sequence type, number of sequences, and sequence length statistics. Have a look at the <code>anolis_dna.fas</code> file using the command below.</p>
+<div class="sourceCode" id="cb766"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb766-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb766-1" tabindex="-1"></a><span class="ex">seqkit</span> stats anolis_dna.fas</span></code></pre></div>
+<p>You should see that there are 17 DNA sequences with an average length of 1,410.5 nucleotides.</p>
+<p>In this command:</p>
+<ul>
+<li>
+<code>seqkit</code> runs the program.</li>
+<li>
+<code>stats</code> tells <code>seqkit</code> to summarize the contents of the file.</li>
+<li>
+<code>anolis_dna.fas</code> is the input <code>fasta</code> file we want to inspect.</li>
+</ul>
+<p>We can get a little more information using the following:</p>
+<div class="sourceCode" id="cb767"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb767-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb767-1" tabindex="-1"></a><span class="ex">seqkit</span> stats anolis_dna.fas <span class="at">--all</span></span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>--all</code> asks <code>seqkit</code> to report additional statistics, including things like GC content and N50.</li>
+</ul>
+<p>Notice that the ratio of G-C is 37.94%. Because G pairs with C using three hydrogen bonds (instead of two for A–T), GC-rich DNA is typically more thermally stable. The typical G-C ratio for reptiles/amphibians is ~38–44% so this is close to normal.</p>
+</div>
+<div id="seq" class="section level4" number="9.6.1.2">
+<h4>
+<span class="header-section-number">9.6.1.2</span> <code>seq</code><a class="anchor" aria-label="anchor" href="#seq"><i class="fas fa-link"></i></a>
+</h4>
+<p>The <code>seq</code> command is helpful for extracting, filtering, and reformatting <code>fasta</code> files. We can do some of this with regular <code>grep</code>, but <code>seqkit</code> is better designed for sequence data. For example, to get the names of the sequences in <code>anolis_dna.fas</code>, we use:</p>
+<div class="sourceCode" id="cb768"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb768-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb768-1" tabindex="-1"></a><span class="ex">seqkit</span> seq <span class="at">--name</span> anolis_dna.fas</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>seq</code> tells <code>seqkit</code> to work with the sequence records themselves.</li>
+<li>
+<code>--name</code> prints only the sequence names from each header line.</li>
+</ul>
+<p>To see the entire sequence for a species, we use:</p>
+<div class="sourceCode" id="cb769"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb769-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb769-1" tabindex="-1"></a><span class="ex">seqkit</span> grep <span class="at">-p</span> <span class="st">"Anolis_valencienni"</span> anolis_dna.fas</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>grep</code> searches sequence records for a pattern.</li>
+<li>
+<code>-p</code> gives the pattern to search for.</li>
+<li>
+<code>"Anolis_valencienni"</code> is the text pattern we want to match; i.e. the species in this case.</li>
+</ul>
+</div>
+<div id="fx2tab" class="section level4" number="9.6.1.3">
+<h4>
+<span class="header-section-number">9.6.1.3</span> <code>fx2tab</code><a class="anchor" aria-label="anchor" href="#fx2tab"><i class="fas fa-link"></i></a>
+</h4>
+<p>The <code>fx2tab</code> command converts a <code>fasta</code> file into a tab-delimited table. This is useful when you want to inspect one sequence per row.</p>
+<div class="sourceCode" id="cb770"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb770-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb770-1" tabindex="-1"></a><span class="ex">seqkit</span> fx2tab <span class="at">-n</span> <span class="at">-l</span> <span class="at">-g</span> anolis_dna.fas</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>fx2tab</code> converts <code>fasta</code> or <code>fastq</code> records into a table.</li>
+<li>
+<code>-n</code> prints the sequence name.</li>
+<li>
+<code>-l</code> prints the sequence length.</li>
+<li>
+<code>-g</code> prints GC content.</li>
+<li>
+<code>anolis_dna.fas</code> is the input file.</li>
+</ul>
+<p>This gives a compact table showing the name, length, and GC content of each sequence. It is a nice way to see that most of the <code>Anolis</code> sequences are similar in length, while <code>Leiocephalus_barahonensis</code> (the outgroup) is shorter.</p>
+</div>
+<div id="sort" class="section level4" number="9.6.1.4">
+<h4>
+<span class="header-section-number">9.6.1.4</span> <code>sort</code><a class="anchor" aria-label="anchor" href="#sort"><i class="fas fa-link"></i></a>
+</h4>
+<p>We can combine commands with pipes to sort the sequences by length. This is a good example of using <code>seqkit</code> tools together.</p>
+<div class="sourceCode" id="cb771"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb771-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb771-1" tabindex="-1"></a><span class="ex">seqkit</span> sort <span class="at">-l</span> anolis_dna.fas <span class="kw">|</span> <span class="ex">seqkit</span> fx2tab <span class="at">-n</span> <span class="at">-l</span></span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>sort</code> tells <code>seqkit</code> to sort the sequence records.</li>
+<li>
+<code>-l</code> tells <code>sort</code> to sort by sequence length.</li>
+<li>
+<code>|</code> is a pipe.</li>
+<li>The second command, <code>seqkit fx2tab -n -l</code>, prints the sorted results as a table with names and lengths.</li>
+</ul>
+<p>This lets us quickly identify the shortest and longest sequences in the file.</p>
+</div>
+<div id="grep-with-a-regular-expression" class="section level4" number="9.6.1.5">
+<h4>
+<span class="header-section-number">9.6.1.5</span> <code>grep</code> with a regular expression<a class="anchor" aria-label="anchor" href="#grep-with-a-regular-expression"><i class="fas fa-link"></i></a>
+</h4>
+<p>We can also use <code>seqkit grep</code> to select only the sequences whose names begin with <code>Anolis_</code>, and then summarize only those sequences.</p>
+<div class="sourceCode" id="cb772"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb772-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb772-1" tabindex="-1"></a><span class="ex">seqkit</span> grep <span class="at">-r</span> <span class="at">-p</span> <span class="st">'^Anolis_'</span> anolis_dna.fas <span class="kw">|</span> <span class="ex">seqkit</span> stats</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>grep</code> searches the sequence records.</li>
+<li>
+<code>-r</code> tells <code>seqkit</code> to treat the pattern as a regular expression.</li>
+<li>
+<code>-p '^Anolis_'</code> looks for sequence names that start with <code>Anolis_</code>.</li>
+<li>
+<code>^</code> is a regular expression symbol meaning “start of the line”.</li>
+<li>
+<code>| seqkit stats</code> summarizes only the records that matched.</li>
+</ul>
+<p>This is a useful example because the file contains one outgroup sequence, <code>Leiocephalus_barahonensis</code>, plus many <code>Anolis</code> species. This command removes the outgroup and gives summary statistics for only the <code>Anolis</code> sequences.</p>
+</div>
+<div id="subseq" class="section level4" number="9.6.1.6">
+<h4>
+<span class="header-section-number">9.6.1.6</span> <code>subseq</code><a class="anchor" aria-label="anchor" href="#subseq"><i class="fas fa-link"></i></a>
+</h4>
+<p>Sometimes we do not want the whole sequence. We may want only one region from each record. The <code>subseq</code> command lets us extract part of a sequence using coordinates.</p>
+<div class="sourceCode" id="cb773"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb773-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb773-1" tabindex="-1"></a><span class="ex">seqkit</span> subseq <span class="at">-r</span> 1:60 anolis_dna.fas</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>subseq</code> extracts a subsequence from each record.</li>
+<li>
+<code>-r</code> gives the region to extract.</li>
+<li>
+<code>1:60</code> means “from position 1 through position 60”.</li>
+</ul>
+<p>This prints just the first 60 nucleotides of each sequence. That is useful when we want to preview the beginning of each sequence without printing the full file.</p>
+</div>
+<div id="sample" class="section level4" number="9.6.1.7">
+<h4>
+<span class="header-section-number">9.6.1.7</span> <code>sample</code><a class="anchor" aria-label="anchor" href="#sample"><i class="fas fa-link"></i></a>
+</h4>
+<p>If we want to pull out only a few records for a quick check, <code>sample</code> is helpful.</p>
+<div class="sourceCode" id="cb774"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb774-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb774-1" tabindex="-1"></a><span class="ex">seqkit</span> sample <span class="at">-n</span> 3 <span class="at">-s</span> 42 anolis_dna.fas</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>sample</code> randomly selects sequence records.</li>
+<li>
+<code>-n 3</code> tells <code>seqkit</code> to sample 3 sequences.</li>
+<li>
+<code>-s 42</code> sets the random seed to 42.</li>
+</ul>
+<p>The seed is important because it makes the random sample reproducible. If you run the same command again with the same seed, you should get the same three sequences.</p>
+</div>
+<div id="practice-54" class="section level4" number="9.6.1.8">
+<h4>
+<span class="header-section-number">9.6.1.8</span> Practice<a class="anchor" aria-label="anchor" href="#practice-54"><i class="fas fa-link"></i></a>
+</h4>
+<ol style="list-style-type: decimal">
+<li><p>Use <code>seqkit fx2tab</code> to make a table showing the name and length of each sequence in <code>anolis_dna.fas</code>.</p></li>
+<li><p>Use <code>seqkit sort</code> and a pipe to list the sequences from shortest to longest.</p></li>
+<li><p>Use <code>seqkit grep</code> to show only the <code>Anolis</code> sequences, not the <code>Leiocephalus</code> outgroup.</p></li>
+<li><p>Use <code>seqkit subseq</code> to print the first 30 nucleotides of each sequence.</p></li>
+<li><p>Use <code>seqkit sample</code> to randomly select 2 sequences from the file. Set a seed so your result is reproducible.</p></li>
+</ol>
+</div>
+</div>
+<div id="references-and-resources-27" class="section level3" number="9.6.2">
+<h3>
+<span class="header-section-number">9.6.2</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources-27"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="https://sandbox.bio">Sandbox Bio</a></li>
+<li><a href="https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/">Just Enough UNIX</a></li>
+</ul>
+</div>
+</div>
+<div id="introduction-to-blast" class="section level2" number="9.7">
+<h2>
+<span class="header-section-number">9.7</span> Introduction to BLAST<a class="anchor" aria-label="anchor" href="#introduction-to-blast"><i class="fas fa-link"></i></a>
+</h2>
+<div id="introduction-2" class="section level3" number="9.7.1">
+<h3>
+<span class="header-section-number">9.7.1</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-2"><i class="fas fa-link"></i></a>
+</h3>
+<p>The <strong>National Center for Biotechnology Information (NCBI)</strong> is part of the U.S. National Library of Medicine and serves as one of the world’s largest repositories of biological information. NCBI maintains many widely used databases and tools for genetics, genomics, and molecular biology, including:</p>
+<ul>
+<li>
+<strong>GenBank</strong> — a public database of nucleotide sequences and their associated metadata</li>
+<li>
+<strong>RefSeq</strong> — a curated, non-redundant collection of reference DNA, RNA, and protein sequences</li>
+<li>
+<strong>BLAST</strong> (<em>Basic Local Alignment Search Tool</em>) — a tool used to compare biological sequences against databases to identify similarity</li>
+</ul>
+<p>You can think of NCBI as a large digital library of biological data. When researchers generate new DNA or protein sequences, they often deposit them into NCBI databases so the data are available to the scientific community.</p>
+<p>In this tutorial, you will be introduced to NCBI and learn how sequence data can be accessed and analyzed from the command line. We will focus primarily on BLAST because it is one of the most widely used tools in bioinformatics for identifying sequence similarity, inferring gene identity, and exploring evolutionary relationships.</p>
+</div>
+<div id="blast-basic-local-alignment-search-tool" class="section level3" number="9.7.2">
+<h3>
+<span class="header-section-number">9.7.2</span> BLAST — Basic Local Alignment Search Tool<a class="anchor" aria-label="anchor" href="#blast-basic-local-alignment-search-tool"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>BLAST</strong> (<em>Basic Local Alignment Search Tool</em>) is a program that searches biological databases for sequences similar to a query sequence you provide. It works by breaking the query sequence into short sequence fragments (called “words”), locating matching regions in a database, and then extending those matches to identify high-scoring local alignments.</p>
+<p>BLAST is similar to a search engine, but instead of searching for words in web pages, it searches for similarity among DNA, RNA, or protein sequences.</p>
+<div id="how-does-it-work" class="section level4" number="9.7.2.1">
+<h4>
+<span class="header-section-number">9.7.2.1</span> How does it work?<a class="anchor" aria-label="anchor" href="#how-does-it-work"><i class="fas fa-link"></i></a>
+</h4>
+<p>When you run a <strong>BLAST</strong> search, you provide a <strong>query sequence</strong>. BLAST then searches a database to find sequences that are similar to your query.</p>
+<p>BLAST does not compare the entire query sequence against every database sequence from beginning to end (this would be too slow). Instead, it uses a faster search strategy based on short sequence matches.</p>
+</div>
+<div id="break-the-query-into-short-words" class="section level4" number="9.7.2.2">
+<h4>
+<span class="header-section-number">9.7.2.2</span> 1. Break the Query into Short Words<a class="anchor" aria-label="anchor" href="#break-the-query-into-short-words"><i class="fas fa-link"></i></a>
+</h4>
+<p>BLAST first breaks the query sequence into short overlapping pieces called <strong>words</strong>.</p>
+<p>For example, suppose the query sequence is:</p>
+<pre class="text"><code>ATGCGTACG</code></pre>
+<p>If the word size is 3, BLAST breaks the sequence into overlapping 3-base words:</p>
+<pre class="text"><code>ATG
+TGC
+GCG
+CGT
+GTA
+TAC
+ACG</code></pre>
+<p>These short words are used as starting points for the search. Different searches use different word sizes.</p>
+</div>
+<div id="search-for-matching-words-in-the-database" class="section level4" number="9.7.2.3">
+<h4>
+<span class="header-section-number">9.7.2.3</span> 2. Search for Matching Words in the Database<a class="anchor" aria-label="anchor" href="#search-for-matching-words-in-the-database"><i class="fas fa-link"></i></a>
+</h4>
+<p>BLAST searches the selected database for matches to these short words. These matches are called <strong>seed matches</strong>.</p>
+<p>For example, suppose BLAST searches a database sequence:</p>
+<pre class="text"><code>GGGCGTACT</code></pre>
+<p>BLAST may identify the word:</p>
+<pre class="text"><code>CGT</code></pre>
+<p>as a match between the query sequence and the database.</p>
+<p>The word size does not change during the search. Instead, the seed match serves as a starting point for building a longer alignment.</p>
+</div>
+<div id="extend-the-seed-matches" class="section level4" number="9.7.2.4">
+<h4>
+<span class="header-section-number">9.7.2.4</span> 3. Extend the Seed Matches<a class="anchor" aria-label="anchor" href="#extend-the-seed-matches"><i class="fas fa-link"></i></a>
+</h4>
+<p>Once a seed match is found, BLAST extends the alignment in both directions to determine whether nearby regions are also similar.</p>
+<p>For example, the initial seed match may be:</p>
+<pre class="text"><code>CGT</code></pre>
+<p>BLAST then checks neighboring positions and may extend the alignment into a longer region:</p>
+<pre class="text"><code>Query:     ATGCGTACG
+              ||||||
+Database:  GGGCGTACT</code></pre>
+<p>In this step, the <strong>alignment becomes longer</strong>, but the original <strong>word size stays the same</strong>.</p>
+<p>BLAST continues extending the alignment as long as the alignment score improves.</p>
+</div>
+<div id="score-the-alignment" class="section level4" number="9.7.2.5">
+<h4>
+<span class="header-section-number">9.7.2.5</span> 4. Score the Alignment<a class="anchor" aria-label="anchor" href="#score-the-alignment"><i class="fas fa-link"></i></a>
+</h4>
+<p>BLAST calculates a score for each alignment.</p>
+<p>The score is influenced by:</p>
+<ul>
+<li>matching bases or amino acids</li>
+<li>mismatches</li>
+<li>gaps caused by insertions or deletions</li>
+</ul>
+<p>Better alignments receive higher scores.</p>
+<p>For example, this alignment would receive a relatively high score because many positions match:</p>
+<pre class="text"><code>Query:     ATGCGTACG
+              ||||||
+Database:  GGGCGTACT</code></pre>
+</div>
+<div id="evaluate-statistical-significance" class="section level4" number="9.7.2.6">
+<h4>
+<span class="header-section-number">9.7.2.6</span> 5. Evaluate Statistical Significance<a class="anchor" aria-label="anchor" href="#evaluate-statistical-significance"><i class="fas fa-link"></i></a>
+</h4>
+<p>BLAST estimates how likely it is that an alignment occurred by chance using an <strong>E-value</strong> (<em>expectation value</em>).</p>
+<ul>
+<li>Lower E-values indicate more significant matches.</li>
+<li>An E-value close to 0 suggests the similarity is unlikely to have occurred randomly.</li>
+</ul>
+<p>For example:</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>E-value</th>
+<th>Interpretation</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>likely random</td>
+</tr>
+<tr class="even">
+<td>0.01</td>
+<td>possibly significant</td>
+</tr>
+<tr class="odd">
+<td>1e-50</td>
+<td>extremely significant</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="return-the-best-matches" class="section level4" number="9.7.2.7">
+<h4>
+<span class="header-section-number">9.7.2.7</span> 6. Return the Best Matches<a class="anchor" aria-label="anchor" href="#return-the-best-matches"><i class="fas fa-link"></i></a>
+</h4>
+<p>BLAST returns a ranked list of sequences that best match the query sequence.</p>
+<p>Typical BLAST output includes:</p>
+<ul>
+<li>sequence name or accession number</li>
+<li>percent identity</li>
+<li>query coverage</li>
+<li>alignment score</li>
+<li>E-value</li>
+<li>alignment visualization</li>
+</ul>
+<p>A simplified example might look like:</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Sequence</th>
+<th>Percent Identity</th>
+<th>E-value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Human hemoglobin beta</td>
+<td>99%</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td>Chimpanzee hemoglobin beta</td>
+<td>98%</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td>Mouse hemoglobin beta</td>
+<td>85%</td>
+<td>2e-45</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="the-five-blast-types" class="section level4" number="9.7.2.8">
+<h4>
+<span class="header-section-number">9.7.2.8</span> The Five BLAST Types<a class="anchor" aria-label="anchor" href="#the-five-blast-types"><i class="fas fa-link"></i></a>
+</h4>
+<p>There are five main types of BLAST, each designed for a specific combination of query type and database type:</p>
+<div class="inline-table"><table class="table table-sm">
+<colgroup>
+<col width="25%">
+<col width="14%">
+<col width="20%">
+<col width="39%">
+</colgroup>
+<thead><tr class="header">
+<th>BLAST Type</th>
+<th>Query</th>
+<th>Database</th>
+<th>Best Used When…</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><strong>blastn</strong></td>
+<td>Nucleotide</td>
+<td>Nucleotide</td>
+<td>You have a DNA/RNA sequence and want to find similar DNA/RNA sequences</td>
+</tr>
+<tr class="even">
+<td><strong>blastp</strong></td>
+<td>Protein</td>
+<td>Protein</td>
+<td>You have a protein sequence and want to find similar proteins</td>
+</tr>
+<tr class="odd">
+<td><strong>blastx</strong></td>
+<td>Nucleotide (translated)</td>
+<td>Protein</td>
+<td>You have a DNA sequence and want to search for similar proteins (BLAST translates your DNA in all 6 reading frames)</td>
+</tr>
+<tr class="even">
+<td><strong>tblastn</strong></td>
+<td>Protein</td>
+<td>Nucleotide (translated)</td>
+<td>You have a protein and want to find the gene(s) that might encode it in a nucleotide database</td>
+</tr>
+<tr class="odd">
+<td><strong>tblastx</strong></td>
+<td>Nucleotide (translated)</td>
+<td>Nucleotide (translated)</td>
+<td>You have a DNA sequence and want to find distantly related DNA sequences by comparing at the protein level</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Tip: How to remember them:
+- The <strong>“n”</strong> in blastn and tblastn refers to <strong>nucleotide</strong>.
+- The <strong>“p”</strong> in blastp refers to <strong>protein</strong>.
+- The <strong>“x”</strong> means <strong>translation</strong> is happening.
+- The <strong>“t”</strong> prefix means the <strong>database</strong> is being translated.</p>
+</blockquote>
+<div class="float">
+<img src="../week9/images/central_dogma.png" title="Source: Khan Academy (https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/intro-to-gene-expression-central-dogma)" alt="The Central Dogma. Source: Khan Academy"><div class="figcaption">The Central Dogma. Source: Khan Academy</div>
+</div>
+</div>
+<div id="lets-run-a-blast-search" class="section level4" number="9.7.2.9">
+<h4>
+<span class="header-section-number">9.7.2.9</span> Let’s run a BLAST Search<a class="anchor" aria-label="anchor" href="#lets-run-a-blast-search"><i class="fas fa-link"></i></a>
+</h4>
+<p>We are going to start by using the web interface for BLAST. There are a lot of options, so make sure to follow along closely.</p>
+<p><strong>Step-by-step instructions:</strong></p>
+<ol style="list-style-type: decimal">
+<li><p>Go to <a href="https://blast.ncbi.nlm.nih.gov">NCBI BLAST</a></p></li>
+<li><p>Click the appropriate Nucleotide Blast (blastn)</p></li>
+<li><p>Upload the file <strong>a_valencienni.fas</strong> using <strong>Choose File</strong>, or copy/paste the sequence into the <strong>Enter Query Sequence</strong> text box. If you double-click the file, it should open in a text editor.</p></li>
+<li><p>Under <strong>“Database”</strong>, make sure it is set to <strong>core nucleotide database (core_nt)</strong>. Set <strong>Optimize for</strong> to <strong>Highly similar sequences (megablast)</strong>. Under <strong>Algorithm parameters</strong>, set <strong>Max target sequences</strong> to 50.</p></li>
+<li><p>Click the <strong>“BLAST”</strong> button and wait for results (this can take 30 seconds to several minutes).</p></li>
+</ol>
+<blockquote>
+<p>Tip: It may seem odd that we are blasting a sequence that we already know, but we are doing this to make sure things are working as expected. We will get practice using BLAST on unknown sequences later.</p>
+</blockquote>
+<ol start="6" style="list-style-type: decimal">
+<li>Examine your results:
+<ul>
+<li>
+<strong>Max Score</strong> — the highest alignment score between your query and a database sequence. Higher is better.</li>
+<li>
+<strong>Total Score</strong> — the sum of scores for all alignments between your query and a database sequence. Higher is better.</li>
+<li>
+<strong>E-value</strong> — a parameter that describes the number of hits one can expect to see by chance when searching a database of a particular size. Lower is better.</li>
+<li>
+<strong>% Identity</strong> — the percentage of aligned positions that match exactly.</li>
+<li>
+<strong>Query Cover</strong> — the percentage of your query sequence covered by the alignment.</li>
+<li>
+<strong>Accession Number</strong> — a unique identifier for the matching database entry. You can click on it to learn more about the sequence.</li>
+</ul>
+</li>
+</ol>
+</div>
+<div id="practice-55" class="section level4" number="9.7.2.10">
+<h4>
+<span class="header-section-number">9.7.2.10</span> Practice<a class="anchor" aria-label="anchor" href="#practice-55"><i class="fas fa-link"></i></a>
+</h4>
+<ol style="list-style-type: decimal">
+<li><p>What was your top hit? What is the <code>Max Score</code>, <code>E-value</code>, <code>% Identity</code>, <code>Query Cover</code>, and <code>Accession Number</code>?</p></li>
+<li><p>Provide the <code>Definition</code> and a reference to the original article that included this sequence (hint: click on the Accession number to see the details).</p></li>
+<li><p>Even though we already have the sequence, let’s download it from NCBI. Clear <code>Select all</code>, then select only your top hit. Click <code>Download</code> and choose the FASTA download option for the complete sequence. Rename the file <code>a_valencienni_AF294312.1.fas</code>.</p></li>
+<li><p>We need to add <code>a_valencienni_AF294312.1.fas</code> to the <code>input</code> directory in <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. In the top right of <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>, click the sprocket, then click <code>Import files</code>. Choose <code>a_valencienni_AF294312.1.fas</code>. If the file is not already in <code>input</code>, move it there with:</p></li>
+</ol>
+</div>
+</div>
+<div id="running-blast-from-the-command-line" class="section level3" number="9.7.3">
+<h3>
+<span class="header-section-number">9.7.3</span> Running BLAST from the Command Line<a class="anchor" aria-label="anchor" href="#running-blast-from-the-command-line"><i class="fas fa-link"></i></a>
+</h3>
+<p>The NCBI web interface is useful for individual searches, but the command line is better when you want to:</p>
+<ul>
+<li>search many sequences at once</li>
+<li>save results reproducibly</li>
+<li>use a custom local database</li>
+<li>include BLAST in a bioinformatics workflow</li>
+</ul>
+<p>NCBI provides command-line BLAST programs called <strong>BLAST+</strong>. The BLAST+ suite includes programs such as <code>blastn</code>, <code>blastp</code>, <code>blastx</code>, <code>tblastn</code>, <code>tblastx</code>, and <code>makeblastdb</code>.</p>
+<p>To make searches efficient, the typical workflow involves building a local database to search. As you can imagine, the NCBI website is a high-traffic site so it helps to have a smaller, more focused database that isn’t online.</p>
+<p>We build a database using <code>makeblastdb</code>. But, before we can make the database we need to download all of the sequences that go in it. Because this takes a long time, I did this step for you. I downloaded all <em>Anolis</em> sequences for the <code>ND2</code> gene from NCBI. That’s over 6000 sequences! This file is called <code>anolis_nd2.fasta</code> and it is in the data folder.</p>
+<p>Just as before, you need to upload <code>anolis_nd2.fasta</code> to the <code>input</code> directory in your <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a> terminal. Then, navigate to your <code>input</code> directory; if <code>input</code> isn’t your current working directory this is not going to work!</p>
+<p>Now, run the following (it’s OK to copy/paste):</p>
+<div class="sourceCode" id="cb782"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb782-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb782-1" tabindex="-1"></a><span class="ex">makeblastdb</span> <span class="dt">\</span></span>
+<span id="cb782-2"><a href="week-9-bioinformatics-and-phylogeny.html#cb782-2" tabindex="-1"></a>   <span class="at">-in</span> anolis_nd2.fasta <span class="dt">\</span></span>
+<span id="cb782-3"><a href="week-9-bioinformatics-and-phylogeny.html#cb782-3" tabindex="-1"></a>   <span class="at">-out</span> anolis_nd2 <span class="dt">\</span></span>
+<span id="cb782-4"><a href="week-9-bioinformatics-and-phylogeny.html#cb782-4" tabindex="-1"></a>   <span class="at">-dbtype</span> nucl <span class="dt">\</span></span>
+<span id="cb782-5"><a href="week-9-bioinformatics-and-phylogeny.html#cb782-5" tabindex="-1"></a>   <span class="at">-title</span> <span class="st">"Anolis ND2"</span> <span class="dt">\</span></span>
+<span id="cb782-6"><a href="week-9-bioinformatics-and-phylogeny.html#cb782-6" tabindex="-1"></a>   <span class="at">-parse_seqids</span> <span class="dt">\</span></span>
+<span id="cb782-7"><a href="week-9-bioinformatics-and-phylogeny.html#cb782-7" tabindex="-1"></a>   <span class="at">-blastdb_version</span> 4</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>makeblastdb</code> builds a BLAST database from a FASTA file.</li>
+<li>
+<code>-in anolis_nd2.fasta</code> specifies the input FASTA file containing the sequences for the database.</li>
+<li>
+<code>-out anolis_nd2</code> sets the base name for the database files that will be created.</li>
+<li>
+<code>-dbtype nucl</code> tells BLAST that this is a nucleotide database.</li>
+<li>
+<code>-title "Anolis ND2"</code> gives the database a descriptive name.</li>
+<li>
+<code>-parse_seqids</code> tells BLAST to keep the sequence identifiers from the FASTA headers.</li>
+<li>
+<code>-blastdb_version 4</code> creates the database using BLAST database version 4.</li>
+</ul>
+<p>It will take a few moments for the database build. Once it is done, check the files using <code>ls -l</code>. You should see some new files:</p>
+<pre class="text"><code>anolis_nd2.nhr
+anolis_nd2.nin
+anolis_nd2.nog
+anolis_nd2.nsd
+anolis_nd2.nsi
+anolis_nd2.nsq</code></pre>
+<p>Now, let’s repeat our previous search. As you can see, we have a lot of control over our output. The <code>echo</code> is there so that our output has a header row. Without this, it is a little hard to interpret.</p>
+<div class="sourceCode" id="cb784"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb784-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-1" tabindex="-1"></a><span class="bu">echo</span> <span class="at">-e</span> <span class="st">"qseqid\tsseqid\tpident\tlength\tevalue\tstitle"</span> <span class="op">&gt;</span> blast_results.tsv</span>
+<span id="cb784-2"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-2" tabindex="-1"></a></span>
+<span id="cb784-3"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-3" tabindex="-1"></a><span class="ex">blastn</span> <span class="dt">\</span></span>
+<span id="cb784-4"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-4" tabindex="-1"></a>  <span class="at">-query</span> a_valencienni_AF294312.1.fas <span class="dt">\</span></span>
+<span id="cb784-5"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-5" tabindex="-1"></a>  <span class="at">-db</span> anolis_nd2 <span class="dt">\</span></span>
+<span id="cb784-6"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-6" tabindex="-1"></a>  <span class="at">-outfmt</span> <span class="st">"6 qseqid sseqid pident length evalue stitle"</span> <span class="dt">\</span></span>
+<span id="cb784-7"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-7" tabindex="-1"></a>  <span class="at">-max_target_seqs</span> 10 <span class="dt">\</span></span>
+<span id="cb784-8"><a href="week-9-bioinformatics-and-phylogeny.html#cb784-8" tabindex="-1"></a>  <span class="op">&gt;&gt;</span> blast_results.tsv</span></code></pre></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>blastn</code> runs a nucleotide-versus-nucleotide BLAST search.</li>
+<li>
+<code>-query a_valencienni_AF294312.1.fas</code> specifies the query sequence file.</li>
+<li>
+<code>-db anolis_nd2</code> specifies the local BLAST database you created with <code>makeblastdb</code>.</li>
+<li>
+<code>-outfmt "6 qseqid sseqid pident length evalue stitle"</code> tells BLAST to write tabular output with those six columns.</li>
+<li>
+<code>-max_target_seqs 10</code> limits the output to the top 10 matching sequences.</li>
+<li>
+<code>&gt;&gt; blast_results.tsv</code> appends the BLAST results to <code>blast_results.tsv</code> after the header row created by <code>echo</code>.</li>
+</ul>
+<p>We can easily customize the output, depending on what we need.</p>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Column</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>qseqid</code></td>
+<td>query sequence ID</td>
+</tr>
+<tr class="even">
+<td><code>sseqid</code></td>
+<td>subject/database sequence ID</td>
+</tr>
+<tr class="odd">
+<td><code>pident</code></td>
+<td>percent identity</td>
+</tr>
+<tr class="even">
+<td><code>length</code></td>
+<td>alignment length</td>
+</tr>
+<tr class="odd">
+<td><code>evalue</code></td>
+<td>E-value</td>
+</tr>
+<tr class="even">
+<td><code>stitle</code></td>
+<td>subject sequence title</td>
+</tr>
+</tbody>
+</table></div>
+<div id="practice-56" class="section level4" number="9.7.3.1">
+<h4>
+<span class="header-section-number">9.7.3.1</span> Practice<a class="anchor" aria-label="anchor" href="#practice-56"><i class="fas fa-link"></i></a>
+</h4>
+<ol style="list-style-type: decimal">
+<li><p>In the <code>data</code> folder, there is a file called <code>mystery_anolis_seq.fasta</code>. Upload this file to your <code>input</code> folder of your <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a> terminal. Run a blast search in the terminal using the <code>anolis_nd2</code> database.</p></li>
+<li><p>What is the accession number and species identity for this sequence?</p></li>
+</ol>
+</div>
+</div>
+<div id="references-and-resources-28" class="section level3" number="9.7.4">
+<h3>
+<span class="header-section-number">9.7.4</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources-28"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="https://sandbox.bio">Sandbox Bio</a></li>
+<li><a href="https://jnmaloof.github.io/BIS180L_web/2026/03/31/3-Just_Enough_Unix/">Just Enough UNIX</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK3831/">NCBI Help Manual</a></li>
+<li><a href="https://blast.ncbi.nlm.nih.gov/doc/blast-help/">BLAST Documentation</a></li>
+</ul>
+</div>
+</div>
+<div id="phylogeny" class="section level2" number="9.8">
+<h2>
+<span class="header-section-number">9.8</span> Phylogeny<a class="anchor" aria-label="anchor" href="#phylogeny"><i class="fas fa-link"></i></a>
+</h2>
+<div id="background" class="section level3" number="9.8.1">
+<h3>
+<span class="header-section-number">9.8.1</span> Background<a class="anchor" aria-label="anchor" href="#background"><i class="fas fa-link"></i></a>
+</h3>
+<p>We are going to use the <em>Anolis</em> sequence data to reconstruct their evolutionary history. A <strong>phylogeny</strong> is a branching diagram that shows evolutionary relationships among a group of organisms. Before we start, it is important to review some phylogenetic concepts so that we can interpret our results.</p>
+<p>When building phylogenies, we are usually focused on a specific taxonomic group. This is the “ingroup” and the focus of our scientific question; i.e. what are the relationships among <em>Anolis</em>? But, we also need a group that is closely related to the ingroup but not actually part of it. This is the “outgroup”. In the <em>Anolis</em> data, this is the genus <em>Leiocephalus</em>. We use <em>Leiocephalus</em> to “root” our phylogeny.</p>
+<p>While the steps of building a tree are relatively straightforward, the math behind building trees is very complex. We won’t get into the algorithms and details of how alignments, model testing, and building trees works. For that, I recommend EVE 103 (Phylogeny, Speciation &amp; Macroevolution).</p>
+<p>The steps we will follow include:
+1. Aligning the DNA nucleotide sequence data to establish homology.
+2. Estimating the tree using maximum likelihood (this includes model estimation).
+3. Visualizing the tree.
+4. Using the tree to interpret relationships.</p>
+<p>Understanding how to interpret trees is an important topic in several classes, but I recommend this <a href="URL">short video</a> to get started. Without this background, the analyses that follow will not make much sense, so take some time to review!</p>
+</div>
+<div id="step-1-sequence-alignment" class="section level3" number="9.8.2">
+<h3>
+<span class="header-section-number">9.8.2</span> Step 1: Sequence Alignment<a class="anchor" aria-label="anchor" href="#step-1-sequence-alignment"><i class="fas fa-link"></i></a>
+</h3>
+<p>In the <code>data</code> folder, we have a FASTA file called <code>anolis.fas</code> containing 17 DNA sequences. These sequences are all from the same protein-coding mitochondrial gene, but each sequence comes from a different taxon.</p>
+<p>Although the sequences represent the same gene, evolution has altered them over time through mutations, insertions, and deletions. As a result, the sequences may differ in both nucleotide composition and length. Before we can infer a phylogeny, we must determine which nucleotide positions are evolutionarily comparable across all taxa.</p>
+<p>This process is called <strong>sequence alignment</strong>. The goal of alignment is to establish <strong>homology</strong>, meaning that each column in the alignment represents nucleotides that descended from the same ancestral position. After alignment, the data are organized into a matrix in which:</p>
+<ul>
+<li>rows represent taxa (species or sequences), and<br>
+</li>
+<li>columns represent homologous nucleotide positions (characters).</li>
+</ul>
+<p>To make the alignment, we will use a program called <a href="https://mafft.cbrc.jp/alignment/server/index.html">MAFFT</a>. Since our dataset is small, this will be a fast process. Follow the steps carefully below:</p>
+<ol style="list-style-type: decimal">
+<li>Navigate to <a href="https://mafft.cbrc.jp/alignment/server/index.html">MAFFT</a> in your browser.</li>
+<li>Either paste the sequences or upload <code>anolis.fas</code>.</li>
+<li>There are a lot of options; leave them all as default.</li>
+<li>Under job name, type <code>anolis_aligned.fasta</code>.</li>
+<li>Click submit at the bottom of the page.</li>
+<li>When the alignment is finished, click <code>Fasta format</code> at the top to download.</li>
+</ol>
+<p>Before moving on, we need to look at the alignment. The idea is to notice areas where the sequences are well-aligned and areas where there are gaps or other issues. If the alignment came out really bad, then we would think about adjusting some of the parameters.</p>
+<p>Have a look at the alignment using <a href="http://was.bi/">wasabi</a>.</p>
+<ol style="list-style-type: decimal">
+<li>Click the blank page at the top left</li>
+<li>Click <code>Import</code> to upload your aligned data.</li>
+</ol>
+<p>You should now see a color-coded (by nucleotide) data matrix. If you scroll to the right, you will see areas that line up nicely and others that have blank spaces. These are gaps. In this case the alignment looks pretty good, so we will not make any adjustments.</p>
+</div>
+<div id="step-2-phylogeny-estimation" class="section level3" number="9.8.3">
+<h3>
+<span class="header-section-number">9.8.3</span> Step 2: Phylogeny Estimation<a class="anchor" aria-label="anchor" href="#step-2-phylogeny-estimation"><i class="fas fa-link"></i></a>
+</h3>
+<p>Most phylogenies are estimated using programs that run on the command line. The terminal on <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a> has a program called FastTree installed, which is OK, but we can do better.</p>
+<p>Navigate to <a href="https://antonellilab.github.io/raxmlGUI/">Raxml GUI 2.0</a> and download/install the program for your operating system. When you open the program, you will see a nice graphical interface with several boxes. The boxes on the far right show the commands being built and the progress.</p>
+<ol style="list-style-type: decimal">
+<li>Under <code>input</code> load the <code>anolis_aligned.fasta</code> file.</li>
+<li>Once the file is imported, the box will turn green and give some basic information.</li>
+<li>In the analysis box, click <code>outgroup</code>. A drop down menu will appear and you should select <em>Leiocephalus</em>.</li>
+<li>Make adjustments to output so that your results go to a new folder <code>anolis_analysis</code>.</li>
+<li>Enter <code>anolis_phylogeny</code> for your <code>output name</code>.</li>
+<li>Click <code>Run Modeltest</code>. This will estimate the best nucleotide substitution model for your data. The program will automatically use this model, so you don’t need to make any adjustments.</li>
+<li>On the far right, click <code>Run</code> and the analysis will start. You can watch the progress on the right, but it won’t take long.</li>
+<li>Close the program.</li>
+</ol>
+<p>In your <code>anolis_analysis</code> folder, there will be several files. We are most interested in the ones that end with <code>.tre</code>.</p>
+</div>
+<div id="step-3-tree-visualization" class="section level3" number="9.8.4">
+<h3>
+<span class="header-section-number">9.8.4</span> Step 3: Tree Visualization<a class="anchor" aria-label="anchor" href="#step-3-tree-visualization"><i class="fas fa-link"></i></a>
+</h3>
+<p>There are many programs that help with tree visualization and manipulation. A good place to start is <a href="https://itol.embl.de/">iTol</a>.</p>
+<ol style="list-style-type: decimal">
+<li>Click the <code>Upload</code> button and select <code>anolis_phylogeny.raxml.support.tre</code>. You should now see a tree!</li>
+<li>On the control panel at right, I like to adjust the position of taxon names. Under <code>label options</code> click the button <code>at tips</code>.</li>
+<li>Click on the <code>Advanced</code> tab and look for <code>Branch metadata display</code>. Click <code>Display</code> next to <code>Bootstraps/metadata</code>. Then click <code>text</code> and make the font size 16.</li>
+<li>Feel free to adjust any other aesthetics you like!</li>
+<li>Click <code>Export</code> and download as a <code>pdf</code>. Make sure to push the <code>Full Image</code> button. (you can also use a screenshot if you like!)</li>
+</ol>
+<div class="float">
+<img src="../week9/images/anolis.png" alt="My Anolis Tree"><div class="figcaption">My Anolis Tree</div>
+</div>
+<blockquote>
+<p>Tip: What is a bootstrap value? A bootstrap is a statistical method used to evaluate support for a node. For the purposes of our class, any value less than 50% is suspicious and indicates weak support for that relationship (node).</p>
+</blockquote>
+<div id="tree-visualization-in-ggtree" class="section level4" number="9.8.4.1">
+<h4>
+<span class="header-section-number">9.8.4.1</span> Tree Visualization in <code>ggtree</code><a class="anchor" aria-label="anchor" href="#tree-visualization-in-ggtree"><i class="fas fa-link"></i></a>
+</h4>
+<p>There are several R packages that help produce publication-quality phylogenies. The package <code>ggtree</code> uses similar syntax to <code>ggplot</code>, so it will be familiar.</p>
+<div id="load-the-tree" class="section level5" number="9.8.4.1.1">
+<h5>
+<span class="header-section-number">9.8.4.1.1</span> Load the tree<a class="anchor" aria-label="anchor" href="#load-the-tree"><i class="fas fa-link"></i></a>
+</h5>
+<p>First, load in the phylogeny. In this case, we will load the best tree estimated by RAxML.</p>
+<div class="sourceCode" id="cb785"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">read.tree</span><span class="op">(</span><span class="st">"data/anolis_analysis/anolis_phylogeny.raxml.bestTree.tre"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="summarize-the-tree" class="section level5" number="9.8.4.1.2">
+<h5>
+<span class="header-section-number">9.8.4.1.2</span> Summarize the tree<a class="anchor" aria-label="anchor" href="#summarize-the-tree"><i class="fas fa-link"></i></a>
+</h5>
+<p>The command <code>tree</code> provides basic information. Notice that this tree does not have bootstrap values. That is because <code>anolis_phylogeny.raxml.bestTree.tre</code> stores only the best tree topology. The file you uploaded to iTol, <code>anolis_phylogeny.raxml.support.tre</code>, includes the bootstrap support values mapped onto that tree.</p>
+<div class="sourceCode" id="cb786"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tree</span></span></code></pre></div>
+<pre><code>## 
+## Phylogenetic tree with 17 tips and 16 internal nodes.
+## 
+## Tip labels:
+##   Anolis_alutaceus, Anolis_angusticeps, Anolis_sheplani, Anolis_porcatus, Anolis_ophiolepis, Anolis_sagrei, ...
+## 
+## Rooted; includes branch length(s).</code></pre>
+<p>There are a few convenient summary commands for working with phylogenetic trees.</p>
+<div class="sourceCode" id="cb788"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">Ntip</span><span class="op">(</span><span class="va">tree</span><span class="op">)</span>      <span class="co"># number of taxa</span></span></code></pre></div>
+<pre><code>## [1] 17</code></pre>
+<div class="sourceCode" id="cb790"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">Nnode</span><span class="op">(</span><span class="va">tree</span><span class="op">)</span>     <span class="co"># number of internal nodes</span></span></code></pre></div>
+<pre><code>## [1] 16</code></pre>
+<div class="sourceCode" id="cb792"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tree</span><span class="op">$</span><span class="va">tip.label</span>  <span class="co"># species names</span></span></code></pre></div>
+<pre><code>##  [1] "Anolis_alutaceus"          "Anolis_angusticeps"       
+##  [3] "Anolis_sheplani"           "Anolis_porcatus"          
+##  [5] "Anolis_ophiolepis"         "Anolis_sagrei"            
+##  [7] "Anolis_valencienni"        "Anolis_grahami"           
+##  [9] "Anolis_lineatopus"         "Anolis_evermanni"         
+## [11] "Anolis_cristatellus"       "Anolis_pulchellus"        
+## [13] "Anolis_olssoni"            "Anolis_occultus"          
+## [15] "Anolis_chlorocyanus"       "Anolis_cybotes"           
+## [17] "Leiocephalus_barahonensis"</code></pre>
+</div>
+<div id="build-a-basic-tree-plot" class="section level5" number="9.8.4.1.3">
+<h5>
+<span class="header-section-number">9.8.4.1.3</span> Build a basic tree plot<a class="anchor" aria-label="anchor" href="#build-a-basic-tree-plot"><i class="fas fa-link"></i></a>
+</h5>
+<p>To visualize a tree, we use <code>ggtree</code>. It uses similar syntax to <code>ggplot</code>. In order to make the taxa appear without being cut off, we need to make a few adjustments to the x and y axes.</p>
+<div class="sourceCode" id="cb794"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ggtree</span><span class="op">(</span><span class="va">tree</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_tiplab</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_treescale</span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fl">.9</span>,</span>
+<span>    y <span class="op">=</span> <span class="fl">.8</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+## ℹ Please use `linewidth` instead.
+## ℹ The deprecated feature was likely used in the ggtree package.
+##   Please report the issue at &lt;https://github.com/YuLab-SMU/ggtree/issues&gt;.
+## This warning is displayed once per session.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.</code></pre>
+<div class="inline-figure"><img src="datascibiol-lab-manual_files/figure-html/unnamed-chunk-1079-1.png" alt="" width="672"></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>ggtree(tree)</code> initializes the tree plot.</li>
+<li>
+<code>geom_tiplab(size = 3)</code> adds species labels at the tips.</li>
+<li>
+<code><a href="https://rdrr.io/pkg/ggtree/man/geom_treescale.html">geom_treescale()</a></code> adds a branch length scale bar to the figure.</li>
+</ul>
+</div>
+<div id="add-styling" class="section level5" number="9.8.4.1.4">
+<h5>
+<span class="header-section-number">9.8.4.1.4</span> Add styling<a class="anchor" aria-label="anchor" href="#add-styling"><i class="fas fa-link"></i></a>
+</h5>
+<p>Of course, we can always add more aesthetics, just like in <code>ggplot</code>.</p>
+<div class="sourceCode" id="cb796"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ggtree</span><span class="op">(</span><span class="va">tree</span>, linewidth <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_tiplab</span><span class="op">(</span></span>
+<span>    size <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>    offset <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>    fontface <span class="op">=</span> <span class="st">"italic"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html">xlim</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Anolis Phylogeny"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_treescale</span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fl">.9</span>,</span>
+<span>    y <span class="op">=</span> <span class="fl">.8</span>,</span>
+<span>    width <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>    fontsize <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span></span>
+<span>    size <span class="op">=</span> <span class="fl">16</span>,</span>
+<span>    face <span class="op">=</span> <span class="st">"bold"</span>,</span>
+<span>    hjust <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="datascibiol-lab-manual_files/figure-html/unnamed-chunk-1080-1.png" alt="" width="672"></div>
+<p>In this command:</p>
+<ul>
+<li>
+<code>linewidth = 0.7</code> makes branches slightly thicker.</li>
+<li>
+<code>offset = 0.01</code> moves the tip labels a little away from the branch tips.</li>
+<li>
+<code>fontface = "italic"</code> formats the species names in italics.</li>
+<li>
+<code>xlim(0, 1)</code> adds extra horizontal space so the labels are not cut off.</li>
+<li>
+<code>labs(title = "Anolis Phylogeny")</code> adds a title.</li>
+<li>
+<code><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme()</a></code> adjusts the title appearance.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="step-4-interpretation" class="section level3" number="9.8.5">
+<h3>
+<span class="header-section-number">9.8.5</span> Step 4: Interpretation<a class="anchor" aria-label="anchor" href="#step-4-interpretation"><i class="fas fa-link"></i></a>
+</h3>
+<p>Recall in homework 4, we analyzed traits of <em>Anolis</em> lizards. Because this is data from the same study, we have the chance to connect the morphology and phylogeny. On the Caribbean islands, the anoles have four different ecomorphs: grass-bush, trunk-crown, trunk-ground, twig.</p>
+<div id="load-the-trait-data" class="section level4" number="9.8.5.1">
+<h4>
+<span class="header-section-number">9.8.5.1</span> Load the trait data<a class="anchor" aria-label="anchor" href="#load-the-trait-data"><i class="fas fa-link"></i></a>
+</h4>
+<p>Load in the trait data as <code>eco_data</code>.</p>
+<div class="sourceCode" id="cb797"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">eco_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html">read_csv</a></span><span class="op">(</span><span class="st">"data/anolis_eco_data.csv"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="match-species-names" class="section level4" number="9.8.5.2">
+<h4>
+<span class="header-section-number">9.8.5.2</span> Match species names<a class="anchor" aria-label="anchor" href="#match-species-names"><i class="fas fa-link"></i></a>
+</h4>
+<p>Have a look at the structure of <code>eco_data</code>.</p>
+<div class="sourceCode" id="cb798"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html">glimpse</a></span><span class="op">(</span><span class="va">eco_data</span><span class="op">)</span></span></code></pre></div>
+<pre><code>## Rows: 16
+## Columns: 3
+## $ species  &lt;chr&gt; "Anolis_alutaceus", "Anolis_angusticeps", "Anolis_chlorocyanu…
+## $ island   &lt;chr&gt; "Cuba", "Cuba", "Hispaniola", "Puerto Rico", "Hispaniola", "P…
+## $ ecomorph &lt;chr&gt; "Grass-bush", "Twig", "Trunk-crown", "Trunk-ground", "Trunk-g…</code></pre>
+<p>The tricky part is that the species names and tip labels must be an exact match.</p>
+<div class="sourceCode" id="cb800"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">tree</span><span class="op">$</span><span class="va">tip.label</span></span></code></pre></div>
+<pre><code>##  [1] "Anolis_alutaceus"          "Anolis_angusticeps"       
+##  [3] "Anolis_sheplani"           "Anolis_porcatus"          
+##  [5] "Anolis_ophiolepis"         "Anolis_sagrei"            
+##  [7] "Anolis_valencienni"        "Anolis_grahami"           
+##  [9] "Anolis_lineatopus"         "Anolis_evermanni"         
+## [11] "Anolis_cristatellus"       "Anolis_pulchellus"        
+## [13] "Anolis_olssoni"            "Anolis_occultus"          
+## [15] "Anolis_chlorocyanus"       "Anolis_cybotes"           
+## [17] "Leiocephalus_barahonensis"</code></pre>
+<p>There is no trait data for the outgroup, <code>Leiocephalus_barahonensis</code>.</p>
+<div class="sourceCode" id="cb802"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">eco_data</span><span class="op">$</span><span class="va">species</span></span></code></pre></div>
+<pre><code>##  [1] "Anolis_alutaceus"    "Anolis_angusticeps"  "Anolis_chlorocyanus"
+##  [4] "Anolis_cristatellus" "Anolis_cybotes"      "Anolis_evermanni"   
+##  [7] "Anolis_grahami"      "Anolis_lineatopus"   "Anolis_occultus"    
+## [10] "Anolis_olssoni"      "Anolis_ophiolepis"   "Anolis_porcatus"    
+## [13] "Anolis_pulchellus"   "Anolis_sagrei"       "Anolis_sheplani"    
+## [16] "Anolis_valencienni"</code></pre>
+<p>The operator <code>%&lt;+%</code> joins the trait data to the tree, so the values in <code>eco_data$species</code> must match <code>tree$tip.label</code> exactly. Because the outgroup is missing from <code>eco_data</code>, it will not receive an ecomorph label.</p>
+</div>
+<div id="map-ecomorph-data-to-the-tree" class="section level4" number="9.8.5.3">
+<h4>
+<span class="header-section-number">9.8.5.3</span> Map ecomorph data to the tree<a class="anchor" aria-label="anchor" href="#map-ecomorph-data-to-the-tree"><i class="fas fa-link"></i></a>
+</h4>
+<p>Now we can plot the tree as normal, but color the tip labels by ecomorph.</p>
+<div class="sourceCode" id="cb804"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ggtree</span><span class="op">(</span><span class="va">tree</span>, linewidth <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">%&lt;+%</span></span>
+<span>  <span class="va">eco_data</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_tiplab</span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">ecomorph</span><span class="op">)</span>,</span>
+<span>              size <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>              offset <span class="op">=</span> <span class="fl">0.01</span>,</span>
+<span>              fontface <span class="op">=</span> <span class="st">"italic"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Anolis Phylogeny"</span>,</span>
+<span>       color <span class="op">=</span> <span class="st">"Ecomorph"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">geom_treescale</span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fl">.9</span>,</span>
+<span>    y <span class="op">=</span> <span class="fl">.8</span>,</span>
+<span>    width <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>    fontsize <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="datascibiol-lab-manual_files/figure-html/unnamed-chunk-1085-1.png" alt="" width="672"></div>
+<p>And, if we want to make a very fancy plot, there are many options.</p>
+<div class="sourceCode" id="cb805"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">ggtree</span><span class="op">(</span><span class="va">tree</span>, linewidth <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span> <span class="op">%&lt;+%</span></span>
+<span>  <span class="va">eco_data</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu">geom_tippoint</span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>color <span class="op">=</span> <span class="va">ecomorph</span><span class="op">)</span>,</span>
+<span>    size <span class="op">=</span> <span class="fl">3</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu">geom_tiplab</span><span class="op">(</span></span>
+<span>    size <span class="op">=</span> <span class="fl">3</span>,</span>
+<span>    offset <span class="op">=</span> <span class="fl">0.015</span>,</span>
+<span>    fontface <span class="op">=</span> <span class="st">"italic"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"grey15"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu">geom_treescale</span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="fl">0.9</span>,</span>
+<span>    y <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>    width <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>    fontsize <span class="op">=</span> <span class="fl">3</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_brewer.html">scale_color_brewer</a></span><span class="op">(</span></span>
+<span>    palette <span class="op">=</span> <span class="st">"Dark2"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/lims.html">xlim</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1.25</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Anolis Phylogeny"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Tips colored by ecomorph"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"Ecomorph"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span></span>
+<span>    plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span></span>
+<span>      size <span class="op">=</span> <span class="fl">18</span>,</span>
+<span>      face <span class="op">=</span> <span class="st">"bold"</span>,</span>
+<span>      hjust <span class="op">=</span> <span class="fl">0.5</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    </span>
+<span>    plot.subtitle <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span></span>
+<span>      size <span class="op">=</span> <span class="fl">11</span>,</span>
+<span>      hjust <span class="op">=</span> <span class="fl">0.5</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    </span>
+<span>    legend.position <span class="op">=</span> <span class="st">"right"</span>,</span>
+<span>    </span>
+<span>    legend.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span></span>
+<span>      face <span class="op">=</span> <span class="st">"bold"</span></span>
+<span>    <span class="op">)</span>,</span>
+<span>    </span>
+<span>    plot.margin <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">margin</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="fl">10</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">coord_cartesian</a></span><span class="op">(</span>clip <span class="op">=</span> <span class="st">"off"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="datascibiol-lab-manual_files/figure-html/unnamed-chunk-1086-1.png" alt="" width="672"></div>
+</div>
+</div>
+<div id="practice-57" class="section level3" number="9.8.6">
+<h3>
+<span class="header-section-number">9.8.6</span> Practice<a class="anchor" aria-label="anchor" href="#practice-57"><i class="fas fa-link"></i></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li><p>Instead of coloring the tips by ecomorph, produce the same phylogeny with the tips colored by island.</p></li>
+<li><p>Have a close look at the phylogeny with the ecomorph data mapped by species. Compare this to the phylogeny with the islands mapped by species. Given both of these phylogenies, how do you interpret the evolution of the different ecomorphs?</p></li>
+</ol>
+</div>
+<div id="references-and-resources-29" class="section level3" number="9.8.7">
+<h3>
+<span class="header-section-number">9.8.7</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources-29"><i class="fas fa-link"></i></a>
+</h3>
+<ul>
+<li><a href="https://sandbox.bio">Sandbox Bio</a></li>
+</ul>
+</div>
+</div>
+<div id="homework-7" class="section level2" number="9.9">
+<h2>
+<span class="header-section-number">9.9</span> Homework<a class="anchor" aria-label="anchor" href="#homework-7"><i class="fas fa-link"></i></a>
+</h2>
+<div id="instructions-9" class="section level3" number="9.9.1">
+<h3>
+<span class="header-section-number">9.9.1</span> Instructions<a class="anchor" aria-label="anchor" href="#instructions-9"><i class="fas fa-link"></i></a>
+</h3>
+<p>Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to <code>.html</code> and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.</p>
+<p>Make sure to save, commit, and push often. Your repository will be checked as part of this assignment and should be organized and complete by 5:00p on Sunday.</p>
+<p><em>Late work is not accepted, please budget your time accordingly.</em></p>
+</div>
+<div id="examples-9" class="section level3" number="9.9.2">
+<h3>
+<span class="header-section-number">9.9.2</span> Examples<a class="anchor" aria-label="anchor" href="#examples-9"><i class="fas fa-link"></i></a>
+</h3>
+<p><strong>All executable code must be placed in R code chunks.</strong></p>
+<div class="sourceCode" id="cb806"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Your code here.</span></span></code></pre></div>
+<blockquote>
+<p>Tip: If you get stuck, comment out your code using <code>#</code> so your file will knit.</p>
+</blockquote>
+<p><strong>All other answers (including written responses) must be enclosed in markdown.</strong></p>
+<pre><code>Your answer here.</code></pre>
+<p>Since this homework uses the <strong>command-line</strong>, make sure to put all code in a <code>bash</code> chunk.</p>
+<div class="sourceCode" id="cb808"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb808-1"><a href="week-9-bioinformatics-and-phylogeny.html#cb808-1" tabindex="-1"></a><span class="ex">Your</span> code here.</span></code></pre></div>
+</div>
+<div id="load-the-libraries-42" class="section level3" number="9.9.3">
+<h3>
+<span class="header-section-number">9.9.3</span> Load the Libraries<a class="anchor" aria-label="anchor" href="#load-the-libraries-42"><i class="fas fa-link"></i></a>
+</h3>
+<div class="sourceCode" id="cb809"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://tidyverse.tidyverse.org">"tidyverse"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/emmanuelparadis/ape">"ape"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://www.amazon.com/Integration-Manipulation-Visualization-Phylogenetic-Computational-ebook/dp/B0B5NLZR1Z/">"ggtree"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="background-1" class="section level3" number="9.9.4">
+<h3>
+<span class="header-section-number">9.9.4</span> Background<a class="anchor" aria-label="anchor" href="#background-1"><i class="fas fa-link"></i></a>
+</h3>
+<p>When HIV was discovered in the 1980s, its origins were a mystery. It was known to be related to SIVs (Simian Immunodeficiency Viruses), and the hypothesis was that HIV originated from a jump to humans. There are two types of HIV. HIV-1 is the most widespread and causes more severe disease than HIV-2. But there are also multiple groups of HIV-1 called M, N, and O. Group M is the virus that causes AIDS. Within M there are several subtypes: A, B, C, D, F, G, H, J, K. The HIV-1 viruses infecting people in North America, Europe, and Australia are mostly from Group M Subtype B. All groups and subtypes of HIV-1 and HIV-2 are found in Africa.</p>
+<p><strong>Retroviruses</strong> are characterized by having RNA genomes, which once inside a host cell, are reverse transcribed into DNA and then integrated into the host cell’s genome. The integrated viral genome is known as a <strong>provirus</strong>. You will be analyzing proviral DNA sequences.</p>
+</div>
+<div id="about-the-data-38" class="section level3" number="9.9.5">
+<h3>
+<span class="header-section-number">9.9.5</span> About the Data<a class="anchor" aria-label="anchor" href="#about-the-data-38"><i class="fas fa-link"></i></a>
+</h3>
+<p>The sequences in this tutorial come from various African primate species known to be infected with different SIVs. There are also three non-African species, all from Asia, that have been infected with SIVs in captivity: the pig-tailed macaque, the rhesus macaque and the stump-tailed macaque. The SIVs from all of these primate species are referred to by the three-letter code given with each picture. For example, the SIV from the sooty mangabey is called SIVSMM and the sequence in the alignment or tree is labelled SIV-SMM.</p>
+<blockquote>
+<p>Each sequence has a specific label:
+HIV or SIV | host or HIV type | Genbank accession number</p>
+</blockquote>
+<p><strong>1. (1 point) In the data folder, you will find a file <code>hiv.fas</code>. Upload this file to your terminal at <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. Move the file to your <code>input</code> directory. What command(s) did you use to move this file?</strong></p>
+<p><strong>2. (1 point) How many DNA sequences are in <code>hiv.fas</code>? Provide the number and the code you used.</strong></p>
+<p><strong>3. (1 point) What is the G-C ratio in <code>hiv.fas</code>? Provide the number and the code you used.</strong></p>
+<p><strong>4. (1 point) What are the names of the taxa in <code>hiv.fas</code>? Provide the code you used (you don’t need to copy/paste the list). Make sure you understand the structure of the names as described in <code>About the data</code>.</strong></p>
+<p><strong>5. (2 points) What are the three longest sequences in <code>hiv.fas</code>? Provide the sequence IDs, length, and the code you used.</strong></p>
+<p><strong>6. (3 points) How many sequences are in <code>hiv.fas</code> for HIV-1? How about HIV-2? What is the average sequence length for both? Provide the number, averages, and code you used.</strong></p>
+<p><strong>7. (3 points) I have downloaded genomes of SIV and HIV from Genbank. The sequences are named <code>proviral_genomes.fasta</code>. Upload this file to the <code>input</code> directory of your terminal at <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. Then use <code>makeblastdb</code> to make a database with the name “proviral_genomes” for blast searches. Show the code you used below.</strong></p>
+<p><strong>8. (4 points) In the <code>data</code> folder, there is a file named <code>hiv_unknown.fas</code>. Upload this file to the <code>input</code> directory of your terminal at <a href="https://sandbox.bio/playgrounds/terminal">sandbox.bio</a>. Perform a blast search using the command-line and the <code>proviral_genomes</code> database. Show your top hit and the code you used.</strong></p>
+<p><strong>9. (1 point) Use <code>cat</code> to add the <code>hiv_unknown.fas</code> sequence to <code>hiv.fas</code>. Name the new fasta file <code>hiv_combined.fas</code>.</strong></p>
+<p><strong>10. (3 points) Use <a href="https://mafft.cbrc.jp/alignment/server/index.html">MAFFT</a> to align <code>hiv_combined.fas</code> using default parameters. Once aligned, download the aligned data in <code>fasta</code> format. Examine the alignment in <a href="http://was.bi/">wasabi</a>. At what position in the matrix do you start to see a continuous block of aligned nucleotides with few gaps? (hint: the top row shows the nucleotide positions.)</strong></p>
+<p><strong>11. (10 points) Open the aligned data in RaxML. Select <code>SIV-MON; Mona monkey; AY340701</code> as the outgroup. Run <code>modeltest</code> and build the phylogeny. Be patient; this will take a few minutes. Once finished, load the tree using <code>read.tree</code> and show your results using <code>ggtree</code>.</strong></p>
+<p><strong>12. (3 points) Based on the analysis, to which HIV group does our unknown sequence belong?</strong></p>
+<p><strong>13. (2 points) Based on the analysis, what is the likely original host that gave rise to HIV-1?</strong></p>
+</div>
+<div id="references-and-resources-30" class="section level3" number="9.9.6">
+<h3>
+<span class="header-section-number">9.9.6</span> References and Resources<a class="anchor" aria-label="anchor" href="#references-and-resources-30"><i class="fas fa-link"></i></a>
+</h3>
+<p>This homework is based on a tutorial on building phylogenies from the company <a href="https://www.geneious.com/tutorials/phylogenetic-trees">Geneious</a>.</p>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="week-8-shiny-apps.html"><span class="header-section-number">8</span> Week 8: Shiny Apps</a></div>
+<div class="next"><a href="week-10-exam-2.html"><span class="header-section-number">10</span> Week 10: Exam 2</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#week-9-bioinformatics-and-phylogeny"><span class="header-section-number">9</span> Week 9: Bioinformatics and Phylogeny</a></li>
+<li><a class="nav-link" href="#learning-outcomes-7"><span class="header-section-number">9.1</span> Learning outcomes</a></li>
+<li><a class="nav-link" href="#lesson-path-7"><span class="header-section-number">9.2</span> Lesson path</a></li>
+<li><a class="nav-link" href="#key-files-8"><span class="header-section-number">9.3</span> Key files</a></li>
+<li>
+<a class="nav-link" href="#intro-7"><span class="header-section-number">9.4</span> Intro</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#week-9-goals"><span class="header-section-number">9.4.1</span> Week 9 Goals</a></li>
+<li><a class="nav-link" href="#a-word-of-caution"><span class="header-section-number">9.4.2</span> A word of caution</a></li>
+<li><a class="nav-link" href="#basic-dna-biology"><span class="header-section-number">9.4.3</span> Basic DNA biology</a></li>
+<li><a class="nav-link" href="#due-dates-7"><span class="header-section-number">9.4.4</span> Due Dates</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#introduction-to-unix"><span class="header-section-number">9.5</span> Introduction to UNIX</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction"><span class="header-section-number">9.5.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#definitions"><span class="header-section-number">9.5.2</span> Definitions</a></li>
+<li><a class="nav-link" href="#why-use-a-command-line"><span class="header-section-number">9.5.3</span> Why use a command-line?</a></li>
+<li><a class="nav-link" href="#access-to-the-command-line"><span class="header-section-number">9.5.4</span> Access to the command-line</a></li>
+<li><a class="nav-link" href="#sandbox.bio"><span class="header-section-number">9.5.5</span> sandbox.bio</a></li>
+<li><a class="nav-link" href="#terminal-basics"><span class="header-section-number">9.5.6</span> Terminal Basics</a></li>
+<li><a class="nav-link" href="#structure-of-a-unix-command"><span class="header-section-number">9.5.7</span> Structure of a UNIX command</a></li>
+<li><a class="nav-link" href="#essentials"><span class="header-section-number">9.5.8</span> Essentials</a></li>
+<li><a class="nav-link" href="#navigation"><span class="header-section-number">9.5.9</span> Navigation</a></li>
+<li><a class="nav-link" href="#load-the-data-1"><span class="header-section-number">9.5.10</span> Load the Data</a></li>
+<li><a class="nav-link" href="#grep"><span class="header-section-number">9.5.11</span> grep</a></li>
+<li><a class="nav-link" href="#references-and-resources-26"><span class="header-section-number">9.5.12</span> References and Resources</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#introduction-to-seqkit"><span class="header-section-number">9.6</span> Introduction to SeqKit</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-1"><span class="header-section-number">9.6.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#references-and-resources-27"><span class="header-section-number">9.6.2</span> References and Resources</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#introduction-to-blast"><span class="header-section-number">9.7</span> Introduction to BLAST</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introduction-2"><span class="header-section-number">9.7.1</span> Introduction</a></li>
+<li><a class="nav-link" href="#blast-basic-local-alignment-search-tool"><span class="header-section-number">9.7.2</span> BLAST — Basic Local Alignment Search Tool</a></li>
+<li><a class="nav-link" href="#running-blast-from-the-command-line"><span class="header-section-number">9.7.3</span> Running BLAST from the Command Line</a></li>
+<li><a class="nav-link" href="#references-and-resources-28"><span class="header-section-number">9.7.4</span> References and Resources</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#phylogeny"><span class="header-section-number">9.8</span> Phylogeny</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#background"><span class="header-section-number">9.8.1</span> Background</a></li>
+<li><a class="nav-link" href="#step-1-sequence-alignment"><span class="header-section-number">9.8.2</span> Step 1: Sequence Alignment</a></li>
+<li><a class="nav-link" href="#step-2-phylogeny-estimation"><span class="header-section-number">9.8.3</span> Step 2: Phylogeny Estimation</a></li>
+<li><a class="nav-link" href="#step-3-tree-visualization"><span class="header-section-number">9.8.4</span> Step 3: Tree Visualization</a></li>
+<li><a class="nav-link" href="#step-4-interpretation"><span class="header-section-number">9.8.5</span> Step 4: Interpretation</a></li>
+<li><a class="nav-link" href="#practice-57"><span class="header-section-number">9.8.6</span> Practice</a></li>
+<li><a class="nav-link" href="#references-and-resources-29"><span class="header-section-number">9.8.7</span> References and Resources</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#homework-7"><span class="header-section-number">9.9</span> Homework</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#instructions-9"><span class="header-section-number">9.9.1</span> Instructions</a></li>
+<li><a class="nav-link" href="#examples-9"><span class="header-section-number">9.9.2</span> Examples</a></li>
+<li><a class="nav-link" href="#load-the-libraries-42"><span class="header-section-number">9.9.3</span> Load the Libraries</a></li>
+<li><a class="nav-link" href="#background-1"><span class="header-section-number">9.9.4</span> Background</a></li>
+<li><a class="nav-link" href="#about-the-data-38"><span class="header-section-number">9.9.5</span> About the Data</a></li>
+<li><a class="nav-link" href="#references-and-resources-30"><span class="header-section-number">9.9.6</span> References and Resources</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Data Science for Biologists</strong>: Student Lab Manual" was written by Adapted from the BIS 015LV course repository. It was last built on 2026-05-22.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

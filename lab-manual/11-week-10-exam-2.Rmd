@@ -1,0 +1,29 @@
+# Week 10: Exam 2
+
+Week 10 closes the course with a second exam that includes both standard R-style analysis and command-line work. This chapter keeps the exam materials in the same navigable book structure as the weekly labs.
+
+## What to expect
+
+- The submission workflow matches Exam 1.
+- Students should still knit cleanly, label plots clearly, and present command-line code in `bash` chunks when requested.
+- The repo already includes both the instructions and the exam file.
+
+## Exam path
+
+1. [Exam Instructions](../week10/10_1_exam_instructions.html)
+2. [Exam 2](../week10/10_1_exam2.html)
+
+## Key files
+
+- Instructions source: [week10/10_1_exam_instructions.Rmd](/Users/switters/Desktop/datascibiol_v/week10/10_1_exam_instructions.Rmd)
+- Exam source: [week10/10_1_exam2.Rmd](/Users/switters/Desktop/datascibiol_v/week10/10_1_exam2.Rmd)
+- Exam data: [week10/data/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv](/Users/switters/Desktop/datascibiol_v/week10/data/polarBear_serumUreaCreatinine_beaufortChukchi_rode.csv)
+- Sequence file: [week10/data/cytochrome_b.fasta](/Users/switters/Desktop/datascibiol_v/week10/data/cytochrome_b.fasta)
+
+```{r lab-10-sections, echo=FALSE, results='asis'}
+source("render_sections.R")
+render_lab_sections(c(
+  "Exam Instructions" = "../week10/10_1_exam_instructions.Rmd",
+  "Exam 2" = "../week10/10_1_exam2.Rmd"
+))
+```

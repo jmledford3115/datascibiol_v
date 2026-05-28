@@ -1,0 +1,34 @@
+# Course Map
+
+This appendix gives a compact map of the original repository so instructors or advanced students can jump straight to source files when needed.
+
+## Logistics
+
+- [README.md](/Users/switters/Desktop/datascibiol_v/README.md)
+- [README.html](../README.html)
+- [logistics/syllabus.Rmd](/Users/switters/Desktop/datascibiol_v/logistics/syllabus.Rmd)
+- [logistics/syllabus.html](../logistics/syllabus.html)
+- [logistics/labs.Rmd](/Users/switters/Desktop/datascibiol_v/logistics/labs.Rmd)
+- [logistics/labs.html](../logistics/labs.html)
+
+## Weekly source folders
+
+- [week1](/Users/switters/Desktop/datascibiol_v/week1)
+- [week2](/Users/switters/Desktop/datascibiol_v/week2)
+- [week3](/Users/switters/Desktop/datascibiol_v/week3)
+- [week4](/Users/switters/Desktop/datascibiol_v/week4)
+- [week5](/Users/switters/Desktop/datascibiol_v/week5)
+- [week6](/Users/switters/Desktop/datascibiol_v/week6)
+- [week7](/Users/switters/Desktop/datascibiol_v/week7)
+- [week8](/Users/switters/Desktop/datascibiol_v/week8)
+- [week9](/Users/switters/Desktop/datascibiol_v/week9)
+- [week10](/Users/switters/Desktop/datascibiol_v/week10)
+
+## Why this layer helps
+
+The original repo already contains the teaching content. What it did not yet have was a single narrative interface that:
+
+- gives students a book-style progression,
+- keeps all weekly navigation in one sidebar,
+- preserves the original lesson files untouched,
+- and makes the repo feel more like a polished course manual than a folder listing.
