@@ -14,8 +14,9 @@ BIS 15 is organized into a series of labs that use a problem-solving approach to
 - Each lab has a series of tutorials (with practice problems) and an associated homework assignment.
 - Practice problems and homework are due each Sunday by 5:00 p.m.
 - There are two exams, the first is in week 5 and the second is in week 10.
-- For information regarding grading, homework, and exams, please refer to the [Syllabus](logistics/syllabus.html).
-- Make sure you have Canvas notifications for Announcements set to "notify me right away."
+- For information regarding grading, homework, and exams, please refer to the Syllabus.
+
+>Access the syllabus [here](logistics/syllabus.html).
 
 ## Labs
 Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00 a.m. You need to work through each tutorial within a lab to complete the homework. Links will be updated as we progress through the quarter.  
