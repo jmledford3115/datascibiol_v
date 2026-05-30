@@ -1,5 +1,5 @@
 ---
-title: "Homework 5"
+title: "Lab 6 Homework"
 author: "Your Student ID Here"
 date: "`r Sys.Date()`"
 lang: en
