@@ -9,12 +9,12 @@ BIS 15 is organized into a series of labs that use a problem-solving approach to
 + Instructor [Joel Ledford](mailto:jmledford@ucdavis.edu)  
 + Office: 2220 Greene Hall, Department of Plant Biology  
 
-## Course Structure
-- The course is organized into 10 separate labs, each represents one week of work.
+## Course Structure & Syllabus
+- The course is organized into 10 labs, each represents one week of work.
 - Each lab has a series of tutorials (with practice problems) and an associated homework assignment.
 - Practice problems and homework are due each Sunday by 5:00 p.m.
 - There are two exams, the first is in week 5 and the second is in week 10.
-- For information regarding grading, homework, and exams, please refer to the Syllabus.
+- For information regarding grading, homework, and exams, please refer to the [Syllabus](logistics/syllabus.html).
 - Make sure you have Canvas notifications for Announcements set to "notify me right away."
 
 ## Labs
