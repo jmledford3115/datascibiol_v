@@ -1,0 +1,159 @@
+---
+title: "Importing Data"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+## Load the Libraries
+```{r message=FALSE, warning=FALSE}
+library("tidyverse")
+```
+
+## Data Frames
+Recall that data frames store multiple types (classes) of data, where each column represents a separate vector. Previously, you learned how to construct a data frame by combining individual vectors using `tibble()`.
+
+In practice, however, it is uncommon to build data frames manually in this way. Instead, data frames are typically imported directly from external files, such as spreadsheets or delimited text files, since this is how most real-world data are stored.
+
+💡 I use the terms *variable* and *column* interchangeably. In contrast, an *observation* refers to a single row (i.e., all values associated with one case).
+
+## Importing Data
+Scientists often share their data as supplementary material accompanying a publication. This is best practice, as it promotes reproducibility by allowing other scientists to verify and replicate analyses. As data scientists, we can take advantage of these resources by importing datasets directly into R for exploration and analysis.
+
+R supports the import of a wide variety of file formats. One of the most common formats is the `.csv` file (comma-separated values), in which data are stored as plain text with values separated by commas. Spreadsheets are frequently created in programs such as Excel and then exported as `.csv` files for use in R.
+
+Although additional packages allow you to import Excel files and other formats, `.csv` files are widely used due to their simplicity, portability, and compatibility across platforms. Additionally, because `.csv` is not a proprietary format, you do not need specialized software to open these files.
+
+To import a file, first make sure that you are in the correct working directory. If you are not, R will not be able to locate the file.
+
+```{r}
+getwd()
+```
+
+## About the Data
+Here, we import a `.csv` file. Since we are using the tidyverse, we use the function `read_csv()`. The `readr` package provides this functionality and is included as part of the tidyverse.
+
+```{r}
+hot_springs <- read_csv("hsprings.csv")
+```
+
+It is good practice to immediately inspect your data after importing to confirm that it loaded correctly.
+
+Notice that when the data are imported, R displays a message indicating how each column was interpreted (i.e., its class). This is also where warnings or errors will appear if there are issues with the file.
+
+Use the `glimpse()` function to examine the structure of `hot_springs`. You should see that the data include 9 rows and 4 columns.
+
+```{r}
+glimpse(hot_springs)
+```
+
+## Change column classes
+When making plots or performing statistical modeling, it may be important to convert column classes. For example, if a column contains categorical data (e.g., scientist names or treatment groups), it may be best to convert that column to a factor so that R treats it appropriately in analyses and visualizations.
+
+Recall that factors are categorical variables with a fixed set of possible values called *levels*.
+
+First, what are the names of the variables (columns) in the data?
+
+```{r}
+names(hot_springs)
+```
+
+💡 I use `names()` frequently to quickly view variable names. I often copy and paste from this output to avoid spelling errors in code.
+
+What is the class of the variable `scientist`?
+
+```{r}
+class(hot_springs$scientist)
+```
+
+To change the class of a variable, we must assign the result back to the original column:
+
+```{r}
+hot_springs$scientist <- as.factor(hot_springs$scientist)
+```
+
+Did the change work?
+
+```{r}
+class(hot_springs$scientist)
+```
+
+## Practice
+1. Change the class of the `spring` column to a factor.
+
+2. What are the levels of the `spring` column?
+
+## Importing Data from a Published Study
+Inside the `data` folder there is a `.csv` file titled `Gaeta_etal_CLC_data.csv`. Import the data and store them as a new object called `fish`.
+
+The data are from:  
+Gaeta J., G. Sass, S. Carpenter. 2012. *Biocomplexity at North Temperate Lakes LTER: Coordinated Field Studies: Large Mouth Bass Growth 2006*. Environmental Data Initiative.  
+[link](https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-ntl&identifier=267)
+
+💡 In BIS 15, I always provide a citation for datasets along with the original paper. This is a practice I encourage you to adopt. The original paper often contains variable descriptions, and reading the abstract can provide helpful context before beginning analysis.
+
+```{r}
+fish <- read_csv("data/Gaeta_etal_CLC_data.csv")
+```
+
+## Additional summary functions
+Once data have been imported, you should explore their structure, contents, and dimensions. I routinely run one or more of the following commands after importing data. Compare their outputs and describe what each one provides.
+
+```{r}
+str(fish) # structure: dimensions, number of observations, and variable classes
+```
+
+```{r}
+summary(fish) # statistical summary of each variable
+```
+
+```{r}
+glimpse(fish) # quick overview of structure and variables
+```
+
+```{r}
+names(fish) # variable names
+```
+
+```{r}
+nrow(fish) # number of rows
+```
+
+```{r}
+ncol(fish) # number of columns
+```
+
+```{r}
+dim(fish) # dimensions (rows and columns)
+```
+
+```{r}
+head(fish) # prints the first rows of the data frame
+```
+
+`tail()` prints the last rows of the data frame.
+
+```{r}
+tail(fish) # prints the last rows of the data frame
+```
+
+```{r}
+table(fish$lakeid) # counts of observations within a variable
+```
+
+## Practice
+1. Import the data `mammal_lifehistories_v2.csv` and store it as `mammals`.  
+Data source: S. K. Morgan Ernest. 2003. *Life history characteristics of placental non-volant mammals*. Ecology 84:3402.  
+[link](https://esapubs.org/archive/ecol/E084/093/)
+
+2. Provide the dimensions of the data frame.
+
+3. Check the column names.
+
+4. Use `str()` to examine the structure.
+
+5. Provide a statistical summary.
+
+6. Use `table()` to count observations by mammal order.

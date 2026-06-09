@@ -1,0 +1,50 @@
+---
+title: "Packages and Libraries"
+date: "`r Sys.Date()`"
+lang: en
+output:
+  html_document:
+    theme: spacelab
+---
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
+library("tidyverse")
+```
+
+## Base R & Tidyverse
+Even without any extra installed packages, R is a powerful scripting language. But, as explained below, there are some packages that not only expand R's capabilities but also make working in R easier.  
+
+Perhaps the most commonly used package is called the [tidyverse](https://tidyverse.org/) which is a collection of packages designed to work together. For most of BIS 15, we will use the tidyverse package. This doesn't mean that base R coding is wrong; in fact, some things require us to use it. But, because the tidyverse shares much of the same syntax across its packages it is inherently more intuitive.  
+
+## Packages
+As mentioned in the introduction to R and RStudio, packages are collections of code that extend the base functions of R. In biology, there are many packages that have been built to perform specific tasks and these are widely shared in the research community.   
+
+But, there are also packages that make working in R easier for any discipline. For example, while you can make plots in R without any added packages most people use the package `ggplot2` to greatly extend the functionality of base R.  
+
+To work with packages, we first need to install them. And, when we update R/ RStudio the packages we use must be re-installed. Below is a list of the packages that we use in BIS 15. I list them in non-executable Markdown, so you will need to copy and paste them into a new code chunk to be installed. You probably won't know what these packages do just yet, but we will get to them later in the course.
+
+Copy and paste the following code into a new code chunk then execute. _Don't knit the document_, it will cause problems. You only need to do this one time. Once installed, delete the executable code chunk. It is generally not a good idea to re-install packages over and over again- once is enough!  
+
+```
+install.packages("tidyverse")
+install.packages("janitor")
+install.packages("shiny")
+install.packages("shinydashboard")
+install.packages("RColorBrewer")
+install.packages("palmerpenguins")
+install.packages("naniar")
+install.packages("ggthemes")
+install.packages("paletteer")
+install.packages("ggsci")
+install.packages("gtools")
+install.packages("leaflet")
+install.packages("sf")
+install.packages("tigris")
+install.packages("spocc")
+install.packages("mapview")
+install.packages("shinythemes")
+install.packages("rsconnect")
+install.packages("ape")
+install.packages("BiocManager")
+BiocManager::install("ggtree")
+```
