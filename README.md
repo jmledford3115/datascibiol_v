@@ -10,18 +10,22 @@ BIS 15 is organized into a series of labs that use a problem-solving approach to
 + Office: 2220 Greene Hall, Department of Plant Biology  
 
 ## Course Structure & Syllabus
-- The course is organized into 10 labs, each represents one week of work.
-- Each lab has a series of tutorials (with practice problems) and an associated homework assignment.
-- Practice problems and homework are due each Sunday by 5:00 p.m.
-- There are two exams, the first is in week 5 and the second is in week 10.
-- For information regarding grading, homework, and exams, please refer to the Syllabus.
+- The course is organized into 8 self-guided labs. Each lab represents ~1 week of work.
+- Each lab has a series of tutorials with practice problems and an associated homework assignment.
+- Practice problems and homework are due each Friday by 5:00 p.m.
+- There are two exams: the first is in week 5, and the second is in week 10.
+- For information regarding grading, homework, and exams, please refer to the syllabus.
+- Make sure your Canvas notifications for Announcements are set to “Notify me right away.”
 
 >Access the syllabus [here](logistics/syllabus.html).
 
 ## Labs
-Each lab corresponds to one week during the quarter. New labs will be posted on Mondays by 9:00 a.m. You need to work through each tutorial within a lab to complete the homework. Links will be updated as we progress through the quarter.  
+Each lab corresponds to approximately one week during the quarter. You need to work through each tutorial within a lab to complete the homework. Expect labs to gradually increase in difficulty during the quarter. 
 
 >Access the labs [here](logistics/labs.html). 
+
+## AI
+You are encouraged to use AI in BIS 15L. To prevent over-reliance or unethical use, students will be asked to complete a short interview with the instructor or TA. The interview will focus on aspects of the data and analyses in practice problems or homework. Unsatisfactory performance during an interview will first result in a warning. Subsequent interviews that do not meet expectations will result in a zero on the lab.  
 
 ## About the Class  
 This class has been developed with the generous help of Bryshal Moore, Hannah Houts, Katherine Ransom, Rebecca Godwin, Min-Yao Jhu, Julin Maloof, and the students of BIS 15.  

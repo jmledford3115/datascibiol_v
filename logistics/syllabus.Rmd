@@ -45,17 +45,16 @@ Each lab corresponds to one week and will contain multiple tutorials and a homew
 The first half of the class is focused on the basics. These are the foundational skills you need to work through the second half of the class which is more applied.  
 
 ## Grading
-The class is graded out of 500 points on a straight scale. No curves are applied. Final grades are assigned using standard UC Davis cutoffs in Canvas.
+The class is graded out of 475 points on a straight scale. No curves are applied. Final grades are assigned using standard UC Davis cutoffs in Canvas.
 
 | Assignment Category | # Assigned | # Counted | Points Each | Counted Points | Percentage |
 | :-----------------: | :--------: | :-------: | :---------: | :------------: | :--------: |
-|       Practice      |      8     |     7     |      10     |       70       |    14.0%   |
-|       Homework      |      8     |     7     |      35     |       245      |    49.0%   |
-|        Exams        |      2     |     2     |      70     |       140      |    28.0%   |
-|    Group Project    |      1     |     1     |      45     |       45       |     9.0%   |
-|      **Total**      |      —     |     —     |      —      |     **500**    |  **100%**  |
+|       Practice      |      8     |     7     |      10     |       70       |    14.7%   |
+|       Homework      |      8     |     7     |      35     |       245      |    51.6%   |
+|        Exams        |      2     |     2     |      80     |       160      |    33.7%   |
+|      **Total**      |      —     |     —     |      —      |     **475**    |  **100%**  |
 
-💡 Your lowest practice grade and lowest homework grade will be dropped. 
+💡 Your lowest practice grade and lowest homework grade will be dropped.
 
 ## Practice
 For each week, there are several tutorials that you must work through. Within each tutorial there are short practice questions. These questions are graded based largely on completion and effort. Each week is worth 10 points. You must complete _all_ practice questions _in a tutorial_ to earn the points. Practice problems are due by Friday at 5:00 PM.
@@ -69,13 +68,13 @@ There are two exams, each worth 80 points. The exams are in-person and written i
 ## AI
 _Can I use AI on my homework and exams?_ Yes, AI use is permitted, but you must use it ethically and attribute any AI assistance that contributes to your submitted work. You can't ask AI to do your work for you- this is a violation of the student code of conduct. 
 
-As part of the class, I will introduce you to a variety of AI tools and discuss their ethical use. You are encouraged to use AI tools to support your learning, including clarifying concepts, debugging code, and exploring ideas.
+As part of the class, I will introduce you to a variety of AI tools and demonstrate their use. You are encouraged to use AI tools to support your learning, including clarifying concepts, debugging code, and exploring ideas.
 
-You are encouraged to experiment with and use multiple forms of AI. To prevent over-reliance or unethical use, students will be asked to complete a short interview with the instructor or TA. The interview will focus on aspects of the data and analyses in practice problems or homework. Unsatisfactory performance during an interview will first result in a warning. Subsequent interviews that do not meet expectations will result in a zero on the lab and/or referral to OSSJA.
+To prevent over-reliance or unethical use, students will be asked to complete a short interview with the instructor or TA. The interview will focus on aspects of the data and analyses in practice problems or homework. Unsatisfactory performance during an interview will result in a warning and a second chance interview. Subsequent interviews that do not meet expectations will result in a zero on the lab. Students that continue to fail interviews will be referred to OSSJA.  
 
->Tip: Most students who take BIS 15 are beginner-level programmers. It will be _very_ obvious when AI tools are being abused. Over-reliance and/or abuse of AI tools is counterproductive to learning and a violation of the student code of conduct. If you are unsure of what is allowed, please ask.
+>Tip: Most students who take BIS 15 are beginner-level programmers. It is _very_ obvious when AI tools are being abused. Over-reliance and/or abuse of AI tools is counterproductive to learning and a violation of the student code of conduct. If you are unsure of what is allowed, please ask.
 
-💡 Practice problems and some homework may be graded with AI assistance. Exams will be graded solely by the instructor and TA.  
+💡 Practice problems and homework may be graded with AI assistance. Exams will be graded solely by the instructor and/or TA.  
 
 ## Academic Integrity
 You may discuss concepts and general approaches with classmates, but all submitted work must be your own. Copying code, sharing exact solutions on Slack, or using unauthorized materials is not permitted. If you are found to have used unauthorized resources on homework, including old copies of homework, you will be referred to SJA. If you have questions about what is allowed, please ask before submitting your work.  
