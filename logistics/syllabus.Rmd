@@ -66,13 +66,13 @@ Each lab includes a homework assignment due by Friday at 5:00 PM. Homework assig
 There are two exams, each worth 80 points. The exams are in-person and written in the style of a report. You will be given a data set from a peer-reviewed publication and asked to perform an exploratory data analysis and write up your results. You may use course materials, but collaboration is not permitted.  
 
 ## AI
-_Can I use AI on my homework and exams?_ Yes, AI use is permitted, but you must use it ethically and attribute any AI assistance that contributes to your submitted work. You can't ask AI to do your work for you- this is a violation of the student code of conduct. 
+_Can I use AI on my homework?_ Yes, AI use is permitted, but you must use it ethically and attribute any AI assistance that contributes to your submitted work. You can't ask AI to do your work for you- this is a violation of the student code of conduct. 
 
 As part of the class, I will introduce you to a variety of AI tools and demonstrate their use. You are encouraged to use AI tools to support your learning, including clarifying concepts, debugging code, and exploring ideas.
 
 To prevent over-reliance or unethical use, students will be asked to complete a short interview with the instructor or TA. The interview will focus on aspects of the data and analyses in practice problems or homework. Unsatisfactory performance during an interview will result in a warning and a second chance interview. Subsequent interviews that do not meet expectations will result in a zero on the lab. Students that continue to fail interviews will be referred to OSSJA.  
 
->Tip: Most students who take BIS 15 are beginner-level programmers. It is _very_ obvious when AI tools are being abused. Over-reliance and/or abuse of AI tools is counterproductive to learning and a violation of the student code of conduct. If you are unsure of what is allowed, please ask.
+>Tip: Most students who take BIS 15L are beginner-level programmers. It is _very_ obvious when AI tools are being abused. Over-reliance and/or abuse of AI tools is counterproductive to learning and a violation of the student code of conduct. If you are unsure of what is allowed, please ask.
 
 💡 Practice problems and homework may be graded with AI assistance. Exams will be graded solely by the instructor and/or TA.  
 

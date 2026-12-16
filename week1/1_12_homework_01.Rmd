@@ -9,9 +9,9 @@ output:
 ---
 
 ## Instructions
-Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Sunday. Your homework must be clearly annotated and run free from errors.
+Answer the following questions and complete the coding exercises in RMarkdown. Knit the document to `.html` and upload to Canvas by 5:00p on Friday. Your homework must be clearly annotated and run free from errors.
 
-Make sure to save, commit, and push often. Your repository will be checked as part of this assignment and should be organized and complete by 5:00p on Sunday.
+Make sure to save, commit, and push often. Your repository will be checked as part of this assignment and should be organized and complete by 5:00p on Friday.  
 
 _Late work is not accepted, please budget your time accordingly._
 

@@ -30,7 +30,7 @@ During week 1, I will introduce the fundamentals of using R, RStudio, and GitHub
 9. Import `.csv` files into R and inspect their structure.  
  
 ## Due Dates
-Assignments are due by Sunday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
+Assignments are due by Friday at 5:00 PM. After this time, assignments for the week will be closed and there is no credit for late work.    
 
 ## Computer Hygiene  
 Keeping your computer happy and healthy takes work. Before getting started this quarter, please perform the following steps to keep your computer running optimally.   

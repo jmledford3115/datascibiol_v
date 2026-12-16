@@ -55,8 +55,8 @@ knitr::include_graphics("images/new_repo.jpg")
 knitr::include_graphics("images/repo_options.jpg")
 ```
 
-5. For **Repository name** it is important to give a specific name (please do not deviate). Your repository should look like this: `firstinitial_lastname_bis15_quarteryear`. Mine would look like this: `jledford_bis15_s2027`. Notice there are no spaces, only underscores and everything is lowercase.
-6. Under description, I add a simple statement: "Repository for BIS15, Spring 2027."
+5. For **Repository name** it is important to give a specific name (please do not deviate). Your repository should look like this: `firstinitial_lastname_bis15_quarteryear`. Mine would look like this: `jledford_bis15_w2027`. Notice there are no spaces, only underscores and everything is lowercase.
+6. Under description, I add a simple statement: "Repository for BIS15, Winter 2027."
 7. Change visibility to `Private`.
 8. Click the button for `Add README`.
 9. No other adjustments are needed, go ahead and create the repository.
